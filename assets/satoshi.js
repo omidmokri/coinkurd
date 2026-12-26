@@ -12,7 +12,8 @@
   var WIDE = w.matchMedia ? matchMedia('(min-width:900px)') : { matches: true };
   var AR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
   var cur = 0, A = null, fig = null, price = null, bx = null;
-  function lang() { return de.lang === 'en' || de.lang === 'ckb' ? de.lang : 'fa'; }
+  /* a page in another language (de, fr, zh …) speaks English here, and assets/i18n.js puts its own words in; it used to speak Persian */
+  function lang() { var l = de.lang || 'fa'; return l === 'fa' || l === 'ckb' ? l : 'en'; }
   function dg(n) { var l = lang(), z = l === 'fa' ? '۰۱۲۳۴۵۶۷۸۹' : l === 'ckb' ? '٠١٢٣٤٥٦٧٨٩' : null; return z ? String(n).replace(/\d/g, function (c) { return z[+c]; }) : String(n); }
   function active() { var b = d.querySelector('[data-rl]:not([hidden]) [data-sx]') || d.querySelector('[data-sx]'); return b; }
 
@@ -121,7 +122,7 @@
       if (!price && j.c && j.c.BTC) { price = j.c.BTC.p; values(); }
       if (j.h && j.h.n) [].forEach.call(d.querySelectorAll('[data-height]'), function (b) { b.textContent = j.h.n.toLocaleString('en-US'); });
     }).catch(function () { });
-    if (w.liveRefresh) w.liveRefresh(); else { var s = d.createElement('script'); s.src = '/assets/live.js?v=2'; d.body.appendChild(s); }
+    if (w.liveRefresh) w.liveRefresh(); else { var s = d.createElement('script'); s.src = '/assets/live.js?v=3'; d.body.appendChild(s); }
     setInterval(function () { var v = +probe.dataset.v; if (v > 0 && v !== price) { price = v; values(); } }, 2000);
     values();
   }

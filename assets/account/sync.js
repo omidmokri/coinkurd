@@ -217,7 +217,7 @@
                 ar: ['تم تحديث بياناتك المحفوظة من حسابك.', 'تحديث'], en: ['Your saved data was updated from your account.', 'Refresh'] };
   function toast() {
     if (document.getElementById('ek-sync-toast') || !document.body) return;
-    var l = (document.documentElement.lang || 'fa').slice(0, 3).replace(/[^a-z]/g, ''), t = TOAST[l] || TOAST[l === 'ku' ? 'ckb' : 'fa'];
+    var l = (document.documentElement.lang || 'fa').slice(0, 3).replace(/[^a-z]/g, ''), t = TOAST[l] || TOAST[l === 'ku' ? 'ckb' : l === 'fa' || l === '' ? 'fa' : 'en'];   /* a German or Arabic page: English, which its own layer translates */
     var d = document.createElement('div'), b = document.createElement('button'), x = document.createElement('button'), sp = document.createElement('span');
     d.id = 'ek-sync-toast'; d.setAttribute('role', 'status');
     d.style.cssText = 'position:fixed;inset-inline:12px;bottom:calc(76px + env(safe-area-inset-bottom));margin:auto;max-width:460px;z-index:9999;' +

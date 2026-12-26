@@ -4,7 +4,7 @@
 
 <h1 align="center">ربات معامله‌گر انتخاب</h1>
 <p align="center">
-  <b>Entekhab trading bot</b> · <b>بۆتی بازرگانیی ئەنتخاب</b><br>
+  <b>Entekhab trading bot</b> · <b>بۆتی بازرگانیی ئینتیخاب</b><br>
   توزیع فارسی/کوردی <a href="https://www.freqtrade.io/">Freqtrade</a> — خودمیزبان، متن‌باز، GPL-3.0
 </p>
 
@@ -26,13 +26,13 @@
 ## شروع سریع
 
 ```bash
-git clone https://github.com/omidmokri/coinkurd.git
-cd coinkurd/entekhab-bot
-./install.sh
+curl -LO https://entekhab.net/entekhab-bot/entekhab-bot.zip
+unzip entekhab-bot.zip && cd entekhab-bot
+bash install.sh
 ```
 
-یا بدون گیت: پوشهٔ `entekhab-bot/` را از
-[entekhab.net/trade-bot](https://entekhab.net/trade-bot/) دانلود کنید.
+این بسته (۲ مگابایت) همان پوشهٔ `entekhab-bot/` است؛ دکمهٔ دانلودش در
+[entekhab.net/trade-bot](https://entekhab.net/trade-bot/) هم هست.
 
 پیش‌نیاز: Docker و Docker Compose v2. راهنمای گام‌به‌گام:
 [`docs/01-quickstart.fa.md`](docs/01-quickstart.fa.md)
@@ -69,8 +69,8 @@ cd coinkurd/entekhab-bot
 - **۴۶۲ از ۴۶۵** هنوز رابط **نسخهٔ ۲** Freqtrade را دارند
   (`populate_buy_trend` / `populate_sell_trend`). روی Freqtrade امروزی **بدون تبدیل اجرا
   نمی‌شوند**. دستور رسمی تبدیل:
-  `docker compose run --rm entekhab-bot strategy-updater --strategy-list <Name>`
-  (نسخهٔ اصلی در `user_data/strategies_orig_updater/` می‌ماند.)
+  `docker compose run --rm entekhab-bot strategy-updater -c config/config.entekhab.json --strategy-list <Name>`
+  (فقط یک بار برای هر استراتژی؛ نسخهٔ اصلی در `user_data/strategies_orig_updater/community/` می‌ماند.)
 - **۲۳۹ از ۴۶۵** پارامترهای hyperopt را به‌صورت ثابت در فایل دارند — یعنی روی یک دورهٔ
   مشخص از گذشته بهینه شده‌اند. این کلاسیک‌ترین شکل **بیش‌برازش (overfitting)** است.
 - مخزن مبدأ **بایگانی شده** و از **فوریهٔ ۲۰۲۴** به‌روزرسانی نشده.
@@ -98,9 +98,10 @@ cd coinkurd/entekhab-bot
 `walk-forward` و `lookahead-analysis` بگیرید:
 
 ```bash
-docker compose run --rm entekhab-bot lookahead-analysis --strategy NotAnotherSMAOffsetStrategyHO
-docker compose run --rm entekhab-bot backtesting --strategy NotAnotherSMAOffsetStrategyHO \
-    --timerange 20250101-20251101 --breakdown month
+docker compose run --rm entekhab-bot lookahead-analysis -c config/config.entekhab.json -c config/backtest.json \
+    --strategy NotAnotherSMAOffsetStrategyHO --timerange 20250101-20250401
+docker compose run --rm entekhab-bot backtesting -c config/config.entekhab.json -c config/backtest.json \
+    --strategy NotAnotherSMAOffsetStrategyHO --timerange 20250101-20251101 --breakdown month
 ```
 
 ## مستندات

@@ -80,6 +80,7 @@
   }
 
   function render() {
+    if (!V.doc) return;                       /* a coin picked before the numbers are there: they are drawn for it when they come */
     var el = V.el, p = current();
     if (!p) { status('<b>' + esc(T('err_view')) + '</b>', 'err'); $('#ob-vp', el).innerHTML = ''; $('#ob-tiles', el).innerHTML = ''; return; }
     status('');
@@ -110,10 +111,12 @@
   }
 
   /* the asset buttons carry the coin's logo before its name, the way the other pages show a coin */
+  /* the six it always has stand in their place before the numbers arrive, so the row does not grow under the reader */
+  var KNOWN = { btc: 'Bitcoin', eth: 'Ethereum', sol: 'Solana', xrp: 'XRP', bnb: 'BNB', doge: 'Dogecoin' };
   function coins() {
-    var doc = V.doc, order = (doc && doc.order) || [];
+    var doc = V.doc, order = (doc && doc.order) || Object.keys(KNOWN);
     return order.map(function (k) {
-      var a = doc.assets[k], base = k.toUpperCase();
+      var a = doc ? doc.assets[k] : { name: KNOWN[k] }, base = k.toUpperCase();
       var lg = OB.hasLogo(base) === false ? '' : OB.logo(base, 18);
       return [k, lg + '<span>' + esc(a.name || base) + '</span>', a.name];
     });
@@ -144,7 +147,7 @@
     V.el = el;
     el.innerHTML =
       '<div class="ob-top"><div class="ob-tools">' +
-        '<label class="ob-lbl"><span>' + esc(T('asset')) + '</span><span id="ob-c"></span></label>' +
+        '<label class="ob-lbl"><span>' + esc(T('asset')) + '</span>' + OB.ui.seg('ob-c', coins(), S.coin, 'ob-vpcoins', true) + '</label>' +
         '<label class="ob-lbl"><span>' + esc(T('range')) + '</span>' +
           OB.ui.seg('ob-r', RANGES.map(function (r) { return [r, T('vp_r_' + r)]; }), S.range, 'ob-rng') + '</label>' +
         '<label class="ob-lbl"><span>' + esc(T('vp_side')) + '</span>' +

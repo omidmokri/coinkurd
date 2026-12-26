@@ -394,6 +394,7 @@ def copy_page(src_html, code, path, title, desc, ready, mready, core, names=(), 
        own readiness is only known once every language of it has been built). Returns (html, share in language)."""
     url = SITE + lang_path(code, path)
     h = re.sub(r'<script id="ek-lp">.*?</script>', "", src_html, flags=re.S)
+    h = re.sub(r'<script id="ek-lg-h">.*?</script><style id="ek-lg-s">.*?</style>|<script src="/assets/early\.js[^>]*></script>', "", h, flags=re.S)   # the early turn (i18n_site.EARLY): a copy is born in its language
     h = MARK_RE.sub("", h)
     h, stats = lang_body.body(h, code, D, rtl=pro_langs.BY[code]["dir"] == "rtl")
     # a list written for Persian search only (/indicators/' «فهرست اندیکاتورها», each one in Persian): a copy in

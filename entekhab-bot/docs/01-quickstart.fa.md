@@ -14,9 +14,9 @@ docker --version && docker compose version
 ## ۱. گرفتن فایل‌ها
 
 ```bash
-git clone https://github.com/omidmokri/coinkurd.git
-cd coinkurd/entekhab-bot
-./install.sh
+curl -LO https://entekhab.net/entekhab-bot/entekhab-bot.zip
+unzip entekhab-bot.zip && cd entekhab-bot
+bash install.sh
 ```
 
 `install.sh` فقط ایمیج رسمی Freqtrade را می‌کشد، `.env` می‌سازد و پیکربندی را اعتبارسنجی
@@ -28,10 +28,15 @@ cd coinkurd/entekhab-bot
 
 ```bash
 docker compose run --rm entekhab-bot download-data \
-    --timerange 20240101- --timeframes 5m 1h --exchange binance
+    -c config/config.entekhab.json -c config/backtest.json \
+    --timerange 20240101- --timeframes 5m 1h
 ```
 
 داده در `user_data/data/binance/` ذخیره می‌شود و چند صد مگابایت می‌گیرد.
+
+دو فایل تنظیم با هم داده می‌شوند: `config.entekhab.json` تنظیم خود ربات است و
+`backtest.json` فقط برای تاریخچه و آزمون‌ها؛ فهرست ثابت ده ارز بزرگ (`pair_whitelist`)
+را به‌جای فهرست زنده‌ی «پرحجم‌ها» می‌گذارد، چون بک‌تست با فهرست زنده اجرا نمی‌شود.
 
 ## ۳. تبدیل استراتژی به رابط نسخهٔ ۳
 
@@ -39,16 +44,19 @@ docker compose run --rm entekhab-bot download-data \
 
 ```bash
 docker compose run --rm entekhab-bot strategy-updater \
+    -c config/config.entekhab.json \
     --strategy-list NotAnotherSMAOffsetStrategyHO
 ```
 
-نسخهٔ اصلی دست‌نخورده در `user_data/strategies_orig_updater/` می‌ماند. خود Freqtrade
+این دستور را برای هر استراتژی فقط یک بار بزنید: نسخهٔ اصلی در
+`user_data/strategies_orig_updater/community/` می‌ماند و بار دوم رویش نوشته می‌شود. خود Freqtrade
 این تبدیل را «best effort» می‌نامد — یعنی نتیجه را باید خودتان بخوانید و بررسی کنید.
 
 ## ۴. اولین بک‌تست
 
 ```bash
 docker compose run --rm entekhab-bot backtesting \
+    -c config/config.entekhab.json -c config/backtest.json \
     --strategy NotAnotherSMAOffsetStrategyHO \
     --timerange 20250101-20251101 \
     --breakdown month
@@ -63,13 +71,20 @@ docker compose run --rm entekhab-bot backtesting \
 
 ```bash
 docker compose run --rm entekhab-bot lookahead-analysis \
-    --strategy NotAnotherSMAOffsetStrategyHO --timerange 20250101-20251101
+    -c config/config.entekhab.json -c config/backtest.json \
+    --strategy NotAnotherSMAOffsetStrategyHO --timerange 20250101-20250401
 ```
 
 اگر ابزار بگوید استراتژی از دادهٔ آینده استفاده می‌کند، هر عددی که بک‌تست داده بی‌معنی
 است. استراتژی را دور بیندازید یا اشکالش را پیدا کنید؛ آن را «خوش‌شانس» ندانید.
 
 ## ۶. اجرای آزمایشی (کاغذی)
+
+اول نام استراتژی را در فایل `.env` بنویسید، وگرنه ربات استراتژی پیش‌فرض را اجرا می‌کند:
+
+```bash
+sed -i 's/^ENTEKHAB_STRATEGY=.*/ENTEKHAB_STRATEGY=NotAnotherSMAOffsetStrategyHO/' .env
+```
 
 `dry_run` پیش‌فرض `true` است. یعنی ربات با پول فرضی معامله می‌کند و رفتار واقعی‌اش را
 می‌بینید:

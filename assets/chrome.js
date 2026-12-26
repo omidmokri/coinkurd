@@ -29,7 +29,7 @@
     ckb: { t: 'دەنگی ئاگاداریی بەرنامە', chime: 'زەنگی دووانە', bell: 'ناقووس', pulse: 'سێ بیپ', rise: 'بەرزبووەوە', soft: 'نەرم', off: 'بێ دەنگ', test: 'تاقیکردنەوە', vol: 'بەرزی', rep: 'دووبارە', vib: 'لەرزین', on: 'ئاگادارییەکانی ناو بەرنامە چالاک کران. تا بەرنامەکە کراوە بێت، ئاگادارییەکان هەر لێرە لە سەرەوە پیشان دەدرێن.', x: 'داخستن' },
     en: { t: 'App alarm sound', chime: 'Two-tone chime', bell: 'Bell', pulse: 'Three beeps', rise: 'Rising', soft: 'Soft', off: 'Silent', test: 'Test', vol: 'Volume', rep: 'Repeat', vib: 'Vibrate', on: 'In-app notifications are on. While the app is open, alerts appear here at the top.', x: 'Close' }
   };
-  function L() { var l = d.documentElement.lang || 'fa'; return TX[l] || (l === 'ar' ? TX.fa : TX.en); }
+  function L() { var l = d.documentElement.lang || 'fa'; return TX[l] || TX.en; }
   function get() {
     var c = {}; try { c = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { }
     return { s: SOUNDS.hasOwnProperty(c.s) ? c.s : 'chime', v: typeof c.v === 'number' && c.v >= 0 && c.v <= 1 ? c.v : .8, n: c.n === 2 || c.n === 3 ? c.n : 1, vib: c.vib === 0 ? 0 : 1 };
@@ -541,8 +541,8 @@
 
   /* the support assistant on every page — it used to live on the homepage alone */
   if (!window.__ekAsk && !d.querySelector('script[src*="/assets/ask.js"]')) {
-    var ac = d.createElement('link'); ac.rel = 'stylesheet'; ac.href = '/assets/ask.css?v=12'; d.head.appendChild(ac);
-    var as = d.createElement('script'); as.src = '/assets/ask.js?v=15'; as.defer = true; d.body.appendChild(as);
+    var ac = d.createElement('link'); ac.rel = 'stylesheet'; ac.href = '/assets/ask.css?v=13'; d.head.appendChild(ac);
+    var as = d.createElement('script'); as.src = '/assets/ask.js?v=16'; as.defer = true; d.body.appendChild(as);
   }
 
   /* the note pad's handle and key N on every page (assets/pad/); the pad itself is fetched on the first open. Omid Dabbaghchi Mokri */
@@ -554,7 +554,7 @@
      /market (owner 2026-12-21). The watcher keeps out of /market's way itself and downloads nothing when no alert is on. */
   try {
     if ((/"on":true/.test(localStorage.getItem('ek_pro_alerts') || '') || localStorage.getItem('ek_push')) && !d.querySelector('script[src*="/assets/alert-watch.js"]')) {
-      var aw = d.createElement('script'); aw.src = '/assets/alert-watch.js?v=3'; aw.defer = true; d.body.appendChild(aw);
+      var aw = d.createElement('script'); aw.src = '/assets/alert-watch.js?v=4'; aw.defer = true; d.body.appendChild(aw);
     }
   } catch (e) { /* storage blocked: no alerts to check */ }
 
@@ -562,52 +562,95 @@
      Nobody else downloads a byte of it, and nothing on any page waits for it. */
   try {
     if (/"on":1/.test(localStorage.getItem('ek_sync') || '') && !d.querySelector('script[src*="/assets/account/sync.js"]')) {
-      ['config', 'merge', 'sync'].forEach(function (n) { var s = d.createElement('script'); s.src = '/assets/account/' + n + '.js?v=3'; s.async = false; d.body.appendChild(s); });
+      ['config', 'merge', 'sync'].forEach(function (n) { var s = d.createElement('script'); s.src = '/assets/account/' + n + '.js?v=4'; s.async = false; d.body.appendChild(s); });
     }
   } catch (e) { /* storage blocked: nothing to sync */ }
 
   label(pageI18nNow() ? cur() : (de.getAttribute('lang') ? cur() : (ls.get('ck_lang') || 'fa')));
 })();
 
-/* breathing light (owner 2026-11-26): marks the frames that carry it (.br, styled in chrome.css), gives each one its layer
-   of drifting clouds (.br-neb) and lets the light run only while a frame is on screen. Under prefers-reduced-motion it
-   still runs, in the calmer form chrome.css gives it; nothing at all where the browser cannot mask an edge. */
+/* breathing light (owner 2026-11-26): marks the frames that carry it (.br, styled in chrome.css), gives each one its edge (br-edge)
+   and its layer of two drifting clouds (.br-neb), and lets the light run only while a frame is on screen. Under
+   prefers-reduced-motion it still runs, in a calmer form; nothing at all where the browser cannot mask an edge.
+   One clock moves all of it, fifteen times a second, as it was drawn to. As style sheet animations (they were that until today) the
+   edges had the browser style and paint the page on every frame, sixty times a second, for as long as a page stood open: a sixth of a
+   laptop's time. Only the frames in sight move, only in the tab in front. Phones keep the still edge of the style sheet
+   (html.ek-lite). Omid Dabbaghchi Mokri, 2026-12-26 */
 (function () {
   var w = window, d = document, de = d.documentElement;
-  try { if (!(w.CSS && (CSS.supports('mask-composite', 'exclude') || CSS.supports('-webkit-mask-composite', 'xor')))) return; } catch (e) { return; }
-  var SITE = ['#ekh .ek-nav', '#ekh .ek-tools', '#ekb', '#ekf .ekf-quick', '#ekf .ekf-col', '#ekf .ekf-apps .ek-badge',
+  try { if (!('IntersectionObserver' in w && w.CSS && (CSS.supports('mask-composite', 'exclude') || CSS.supports('-webkit-mask-composite', 'xor')))) return; } catch (e) { return; }
+  var SITE = ['#ekh .ek-nav', '#ekh .ek-tools', '#ekb', '#ekf .ekf-quick', '#ekf .ekf-col', '#ekf .ekf-apps .ek-badge', '.hx-fr',
     '#ekm .ekm-q', '#ekm .ekm-pane>.ekm-pi', '#ekm .ekm-lang'];   /* not the app download badges: they stand still (owner 2026-12-24) */
   var EVERY = ['#ob', '.ob-ac', '.ob-hubf'];
-  var io = 'IntersectionObserver' in w ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { e.target.classList.toggle('br-on', e.isIntersecting); });
-  }, { rootMargin: '60px' }) : null;
-  /* a frame whose insides are rebuilt (the observatory's #ob) gets its cloud layer back */
+  var RM = !!(w.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), live = [], clock = 0, beat = 0;
+  function has(c) { return de.classList.contains(c); }
+  /* where a cloud is: right and down in per cent of its frame, turn, size; there and back again */
+  var ONE = [[-14, 6, -4, 1], [6, -8, 7, 1.14], [16, 5, -2, 1.04]], TWO = [[14, -4, 5, 1.08], [-8, 7, -6, 1], [-16, -6, 3, 1.12]];
+  function drift(K, q) {
+    q %= 2; if (q > 1) q = 2 - q; var n = q < .5 ? 0 : 1, x = q * 2 - n, a = K[n], b = K[n + 1]; x = x * x * (3 - 2 * x);
+    function v(i) { return (a[i] + (b[i] - a[i]) * x).toFixed(2); }
+    return 'scale(1.7,2.4) translate(' + v(0) + '%,' + v(1) + '%) rotate(' + v(2) + 'deg) scale(' + v(3) + ')';
+  }
+  function wave(t, s, lo, hi) { return ((lo + hi) / 2 - (hi - lo) / 2 * Math.cos(6.2832 * t / s)).toFixed(3); }
+  function move() {
+    var few = has('nx-lite'); if (d.hidden || has('ek-still') || (few && ++beat % 2)) return;
+    var t = performance.now() / 1000;
+    live.forEach(function (x) {
+      var p = x._br, u = t + x._brD, s; if (!p || !p[0].isConnected) return;
+      s = p[0].style; if (!RM) s.setProperty('--br-a', (u * 40 % 360).toFixed(1) + 'deg');
+      s.backgroundPosition = '0 0,' + (u / (RM ? 22 : 10) % 1 * 100).toFixed(2) + '% 0'; s.opacity = wave(t, RM ? 8 : 6, .5, 1);
+      if (RM) { p[1].style.opacity = wave(u, 12, .25, 1); p[2].style.opacity = wave(u + 6, 12, .25, 1); return; }
+      p[1].style.transform = drift(ONE, u / 19); if (!few) p[2].style.transform = drift(TWO, u / 27);
+    });
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var x = e.target, k = live.indexOf(x), on = e.isIntersecting; x.classList.toggle('br-on', on);
+      if (on && k < 0) live.push(x); else if (!on && k >= 0) live.splice(k, 1);
+    });
+    if (live.length && !clock) { clock = setInterval(move, 66); move(); } else if (!live.length && clock) { clearInterval(clock); clock = 0; }
+  }, { rootMargin: '60px' });
+  /* a frame whose insides are rebuilt (the observatory's #ob) gets its light back */
   var mo = 'MutationObserver' in w ? new MutationObserver(function (ms) { ms.forEach(function (m) { neb(m.target); }); }) : null;
   function neb(el) {
     for (var c = el.firstElementChild; c; c = c.nextElementSibling) if (c.classList.contains('br-neb')) return;
-    var s = d.createElement('span'); s.className = 'br-neb'; s.setAttribute('aria-hidden', 'true');
-    el.insertBefore(s, el.firstChild);
+    if (el._br && el._br[0].parentNode) el._br[0].parentNode.removeChild(el._br[0]);
+    var s = d.createElement('span'), g = d.createElement('br-edge'); s.className = 'br-neb'; s.innerHTML = '<br-cloud></br-cloud><br-cloud></br-cloud>';
+    s.setAttribute('aria-hidden', 'true'); g.setAttribute('aria-hidden', 'true');
+    el._br = [g, s.firstChild, s.lastChild]; el.classList.add('br-e'); el.insertBefore(g, el.firstChild); el.insertBefore(s, g);
   }
-  function mark(el) {
-    if (el.classList.contains('br')) { neb(el); return; }
-    if (w.getComputedStyle(el).position === 'static') el.style.position = 'relative';
-    el.style.isolation = 'isolate';                                            /* the clouds sit behind the frame's content */
-    el.style.setProperty('--br-d', (-Math.random() * 18).toFixed(2) + 's');   /* each frame's light starts at its own place */
-    el.classList.add('br');
-    neb(el);
-    if (mo) mo.observe(el, { childList: true });
-    if (io) io.observe(el); else el.classList.add('br-on');
+  function mark(el, still) {
+    if (el.classList.contains('br')) { if (el._br) neb(el); return; }
+    if (still) el.style.position = 'relative';
+    el.style.isolation = 'isolate';                     /* the clouds sit behind the frame's content */
+    el.classList.add('br'); if (has('ek-lite')) return;
+    el._brD = Math.random() * 18;                       /* each frame's light starts at its own place */
+    neb(el); if (mo) mo.observe(el, { childList: true }); io.observe(el);
   }
   function scan() {
-    var sel = (de.classList.contains('ek-v3') ? SITE.concat(EVERY) : EVERY).join(',');
-    try { d.querySelectorAll(sel).forEach(mark); } catch (e) { }
+    var sel = (has('ek-v3') ? SITE.concat(EVERY) : EVERY).join(','), M = d.getElementById('ekm'), L, P;
+    if (M && M.classList.contains('open')) M = null;
+    /* first every read, then every write: one style pass for the whole page instead of one for each frame. The full-screen
+       menu gets its light when it is opened, not while it is closed */
+    try {
+      L = [].filter.call(d.querySelectorAll(sel), function (e) { return !(M && M.contains(e)); });
+      P = L.map(function (e) { return !e.classList.contains('br') && w.getComputedStyle(e).position === 'static'; });
+      L.forEach(function (e, i) { mark(e, P[i]); });
+      /* the light along the top of the footer: a small bar that slides by itself (chrome.css .br-line) */
+      var F = d.getElementById('ekf'), b; if (F && has('ek-v3') && !has('ek-lite') && !F.querySelector('.br-line')) { b = d.createElement('span'); b.className = 'br-line'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = '<br-bar></br-bar>'; F.appendChild(b); io.observe(b); }
+    } catch (e) { }
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', scan); else scan();
   w.addEventListener('load', function () { setTimeout(scan, 300); });
-  /* the mobile menu (#ekm) is built on first open: mark its panels once it lands */
+  /* the full-screen menu (#ekm) is built ahead or on the first tap: its panels are marked once it has opened and stands still */
   if ('MutationObserver' in w) {
-    var mm = new MutationObserver(function () { if (d.getElementById('ekm')) { mm.disconnect(); setTimeout(scan, 30); } });
-    var watch = function () { if (d.getElementById('ekm')) scan(); else mm.observe(d.body, { childList: true }); };
+    var mm = new MutationObserver(function () { if (d.getElementById('ekm')) { mm.disconnect(); opened(); } });
+    var opened = function () {
+      var M = d.getElementById('ekm'), mc = null, on = function () { if (!M.classList.contains('open')) return; if (mc) mc.disconnect(); setTimeout(scan, 480); };
+      if (M.classList.contains('open')) { on(); return; }
+      mc = new MutationObserver(on); mc.observe(M, { attributes: true, attributeFilter: ['class'] });
+    };
+    var watch = function () { if (d.getElementById('ekm')) opened(); else mm.observe(d.body, { childList: true }); };
     if (d.body) watch(); else d.addEventListener('DOMContentLoaded', watch);
   }
   w.ekBreath = scan;
@@ -751,6 +794,15 @@
 })();
 /* the light frame for phones (chrome.css html.ek-lite), for pages without the early tag. Omid Dabbaghchi Mokri. */
 (function () { try { var n = navigator; if (/EntekhabApp\//.test(n.userAgent) || matchMedia('(pointer:coarse)').matches || n.deviceMemory <= 4) document.documentElement.classList.add('ek-lite'); } catch (e) { } })();
+/* iPhone and iPad: a field whose letters are smaller than 16 px makes the whole page zoom in when it is tapped, and it stays zoomed.
+   The field that is tapped gets that size just before (nothing happens on other machines). Omid Dabbaghchi Mokri, 2026-12-26 */
+(function () {
+  try { if (!(window.CSS && CSS.supports('-webkit-touch-callout', 'none'))) return; } catch (e) { return; }
+  document.addEventListener('touchstart', function (e) {
+    var x = e.target && e.target.closest && e.target.closest('input,select,textarea');
+    if (x && !/^(?:checkbox|radio|range|color|file|button|submit|image)$/.test(x.type) && parseFloat(getComputedStyle(x).fontSize) < 16) x.style.fontSize = '16px';
+  }, { passive: true, capture: true });
+})();
 /* signs: a sign stays on the left of its number in a right-to-left line. "-0.938" in a Persian or Kurdish line is drawn "0.938-", because
    the sign has no direction of its own; a left-to-right mark before it (nothing to see) keeps it in place. The built pages carry the
    mark already (scripts/signs.py, the same rule); this does it for the numbers a page's script writes. A page that is being put
@@ -768,12 +820,24 @@
   } catch (e) { return; }
   var other = false; try { other = !!localStorage.getItem('ek_l') || localStorage.getItem('ek_ar') === '1'; } catch (e) { }
   var OUT = /^(?:SCRIPT|STYLE|TEXTAREA|NOSCRIPT|CODE|PRE|TITLE)$/i;
+  /* the text is judged first. Only a line that needs the mark asks the browser which way it runs, just before the next picture is
+     drawn and all of them together: asked one by one, in the middle of a page's own writing, each question made the browser style the
+     whole page again (up to a third of a second on a phone at every opening. Omid Dabbaghchi Mokri, 2026-12-26) */
+  var Q = [], ra = 0, tm = 0;
+  function fix(t) { return t.replace(SIGN, '$1\u200e$2').replace(DATE, '$1\u200e'); }
   function one(n) {
-    var t = n.data, p, v; if (!t || t.length > 6000 || !ANY.test(t) || (other && !BARE.test(t))) return;
-    p = n.parentElement; if (!p || OUT.test(p.tagName) || p.isContentEditable || getComputedStyle(p).direction !== 'rtl') return;
-    v = t.replace(SIGN, '$1\u200e$2').replace(DATE, '$1\u200e'); if (v === t) return;
-    if (v.charCodeAt(0) === 8206 && p.closest('[dir="auto"]')) v = '\u200f' + v;   /* a line whose first letter chooses its direction keeps it */
-    n.data = v;
+    var t = n.data, p; if (!t || t.length > 6000 || !ANY.test(t) || (other && !BARE.test(t))) return;
+    p = n.parentElement; if (!p || OUT.test(p.tagName) || p.isContentEditable || fix(t) === t) return;
+    Q.push(n); if (!ra) { ra = requestAnimationFrame(run); tm = setTimeout(run, 400); }   /* the clock: a page in the background draws no pictures */
+  }
+  function run() {
+    var L = Q, R; cancelAnimationFrame(ra); clearTimeout(tm); Q = []; ra = 0;
+    R = L.map(function (n) { var p = n.parentElement; return !!p && getComputedStyle(p).direction === 'rtl' && !!p.closest('[dir="auto"]') + 1; });
+    L.forEach(function (n, i) {
+      var t = n.data, v; if (!R[i] || !t || (v = fix(t)) === t) return;
+      if (R[i] === 2 && v.charCodeAt(0) === 8206) v = '\u200f' + v;   /* a line whose first letter chooses its direction keeps it */
+      n.data = v;
+    });
   }
   function all(e) {
     if (e.nodeType === 3) return one(e);

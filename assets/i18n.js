@@ -63,12 +63,16 @@
     + '.ekw-globe>b{font:inherit;letter-spacing:.2px}'
     + '.ekw-globe::after{content:"";position:absolute;top:0;bottom:0;width:38%;left:-45%;pointer-events:none;'
     + 'background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent);animation:ekw-sheen 5.5s ease-in-out infinite}'
-    + '@keyframes ekw-sheen{0%,62%{left:-45%}88%,100%{left:115%}}'
-    + '.ekw-globe.ekw-new{box-shadow:0 0 0 0 rgba(247,169,26,.65);animation:ekw-ring 2.6s ease-out infinite}'
+    /* moved with transform, not left: the graphics chip does it alone, where the other laid the page out on every frame. The ring
+       calls a reader who has never opened the globe six times on a page and then rests; in the closed menu nothing moves
+       (Omid Dabbaghchi Mokri, 2026-12-26) */
+    + '@keyframes ekw-sheen{0%,62%{transform:none}88%,100%{transform:translateX(421%)}}'
+    + '.ekw-globe.ekw-new{animation:ekw-ring 2.6s ease-out 6}'
+    + '#ekm:not(.open) .ekw-globe,#ekm:not(.open) .ekw-globe::after,#ekm:not(.open) .ekw-spin{animation:none}'
     + '@keyframes ekw-ring{0%{box-shadow:0 0 0 0 rgba(247,169,26,.6)}70%{box-shadow:0 0 0 9px rgba(247,169,26,0)}100%{box-shadow:0 0 0 0 rgba(247,169,26,0)}}'
     + '.ekw-globe:hover{filter:brightness(1.14)}'
     + '.ekw-globe:hover .ekw-spin{animation-duration:2.2s}'
-    + '.ekw-spin{transform-origin:12px 12px;animation:ekw-turn 11s linear infinite}'
+    + '.ekw-spin{animation:ekw-turn 11s linear infinite}@keyframes ekw-turn{to{transform:rotate(360deg)}}'   /* the globe was meant to turn from the first day; the turning itself was never written */
     + '@media (prefers-reduced-motion:reduce){.ekw-spin,.ekw-globe::after,.ekw-globe.ekw-new{animation:none}}'
     + '.ekw-wrap{position:fixed;inset:0;z-index:2147483000;background:rgba(6,5,2,.74);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}'
     + '.ekw-panel{width:min(780px,100%);max-height:min(80vh,680px);font-family:var(--ekw-ui,var(--ek-font,system-ui,sans-serif));display:flex;flex-direction:column;border-radius:18px;overflow:hidden;'
@@ -123,9 +127,9 @@
     + '.ekw-foot button{background:transparent;border:0;color:#f7a91a;cursor:pointer;font:inherit;padding:0;text-decoration:underline}'
     + 'html.ek-tr-wait body{opacity:0!important}';
 
-  var GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff6e4" stroke-width="1.7" stroke-linecap="round">'
+  var GLOBE = '<svg class="ekw-spin" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff6e4" stroke-width="1.7" stroke-linecap="round">'
     + '<circle cx="12" cy="12" r="9.2"/>'
-    + '<g class="ekw-spin"><ellipse cx="12" cy="12" rx="4" ry="9.2"/><path d="M3.1 9.2h17.8M3.1 14.8h17.8"/></g>'
+    + '<g><ellipse cx="12" cy="12" rx="4" ry="9.2"/><path d="M3.1 9.2h17.8M3.1 14.8h17.8"/></g>'
     + '</svg>';
 
   var T = {   /* the panel's own words, in the site's four languages */
@@ -337,7 +341,9 @@
         /* the site switches between Persian, Kurdish and English without a reload: the globe's name follows it */
         try { new MutationObserver(function () { var t = words().t; if (g.getAttribute('aria-label') !== t) { g.setAttribute('title', t); g.setAttribute('aria-label', t); } }).observe(de, { attributes: true, attributeFilter: ['lang', 'class'] }); } catch (e) { }
       }
-      g.querySelector('b').textContent = count(box);
+      /* only a new number is written: the observer below watches this same row, so writing the old number again called it back
+         sixteen times a second for as long as the page was open (found 2026-12-26, Omid Dabbaghchi Mokri) */
+      var n = String(count(box)), bn = g.querySelector('b'); if (bn.textContent !== n) bn.textContent = n;
       g.classList.toggle('ekw-new', !seen());
     });
   }

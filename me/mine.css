@@ -104,7 +104,7 @@
 @media (max-width:560px){.mx-hero{grid-template-columns:1fr;padding:16px 14px}.mx-hr{justify-self:stretch;order:-1}.mx-hr .ek-ac-bar{align-items:flex-end}
   .mx-kpi{grid-template-columns:repeat(2,1fr)}.mx-kpi .mx-k:last-child{grid-column:1/-1}.mx-k b{font-size:1.3rem}
   .mx-tabs{top:56px}.mx-tabs button{font-size:.84rem;padding:8px 10px}.mn-jf{grid-template-columns:1fr 1fr}.mn-st{grid-template-columns:1fr 1fr}.mn-c{padding:14px}
-  .mn-pf{grid-template-columns:1fr 1fr}.mn-pf>div:last-child{grid-column:1/-1}.mx-q{flex-wrap:wrap}.mn-qn{margin-inline-start:auto}}
+  .mn-pf{grid-template-columns:1fr 1fr}.mn-pf>div:last-child{grid-column:1/-1}.mx-q{flex-wrap:wrap}.mx-q>div{flex:1 1 calc(100% - 48px)}.mn-qn{margin-inline-start:auto}}   /* the button under the words, not beside them: the line stood in a column of nine rows */
 @media (prefers-reduced-motion:reduce){.mx-panel,.mn-al li.on .mn-ad{animation:none}.mx-k,.mn-card{transition:none}}
 .mx-hr:has(.ek-ac){grid-column:1/-1;justify-self:stretch;order:5}
 [data-panel="grow"] .grid{align-items:start}#recent>a:nth-child(n+7){display:none}
@@ -198,5 +198,7 @@
 @media(max-width:560px){.mn-nm label{flex-basis:100%}}
 /* places held until their content arrives by script, so nothing jumps under the reader (Omid Dabbaghchi Mokri, 2026-12-25) */
 .mx-kick:empty::before{content:"\00a0"}#mnQ{min-height:126px}#mxKpi:empty{min-height:75px}.mx-flow:empty{min-height:64px}
-.mx-hr{grid-column:1/-1;justify-self:stretch;order:5}.mx-hr:not(:has(.ek-ac)){animation:mx-hold 8s step-end forwards}@keyframes mx-hold{from{min-height:429px}to{min-height:0}}   /* if the account box never comes, its place closes after a while */
-@media (max-width:560px){#mnQ{min-height:237px}#mxKpi:empty{min-height:235px}.mx-hr{order:5}.mx-hr:not(:has(.ek-ac)){animation-name:mx-holdp}@keyframes mx-holdp{from{min-height:665px}to{min-height:0}}}
+.mx-hr{grid-column:1/-1;justify-self:stretch;order:5}.mx-hr:not(:has(.ek-ac-out,.ek-ac-bar,.ek-ac-top)){animation:mx-hold 8s step-end forwards}@keyframes mx-hold{from{min-height:429px}to{min-height:0}}   /* if the account box never comes, its place closes after a while */
+@media (max-width:560px){#mnQ{min-height:237px}#mxKpi:empty{min-height:235px}.mx-hr{order:5}.mx-hr:not(:has(.ek-ac-out,.ek-ac-bar,.ek-ac-top)){animation-name:mx-holdp}@keyframes mx-holdp{from{min-height:665px}to{min-height:0}}}
+/* a reader who is signed in has only the small button there (html.ek-in is set in the page, before the first picture) */
+.ek-in .mx-hr:not(:has(.ek-ac-out,.ek-ac-top)){animation:none;min-height:46px}

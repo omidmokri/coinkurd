@@ -61,7 +61,7 @@ html.ek-v3 #ekh .ek-nav.ek-lens.ek-drag .ek-mt,html.ek-v3 #ekh .ek-nav.ek-lens.e
 html.nx-lite #ekh .ek-nav.ek-lens .ek-ink,html.nx-lite .ek-gl>.ek-ink{-webkit-backdrop-filter:none;backdrop-filter:none}
 /* ---- the same lens on every other group of choices: the footer and the full-screen menu (ui2.js glass()) ---- */
 html.ek-v3 .ek-gl{position:relative;isolation:isolate}
-html.ek-v3 .ek-gl>:not(.ek-ink){position:relative;z-index:1}
+html.ek-v3 .ek-gl>:not(.ek-ink,.br-neb,br-edge){position:relative;z-index:1}
 /* direction:ltr (2026-12-05): before the highlight is first placed it is 0 wide, and in a right-to-left box its ::before
    (inset:0 + padding) then grew leftward past the edge, so the menu's list showed a horizontal scrollbar */
 html.ek-v3 .ek-gl>.ek-ink{position:absolute;left:0;top:0;direction:ltr;z-index:0;width:0;height:0;margin:0;padding:0;list-style:none;opacity:0;pointer-events:none;transition:opacity .28s;will-change:transform,width,height}
@@ -635,6 +635,7 @@ html.ek-v3 #ekm .ekm-bg::after{background:radial-gradient(1px 1px at 9% 22%,rgba
   background-size:560px 480px;-webkit-mask-image:none;mask-image:none}
 html.ek-v3 #ekm .ekm-orb{display:none}
 html.ek-v3 #ekm :focus-visible{outline-color:#5ef2d6}
+html.ek-v3 #ekm .ekm-q{border-radius:999px}   /* the light runs round the field's own shape */
 html.ek-v3 #ekm .ekm-q input{height:48px;border-radius:999px;border:0;background:linear-gradient(180deg,rgba(4,4,6,.82),rgba(20,20,24,.72));box-shadow:inset 0 3px 8px rgba(0,0,0,.75),inset 0 -1px 0 rgba(255,255,255,.1),0 1px 0 rgba(255,255,255,.05);padding-inline:50px 18px}
 html.ek-v3 #ekm .ekm-q input:focus{box-shadow:inset 0 3px 8px rgba(0,0,0,.75),inset 0 0 0 1px rgba(94,242,214,.6),0 0 0 4px rgba(94,242,214,.12)}
 html.ek-v3 #ekm .ekm-q svg{inset-inline-start:18px;top:14px}
@@ -711,6 +712,7 @@ html.ek-v3 #ekm .ekm-foot::before{content:"";position:absolute;top:0;inset-inlin
 @media (max-width:899px){
   html.ek-v3 #ekm .ekm-top{background:rgba(5,4,15,.82)}
   html.ek-v3 #ekm .ekm-cats{display:flex;flex-direction:column;gap:8px}
+  html.ek-v3 #ekm.ekm-s .ekm-cats{display:none}   /* while searching the groups step aside: they pushed the answers below the screen, and the search looked dead (Omid Dabbaghchi Mokri, 2026-12-26) */
   html.ek-v3 #ekm .ekm-cat{height:58px;padding:0 14px;gap:12px;border-radius:18px;font-size:1.12rem;color:#fff;opacity:1;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),rgba(7,7,14,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
   html.ek-v3 #ekm.open .ekm-cat{transition:box-shadow .3s,background .3s}
   html.ek-v3 #ekm .ekm-cat.on{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 60%,transparent),0 0 26px color-mix(in srgb,var(--k) 16%,transparent)}

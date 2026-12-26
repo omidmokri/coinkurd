@@ -118,7 +118,7 @@
     if (!g) return null;
     cv.className = 'nx-gx'; cv.setAttribute('aria-hidden', 'true'); cv.style.display = 'none';   /* shown once layout() has placed it, so it never crosses the stage */
     box.insertBefore(cv, box.firstChild);
-    var LT = lite(), PH = w.innerWidth < 821;
+    var LT = lite(), PH = w.matchMedia ? matchMedia('(max-width:820.98px)').matches : w.innerWidth < 821;   /* reading innerWidth lays the whole page out on a phone */
     /* what a machine without a graphics chip can afford was measured on one (2026-11-14): a high-quality scaled picture
        costs ~21 ms there and a plain one ~5 ms, 420 star sprites ~16 ms and 170 about 5 ms; so it starts two steps down */
     var Q = LT ? { S: 384, nf: 170, nh: 7, dpr: 1, sc: .85, fps: 30, q: 'low', lvl: 2 }

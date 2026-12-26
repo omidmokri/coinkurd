@@ -28,8 +28,10 @@ function wrapText(x, t, cx, y, w, lh) { let line = ''; for (const wd of String(t
 /* site navigation (header, footer, mobile tab bar) lives in assets/chrome.js + scripts/chrome.py */
 function uiLang(onChange) {
   const apply = () => {
-    document.documentElement.lang = lang; document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
-    document.querySelectorAll('[data-t]').forEach(e => { const v = T(e.dataset.t); if (v !== undefined) e.innerHTML = v; });
+    /* only what differs is written: the same language, direction or words set once more make the browser style the whole page again */
+    const H = document.documentElement, D = lang === 'en' ? 'ltr' : 'rtl';
+    if (H.lang !== lang) H.lang = lang; if (H.dir !== D) H.dir = D;
+    document.querySelectorAll('[data-t]').forEach(e => { const v = T(e.dataset.t); if (v !== undefined && e.innerHTML !== v) e.innerHTML = v; });
     document.querySelectorAll('#langs button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
     onChange && onChange();
   };

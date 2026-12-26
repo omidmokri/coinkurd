@@ -274,10 +274,9 @@ function loadShard(cat){
 /* ---------------- chrome ---------------- */
 function applyLang(){
   const L=t();
-  document.documentElement.lang=S.lang==='ckb'?'ckb':S.lang;
-  document.documentElement.dir=L.dir;
+  const H=document.documentElement;if(H.lang!==S.lang)H.lang=S.lang;if(H.dir!==L.dir)H.dir=L.dir;
   document.body.setAttribute('data-lang',S.lang);
-  document.body.dir=L.dir;
+  if(document.body.dir!==L.dir)document.body.dir=L.dir;
   $('#brandName').textContent=L.brand;
   $('#q').placeholder=L.search;
   $('#q').setAttribute('aria-label',L.nav.dict);

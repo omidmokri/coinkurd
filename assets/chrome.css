@@ -1,7 +1,10 @@
 /* entekhab.net — shared site chrome: header (mega menu), mobile tab bar + "all sections" sheet, search, footer.
    Every selector is anchored on #ekh / #ekf / #ekb / #eks / #ekq / #eka so page styles cannot leak in or out. */
+/* the stand-in while Vazirmatn is on its way: a font of the reader's own system with Vazirmatn's measures, so that words do not move when it
+   arrives (font lists name it right after Vazirmatn) */
+@font-face{font-family:VzF;src:local('Tahoma'),local('Geeza Pro'),local('Noto Naskh Arabic'),local('Noto Sans Arabic'),local('DejaVu Sans');ascent-override:102.54%;descent-override:53.71%;line-gap-override:0%}
 :root{--ekh:60px;--ek-bg:rgba(9,10,13,.86);--ek-line:rgba(255,255,255,.085);--ek-ink:#ecebe6;--ek-mute:#9b9a94;--ek-acc:#f7931a;--ek-panel:#101216;
-  --ek-font:'Vazirmatn','Space Grotesk',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
+  --ek-font:'Vazirmatn',VzF,'Space Grotesk',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
 #ekh *,#ekf *,#ekb *,#eks *,#ekq *,#eka *{box-sizing:border-box}
 #ekh a,#ekf a,#ekb a,#eks a{text-decoration:none}
 .ek-skip{position:fixed;inset-inline-start:10px;top:-70px;z-index:500;background:var(--ek-acc);color:#000!important;padding:9px 16px;border-radius:10px;font:700 .85rem var(--ek-font)}
@@ -299,51 +302,43 @@ html.ek-app .ek-appb,html.ek-app .ekf-apps,html.ek-app #eka:not(.ek-upd),html.ek
 /* ---- breathing light (owner 2026-11-26, made livelier the same day): the site's aurora colours flow round the edge of
    each frame (header bars, open menus, tab bar, footer and its boxes, every frame of the observatory) while a brighter
    glint turns round it and the whole edge swells and fades like a breath; inside each frame two soft clouds of the same
-   colours drift past each other. assets/chrome.js marks the frames (.br), adds the cloud layer (.br-neb) and runs all of it
-   only while a frame is on screen. The edge repaints at about 15 frames a second (steps), the clouds only move (no
-   repaint), so a phone's battery barely notices. Under prefers-reduced-motion nothing slides: the colours still flow,
-   more slowly, and the clouds fade into each other in place. */
+   colours drift past each other. assets/chrome.js marks the frames (.br), gives them their edge and clouds and moves both, fifteen
+   times a second, only while a frame is on screen. Under prefers-reduced-motion nothing slides: the colours still flow, more
+   slowly, and the clouds fade into each other in place. On phones the edge stands still (html.ek-lite, below). */
 @property --br-a{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes br-turn{to{--br-a:360deg}}
-@keyframes br-flow{from{background-position:0 0,0 0}to{background-position:0 0,100% 0}}
 @keyframes br-breathe{0%,100%{opacity:.5}50%{opacity:1}}
-@keyframes br-slide{from{background-position:-60% 0}to{background-position:160% 0}}
-@keyframes br-drift{0%{transform:translate3d(-14%,6%,0) rotate(-4deg) scale(1)}50%{transform:translate3d(6%,-8%,0) rotate(7deg) scale(1.14)}100%{transform:translate3d(16%,5%,0) rotate(-2deg) scale(1.04)}}
-@keyframes br-drift2{0%{transform:translate3d(14%,-4%,0) rotate(5deg) scale(1.08)}50%{transform:translate3d(-8%,7%,0) rotate(-6deg) scale(1)}100%{transform:translate3d(-16%,-6%,0) rotate(3deg) scale(1.12)}}
-@keyframes br-fade{0%,100%{opacity:.25}50%{opacity:1}}
-.br::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;z-index:4;
+@keyframes br-slide{from{transform:translateX(-98%)}to{transform:translateX(261%)}}
+.br::after,.br>br-edge{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;z-index:4;
   background:conic-gradient(from var(--br-a),transparent 0 58%,rgba(255,255,255,.85) 68%,transparent 78%),
     linear-gradient(90deg,#5ef2d6,#7cc8ff 10%,#9b7bff 20%,#ff6fb5 30%,#ffcf6b 40%,#5ef2d6 50%,#7cc8ff 60%,#9b7bff 70%,#ff6fb5 80%,#ffcf6b 90%,#5ef2d6);
   background-size:100% 100%,200% 100%;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
-  opacity:.7;
-  animation:br-turn 9s steps(135) var(--br-d,0s) infinite paused,br-flow 10s steps(150) var(--br-d,0s) infinite paused,br-breathe 6s ease-in-out infinite paused}
-.br-neb{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:-1}
+  opacity:.7}
+/* a frame that has its own edge does not draw this one too; a folded column of the footer shows nothing of its inside, so it does */
+.br.br-e::after{content:none}details.br.br-e:not([open])::after{content:""}
+#ekf .ekf-col>.br-neb,#ekf .ekf-col>br-edge{border-radius:22px}   /* inside <details> there is nothing to inherit the corners from: the light stood out of them */
+.br-neb{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:-1;
+  direction:ltr;contain:strict}   /* a box that can be scrolled starts at its right in a right-to-left page: each time the frame grew, the clouds counted as thrown aside */
 /* drawn larger by scale, not by size: a box measured in per cent of its frame moved with every line the frame grew by */
-.br-neb::before,.br-neb::after{content:"";position:absolute;inset:0;scale:1.7 2.4;will-change:transform;
+.br-neb>br-cloud{position:absolute;inset:0;transform:scale(1.7,2.4);
   background:radial-gradient(34% 48% at 28% 42%,rgba(94,242,214,.26),transparent 70%),radial-gradient(30% 44% at 72% 58%,rgba(155,123,255,.28),transparent 70%),
-    radial-gradient(22% 36% at 52% 28%,rgba(124,200,255,.2),transparent 70%);
-  animation:br-drift 19s ease-in-out var(--br-d,0s) infinite alternate paused}
-.br-neb::after{background:radial-gradient(30% 46% at 66% 36%,rgba(255,111,181,.22),transparent 70%),radial-gradient(26% 40% at 32% 66%,rgba(124,200,255,.22),transparent 70%),
-    radial-gradient(18% 30% at 82% 72%,rgba(255,207,107,.14),transparent 70%);
-  animation:br-drift2 27s ease-in-out var(--br-d,0s) infinite alternate paused}
-.br.br-on::after,.br.br-on>.br-neb::before,.br.br-on>.br-neb::after{animation-play-state:running}
-/* the footer's top line: the same light running along it */
-html.ek-v3 #ekf.ekf::before{height:2px;background:linear-gradient(90deg,transparent,rgba(94,242,214,.95),rgba(124,200,255,.9),rgba(155,123,255,.9),rgba(255,111,181,.8),transparent) no-repeat,
-  linear-gradient(90deg,transparent,rgba(150,175,255,.26) 50%,transparent);background-size:38% 100%,100% 100%;animation:br-slide 8s steps(120) infinite,br-breathe 6s ease-in-out infinite}
-/* the light mode for phones without a graphics chip: the same life, half as many repaints, one cloud */
-html.nx-lite .br::after{animation-timing-function:steps(68),steps(75),ease-in-out}
-html.nx-lite .br-neb::after{display:none}
-html.nx-lite .br-neb::before{will-change:auto}
-@media (prefers-reduced-motion:reduce){
-  .br::after{animation:br-flow 22s steps(110) var(--br-d,0s) infinite paused,br-breathe 8s ease-in-out infinite paused}
-  .br-neb::before,.br-neb::after{transform:none;animation:br-fade 12s ease-in-out var(--br-d,0s) infinite paused;will-change:auto}
-  .br-neb::after{animation-delay:-6s}
-  html.ek-v3 #ekf.ekf::before{animation:br-breathe 8s ease-in-out infinite;background-position:50% 0,0 0}}
-@media (forced-colors:active){.br::after,.br-neb{display:none}}
-/* the switch on the Observatory pages (assets/obs/worlds.js) stops the light too, remembered on this device */
-html.ek-still .br::after,html.ek-still .br>.br-neb::before,html.ek-still .br>.br-neb::after,html.ek-still.ek-v3 #ekf.ekf::before{animation-play-state:paused!important}
+    radial-gradient(22% 36% at 52% 28%,rgba(124,200,255,.2),transparent 70%)}
+.br-neb>br-cloud+br-cloud{background:radial-gradient(30% 46% at 66% 36%,rgba(255,111,181,.22),transparent 70%),radial-gradient(26% 40% at 32% 66%,rgba(124,200,255,.22),transparent 70%),
+    radial-gradient(18% 30% at 82% 72%,rgba(255,207,107,.14),transparent 70%)}
+.br-on>.br-neb>br-cloud{will-change:transform}   /* moved, never painted again */
+/* the footer's top line: the same light running along it, slid by the graphics chip alone and only while it is in sight */
+html.ek-v3 #ekf.ekf::before{height:2px;background:linear-gradient(90deg,transparent,rgba(150,175,255,.26) 50%,transparent)}
+.br-line{position:absolute;inset:0 0 auto;height:2px;overflow:hidden;pointer-events:none;direction:ltr}
+.br-line>br-bar{position:absolute;inset:0 auto 0 0;width:38%;background:linear-gradient(90deg,transparent,rgba(94,242,214,.95),rgba(124,200,255,.9),rgba(155,123,255,.9),rgba(255,111,181,.8),transparent);
+  animation:br-slide 8s linear infinite paused,br-breathe 6s ease-in-out infinite paused}
+.br-line.br-on>br-bar{will-change:transform,opacity;animation-play-state:running}
+/* the light mode for machines without a graphics chip: the same life at half the pace of the clock, one cloud */
+html.nx-lite .br-neb>br-cloud{will-change:auto}html.nx-lite .br-neb>br-cloud+br-cloud{display:none}
+@media (prefers-reduced-motion:reduce){.br-line>br-bar{left:31%;animation:br-breathe 8s ease-in-out infinite paused}}
+@media (forced-colors:active){.br::after,.br-neb,br-edge,.br-line{display:none}}
+/* the switch on the Observatory pages (assets/obs/worlds.js) stops the light too, remembered on this device (chrome.js holds its clock) */
+html.ek-still .br-line>br-bar{animation-play-state:paused}
 
 /* ---- the logo is the name alone (owner 2026-11-26): no box, no border, no background behind it */
 html.ek-v3 #ekh .ek-brand,html.ek-v3 #ekh.ek-sc .ek-brand,html.nx-lite #ekh .ek-brand{background:none!important;border-color:transparent!important;box-shadow:none!important;
@@ -356,7 +351,7 @@ html.ek-v3 #ekh .ek-brand img,html.ek-v3 #ekh.ek-sc .ek-brand img{height:44px;fi
    is shipped. Vazirmatn stays last so Persian and Kurdish words inside an English page keep their face. Code, emoji and
    the logo keep their own fonts. */
 html[lang=en]{--ek-font:-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,Vazirmatn,sans-serif}
-html[lang=en] body,html[lang=en] body :not(:is(code,pre,kbd,samp,svg,svg *,.ek-brand span,.pm-emo,.pm-emob,.pm-ecat,.pm-cfm,.pm-pebox,.pm-pebox *,.pm-pecon,.pm-pecon *,.pm-sct,.pm-sct *,.pm-scerr,.pm-scref p,.pm-oxn,.pm-odn,[class*="cm-"],[class*="cm-"] *,[class*="mono"],[class*="emoji"])){font-family:-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,Vazirmatn,sans-serif!important}
+html[lang=en] body,html[lang=en] body :not(:is(code,pre,kbd,samp,svg,svg *,.ek-brand span,.pm-emo,.pm-emob,.pm-ecat,.pm-cfm,.pm-pebox,.pm-pebox *,.pm-pecon,.pm-pecon *,.pm-sct,.pm-sct *,.pm-scerr,.pm-scref p,.pm-oxn,.pm-odn,[class*="mono"],[class*="emoji"])){font-family:-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,Vazirmatn,sans-serif!important}
 /* «Markets» tab sheet (phone) — Omid Dabbaghchi Mokri */
 #ekmk{position:fixed;inset:0;z-index:290;visibility:hidden;font-family:var(--ek-font);color:var(--ek-ink)}
 #ekmk.open{visibility:visible}
@@ -413,3 +408,5 @@ html.ek-lite .hero .blob,html.ek-lite #ekf::before{animation:none!important}
 main:has(~ #ekf),main:has(~ .ek-credit),body>.wrap:has(~ #ekf){min-height:100svh}
 /* the price chip, the one-button language switch and the menu button are in the markup (scripts/chrome.py): the older designs and a page without scripts do not show them. Omid Dabbaghchi Mokri, 2026-12-25 */
 html:not(.ek-v3) #ekh .nx-tick,html:not(.ek-v2) #ekh .ek-lg1,html:not(.ek-v2) #ekh .ek-menu{display:none}
+/* some coin marks are wider than tall (50×41): inside a square place they keep their own shape (Omid Dabbaghchi Mokri, 2026-12-26) */
+img[src^="/data/logos/"],img[src^="/data/coinlogo/"]{object-fit:contain}

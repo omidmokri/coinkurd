@@ -22,7 +22,7 @@
   function ap(l) {
     if (l !== 'fa' && l !== 'ckb' && l !== 'en') { return; }
     lang = l; ls.set('ck_lang', l);
-    de.setAttribute('lang', l); de.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl');
+    var D = l === 'en' ? 'ltr' : 'rtl'; if (de.getAttribute('lang') !== l) { de.setAttribute('lang', l); } if (de.getAttribute('dir') !== D) { de.setAttribute('dir', D); }   // the same value again restyles the whole page
     var all = doc.querySelectorAll('[data-lang]');
     for (var i = 0; i < all.length; i++) { var id = all[i].id; if (id === 'ekh' || id === 'ekf' || id === 'ekb') { continue; } all[i].hidden = all[i].getAttribute('data-lang') !== l; }
     try { win.dispatchEvent(new win.CustomEvent('ek-lang', { detail: l })); } catch (e) { }

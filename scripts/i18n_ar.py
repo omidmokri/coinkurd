@@ -40,7 +40,7 @@ FA = re.compile(r"[پچژگیکۀ\u200c]")   # Persian-only letters: never in an
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "data", "i18n_ar.json")
 OUT = os.path.join(ROOT, "i18n", "ar")
-VER = "5"
+VER = "6"
 SKIP_TOP = {".git", ".github", "ckb", "node_modules", "tts", "data", "i18n", "p", "fonts", "img", "postimg", "scripts", "tests"}
 NO_DICT_TOP = {"encyclopedia"}            # the script still goes in, to say the page stays in its three languages
 AR = re.compile(r"[؀-ۿ]")
@@ -680,6 +680,11 @@ def main():
             dump(os.path.join("js", f[:-3] + ".json"), keys)
             tot += len(keys)
             have += sum(1 for k in keys if k in cache)
+    # assets/ar.js does not ask for a list where a script has no words (its NOWORDS line); a script that got some must leave that line
+    quiet = re.search(r"NOWORDS = /\^\(\?:([\w|-]+)\)\$/", open(os.path.join(ROOT, "assets", "ar.js"), encoding="utf-8").read())
+    late = sorted(f for f, keys in scripts.items() if keys and quiet and f[:-3] in quiet.group(1).split("|"))
+    if late:
+        print("::warning::assets/ar.js passes over " + ", ".join(late) + ", which has words now: take it out of NOWORDS")
     cov = round(have / tot * 100, 1) if tot else 0
     json.dump({"coverage": cov, "strings": len(need), "translated": sum(1 for k in need if k in cache),
                "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, open(os.path.join(OUT, "status.json"), "w"))

@@ -16,7 +16,7 @@ import chrome   # the shared @font-face block (fonts served from this domain)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://entekhab.net"
-V = "57"           # asset version (bump with any change to assets/obs/*)
+V = "58"           # asset version (bump with any change to assets/obs/*)
 LANGS = ("fa", "ckb", "ar", "en")
 HUB_PATH = "charts"
 
@@ -2167,7 +2167,7 @@ HUB = {
               "ar": "العناوين النشطة والمعاملات ومعدل التجزئة وإيرادات المعدّنين ومضاعف بويل", "en": "Active addresses, transactions, hash rate, miner revenue and the Puell multiple"}),
             ("/onchain/", False,
              {"fa": "تحلیل آنچین", "ckb": "شیکاریی ئانچین", "ar": "تحليل السلسلة", "en": "On-chain analysis"},
-             {"fa": "تحلیل بازار انتخاب و خلاصهٔ تحلیل‌های آنچین", "ckb": "شیکاریی بازاڕی ئەنتخاب و پوختەی شیکارییە ئانچینەکان",
+             {"fa": "تحلیل بازار انتخاب و خلاصهٔ تحلیل‌های آنچین", "ckb": "شیکاریی بازاڕی ئینتیخاب و پوختەی شیکارییە ئانچینەکان",
               "ar": "تحليل السوق وملخّص تحليلات السلسلة", "en": "Entekhab's market analysis and on-chain digests"}),
             ("/whales/", False,
              {"fa": "رادار نهنگ‌ها", "ckb": "ڕاداری نەهەنگەکان", "ar": "رادار الحيتان", "en": "Whale radar"},

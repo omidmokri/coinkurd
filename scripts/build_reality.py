@@ -43,6 +43,7 @@ S = {
     "hb.rg_t": L("رادار رژیم بازار", "ڕاداری دۆخی بازاڕ", "Market-regime radar"),
     "hb.rg_d": L("احتمال هر رژیم برای بیت‌کوین، با مدل مارکوف پنهان", "ئەگەری هەر دۆخێک بۆ بیتکۆین", "Probability of each Bitcoin regime from a hidden Markov model"),
     "hb.an_t": L("شکارچی ناهنجاری", "ڕاوکەری نائاسایی", "Anomaly hunter"),
+    "hb.raw": L("داده‌ی خام (JSON):", "داتای خاو (JSON):", "Raw data (JSON):"),
     "hb.an_d": L("حجم، قیمت، OI و فاندینگ غیرعادی امروز", "قەبارە، نرخ، OI و فاندینگی نائاسایی ئەمڕۆ", "Today's unusual volume, price, OI and funding"),
     "hb.an_k": L("ارز با پرچم ناهنجاری", "دراو بە ئاڵای نائاسایی", "coins flagged"),
     "rg.bull": L("صعودی", "بەرزبوونەوە", "Bull"), "rg.bear": L("نزولی", "دابەزین", "Bear"),
@@ -528,8 +529,8 @@ a.rc-card{display:block;color:var(--ink);transition:border-color .15s,transform 
 """
 
 LANG_JS = r"""(function(){var K='ck_lang',L;try{L=localStorage.getItem(K)}catch(e){}if(['fa','ckb','en'].indexOf(L)<0)L='fa';window.I18N=1;
-function ap(l){L=l;try{localStorage.setItem(K,l)}catch(e){}var de=document.documentElement;de.lang=l;de.dir=l==='en'?'ltr':'rtl';
-document.querySelectorAll('[data-rl]').forEach(function(x){x.hidden=x.getAttribute('data-rl')!==l});
+function ap(l){L=l;try{localStorage.setItem(K,l)}catch(e){}var de=document.documentElement,D=l==='en'?'ltr':'rtl';if(de.lang!==l)de.lang=l;if(de.dir!==D)de.dir=D;
+document.querySelectorAll('[data-rl]').forEach(function(x){var h=x.getAttribute('data-rl')!==l;if(x.hidden!==h)x.hidden=h});
 document.querySelectorAll('.ek-i').forEach(function(x){var v=x.getAttribute('data-'+l);if(v!=null&&x.textContent!==v)x.textContent=v});
 document.querySelectorAll('#langs button,.ek-lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===l)});
 var blk=document.querySelector('[data-rl="'+l+'"]');if(blk)blk.querySelectorAll('.rc-slot[data-c]').forEach(function(s){var c=document.getElementById(s.getAttribute('data-c'));if(c&&c.parentNode!==s)s.appendChild(c)});
@@ -1104,8 +1105,10 @@ def build_hub():
         cards.append(("/anomalies/", "hb.an_t", "hb.an_d", kv))
         h += "<div class='rc-grid'>" + "".join(f"<a class='rc-card' href='{u}'><h3>{e(s(t, lg))}</h3><p class='mut'>{e(s(d, lg))}</p><div>{k}</div></a>" for u, t, d, k in cards) + "</div>"
         h += sec(s("hb.why", lg), f"<p>{e(s('hb.why_t', lg))}</p>")
-        h += (f"<p class='note'>JSON: <a href='/data/ledger.json'>ledger</a> · <a href='/data/friction.json'>friction</a> · <a href='/data/hype.json'>hype</a> · "
-              f"<a href='/data/silent_exit.json'>silent_exit</a> · <a href='/data/localcorr.json'>localcorr</a> · <a href='/data/truth.json'>truth</a> · <a href='/data/regime.json'>regime</a> · <a href='/data/anomaly.json'>anomaly</a> · {s('nfa', lg)}</p>")
+        # the files behind the cards, under the cards' own names (they stood there as ledger, silent_exit, localcorr …)
+        files = (("ledger", "hb.l_t"), ("friction", "hb.f_t"), ("hype", "hb.h_t"), ("silent_exit", "hb.s_t"), ("localcorr", "hb.c_t"),
+                 ("truth", "hb.tr_t"), ("regime", "hb.rg_t"), ("anomaly", "hb.an_t"))
+        h += f"<p class='note'>{s('hb.raw', lg)} " + " · ".join(f"<a href='/data/{f}.json'>{e(s(t, lg))}</a>" for f, t in files) + f" · {s('nfa', lg)}</p>"
         return h
 
     return [write("reality/", s("hb.title", "fa"), s("hb.desc", "fa"), finish("", tri(b)))]

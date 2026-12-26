@@ -26,6 +26,7 @@ from urllib.parse import urlparse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "scripts", "dex_data.json")
 OUT = os.path.join(ROOT, "dex", "index.html")
+EARLY = "assets/early.js"
 CSS = "assets/dex/dex.css"
 SITE_SCRIPTS = ("ui2.js", "nx.js", "deep.js", "chrome.js")
 
@@ -397,6 +398,9 @@ def page(d, conf=None):
     own = "".join(f'<script src="/{j}{SW.ver(j)}" integrity="{SW.sri(j)}" defer></script>' for j in JS)
     scripts = own + "".join(f'<script src="/assets/{f}?v={vers[f]}" defer></script>' for f in SITE_SCRIPTS)
     css = f'<link rel="stylesheet" href="/{CSS}{SW.ver(CSS)}" integrity="{SW.sri(CSS)}">'
+    # turned to a Kurdish or English reader's language before the first paint. No script may stand inside this page, so it is a
+    # file, sealed like the others, ahead of the style sheets it would otherwise wait for
+    early = f'<script src="/{EARLY}{SW.ver(EARLY)}" integrity="{SW.sri(EARLY)}"></script>'
     asof = {lg: day(d["as_of"], lg) for lg in ("fa", "ckb", "en")}
     read = {lg: day(d["terms_read"], lg) for lg in ("fa", "ckb", "en")}
     src = d["source"]
@@ -419,7 +423,7 @@ def page(d, conf=None):
 <meta property="og:image" content="https://entekhab.net/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7931a">{chrome.FONTS}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
-{styles}{css}
+{early}{styles}{css}
 {jsonblock("dx-cfg", cfg)}
 {jsonblock("dx-toks", toks)}
 </head><body class="dx-body">

@@ -72,8 +72,14 @@ eps.forEach(function(x){if(x.hidden){var a=x.querySelector('audio');if(a)a.pause
 tabs.forEach(function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-pl');show(l);try{history.replaceState(null,'','#'+l)}catch(e){}})});
 var h=(location.hash||'').slice(1),sl;try{sl=localStorage.getItem('ck_lang')}catch(e){}
 if(!show(h)&&!show(sl||'fa'))show(eps[0].getAttribute('data-pl'));
+var q=document.getElementById('pc-1');if(q)q.remove();
 document.querySelectorAll('.pc-ch button[data-t]').forEach(function(b){b.addEventListener('click',function(){
 var a=b.closest('.pc-ep').querySelector('audio');if(a){a.currentTime=+b.getAttribute('data-t');a.play()}})})})();"""
+
+# the same choice made before the first panel is read: all three episodes stood under each other until the script above ran at the
+# end of the page, and the one the reader came for was then pulled up over the others (Omid Dabbaghchi Mokri, 2026-12-26)
+PRE = r"""(function(){var P=%s,h=location.hash.slice(1),s;try{s=localStorage.getItem('ck_lang')}catch(e){}s=s||'fa';
+var l=P.indexOf(h)>=0?h:P.indexOf(s)>=0?s:P[0];document.write('<style id="pc-1">.pc-ep[data-pl]:not([data-pl="'+l+'"]){display:none}<\/style>')})();"""
 
 
 def mmss(s):
@@ -122,7 +128,7 @@ def episode_page(rec):
     def head(lg):
         return (f"<div class='meta'><a href='/'>{e(BR.s('home', lg))}</a> / <a href='/podcast/'>{e(S['title'][lg])}</a> / {e(rec['date'])}</div>"
                 f"<h1>{e(S['title'][lg])}</h1><p class='note'>{e(S['nfa'][lg])}</p>")
-    body = BR.finish("", BR.tri(head) + f"<div class='pc-tabs' role='tablist'>{tabs}</div>"
+    body = BR.finish("", BR.tri(head) + f"<div class='pc-tabs' role='tablist'>{tabs}</div><script>{PRE % json.dumps(langs)}</script>"
                      + "".join(panel(rec, l) for l in langs) + held + f"<script>{JS}</script>")
     ld = {"@context": "https://schema.org", "@type": "PodcastEpisode", "name": fa["title"], "description": fa["summary"],
           "datePublished": rec["release_utc"], "episodeNumber": rec["n"], "url": f"{BP.SITE}/podcast/{rec['date']}/",

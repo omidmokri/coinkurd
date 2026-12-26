@@ -65,6 +65,8 @@ jobs:
           one build_floor
           one build_games
           one build_trader
+          one bot_zip
+          one build_bot_docs
           one build_satoshi
           one build_derivatives
           one build_leaderboard
@@ -137,6 +139,15 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: python scripts/signs.py
+      # the notes and blanks of our own scripts and style sheets stay in the repository: a visitor downloads about 40 KB less on
+      # every page. The same code, nothing renamed (Omid Dabbaghchi Mokri, 2026-12-26). If npm is not there the files go out as they are
+      - name: Our scripts and style sheets without their notes and blanks
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          (cd scripts/squeeze && npm ci --ignore-scripts --no-audit --no-fund)
+          node scripts/squeeze_assets.mjs .
+          rm -rf scripts/squeeze/node_modules
       # the very light copy of every page for a weak connection, at /lite/… (owner, 2026-12-22); last, on the finished
       # site, so every page and language is in it. A failure here never holds up the deploy of the full site.
       - name: Lite version of the whole site (/lite/)

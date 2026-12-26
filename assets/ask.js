@@ -289,7 +289,8 @@
   function add(cls, html) {
     var d = document.createElement("div");
     d.className = "ask-msg " + cls; d.innerHTML = html;
-    body.appendChild(d); body.scrollTop = body.scrollHeight; if (cls !== "ask-me") selfTr(d); return d;
+    body.appendChild(d); if (panel.classList.contains("on")) body.scrollTop = body.scrollHeight;   /* closed, there is nothing to scroll, and asking for its height made the browser lay out the whole page */
+    if (cls !== "ask-me") selfTr(d); return d;
   }
   function card(url, title, sub, tag) {
     return "<a class='ask-res' href='" + esc(url) + "'>" + (tag ? "<u>" + esc(tag) + "</u>" : "") + esc(title) +
@@ -419,7 +420,7 @@
     hiEl = add("ask-bot", esc(T(S.hi)) + chips());
     panel.setAttribute("dir", dir()); fab.setAttribute("dir", dir()); MODE = mode(); selfTr(fab); selfTr(panel);
 
-    fab.onclick = function () { panel.classList.toggle("on"); if (panel.classList.contains("on")) { load(); loadX(); input.focus(); } };
+    fab.onclick = function () { panel.classList.toggle("on"); if (panel.classList.contains("on")) { load(); loadX(); input.focus(); if (body.childNodes.length > 1) body.scrollTop = body.scrollHeight; } };
     panel.querySelector(".ask-x").onclick = function () { panel.classList.remove("on"); };
     panel.querySelector(".ask-ft button").onclick = function () { ask(input.value); };
     input.addEventListener("keydown", function (e) { if (e.key === "Enter") ask(input.value); });

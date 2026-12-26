@@ -257,7 +257,7 @@ ILL = [
     _phone('<rect x="10" y="24" width="100" height="140" rx="6" fill="#1b1b1b"/><text x="60" y="98" font-size="9" fill="#a8a49c" text-anchor="middle">entekhab.net</text>'
            '<rect x="12" y="176" width="78" height="20" rx="10" fill="#2a2a2a"/><text x="51" y="189.5" font-size="7.5" fill="#ddd" text-anchor="middle">entekhab.net</text>'
            f'<circle cx="102" cy="186" r="10" fill="#2a2a2a" stroke="{ACC}" stroke-width="2"/><text x="102" y="189" font-size="10" fill="#fff" text-anchor="middle">•••</text>'
-           f'<circle cx="102" cy="186" r="15" fill="none" stroke="{ACC}" stroke-opacity=".45" stroke-width="2"><animate attributeName="r" values="11;17;11" dur="1.8s" repeatCount="indefinite"/></circle>'),
+           f'<circle class="ap-ping" cx="102" cy="186" r="17" fill="none" stroke="{ACC}" stroke-opacity=".45" stroke-width="2"/>'),
     _phone('<rect x="10" y="24" width="100" height="150" rx="6" fill="#1b1b1b"/>'
            '<rect x="40" y="96" width="70" height="78" rx="8" fill="#2a2a2a"/>'
            f'<rect x="44" y="102" width="62" height="16" rx="5" fill="rgba(247,147,26,.18)" stroke="{ACC}"/>'
@@ -268,7 +268,7 @@ ILL = [
            f'<rect x="16" y="106" width="88" height="18" rx="5" fill="rgba(247,147,26,.18)" stroke="{ACC}"/><rect x="21" y="110" width="10" height="10" rx="2.5" fill="none" stroke="#fff"/><path d="M26 112.5v5M23.5 115h5" stroke="#fff"/>'
            '<text x="35" y="118" font-size="6.3" fill="#fff">Add to Home Screen</text><rect x="16" y="128" width="88" height="14" rx="4" fill="#2c2c2c"/><rect x="16" y="146" width="88" height="14" rx="4" fill="#2c2c2c"/>'),
     _phone('<rect x="10" y="24" width="100" height="176" rx="6" fill="#1b1b1b"/><text x="18" y="38" font-size="7" fill="#aaa">Cancel</text>'
-           f'<text x="102" y="38" font-size="7.5" fill="{ACC}" text-anchor="end" font-weight="700">Add</text><circle cx="96" cy="35" r="11" fill="none" stroke="{ACC}" stroke-opacity=".55" stroke-width="2"><animate attributeName="r" values="9;14;9" dur="1.8s" repeatCount="indefinite"/></circle>'
+           f'<text x="102" y="38" font-size="7.5" fill="{ACC}" text-anchor="end" font-weight="700">Add</text><circle class="ap-ping" cx="96" cy="35" r="14" fill="none" stroke="{ACC}" stroke-opacity=".55" stroke-width="2"/>'
            '<rect x="18" y="50" width="84" height="38" rx="8" fill="#262626"/><image href="/assets/apple-touch-icon.png" x="23" y="55" width="28" height="28"/><text x="58" y="66" font-size="8" fill="#fff">انتخاب</text><text x="58" y="78" font-size="6" fill="#999">entekhab.net</text>'
            '<rect x="18" y="96" width="84" height="20" rx="6" fill="#262626"/><text x="24" y="109" font-size="6.5" fill="#fff">Open as Web App</text>'
            '<rect x="80" y="100" width="18" height="11" rx="5.5" fill="#34c759"/><circle cx="92.5" cy="105.5" r="4.4" fill="#fff"/>'),
@@ -307,7 +307,8 @@ html[data-plat=web] .ap-alllink{display:none}
 .ap-pop{position:absolute;inset-inline-end:-2%;bottom:-10px;width:30%;border-radius:16px;overflow:hidden;border:1px solid rgba(247,147,26,.35);box-shadow:0 26px 60px rgba(0,0,0,.6);animation:ap-f 8s ease-in-out -4s infinite alternate}
 .ap-pop img{display:block;width:100%;height:auto}
 @keyframes ap-f{to{translate:0 -10px}}
-@media (prefers-reduced-motion:reduce){.ap-lap,.ap-ph,.ap-pop{animation:none}}
+.ap-ping{transform-box:fill-box;transform-origin:center;animation:ap-pg 1.8s ease-in-out infinite}@keyframes ap-pg{0%,100%{transform:scale(.65)}}
+@media (prefers-reduced-motion:reduce){.ap-lap,.ap-ph,.ap-pop,.ap-ping{animation:none}}
 .ap h2.ap-h{font-size:1.4rem;margin:0 0 14px}
 .ap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:0 0 30px}
 .ap-c{position:relative;display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));transition:border-color .2s,transform .2s}

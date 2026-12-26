@@ -31,6 +31,7 @@ ok("an ordinary post is as before", post_title("**بیت‌کوین ۴۹ هزا�
 ok("nothing to read: the given title stays", post_title("🧠", "news") == "news")
 ok("a long title is cut at 120", len(post_title("الف " * 60)) <= 120)
 
+import json, subprocess, tempfile, datetime as dt  # noqa: E401,E402
 m = importlib.util.module_from_spec(importlib.util.spec_from_file_location("enrich", os.path.join(ROOT, "scripts", "enrich.py")))
 m.__spec__.loader.exec_module(m)
 week = [{"id": 9, "date": "d9", "title": "الف", "q": "low"}, {"id": 8, "date": "d8", "title": "ب"}, {"id": 7, "date": "d7", "title": "ج", "tr": {"en": {"title": "C", "text": "x"}}},
@@ -39,8 +40,14 @@ n = m.newest_titles(week)
 ok("the door's file: newest first, a low post left out", [x["id"] for x in n][:3] == [8, 7, 6], n)
 ok("the door's file: every language finds one", any("ckb" in x.get("tr", {}) for x in n) and n[-1]["id"] == 5, n)
 ok("the door's file: titles only", "text" not in str(n), n)
+me, words = m.me_lists([{"id": 1, "date": "2020-01-01T10:20:30+00:00", "title": "کهنه\u200c تر", "views": "9", "photos": ["/data/postimg/1.webp"], "text": "متن", "category": "news"},
+                         {"id": 2, "date": dt.datetime.now(dt.timezone.utc).isoformat(), "title": "تازه", "views": "9", "photos": ["https://x.y/z.jpg", "/data/deepimg/2.webp"], "coins": ["BTC"], "text": "متن", "url": "u", "tr": {"en": {"title": "New", "text": "x"}}}])
+ok("«My space»: newest first, no text or address", [x["id"] for x in me] == [2, 1] and not any(k in x for x in me for k in ("text", "url", "tr")), me)
+ok("«My space»: coins always a list", all(isinstance(x["coins"], list) for x in me), me)
+ok("«My space»: pictures and views of the ranked days only", me[0].get("photos") == ["/data/deepimg/2.webp"] and "photos" not in me[1] and "views" not in me[1], me)
+ok("«My space»: a date the browser reads, to the minute", me[1]["date"] == "2020-01-01T10:20Z", me)
+ok("«My space»: the other languages' titles by number", words == {"en": {"2": "New"}}, words)
 # the script itself, on a small store: a local name once hid the function, which only a real run shows
-import json, subprocess, tempfile, datetime as dt  # noqa: E401,E402
 with tempfile.TemporaryDirectory() as tmp:
     os.makedirs(os.path.join(tmp, "scripts")); os.makedirs(os.path.join(tmp, "data"))
     for f in os.listdir(os.path.join(ROOT, "scripts")):
@@ -54,5 +61,7 @@ with tempfile.TemporaryDirectory() as tmp:
     r = subprocess.run([sys.executable, os.path.join(tmp, "scripts", "enrich.py")], capture_output=True, text=True, cwd=tmp)
     f = os.path.join(tmp, "data", "post_new.json")
     ok("enrich.py runs and writes the door's file", r.returncode == 0 and os.path.exists(f) and json.load(open(f, encoding="utf-8"))[0]["id"] == 100, r.stderr[-400:] or r.stdout[-200:])
+    f = os.path.join(tmp, "data", "posts_me.json"); g = os.path.join(tmp, "data", "posts_me_en.json")
+    ok("enrich.py writes the lists of «My space»", os.path.exists(f) and len(json.load(open(f, encoding="utf-8"))) == 40 and json.load(open(g, encoding="utf-8")).get("100") == "News 0")
 print("all passed" if not bad else f"{bad} FAILED")
 sys.exit(1 if bad else 0)

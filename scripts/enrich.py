@@ -87,6 +87,29 @@ FEED_DAYS = 7      # how much of the archive the home page opens with
 FEED_MIN = 40      # ...but never a nearly empty page
 
 
+ME_DAYS = 35
+def me_lists(lite, now=None):
+    """What «My space» (/me/) reads of the archive, and nothing more: it ranks posts by their topics and lists their titles, and for that it
+    downloaded all of posts_lite.json (3.7 MB, 650 KB on the wire). Returns the rows, newest first, and {language: {id: title}} for the
+    readers of the other languages. Reader counts and pictures only for the days the page ranks (three weeks).
+    Omid Dabbaghchi Mokri, 2026-12-26"""
+    day = ((now or datetime.now(timezone.utc)) - timedelta(days=ME_DAYS)).strftime("%Y-%m-%d")
+    rows, words = [], {}
+    for x in sorted(lite, key=lambda x: x.get("date") or "", reverse=True):
+        d, r = x.get("date") or "", {"id": x.get("id")}
+        r["date"] = d[:16] + "Z" if len(d) >= 19 and d[10] == "T" and d.endswith(("+00:00", "Z")) else d
+        r["title"] = " ".join((x.get("title") or "").split())[:150]
+        r["coins"] = x.get("coins") or []          # always a list: the page's topic filters read it straight
+        r.update({k: x[k] for k in ("category", "kind", "q", "ents") if x.get(k)})
+        if d[:10] >= day:
+            r.update({k: v for k, v in (("views", x.get("views")), ("photos", [f for f in x.get("photos") or [] if str(f).startswith("/data/")][:1])) if v})
+        rows.append(r)
+        for lg, v in (x.get("tr") or {}).items():
+            if v.get("title"):
+                words.setdefault(lg, {})[str(x.get("id"))] = " ".join(v["title"].split())[:150]
+    return rows, words
+
+
 def newest_titles(week, n=3):
     """The titles of the newest posts, for the "last post" door of the home page: the first screen shows it without the week's
     file (80 KB). Only titles, only posts the page shows (not the ones marked low), and enough of them that each language finds
@@ -202,6 +225,10 @@ def main():
         week = sorted(lite, key=lambda x: x.get("date") or "", reverse=True)[:FEED_MIN]
     json.dump(week, open(os.path.join(D, "posts_week.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(newest_titles(week), open(os.path.join(D, "post_new.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    rows, words = me_lists(lite)
+    json.dump(rows, open(os.path.join(D, "posts_me.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    for lg in ("ckb", "en"):                       # the languages /me/ itself speaks; Arabic and the others translate the page as they find it
+        json.dump(words.get(lg, {}), open(os.path.join(D, f"posts_me_{lg}.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"posts_week.json: {len(week)} of {len(lite)} posts")
     print(f"enriched {len(posts)} posts at {datetime.now(timezone.utc):%H:%M} | " + ", ".join(f"{k}: {v}" for k, v in sorted(stats.items())))
 

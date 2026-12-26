@@ -86,7 +86,7 @@ def page():
 {chrome.header("fa")}
 <main class="ch-wrap" id="ch-main">
 <div class="ch-hero">
-<h1>{tri("چت انتخاب", "چاتی ئەنتخاب", "Entekhab Chat")}</h1>
+<h1>{tri("چت انتخاب", "چاتی ئینتیخاب", "Entekhab Chat")}</h1>
 <p class="ch-lead">{tri("با آدم‌های شهر و منطقهٔ خودتان گفت‌وگو کنید؛ بدون ثبت‌نام، بدون شماره تلفن و بدون سرور مرکزی. پیام‌های خصوصی سرتاسری رمزنگاری می‌شوند.",
                          "لەگەڵ خەڵکی شار و ناوچەکەی خۆت گفتوگۆ بکە؛ بێ تۆمارکردن، بێ ژمارەی تەلەفۆن و بێ سێرڤەری ناوەندی. نامە تایبەتەکان لە سەرەوە تا خوارەوە نهێنی دەکرێن.",
                          "Talk with people in your own city and area; no sign-up, no phone number and no central server. Private messages are end-to-end encrypted.")}</p>
@@ -129,7 +129,7 @@ def page():
 
 
 GUIDE = [
-    ("💬", ("چت انتخاب چیست؟", "چاتی ئەنتخاب چییە؟", "What is Entekhab Chat?"), [
+    ("💬", ("چت انتخاب چیست؟", "چاتی ئینتیخاب چییە؟", "What is Entekhab Chat?"), [
         ("جایی برای گپ زدن با آدم‌های شهر و منطقهٔ خودتان، مثل یک میدان شهر آنلاین: سؤال بپرسید، خبر محل را بگویید، هم‌شهری پیدا کنید.",
          "شوێنێک بۆ قسەکردن لەگەڵ خەڵکی شار و ناوچەکەت، وەک گۆڕەپانێکی ئۆنلاینی شار: پرسیار بکە، هەواڵی ناوچە بڵێ، هاوشاری بدۆزەرەوە.",
          "A place to talk with people in your own city and area, like an online town square: ask questions, share local news, meet neighbours."),
@@ -206,7 +206,7 @@ GUIDE = [
     ]),
     ("📶", ("چت بلوتوثی بدون اینترنت", "چاتی بلوتوسی بێ ئینتەرنێت", "Bluetooth chat with no internet"), [
         ("در اپ انتخاب (اندروید و ویندوز)، کانال «نزدیک من» بدون اینترنت و بدون هیچ سروری کار می‌کند: گوشی‌ها و لپ‌تاپ‌ها با بلوتوث پیام‌ها را به هم می‌رسانند و هر دستگاه پیام را به نزدیکان خودش هم می‌دهد، پس پیام تا چند دستگاه آن‌طرف‌تر هم می‌رود.",
-         "لە ئەپی ئەنتخاب (ئەندرۆید و ویندۆز)، کەناڵی «نزیکی من» بێ ئینتەرنێت و بێ هیچ سێرڤەرێک کار دەکات: مۆبایل و لاپتۆپەکان بە بلوتوس نامەکان بە یەک دەگەیەنن و هەر ئامێرێک نامەکە دەداتە نزیکەکانی خۆیشی، کەواتە نامەکە بۆ چەند ئامێر ئەولاتریش دەچێت.",
+         "لە ئەپی ئینتیخاب (ئەندرۆید و ویندۆز)، کەناڵی «نزیکی من» بێ ئینتەرنێت و بێ هیچ سێرڤەرێک کار دەکات: مۆبایل و لاپتۆپەکان بە بلوتوس نامەکان بە یەک دەگەیەنن و هەر ئامێرێک نامەکە دەداتە نزیکەکانی خۆیشی، کەواتە نامەکە بۆ چەند ئامێر ئەولاتریش دەچێت.",
          "In the Entekhab app (Android and Windows), the Nearby channel works with no internet and no server: phones and laptops pass messages to each other over Bluetooth, and each one hands them to its own neighbours, so a message travels several devices further."),
         ("گفت‌وگوی خصوصی، گروه، عکس، فایل و پیام صوتی هم از همین راه می‌روند و همان رمزنگاری سرتاسری را دارند؛ دستگاه‌هایی که پیام را دست‌به‌دست می‌کنند نمی‌توانند آن را بخوانند یا تغییر دهند.",
          "گفتوگۆی تایبەت، گرووپ، وێنە، فایل و نامەی دەنگیش بەم ڕێگەیەدا دەچن و هەمان نهێنیکاریی سەرتاسەرییان هەیە؛ ئەو ئامێرانەی نامەکە دەستاودەست دەکەن ناتوانن بیخوێننەوە یان بیگۆڕن.",
@@ -251,7 +251,7 @@ GUIDE = [
          "تۆکن: هەر ئەو ژیتۆنەیە، بەڵام وەک دەقێکی درێژ کە بە cashu دەست پێ دەکات. دەکرێت لە نامەدا بنێردرێت. هەر کەسێک دەقەکەی هەبێت دەتوانێت خەرجی بکات.",
          "Token: that same chip, but as a long piece of text that starts with cashu. You can send it in a message. Whoever has the text can spend it."),
         ("Cashu: نام همین روش است؛ رایگان و متن‌باز. پول واقعی نزد مینت می‌ماند، نه نزد شما و نه نزد سایت انتخاب.",
-         "Cashu: ناوی هەر ئەم ڕێگایەیە؛ بێبەرامبەر و سەرچاوە کراوە. پارەی ڕاستەقینە لای مینت دەمێنێتەوە، نە لای تۆ و نە لای ماڵپەڕی ئەنتخاب.",
+         "Cashu: ناوی هەر ئەم ڕێگایەیە؛ بێبەرامبەر و سەرچاوە کراوە. پارەی ڕاستەقینە لای مینت دەمێنێتەوە، نە لای تۆ و نە لای ماڵپەڕی ئینتیخاب.",
          "Cashu: the name of this method; free and open source. The real money stays with the mint, not with you and not with Entekhab."),
         ("کیف پول چت همین‌جا داخل چت است و دانلود نمی‌خواهد: «کانال‌ها» را باز کنید، پایین فهرست «باز کردن کیف پول» را بزنید. تا خودتان روشنش نکنید خاموش است.",
          "جزدانی چات هەر لێرە لە ناو چاتەکەدایە و داگرتنی ناوێت: «کەناڵەکان» بکەرەوە، لە خوارەوەی لیستەکە «کردنەوەی جزدان» دابگرە. تا خۆت هەڵی نەکەیت کوژاوەیە.",
@@ -290,7 +290,7 @@ GUIDE = [
     ]),
     ("🛰️", ("فرستادن پول با بلوتوث، بدون اینترنت", "ناردنی پارە بە بلوتوس، بێ ئینتەرنێت", "Sending money over Bluetooth, with no internet"), [
         ("چه لازم است: هر دو نفر اپ انتخاب را روی گوشی اندروید یا کامپیوتر ویندوز داشته باشند. در مرورگر و روی آیفون شدنی نیست، و کیف‌های لایتنینگ مثل Wallet of Satoshi هم این راه را ندارند.",
-         "چی پێویستە: هەردوو کەس ئەپی ئەنتخاب لەسەر مۆبایلی ئەندرۆید یان کۆمپیوتەری ویندۆز هەبێت. لە وێبگەڕ و لەسەر ئایفۆن ناکرێت، و جزدانە لایتنینگەکان وەک Wallet of Satoshiش ئەم ڕێگایەیان نییە.",
+         "چی پێویستە: هەردوو کەس ئەپی ئینتیخاب لەسەر مۆبایلی ئەندرۆید یان کۆمپیوتەری ویندۆز هەبێت. لە وێبگەڕ و لەسەر ئایفۆن ناکرێت، و جزدانە لایتنینگەکان وەک Wallet of Satoshiش ئەم ڕێگایەیان نییە.",
          "What you need: both people have the Entekhab app on an Android phone or a Windows computer. It does not work in a browser or on an iPhone, and Lightning wallets such as Wallet of Satoshi cannot do it either."),
         ("از قبل، وقتی اینترنت دارید: هر دو نفر یک بار کیف پول را در اپ باز و روشن کنند، و فرستنده توکن را با همان مبلغ بسازد. توکن در فهرست «توکن‌های فرستاده‌شده» می‌ماند.",
          "پێشتر، کاتێک ئینتەرنێتتان هەیە: هەردوو کەس جارێک جزدانەکە لە ئەپەکەدا بکەنەوە و هەڵی بکەن، و نێرەر تۆکنەکە بە هەمان بڕ دروست بکات. تۆکنەکە لە لیستی «تۆکنە نێردراوەکان» دەمێنێتەوە.",
@@ -346,7 +346,7 @@ GUIDE = [
     ]),
     ("📡", ("بدون اینترنت و حریم خصوصی بیشتر", "بێ ئینتەرنێت و تایبەتمەندیی زیاتر", "Without internet, and more privacy"), [
         ("چت در مرورگر به اینترنت نیاز دارد. چت بدون اینترنت، با بلوتوث، در اپ انتخاب برای اندروید و ویندوز کار می‌کند.",
-         "چات لە وێبگەڕدا پێویستی بە ئینتەرنێتە. چاتی بێ ئینتەرنێت، بە بلوتوس، لە ئەپی ئەنتخاب بۆ ئەندرۆید و ویندۆز کار دەکات.",
+         "چات لە وێبگەڕدا پێویستی بە ئینتەرنێتە. چاتی بێ ئینتەرنێت، بە بلوتوس، لە ئەپی ئینتیخاب بۆ ئەندرۆید و ویندۆز کار دەکات.",
          "In a browser the chat needs the internet. Chat with no internet, over Bluetooth, works in the Entekhab app for Android and Windows."),
         ("برای پنهان‌تر ماندن نشانی اینترنتی‌تان از رله‌ها، می‌توانید چت را در مرورگر Tor باز کنید.",
          "بۆ شاردنەوەی زیاتری ناونیشانی ئینتەرنێتەکەت لە ڕیلەکان، دەتوانیت چاتەکە لە وێبگەڕی Tor بکەیتەوە.",
@@ -357,7 +357,7 @@ GUIDE = [
          "هەرگیز ڕستەی گەڕاندنەوەی جزدان، وشەی نهێنی، کۆدی پشتڕاستکردنەوە یان زانیاریی کەسی (ناونیشانی ماڵ، ژمارەی کارت) مەنووسە؛ نە لە کەناڵ و نە لە نامەی تایبەت.",
          "Never write a wallet recovery phrase, a password, a verification code or personal details (home address, card number), in a channel or a private message."),
         ("هر کسی می‌تواند هر نامی بگذارد. کسی از طرف انتخاب در چت از شما پول، کلید یا رمز نمی‌خواهد.",
-         "هەر کەسێک دەتوانێت هەر ناوێک دابنێت. کەس لە جیاتی ئەنتخاب لە چاتدا پارە، کلیل یان وشەی نهێنیت لێ ناخوازێت.",
+         "هەر کەسێک دەتوانێت هەر ناوێک دابنێت. کەس لە جیاتی ئینتیخاب لە چاتدا پارە، کلیل یان وشەی نهێنیت لێ ناخوازێت.",
          "Anyone can choose any name. Nobody from Entekhab will ask you for money, keys or passwords in the chat."),
         ("به لینک‌های ناشناس و پیشنهاد سود تضمینی اعتماد نکنید و آزاردهنده‌ها را بی‌صدا کنید.",
          "متمانە بە بەستەرە نەناسراوەکان و پێشنیاری قازانجی گەرەنتیکراو مەکە و ئازاردەران بێدەنگ بکە.",
@@ -452,7 +452,7 @@ def guide():
             + (f'<div class="ch-gacts">{acts}</div>' if acts else "")
         items.append(f'<details class="ch-g"{gid}{op}><summary><span class="ch-gi" aria-hidden="true">{ic}</span>{tri(*h)}</summary>{body}</details>')
     return (f'<div class="ch-help" id="ch-help" role="dialog" aria-modal="true" aria-labelledby="ch-help-h" hidden>'
-            f'<div class="ch-hbox"><div class="ch-hhead"><p class="ch-hh" id="ch-help-h">{tri("راهنمای چت انتخاب", "ڕێنمایی چاتی ئەنتخاب", "Entekhab Chat guide")}</p>'
+            f'<div class="ch-hbox"><div class="ch-hhead"><p class="ch-hh" id="ch-help-h">{tri("راهنمای چت انتخاب", "ڕێنمایی چاتی ئینتیخاب", "Entekhab Chat guide")}</p>'
             f'<button type="button" class="ch-x" id="ch-help-x" aria-label="close">×</button></div>'
             f'<div class="ch-hbody">{"".join(items)}</div>'
             f'<div class="ch-hfoot"><button type="button" class="ch-btn ch-pri" id="ch-help-ok">{tri("فهمیدم، شروع کنیم", "تێگەیشتم، دەست پێ بکەین", "Got it, let's start")}</button></div>'
@@ -491,7 +491,7 @@ def parts():
 <section class="ch-sec"><h3>{tri("ناحیهٔ من", "ناوچەکەم", "My area")}</h3>
 <button type="button" class="ch-btn ch-pri ch-wide" id="ch-locate">{tri("پیدا کردن کانال ناحیهٔ من", "دۆزینەوەی کەناڵی ناوچەکەم", "Find my area's channel")}</button>
 <p class="ch-note" id="ch-locst" role="status" aria-live="polite"></p></section>
-<section class="ch-sec"><h3>{tri("نزدیک من · بدون اینترنت", "نزیکی من · بێ ئینتەرنێت", "Nearby · no internet")}</h3><p class="ch-note">{tri("با بلوتوث، بین گوشی‌ها و لپ‌تاپ‌هایی که اپ انتخاب دارند.", "بە بلوتوس، لە نێوان ئەو مۆبایل و لاپتۆپانەی ئەپی ئەنتخابیان هەیە.", "Over Bluetooth, between phones and laptops with the Entekhab app.")}</p><button type="button" class="ch-btn ch-wide" id="ch-near-btn">{tri("📶 ورود به کانال نزدیک", "📶 چوونە ناو کەناڵی نزیک", "📶 Open the Nearby channel")}</button></section>
+<section class="ch-sec"><h3>{tri("نزدیک من · بدون اینترنت", "نزیکی من · بێ ئینتەرنێت", "Nearby · no internet")}</h3><p class="ch-note">{tri("با بلوتوث، بین گوشی‌ها و لپ‌تاپ‌هایی که اپ انتخاب دارند.", "بە بلوتوس، لە نێوان ئەو مۆبایل و لاپتۆپانەی ئەپی ئینتیخابیان هەیە.", "Over Bluetooth, between phones and laptops with the Entekhab app.")}</p><button type="button" class="ch-btn ch-wide" id="ch-near-btn">{tri("📶 ورود به کانال نزدیک", "📶 چوونە ناو کەناڵی نزیک", "📶 Open the Nearby channel")}</button></section>
 <section class="ch-sec"><h3>{tri("اتاق‌های بازار", "ژوورەکانی بازاڕ", "Market rooms")}</h3><div class="ch-cities" id="ch-rooms"></div></section>
 <section class="ch-sec"><h3>{tri("فید تحلیل", "فیدی شیکاری", "Analysis feed")}</h3><p class="ch-note">{tri("تحلیل بنویس، دنبال کن، بپسند و بازنشر کن؛ در همهٔ اپ‌های Nostr هم دیده می‌شود.", "شیکاری بنووسە، بەدوادا بچۆ، پەسەند بکە و دووبارە بڵاوی بکەرەوە؛ لە هەموو ئەپەکانی Nostrیش دەبینرێت.", "Write analyses, follow, like and repost; they show in every Nostr app too.")}</p><button type="button" class="ch-btn ch-wide" id="ch-feed-btn">{tri("باز کردن فید تحلیل", "کردنەوەی فیدی شیکاری", "Open the analysis feed")}</button></section>
 <section class="ch-sec"><h3>{tri("شهرها", "شارەکان", "Cities")}</h3><div class="ch-cities" id="ch-cities"></div></section>
@@ -572,7 +572,7 @@ def wallet_assets():
 
 
 def nojs():
-    return (f'<p class="ch-nojs" id="ch-nojs-t">{tri("چت انتخاب در مرورگر شما اجرا می‌شود و به جاوااسکریپت نیاز دارد.", "چاتی ئەنتخاب لە وێبگەڕەکەتدا کار دەکات و پێویستی بە جاڤاسکریپتە.", "Entekhab Chat runs in your browser and needs JavaScript.")}</p>\n'
+    return (f'<p class="ch-nojs" id="ch-nojs-t">{tri("چت انتخاب در مرورگر شما اجرا می‌شود و به جاوااسکریپت نیاز دارد.", "چاتی ئینتیخاب لە وێبگەڕەکەتدا کار دەکات و پێویستی بە جاڤاسکریپتە.", "Entekhab Chat runs in your browser and needs JavaScript.")}</p>\n'
             f'<p class="ch-nojs" id="ch-nojs" hidden>{tri("این مرورگر از چیزهایی که چت لازم دارد پشتیبانی نمی‌کند. لطفاً نسخهٔ تازه‌تری از مرورگر را امتحان کنید.", "ئەم وێبگەڕە پشتگیریی ئەو شتانە ناکات کە چاتەکە پێویستی پێیانە. تکایە وەشانێکی نوێتری وێبگەڕ تاقی بکەرەوە.", "This browser does not support what the chat needs. Please try a newer browser.")}</p>')
 
 
@@ -592,7 +592,7 @@ def embed():
             f'<script type="application/json" id="ch-cfg">{P["cfg"]}</script><script type="application/json" id="ch-assets">{aj}</script>{wallet_assets()}\n'
             f'{nojs()}\n<div class="ch-app" id="ch-app" hidden>\n{P["chat"]}\n{P["side"]}\n<div class="ch-scrim" id="ch-scrim" aria-hidden="true"></div>\n</div>\n'
             f'{P["welcome"]}\n{P["menu"]}\n'
-            f'<p class="ch-emb-more"><a href="/chat/">{tri("صفحهٔ کامل چت انتخاب و توضیح طرز کار", "پەڕەی تەواوی چاتی ئەنتخاب و ڕوونکردنەوەی کارکردنی", "The full Entekhab Chat page and how it works")}</a></p>\n'
+            f'<p class="ch-emb-more"><a href="/chat/">{tri("صفحهٔ کامل چت انتخاب و توضیح طرز کار", "پەڕەی تەواوی چاتی ئینتیخاب و ڕوونکردنەوەی کارکردنی", "The full Entekhab Chat page and how it works")}</a></p>\n'
             f'</div>{ME_B}')
 
 

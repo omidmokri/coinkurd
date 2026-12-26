@@ -26,6 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABLE = os.path.join(ROOT, "scripts", "time_hijri_iran.txt")
 HIJRI_JS = os.path.join(ROOT, "assets", "time", "hijri-ir.js")
 OUT = os.path.join(ROOT, "time", "index.html")
+EARLY = "assets/early.js"
 CSS = "assets/time/time.css"
 JS = ("assets/time/hijri-ir.js", "assets/time/tcal.js", "assets/time/time.js")
 SITE_SCRIPTS = ("ui2.js", "nx.js", "deep.js", "chrome.js")
@@ -108,6 +109,8 @@ def page():
     vers = {"ui2.js": chrome.UI2_VER, "nx.js": chrome.NX_VER, "deep.js": chrome.DEEP_VER, "chrome.js": chrome.VER}
     own = "".join(f'<script src="/{j}{SW.ver(j)}" integrity="{SW.sri(j)}" defer></script>' for j in JS)
     scripts = own + "".join(f'<script src="/assets/{f}?v={vers[f]}" defer></script>' for f in SITE_SCRIPTS)
+    # turned to a Kurdish or English reader's language before the first paint; a file, because no script may stand inside this page
+    early = f'<script src="/{EARLY}{SW.ver(EARLY)}" integrity="{SW.sri(EARLY)}"></script>'
     css = f'<link rel="stylesheet" href="/{CSS}{SW.ver(CSS)}" integrity="{SW.sri(CSS)}">'
     locs = {r[0]: ("ku" if r[0] == "kmr" else r[3]) for r in pro_langs.LANGS}
     cfg = json.dumps({"loc": locs, "digits": pro_langs.DIGITS}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
@@ -184,7 +187,7 @@ def page():
 <meta property="og:image" content="https://entekhab.net/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7931a">{chrome.FONTS}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
-{styles}{css}
+{early}{styles}{css}
 <script type="application/json" id="tm-cfg">{cfg}</script>
 </head><body class="tm-body">
 {chrome.header("fa")}

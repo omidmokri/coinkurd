@@ -6,7 +6,6 @@
     "stake_amount": "unlimited",
     "tradable_balance_ratio": 0.99,
     "fiat_display_currency": "USD",
-    "timeframe": "5m",
     "dry_run": true,
     "dry_run_wallet": 1000,
     "cancel_open_orders_on_exit": true,
@@ -39,7 +38,19 @@
         "secret": "",
         "ccxt_config": {},
         "ccxt_async_config": {},
-        "pair_whitelist": [],
+        "_comment_pairs": "pair_whitelist is used only for downloading history and for tests (with config/backtest.json). The running bot picks its pairs by volume: see pairlists.",
+        "pair_whitelist": [
+            "BTC/USDT",
+            "ETH/USDT",
+            "SOL/USDT",
+            "XRP/USDT",
+            "DOGE/USDT",
+            "ADA/USDT",
+            "LINK/USDT",
+            "AVAX/USDT",
+            "LTC/USDT",
+            "DOT/USDT"
+        ],
         "pair_blacklist": [
             "BNB/.*",
             ".*(3|5|7|10|15|20|25)(S|L)/.*",
@@ -96,7 +107,8 @@
     },
     "api_server": {
         "enabled": false,
-        "listen_ip_address": "127.0.0.1",
+        "_comment": "0.0.0.0 is the inside of the container; docker-compose.yml opens the panel on 127.0.0.1 of this machine only. Before enabled: true, write a username, a password and two secrets of your own (openssl rand -hex 32).",
+        "listen_ip_address": "0.0.0.0",
         "listen_port": 8080,
         "verbosity": "error",
         "jwt_secret_key": "CHANGE-ME-run-openssl-rand-hex-32",

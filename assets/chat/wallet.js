@@ -40,7 +40,7 @@
       'جزدانەکە تەنها لەم وێبگەڕەدایە. ئەگەر داتای وێبگەڕەکە بسڕیتەوە، پارەکەش دەڕوات؛ سەرەتا لە بەشی «یەدەگ» فایلی یەدەگ وەربگرە.',
       'The wallet lives only in this browser. If you clear the browser’s data, the money goes too; first download a backup file under “Backup”.'],
     w4: ['سایت انتخاب پول شما را نگه نمی‌دارد، به آن دسترسی ندارد و نمی‌تواند برش گرداند. مینت را هم خودتان انتخاب می‌کنید.',
-      'ماڵپەڕی ئەنتخاب پارەکەت هەڵناگرێت، دەستی پێی ناگات و ناتوانێت بیگەڕێنێتەوە. مینتیش خۆت هەڵیدەبژێریت.',
+      'ماڵپەڕی ئینتیخاب پارەکەت هەڵناگرێت، دەستی پێی ناگات و ناتوانێت بیگەڕێنێتەوە. مینتیش خۆت هەڵیدەبژێریت.',
       'Entekhab does not hold your money, cannot reach it and cannot get it back for you. You also choose the mint yourself.'],
     guide: ['اینها یعنی چه؟ راهنمای ساده', 'ئەمانە واتای چین؟ ڕێنمایی سادە', 'What does this mean? Simple guide'],
     agree: ['فهمیدم، کیف پول را روشن کن', 'تێگەیشتم، جزدانەکە هەڵبکە', 'I understand, switch the wallet on'],

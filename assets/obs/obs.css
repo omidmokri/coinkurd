@@ -1,7 +1,7 @@
 /* entekhab.net — the Observatory (/charts/…). Dark, orange accent, the site's lines; same family as the market map. */
-.ob-page{max-width:1680px!important;margin:0 auto;padding:8px 12px 28px!important;font-family:Vazirmatn,system-ui,sans-serif;color:#f4f6ff}
+.ob-page{max-width:1680px!important;margin:0 auto;padding:8px 12px 28px!important;font-family:Vazirmatn,VzF,system-ui,sans-serif;color:#f4f6ff}
 .ob-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 4px 10px}
-.ob-head h1{font-size:1.3rem;margin:0;font-weight:900;letter-spacing:-.01em}
+.ob-head h1{font-size:1.3rem;line-height:1.5625;margin:0;font-weight:900;letter-spacing:-.01em}
 .ob-head p{margin:0;color:#a3aed8;font-size:.88rem;flex:1 1 320px}
 .ob-crumb{font-size:.78rem;color:#a3aed8;margin:2px 4px 0}.ob-crumb a{color:#cbd3f5;text-decoration:none}.ob-crumb a:hover{color:#ffcf6b}
 #ob{--line:rgba(255,255,255,.09);--card:#0e1436;--card2:#131a40;--acc:#ffcf6b;--up:#5ef2d6;--dn:#ff4f9a;--mute:#a3aed8;--ink:#eef1ff;
@@ -13,7 +13,7 @@
 #ob.ob-fs{position:fixed;inset:0;z-index:2147483000;border-radius:0;overflow:auto}
 html.ob-nofs-scroll{overflow:hidden}
 .ob-ic{width:18px;height:18px;flex:0 0 auto;display:block}
-.ob-n{font-family:"Space Grotesk",Vazirmatn,sans-serif;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.ob-n{font-family:"Space Grotesk",Vazirmatn,VzF,sans-serif;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 .ob-lg{display:inline-block;flex:0 0 auto;border-radius:50%;object-fit:contain;vertical-align:middle}
 .ob-grow{flex:1 1 auto}
 .ob-mut{color:var(--mute)}
@@ -46,7 +46,7 @@ html.ob-nofs-scroll{overflow:hidden}
 .ob-coin .ob-ic{width:15px;height:15px;color:var(--mute)}
 .ob-seg{display:flex;background:#131a40;border:1px solid var(--line);border-radius:12px;padding:2px;flex:0 0 auto;height:34px}
 .ob-seg button{background:none;border:0;border-radius:9px;padding:0 10px;cursor:pointer;color:#cbd3f5;font-weight:700;white-space:nowrap;font-size:.82rem}
-.ob-seg.ob-num button,.ob-seg#ob-ex button{font-family:"Space Grotesk",Vazirmatn,sans-serif}
+.ob-seg.ob-num button,.ob-seg#ob-ex button{font-family:"Space Grotesk",Vazirmatn,VzF,sans-serif}
 .ob-seg button:hover{background:#202126}
 .ob-seg button.on{background:linear-gradient(180deg,#ffcf6b,#e8a93a);color:#16100a;box-shadow:0 2px 10px rgba(255,207,107,.3)}
 .ob-seg.ob-multi button.on{background:rgba(255,207,107,.18);color:var(--acc);box-shadow:inset 0 0 0 1px rgba(255,207,107,.5)}
@@ -249,7 +249,7 @@ a.ob-hc:hover{border-color:rgba(255,207,107,.55);transform:translateY(-1px)}
 .ob-lbl.ob-narrow{display:none}
 @media (max-width:900px){.ob-lbl.ob-wide{display:none}.ob-lbl.ob-narrow{display:flex}}
 
-#ob-toast{position:fixed;z-index:2147483600;left:50%;bottom:86px;transform:translate(-50%,12px);background:#18204a;color:#f4f6ff;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 16px;font:13px Vazirmatn,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:86vw;text-align:center}
+#ob-toast{position:fixed;z-index:2147483600;left:50%;bottom:86px;transform:translate(-50%,12px);background:#18204a;color:#f4f6ff;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 16px;font:13px Vazirmatn,VzF,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:86vw;text-align:center}
 #ob-toast.on{opacity:1;transform:translate(-50%,0)}
 
 @media (max-width:900px){
@@ -408,4 +408,5 @@ a.ob-hc:hover{border-color:rgba(255,207,107,.55);transform:translateY(-1px)}
 #ob-view:has(>.ob-status){position:relative}#ob-view>.ob-status{align-content:start;padding-top:150px}
 #ob{min-height:calc(100svh + 2px)}#ob-tiles:empty{min-height:91px}#ob-vp:empty{min-height:1349px}
 @media(max-width:700px){#ob-tiles:empty{min-height:188px}#ob-vp:empty{min-height:1259px}}
+#ob-cpick:empty{flex:0 1 1026px;height:34px}@media(max-width:700px){#ob-cpick:empty{flex:0 0 100%;height:118px}}
 @media (scripting:none){.ek-mo{display:none}#ob{min-height:0}}

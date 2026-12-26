@@ -953,7 +953,7 @@
       if (l !== 'fa' && l !== 'ckb' && l !== 'en') { return; }
       lang = l;
       try { win.localStorage.setItem('ck_lang', l); } catch (e) { }
-      de.setAttribute('lang', l); de.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl');
+      var D = l === 'en' ? 'ltr' : 'rtl'; if (de.getAttribute('lang') !== l) { de.setAttribute('lang', l); } if (de.getAttribute('dir') !== D) { de.setAttribute('dir', D); }   // the same value again restyles the whole page
       var all = doc.querySelectorAll('[data-lang]');
       for (var i = 0; i < all.length; i++) {
         var id = all[i].getAttribute('id');

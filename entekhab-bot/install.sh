@@ -15,7 +15,8 @@ command -v docker >/dev/null 2>&1 || die 'docker پیدا نشد. ابتدا Doc
 docker compose version >/dev/null 2>&1 || die 'docker compose (v2) پیدا نشد. افزونهٔ compose را نصب کنید.'
 
 [ -f .env ] || { cp .env.example .env; say '.env ساخته شد — قبل از اجرا آن را ویرایش کنید.'; }
-mkdir -p user_data/logs user_data/data user_data/backtest_results user_data/hyperopt_results
+# strategies_orig_updater/community: Freqtrade's converter keeps the original there and stops if the folder is missing
+mkdir -p user_data/logs user_data/data user_data/backtest_results user_data/hyperopt_results user_data/strategies_orig_updater/community
 
 ZIP=user_data/strategies/community-strategies.zip
 if [ -f "$ZIP" ] && [ ! -d user_data/strategies/community ]; then
@@ -47,13 +48,13 @@ cat <<'TXT'
 
 ۳/۳ — گام بعدی با خودتان است:
 
-  ۱. دادهٔ تاریخی بگیرید:
-       docker compose run --rm entekhab-bot download-data --timerange 20240101- -t 5m 1h
-  ۲. استراتژی را بک‌تست کنید (نتیجهٔ بک‌تست تضمین نتیجهٔ زنده نیست):
-       docker compose run --rm entekhab-bot backtesting --strategy NotAnotherSMAOffsetStrategyHO
-  ۳. استراتژی‌های قدیمی را به رابط نسخهٔ ۳ تبدیل کنید (۴۶۲ از ۴۶۵ استراتژی لازم دارند):
-       docker compose run --rm entekhab-bot strategy-updater --strategy-list NotAnotherSMAOffsetStrategyHO
-  ۴. اجرای آزمایشی:
+  ۱. دادهٔ تاریخی ده ارز بزرگ را بگیرید:
+       docker compose run --rm entekhab-bot download-data -c config/config.entekhab.json -c config/backtest.json --timerange 20240101- -t 5m 1h
+  ۲. استراتژی‌های قدیمی را به رابط نسخهٔ ۳ تبدیل کنید، هر کدام فقط یک بار (۴۶۲ از ۴۶۵ استراتژی لازم دارند):
+       docker compose run --rm entekhab-bot strategy-updater -c config/config.entekhab.json --strategy-list NotAnotherSMAOffsetStrategyHO
+  ۳. استراتژی را بک‌تست کنید (نتیجهٔ بک‌تست تضمین نتیجهٔ زنده نیست):
+       docker compose run --rm entekhab-bot backtesting -c config/config.entekhab.json -c config/backtest.json --strategy NotAnotherSMAOffsetStrategyHO --timerange 20250101-20251101
+  ۴. نام استراتژی را در .env بنویسید (ENTEKHAB_STRATEGY) و آزمایشی اجرا کنید:
        docker compose up -d && docker compose logs -f
 
 راهنمای کامل: docs/01-quickstart.fa.md   ·   هشدارهای ریسک: docs/02-risk.fa.md

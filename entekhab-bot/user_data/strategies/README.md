@@ -22,7 +22,7 @@ sha256sum community-strategies.zip   # با مقدار داخل community-strate
 ## پیش از استفاده
 
 - **۴۶۲ از ۴۶۵** رابط نسخهٔ ۲ Freqtrade را دارند و بدون تبدیل اجرا نمی‌شوند:
-  `docker compose run --rm entekhab-bot strategy-updater --strategy-list <Name>`
+  `docker compose run --rm entekhab-bot strategy-updater -c config/config.entekhab.json --strategy-list <Name>`
 - **۲۳۹ از ۴۶۵** پارامترهای hyperopt را روی یک دورهٔ گذشته ثابت کرده‌اند — خطر بیش‌برازش.
 - **۴ تا** نشانهٔ ایستای نگاه‌به‌آینده دارند؛ `LookaheadStrategy` اصلاً نمونهٔ آموزشی همین
   مشکل است و برای معامله ساخته نشده.

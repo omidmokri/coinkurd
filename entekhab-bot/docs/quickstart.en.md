@@ -19,9 +19,9 @@ Entekhab is **not affiliated with, nor endorsed by, the Freqtrade project**.
 ## Install
 
 ```bash
-git clone https://github.com/omidmokri/coinkurd.git
-cd coinkurd/entekhab-bot
-./install.sh
+curl -LO https://entekhab.net/entekhab-bot/entekhab-bot.zip
+unzip entekhab-bot.zip && cd entekhab-bot
+bash install.sh
 ```
 
 Requires Docker and Docker Compose v2. `dry_run` is `true` by default — the bot paper-trades
@@ -31,21 +31,29 @@ until you deliberately change it.
 
 ```bash
 # 1. historical data
-docker compose run --rm entekhab-bot download-data --timerange 20240101- -t 5m 1h
+docker compose run --rm entekhab-bot download-data -c config/config.entekhab.json -c config/backtest.json \
+    --timerange 20240101- -t 5m 1h
 
-# 2. migrate an old strategy to the v3 interface (462 of 465 need this)
-docker compose run --rm entekhab-bot strategy-updater --strategy-list NotAnotherSMAOffsetStrategyHO
+# 2. migrate an old strategy to the v3 interface, once (462 of 465 need this)
+docker compose run --rm entekhab-bot strategy-updater -c config/config.entekhab.json \
+    --strategy-list NotAnotherSMAOffsetStrategyHO
 
 # 3. check for look-ahead bias BEFORE trusting any backtest number
-docker compose run --rm entekhab-bot lookahead-analysis --strategy NotAnotherSMAOffsetStrategyHO
+docker compose run --rm entekhab-bot lookahead-analysis -c config/config.entekhab.json -c config/backtest.json \
+    --strategy NotAnotherSMAOffsetStrategyHO --timerange 20250101-20250401
 
 # 4. backtest, broken down by month
-docker compose run --rm entekhab-bot backtesting --strategy NotAnotherSMAOffsetStrategyHO \
-    --timerange 20250101-20251101 --breakdown month
+docker compose run --rm entekhab-bot backtesting -c config/config.entekhab.json -c config/backtest.json \
+    --strategy NotAnotherSMAOffsetStrategyHO --timerange 20250101-20251101 --breakdown month
 
-# 5. paper-trade
+# 5. name the strategy the bot runs, then paper-trade
+sed -i 's/^ENTEKHAB_STRATEGY=.*/ENTEKHAB_STRATEGY=NotAnotherSMAOffsetStrategyHO/' .env
 docker compose up -d && docker compose logs -f
 ```
+
+`config/config.entekhab.json` is the bot's own settings. `config/backtest.json` is given after it for
+history and tests only: it puts the ten fixed pairs of `pair_whitelist` in place of the live list by
+volume, which a backtest cannot use.
 
 ## Read this before going live
 

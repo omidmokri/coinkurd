@@ -66,8 +66,11 @@
   var M = {}, TB = {}, memo = {}, nmemo = 0, DONE = {};
   function key(u) { u = u.replace(/^\/+|\/+$/g, '') || 'home'; return u.toLowerCase().replace(/[^a-z0-9_-]+/g, '_').slice(0, 120); }
   var page = PATH.replace(/index\.html$/, '').replace(/\.html$/, '');
+  /* scripts that speak no word have no dictionary: each one asked for was answered with the whole «not found» page, up to five times
+     on every Arabic visit. scripts/i18n_ar.py says so when one of them gets words of its own (Omid Dabbaghchi Mokri, 2026-12-26) */
+  var NOWORDS = /^(?:ar|nx-chart|nx-coin|nx-cosmos|ui|live|daytypes|kids|map|land|alert-watch|academy-lab|psych-core|psych-voice)$/;
   var urls = ['/i18n/ar/common.json', '/i18n/ar/page/' + key(page) + '.json'];
-  [].forEach.call(d.querySelectorAll('script[src^="/assets/"]'), function (s) { var m = s.getAttribute('src').match(/^\/assets\/([\w.-]+)\.js/); if (m && m[1] !== 'ar') urls.push('/i18n/ar/js/' + m[1] + '.json'); });
+  [].forEach.call(d.querySelectorAll('script[src^="/assets/"]'), function (s) { var m = s.getAttribute('src').match(/^\/assets\/([\w.-]+)\.js/); if (m && !NOWORDS.test(m[1])) urls.push('/i18n/ar/js/' + m[1] + '.json'); });
   /* the assistant (chrome.js adds ask.js late, and ask.js loads ask-x.js on first open): its words on every page */
   ['ask', 'ask-x'].forEach(function (n) { var u = '/i18n/ar/js/' + n + '.json'; if (urls.indexOf(u) < 0) urls.push(u); });
   var NUM = /(^|[^A-Za-z{0-9])(\d[\d,]*(?:\.\d+)?)/g;
@@ -176,7 +179,13 @@
 
   Promise.all(urls.map(function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); })).then(function (all) {
     all.forEach(add);
-    walk(d.body); title(); buttons(); unwait();
+    walk(d.body); title(); buttons();
+    /* the words are Arabic now: screen readers, hyphens and fonts are told so. A page script that puts its own «en» and «ltr» back
+       loses to it, as with the languages of assets/i18n.js; and the page is shown only when it stands the right way round: the home
+       page came into sight from the left and turned a moment later (Omid Dabbaghchi Mokri, 2026-12-26) */
+    function own() { rtl(); if (de.getAttribute('lang') !== 'ar') de.setAttribute('lang', 'ar'); }
+    own(); new MutationObserver(function () { own(); title(); }).observe(de, { attributes: true, attributeFilter: ['dir', 'lang'] });
+    unwait();
     /* the latest headlines and post titles: after the page itself, so they never hold it up */
     fetch('/i18n/ar/feed.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (f) { add(f); memo = {}; walk(d.body); }).catch(function () { });
     new MutationObserver(function (ms) {
@@ -187,7 +196,6 @@
         else for (var j = 0; j < m.addedNodes.length; j++) queue(m.addedNodes[j]);
       }
     }).observe(d.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR.concat(['data-lang', 'hidden']) });
-    new MutationObserver(function () { rtl(); title(); }).observe(de, { attributes: true, attributeFilter: ['dir', 'lang'] });
     new MutationObserver(rtl).observe(d.body, { attributes: true, attributeFilter: ['dir'] });
     var tt = d.querySelector('title'); if (tt) new MutationObserver(title).observe(tt, { childList: true });
   });

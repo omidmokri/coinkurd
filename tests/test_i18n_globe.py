@@ -130,7 +130,8 @@ def main():
                and pg.locator('#langs button[data-l]').count() == 4)
             ok("the globe shows how many languages there are in all",
                pg.locator("#langs .ekw-globe b").inner_text() == "7", pg.locator("#langs .ekw-globe b").inner_text())
-            ok("the globe turns (it has the spinning group)", pg.locator("#langs .ekw-globe svg .ekw-spin").count() == 1)
+            # it carried the class from the first day, but the keyframes were missing and it stood still until 2026-12-26: the motion itself is looked at
+            ok("the globe turns", pg.evaluate("document.querySelector('#langs .ekw-globe svg.ekw-spin').getAnimations().some(a => a.playState === 'running' && a.effect.getKeyframes().some(k => /rotate\\(360deg\\)/.test(k.transform)))"))
 
             pg.click("#langs .ekw-globe")
             pg.wait_for_selector(".ekw-panel")

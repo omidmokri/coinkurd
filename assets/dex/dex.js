@@ -19,7 +19,7 @@
   function ap(l) {
     if (l !== 'fa' && l !== 'ckb' && l !== 'en') { return; }
     lang = l; try { win.localStorage.setItem('ck_lang', l); } catch (e) { }
-    de.setAttribute('lang', l); de.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl');
+    var D = l === 'en' ? 'ltr' : 'rtl'; if (de.getAttribute('lang') !== l) { de.setAttribute('lang', l); } if (de.getAttribute('dir') !== D) { de.setAttribute('dir', D); }   // the same value again restyles the whole page
     var all = doc.querySelectorAll('[data-lang]');
     for (var i = 0; i < all.length; i++) { var id = all[i].id; if (id === 'ekh' || id === 'ekf' || id === 'ekb') { continue; } all[i].hidden = all[i].getAttribute('data-lang') !== l; }
     try { win.dispatchEvent(new win.CustomEvent('ek-lang', { detail: l })); } catch (e) { }
@@ -374,14 +374,17 @@
     var g = $('dx-geo'); if (!g) { return; }
     say(g, geo.state === 'ok' ? 'geo_ok' : geo.state === 'fail' ? 'geo_fail' : 'geo_wait', geo.state === 'ok' ? geo.cc : '', geo.state === 'fail');
     $('dx-geo-retry').hidden = geo.state !== 'fail';
+    /* while the answer is on its way everything is off, as before, but the panels keep their places: the page used to close up and open
+       again a moment later (Omid Dabbaghchi Mokri, 2026-12-26) */
+    var wt = geo.state === 'wait';
     ['hl', 'cow'].forEach(function (v) {
-      var bl = blockedFor(v), ok = $(v + '-ok').checked, box = $(v);
-      box.classList.toggle('dx-closed', bl);
+      var bl = blockedFor(v), shut = bl && !wt, ok = $(v + '-ok').checked, box = $(v);
+      box.classList.toggle('dx-closed', bl); box.classList.toggle('dx-wait', wt); $(v + '-body').inert = wt;
       $(v + '-lock').hidden = !(geo.state === 'ok' && bl);
       $(v + '-ok').disabled = bl;
       $(v + '-conn').hidden = bl || !ok || !!W.acct;
-      $(v + '-need').hidden = bl || ok;
-      $(v + '-body').hidden = bl;
+      $(v + '-need').hidden = shut || ok;
+      $(v + '-body').hidden = shut;
     });
     var hlReady = !blockedFor('hl') && $('hl-ok').checked && !!W.acct;
     $('hl-enable').hidden = !hlReady || !!H.agent; $('hl-go').hidden = !hlReady || !H.agent;

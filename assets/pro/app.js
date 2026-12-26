@@ -4826,7 +4826,7 @@
         /* TradingView's bottom tabs: the screener, the script editor and the strategy tester open from the same row */
         '<span class="pm-btabs" role="group"><button type="button" class="pm-tb" id="pm-bt-scr" aria-label="' + esc(T('screenerBtn')) + '">' + ic('tpl') + '<span class="pm-hide-s">' + esc(T('screenerBtn')) + '</span></button>' +
         (P.pedit ? '<button type="button" class="pm-tb" id="pm-bt-ed" aria-label="' + esc(T('scriptEd')) + '">' + ic('code') + '<span class="pm-hide-s">' + esc(T('scriptEd')) + '</span></button>' : '') +
-        '<button type="button" class="pm-tb" id="pm-bt-st">' + ic('long') + '<span class="pm-hide-s">' + esc(T('tester')) + '</span></button></span><span class="pm-grow"></span>' +
+        '<button type="button" class="pm-tb" id="pm-bt-st" aria-label="' + esc(T('tester')) + '">' + ic('long') + '<span class="pm-hide-s">' + esc(T('tester')) + '</span></button></span><span class="pm-grow"></span>' +
         /* language and currency sit with the clock (the visitor's own settings); first in the row on phones */
         '<button type="button" class="pm-tb pm-lgb" id="pm-lang" title="' + esc(T('langTitle')) + '" aria-label="' + esc(T('langTitle')) + '">' + ic('globe') + '<span class="pm-hide-s"></span></button>' +
         '<button type="button" class="pm-tb pm-curb" id="pm-cur" title="' + esc(T('curTitle')) + '" aria-label="' + esc(T('curTitle')) + '"></button>' +

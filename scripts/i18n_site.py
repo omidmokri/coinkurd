@@ -735,7 +735,7 @@ READY = int(os.environ.get("I18N_SITE_READY", "70"))   # a language is offered o
 # languages, none of them ever arrived: each gained a few strings a day while the site itself grew. The eighth
 # language reaches readers only if one of them is carried over the line at a time.
 SOONEST = float(os.environ.get("I18N_SITE_SOONEST", "0.7"))
-VER = "29"      # bump when assets/i18n.js changes, so readers get the new one
+VER = "30"      # bump when assets/i18n.js changes, so readers get the new one
 
 # the globe and the chosen language live in assets/i18n.js; this snippet only keeps a reader who has chosen a
 # language from seeing the English for a moment while it loads (the same trick the Arabic layer uses)
@@ -743,6 +743,15 @@ HEAD = ('<script id="ek-tr-h">try{' + i18n_ar.LANG_FIX + 'if(localStorage.getIte
         '&&!/^\\/encyclopedia\\//.test(location.pathname)){var h=document.documentElement;h.classList.add("ek-tr-wait");'
         'setTimeout(function(){h.classList.remove("ek-tr-wait")},2600)}}catch(e){}</script>'
         '<style id="ek-tr-s">html.ek-tr-wait body{opacity:0!important}</style>')
+# A page that carries the reader's language in itself is turned to it before its first line is painted: assets/early.js, written into
+# the page (it has to run before the first paint). The pages in question are known by the scripts that turn them.
+# (Omid Dabbaghchi Mokri, 2026-12-26)
+SPEAKS = re.compile(r"window\.EKSET=ap;|/assets/ui\.js\"|/assets/(?:mm|obs)/core\.js|/assets/chat/chat\.js|\bfunction applyLang\(|\bapplyLang\(\)")
+with open(os.path.join(ROOT, "assets", "early.js"), encoding="utf-8") as _f:
+    _EARLY = " ".join(x.strip() for x in re.sub(r"/\*.*?\*/", "", _f.read(), flags=re.S).splitlines() if x.strip())
+EARLY = (f'<script id="ek-lg-h">{_EARLY}</script>'
+         '<style id="ek-lg-s">html.ek-lg [data-t],html.ek-lg [data-i]{visibility:hidden}</style>')
+EARLY_RE = re.compile(r'<script id="ek-lg-h">.*?</script><style id="ek-lg-s">.*?</style>', re.S)
 SCRIPT_TAG = f'<script src="/assets/i18n.js?v={VER}" defer></script>'
 HEAD_RE = re.compile(r'<script id="ek-tr-h">.*?</script><style id="ek-tr-s">.*?</style>', re.S)
 SCRIPT_TAG_RE = re.compile(r'<script src="/assets/i18n\.js\?v=\w+" defer></script>')
@@ -758,6 +767,10 @@ def inject(path):
             open(path, "w", encoding="utf-8").write(s2)
         return False
     s = HEAD_RE.sub(lambda m: HEAD, s, count=1) if 'id="ek-tr-h"' in s else re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + HEAD, s, count=1)
+    s = EARLY_RE.sub("", s)
+    if re.search(r'<html[^>]*\slang="fa"', s[:800]) and not i18n_ar.LPCOPY.search(s[:800]) and SPEAKS.search(s):
+        s = s.replace('<style id="ek-tr-s">html.ek-tr-wait body{opacity:0!important}</style>',
+                      '<style id="ek-tr-s">html.ek-tr-wait body{opacity:0!important}</style>' + EARLY, 1)
     s = SCRIPT_TAG_RE.sub("", s)
     s = s.replace("</body>", SCRIPT_TAG + "</body>", 1) if "</body>" in s else s + SCRIPT_TAG
     open(path, "w", encoding="utf-8").write(s)

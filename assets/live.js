@@ -10,19 +10,30 @@
   document.addEventListener('ek-unit', () => document.querySelectorAll('[data-live]').forEach(e => { const p = +e.dataset.v; if (p > 0) e.textContent = fmt(p); }));
   const want = () => [...new Set([...document.querySelectorAll('[data-live],[data-livechg]')].map(e => String(e.dataset.live || e.dataset.livechg).toUpperCase()))]
     .filter(x => /^[A-Z0-9]{2,12}$/.test(x) && !STABLE.includes(x)).slice(0, 60);
+  /* the prices that came since the last picture are written together, just before the next one: the newest of each coin, only
+     where the words change, and the flash of all of them restarts with one look at the page instead of one look for every
+     number (Omid Dabbaghchi Mokri, 2026-12-26) */
+  const put = (e, t) => { if (e.textContent !== t) e.textContent = t; };
+  let news = new Map(), raf = 0;
   function onMsg(ev) {
     let d; try { d = JSON.parse(ev.data).data; } catch (e) { return; }
     if (!d || !d.s) return;
-    const c = d.s.replace(/USDT$/, ''), p = +d.c, o = +d.o, ch = o ? (p / o - 1) * 100 : null;
-    document.querySelectorAll(`[data-live="${c}"]`).forEach(e => {
-      const old = +e.dataset.v || 0; e.dataset.v = p; e.textContent = fmt(p);
-      if (old && old !== p) { e.classList.remove('lv-up', 'lv-dn'); void e.offsetWidth; e.classList.add(p > old ? 'lv-up' : 'lv-dn'); }
+    news.set(d.s.replace(/USDT$/, ''), [+d.c, +d.o]); if (!raf) raf = requestAnimationFrame(draw);
+  }
+  function draw() {
+    const L = news, hot = []; news = new Map(); raf = 0;
+    const at = (k) => { const m = new Map(); document.querySelectorAll(`[data-${k}]`).forEach(e => { const c = String(e.getAttribute('data-' + k)); if (L.has(c)) m.set(c, (m.get(c) || []).concat(e)); }); return m; };
+    const P = at('live'), C = at('livechg');
+    L.forEach(([p, o], c) => {
+      const ch = o ? (p / o - 1) * 100 : null;
+      (P.get(c) || []).forEach(e => { const old = +e.dataset.v || 0; if (old !== p) e.dataset.v = p; put(e, fmt(p)); if (old && old !== p) hot.push([e, p > old ? 'lv-up' : 'lv-dn']); });
+      if (ch != null) (C.get(c) || []).forEach(e => {
+        put(e, '\u200e' + (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%');   /* the mark keeps the sign on the left of its number in a right-to-left line */
+        ['up', 'pos'].forEach(k => { if (e.classList.contains(k) !== ch >= 0) e.classList.toggle(k); }); ['down', 'neg'].forEach(k => { if (e.classList.contains(k) !== ch < 0) e.classList.toggle(k); });
+      });
     });
-    if (ch != null) document.querySelectorAll(`[data-livechg="${c}"]`).forEach(e => {
-      e.textContent = (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%';
-      ['up', 'pos'].forEach(k => e.classList.toggle(k, ch >= 0)); ['down', 'neg'].forEach(k => e.classList.toggle(k, ch < 0));
-    });
-    document.documentElement.classList.add('live-on');
+    if (hot.length) { hot.forEach(([e]) => e.classList.remove('lv-up', 'lv-dn')); void hot[0][0].offsetWidth; hot.forEach(([e, k]) => e.classList.add(k)); }
+    const de = document.documentElement; if (!de.classList.contains('live-on')) de.classList.add('live-on');
   }
   /* a page that keeps every connection to itself (/time/, /swap/, /dex/: a policy of their own) shows the site's saved price; asking
      the exchange there only filled the console with refusals, seven times on every visit */

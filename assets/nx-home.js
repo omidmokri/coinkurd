@@ -38,7 +38,7 @@
        newest headline, with the whole day one tap away (/today/). The archive stays a room, reached from the wire. */
     { id: 'today', col: 'b', href: '/today/', live: 1, s: ['امروزِ تو، در یک نگاه', 'ئەمڕۆی تۆ، بە یەک نیگا', 'Your day at a glance'],
       line: ['همهٔ ۲۴ ساعت در یک صفحه', 'هەموو ٢٤ کاتژمێر لە یەک پەڕەدا', 'The whole 24 hours on one page'] },
-    { id: 'chat', col: 'b', href: '/chat/', wm: CHAT, s: ['چت انتخاب', 'چاتی ئەنتخاب', 'Entekhab Chat'],
+    { id: 'chat', col: 'b', href: '/chat/', wm: CHAT, s: ['چت انتخاب', 'چاتی ئینتیخاب', 'Entekhab Chat'],
       chips: [['ناشناس', 'بێناو', 'Anonymous'], ['بدون حساب و شماره', 'بێ هەژمار و ژمارە', 'No account, no number']],
       line: ['گفت‌وگو با آدم‌های نزدیک خودت', 'گفتوگۆ لەگەڵ کەسانی نزیکت', 'Talk with people near you'] },
     { id: 'learnmap', col: 'b', s: ['یادگیری', 'فێربوون', 'Learning'] },
@@ -142,10 +142,12 @@
   [].forEach.call(nx.querySelectorAll('.nx-p[data-d]'), function (p) { doors[p.getAttribute('data-d')] = p; });
   var panels = [].slice.call(nx.querySelectorAll('.nx-p'));
   function vis(e) { return !!(e && e.offsetParent !== null && e.getClientRects().length); }
+  /* the window's width by a media question: on a phone, reading innerWidth lays the whole page out first */
+  function under(n) { return w.matchMedia ? matchMedia('(max-width:' + (n - .02) + 'px)').matches : w.innerWidth < n; }
   function door(id) { var p = doors[id]; if (vis(p)) return p; var r = R.querySelector('[data-d="' + id + '"]'); return vis(r) ? r : null; }
 
   /* ------------------------------------------------------------------ the coin */
-  var cbox = nx.querySelector('.nx-coin'), coin = null, gx = null, halv = null, nc = navigator.connection || {}, phone = w.innerWidth < 821;
+  var cbox = nx.querySelector('.nx-coin'), coin = null, gx = null, halv = null, nc = navigator.connection || {}, phone = under(821);
   /* without WebGL (no graphics chip, data saver, a lost context) the still coin is set in motion by assets/nx-cosmos.js
      with the same physics, so it can still be flicked and the galaxy has one motion to follow */
   function still() {
@@ -195,7 +197,7 @@
   /* ------------------------------------------------------------------ light paths from the coin to the panels */
   var svg = nx.querySelector('.nx-links'), paths = {};
   function links() {
-    if (!vis(svg) || w.innerWidth < 1100) { svg.innerHTML = ''; paths = {}; return; }
+    if (under(1100) || !vis(svg)) { svg.innerHTML = ''; paths = {}; return; }
     var B = nx.getBoundingClientRect(), c = cbox.getBoundingClientRect(), cx = c.left + c.width / 2 - B.left, cy = c.top + c.height / 2 - B.top, h = '';
     panels.forEach(function (p, i) {
       var b = p.getBoundingClientRect(), right = b.left + b.width / 2 > B.left + B.width / 2, x = (right ? b.left : b.right) - B.left, y = b.top + b.height / 2 - B.top;
@@ -207,8 +209,8 @@
   }
   var lt = 0; function linksSoon() { clearTimeout(lt); lt = setTimeout(links, 90); }
   w.addEventListener('resize', linksSoon);
-  if (d.fonts && d.fonts.ready) d.fonts.ready.then(linksSoon);
-  links(); [300, 1200, 3000].forEach(function (ms) { setTimeout(links, ms); });
+  if (d.fonts && d.fonts.addEventListener) d.fonts.addEventListener('loadingdone', linksSoon);   /* not fonts.ready: reading it lays the whole page out */
+  (w.requestAnimationFrame || setTimeout)(links); [300, 1200, 3000].forEach(function (ms) { setTimeout(links, ms); });
 
   /* ------------------------------------------------------------------ pointer: the wall of glass and the coin follow it; a panel under it lights up */
   if (FINE && !RM && !de.classList.contains('nx-lite')) {   /* without a graphics chip the wall stands flat (nx.css), so the restyle on every move would buy nothing */
@@ -288,7 +290,7 @@
     var mc = nx.querySelector('.nx-mc'), st = nx.querySelector('[data-st=mini]');
     if (mc && !mini) mini = w.nxChart(mc, { sym: 'BTC', tf: '1h', mini: true, n: 40, onState: function (s, f) { stSet(st, s, f); } });
     var bg = nx.querySelector('.nx-bgc');
-    if (bg && !bgc && w.innerWidth >= 821) bgc = w.nxChart(bg, { sym: 'BTC', tf: '1d', mini: true, n: 150, once: true });
+    if (bg && !bgc && !under(821)) bgc = w.nxChart(bg, { sym: 'BTC', tf: '1d', mini: true, n: 150, once: true });
   }
   function gauge(v, k) {
     var box = nx.querySelector('[data-fg]'); if (!box || !(v >= 0)) return;
@@ -387,17 +389,8 @@
      The selection is made at build time (scripts/home_picks.py) and read from one small file; nothing is typed here. */
   var HXA = '<svg class="hx-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>';
   var HXK = ['#5ef2d6', '#9b7bff', '#ff6fb5', '#ffcf6b', '#7cc8ff'];   /* the aurora of the header and the footer, one colour at a time */
-  var hxIO = 'IntersectionObserver' in w ? new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('br-on', e.isIntersecting); }); }, { rootMargin: '60px' }) : null;
-  function breathe(root) {
-    var ok = false; try { ok = w.CSS && (CSS.supports('mask-composite', 'exclude') || CSS.supports('-webkit-mask-composite', 'xor')); } catch (e) { }
-    if (!ok) return;
-    [].forEach.call(root.querySelectorAll('.hx-fr'), function (el) {
-      if (el.classList.contains('br')) return;
-      el.style.setProperty('--br-d', (-Math.random() * 18).toFixed(2) + 's');
-      var s = d.createElement('span'); s.className = 'br-neb'; s.setAttribute('aria-hidden', 'true'); el.insertBefore(s, el.firstChild);
-      el.classList.add('br'); if (hxIO) hxIO.observe(el); else el.classList.add('br-on');
-    });
-  }
+  /* the frames' light is the site's own (assets/chrome.js marks .hx-fr too); this only asks it to look again when the sections come late */
+  function breathe() { if (w.ekBreath) w.ekBreath(); }
   /* write a block only when what was built has changed. Comparing with innerHTML does not work: the browser hands the
      markup back re-serialised (an escaped quote comes back as a quote), so every pass looked new and reloaded the pictures. */
   function put(el, h) { if (el._h !== h) { el._h = h; el.innerHTML = h; } }
@@ -493,14 +486,14 @@
       return '<div class="hx-col' + (i ? '' : ' on') + '" id="hx-c' + i + '" role="tabpanel" aria-labelledby="hx-t' + i + '" data-g="' + g[0] + '" style="--k:' + HXK[i] + '"><div class="hx-hd"><h3>' + tri(g[1], g[2], g[3]) + '</h3><span data-wa></span></div><ol class="hx-list" data-wl></ol></div>';
     }).join('') + '</div></div></div>';
   sky.appendChild(wire); imp.hidden = wire.hidden = true;
-  breathe(imp); breathe(wire);
+  breathe();
   function wireFill() {
     if (!HP) return; var some = 0;
     [].forEach.call(wire.querySelectorAll('.hx-col'), function (col) {
-      var g = col.getAttribute('data-g'), X = g === 'learn' ? P3(HP.learn) || [] : HP[g] || [], k = getComputedStyle(col).getPropertyValue('--k');
+      var g = col.getAttribute('data-g'), X = g === 'learn' ? P3(HP.learn) || [] : HP[g] || [];
       some += X.length;
       put(col.querySelector('[data-wl]'), X.map(function (x) {
-        return '<li><a href="' + esc(P3(x.u)) + '" style="--cc:' + k + '"><span class="hx-m"><i>' + esc(P3(x.k)) + '</i>' + (x.d ? '<time>' + esc(hxDay(x.d)) + '</time>' : '') + '</span><b><bdi>' + esc(P3(x.t)) + '</bdi></b>' + (P3(x.x) ? '<span class="hx-x">' + esc(P3(x.x)) + '</span>' : '') + '</a></li>';
+        return '<li><a href="' + esc(P3(x.u)) + '" style="--cc:var(--k)"><span class="hx-m"><i>' + esc(P3(x.k)) + '</i>' + (x.d ? '<time>' + esc(hxDay(x.d)) + '</time>' : '') + '</span><b><bdi>' + esc(P3(x.t)) + '</bdi></b>' + (P3(x.x) ? '<span class="hx-x">' + esc(P3(x.x)) + '</span>' : '') + '</a></li>';
       }).join(''));
       var all = g === 'learn' ? pick('/academy/', '/encyclopedia/#/krd/', '/encyclopedia/#/en/') : g === 'mkt' ? '/charts/' : '';
       put(col.querySelector('[data-wa]'), all ? '<a class="hx-all" href="' + all + '">' + esc(pick('همه', 'هەموو', 'All')) + HXA + '</a>' : '');
@@ -558,7 +551,7 @@
     var leg = box.querySelector('.nxm-leg'), st = box.querySelector('.nxm-st'), F = w.nxChart.fmtP;
     function q(a) { return leg.querySelector(a); }
     mk = w.nxChart(box.querySelector('.nxm-cv'), {
-      sym: 'BTC', tf: '1h', n: w.innerWidth < 600 ? 48 : 96,
+      sym: 'BTC', tf: '1h', n: under(600) ? 48 : 96,
       onState: function (s, f) {
         stSet(st, s, f);
         var cvb = box.querySelector('.nxm-cv'), m = cvb.querySelector('.nxm-msg');

@@ -63,6 +63,10 @@
   function go(href) { try { if (history.state && history.state.ek) { location.replace(href); return; } } catch (e) { } location.href = href; }
   function plain(e) { return !(e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey); }
 
+  /* once a font has arrived the words have other widths. The event says so; asking for document.fonts.ready itself lays the whole
+     page out on the spot (Omid Dabbaghchi Mokri, 2026-12-26) */
+  function fontsIn(f) { if (d.fonts && d.fonts.addEventListener) d.fonts.addEventListener('loadingdone', f); }
+
   /* ================================================================== header island */
   function island() {
     var nav = H.querySelector('.ek-nav'), tools = H.querySelector('.ek-tools');
@@ -90,17 +94,18 @@
       [].forEach.call(nav.querySelectorAll('.ek-mi,.ek-mt,.ek-ml'), function (e) { if (!e.offsetParent) return; var r = e.getBoundingClientRect(); if (r.width) { lo = Math.min(lo, r.left); hi = Math.max(hi, r.right); } });
       return hi > lo && Math.min(hi, t.right) - Math.max(lo, t.left) > -6;
     }
+    var NARROW = w.matchMedia ? matchMedia('(max-width:1180px)') : { matches: false };   /* no menu in the header there (chrome.css): nothing to measure */
     function fit() {
       if (fitting) return; fitting = true;
-      de.classList.add('ekh-f');   /* measured: the style sheet's own guess for the first paint (ui2.css, html:not(.ekh-f)) steps back */
-      FIT.forEach(function (c) { de.classList.remove(c); });
-      for (var i = 0; i < FIT.length && clash(); i++) de.classList.add(FIT[i]);
+      if (!de.classList.contains('ekh-f')) de.classList.add('ekh-f');   /* measured: the style sheet's own guess for the first paint (ui2.css, html:not(.ekh-f)) steps back */
+      FIT.forEach(function (c) { if (de.classList.contains(c)) de.classList.remove(c); });
+      if (!NARROW.matches) for (var i = 0; i < FIT.length && clash(); i++) de.classList.add(FIT[i]);
       fitting = false;
     }
     function refit() { if (!fq) fq = (w.requestAnimationFrame || setTimeout)(function () { fq = 0; fit(); }); }
     w.addEventListener('resize', refit);
     if (w.ResizeObserver) { var ro = new ResizeObserver(function () { if (!fitting) refit(); }); var nv = H.querySelector('.ek-nav'); if (nv) ro.observe(nv); }
-    if (d.fonts && d.fonts.ready) d.fonts.ready.then(refit);
+    fontsIn(refit);
     setTimeout(refit, 0); setTimeout(refit, 1500);
     /* the top-level items open the same full-screen menu on their own category (the old drop-down panels are hidden) */
     H.addEventListener('click', function (e) {
@@ -207,7 +212,7 @@
       w.addEventListener('resize', relay);
       if (w.ResizeObserver) new ResizeObserver(relay).observe(nav);
       rest(); setTimeout(relay, 600);
-      if (d.fonts && d.fonts.ready) d.fonts.ready.then(relay);
+      fontsIn(relay);
     }
     if (B) B.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('.ek-all'); if (!a) return;
@@ -297,9 +302,9 @@
       if (box._gl === 2) return; box._gl = 2;
       if (w.ResizeObserver) new ResizeObserver(relay).observe(box);
       /* the current choice changes from outside (a category opens, a language is picked, search results are written): follow it */
-      if (w.MutationObserver) new MutationObserver(function () { seat(); rest(); }).observe(box, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+      if (w.MutationObserver) { var mq = 0; new MutationObserver(function () { if (!mq) mq = requestAnimationFrame(function () { mq = 0; seat(); rest(); }); }).observe(box, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] }); }
       seat(); rest(true);
-      if (d.fonts && d.fonts.ready) d.fonts.ready.then(relay);
+      fontsIn(relay);
     };
     /* the lens is seated when its group first comes into view. The menu's ten groups and the footer's seven were all measured
        on every page, open or not: about half of this file's work on a phone (Omid Dabbaghchi Mokri, 2026-12-25) */
@@ -342,7 +347,7 @@
   function wheel() {
     if (!M) return;
     var all = [].slice.call(M.querySelectorAll('.ekm-cat')), on = M.querySelector('.ekm-cat.on'), box = M.querySelector('.ekm-cats');
-    if (!DESK.matches || !on || M.classList.contains('q')) { all.forEach(function (c) { c.style.removeProperty('--x'); c.style.removeProperty('--ad'); }); M.classList.remove('orb'); return; }
+    if (!DESK.matches || !on || M.classList.contains('ekm-s')) { all.forEach(function (c) { c.style.removeProperty('--x'); c.style.removeProperty('--ad'); }); M.classList.remove('orb'); return; }
     var ay = on.offsetTop + on.offsetHeight / 2, a = all.indexOf(on);
     all.forEach(function (c, i) {
       var dy = c.offsetTop + c.offsetHeight / 2 - ay;
@@ -356,8 +361,8 @@
   /* the menu's app download buttons stand still (owner 2026-12-24): copied from the footer without its lens and moving light */
   function stillApps(box) {
     var c = box.cloneNode(true);
-    [].forEach.call(c.querySelectorAll('.ek-ink,.br-neb'), function (x) { x.parentNode.removeChild(x); });
-    [].forEach.call(c.querySelectorAll('.ek-badge'), function (a) { a.classList.remove('br', 'br-on'); a.removeAttribute('style'); a.removeAttribute('data-gl'); });
+    [].forEach.call(c.querySelectorAll('.ek-ink,.br-neb,br-edge'), function (x) { x.parentNode.removeChild(x); });
+    [].forEach.call(c.querySelectorAll('.ek-badge'), function (a) { a.classList.remove('br', 'br-on', 'br-e'); a.removeAttribute('style'); a.removeAttribute('data-gl'); });
     var mk = H.querySelector('.ek-appb .ek-amk'), an = c.querySelector('.b-android');   /* the same phone mark as the header's button */
     if (mk && an) { var t = d.createElement('i'); t.className = 'ek-amt'; t.setAttribute('aria-hidden', 'true'); t.appendChild(mk.cloneNode(true)); an.parentNode.replaceChild(t, an); }
     return c.innerHTML;
@@ -405,7 +410,12 @@
       var t = e.target;
       if (t.closest('.ekm-x')) { closeMenu(); return; }
       var c = t.closest('.ekm-cat[data-k]');
-      if (c) { var k = c.getAttribute('data-k'); if (!DESK.matches && curK === k && !M.classList.contains('q')) activate(null); else { clearQ(); activate(k); } return; }
+      if (c) {
+        var k = c.getAttribute('data-k'), y0 = DESK.matches ? 0 : c.getBoundingClientRect().top, shut = !DESK.matches && curK === k && !M.classList.contains('ekm-s');
+        if (shut) activate(null); else { clearQ(); activate(k); }
+        if (!DESK.matches) follow(c, y0, shut);
+        return;
+      }
       var ub = t.closest('.ekm-cur button[data-u]');
       if (ub) { if (window.ekUnit) ekUnit.set(ub.getAttribute('data-u')); curMark(); return; }
       var lb = t.closest('.ekm-lang button[data-l]');
@@ -419,13 +429,13 @@
          moves too. The guard is the pointer's own position: it must differ from where it was when the last category
          opened. */
       c.addEventListener('pointerenter', function (e) {
-        if (!DESK.matches || M.classList.contains('q')) return;
+        if (!DESK.matches || M.classList.contains('ekm-s')) return;
         if (Math.abs(e.clientX - px) < 4 && Math.abs(e.clientY - py) < 4) return;
         clearTimeout(hov); hov = setTimeout(function () { px = e.clientX; py = e.clientY; activate(c.getAttribute('data-k')); }, 90);
       });
       c.addEventListener('pointerleave', function () { clearTimeout(hov); });
     });
-    M.addEventListener('focusin', function (e) { var c = e.target.closest && e.target.closest('.ekm-cat[data-k]'); if (c && DESK.matches && !M.classList.contains('q')) activate(c.getAttribute('data-k')); });
+    M.addEventListener('focusin', function (e) { var c = e.target.closest && e.target.closest('.ekm-cat[data-k]'); if (c && DESK.matches && !M.classList.contains('ekm-s')) activate(c.getAttribute('data-k')); });
     M.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(); return; }
       trap(M, e);
@@ -442,7 +452,7 @@
       var v = (inp.value || '').trim().slice(0, 80); if (!v) return;
       var f = res.querySelector('a[href]'); if (f) go(f.href);
     });
-    function clearQ() { if (inp.value) inp.value = ''; M.classList.remove('q'); panes._r.classList.remove('on'); wheel(); }
+    function clearQ() { if (inp.value) inp.value = ''; M.classList.remove('ekm-s'); panes._r.classList.remove('on'); wheel(); }
     function filter(v) {
       var qs = norm(v).split(/\s+/).filter(Boolean);
       if (!qs.length) { clearQ(); activate(curK || firstK()); return; }
@@ -452,7 +462,7 @@
       h += '<a class="ekm-sq" style="--i:' + hit.length + '" href="/?q=' + encodeURIComponent(qv) + '">' + IC.q + '<span>' +
         esc(pick('جستجوی «' + qv + '» در پست‌ها و کوین‌ها', 'گەڕان بۆ «' + qv + '» لە پۆست و دراوەکان', 'Search posts and coins for “' + qv + '”')) + '</span></a>';
       res.innerHTML = h;
-      M.classList.add('q'); wheel();
+      M.classList.add('ekm-s'); wheel();   /* not a bare «q»: the tool pages have a .q of their own (assets/ui.css), whose margin showed the page behind the menu */
       for (var k in panes) panes[k].classList.toggle('on', k === '_r');
       cats.forEach(function (c) { c.classList.remove('on'); c.setAttribute('aria-expanded', 'false'); });
       roving();
@@ -471,6 +481,18 @@
     var box = M.querySelector('.ekm-panes');
     cats.forEach(function (c) { var p = panes[c.getAttribute('data-k')]; if (!p) return; if (DESK.matches) box.insertBefore(p, panes._r); else c.parentNode.insertBefore(p, c.nextSibling); });
     roving(); wheel();
+  }
+  /* phones: a tapped group rises to the top of the list while it opens, so its pages are what the reader sees next; one that is folded
+     stays where it was tapped. Before, the group folding up above it carried both out of the screen (Omid Dabbaghchi Mokri, 2026-12-26) */
+  function follow(c, y0, shut) {
+    var box = M.querySelector('.ekm-in'), top = M.querySelector('.ekm-top').getBoundingClientRect().bottom + 6, y1 = shut ? y0 : Math.min(y0, top), t0 = performance.now(), off = false;
+    ['touchmove', 'wheel'].forEach(function (n) { box.addEventListener(n, function () { off = true; }, { passive: true, once: true }); });
+    (function step() {
+      if (off || !M.classList.contains('open')) return;
+      var t = RM ? 1 : Math.min(1, (performance.now() - t0) / 460), e = 1 - Math.pow(1 - t, 3), dy = c.getBoundingClientRect().top - (y0 + (y1 - y0) * e);
+      if (Math.abs(dy) > .5) box.scrollTop += dy;
+      if (performance.now() - t0 < 560) requestAnimationFrame(step);
+    })();
   }
   function firstK() { var a = H.querySelector('.ek-mi.on'); return (a && a.getAttribute('data-k')) || (cats[0] && cats[0].getAttribute('data-k')); }
   function activate(k) {

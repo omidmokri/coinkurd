@@ -62,11 +62,13 @@ body:has(#eka) #ask-fab{translate:0 -86px}
 .ask-v2 .ask-av img{position:static;left:auto;top:auto;max-width:100%;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
 .ask-v2 .ask-hd .ask-av{width:44px;height:44px;margin:-6px 0 -6px}
 .ask-v2 .ask-hd .ask-av+.ask-dot{width:9px;height:9px;margin-inline-start:-16px;align-self:flex-end;margin-bottom:2px;border:2px solid #0d0d0c}
-.ask-v2 #ask-fab .ask-av img{animation:ask-av2 4.5s ease-in-out infinite}
-@keyframes ask-av2{0%,100%{filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}50%{filter:drop-shadow(0 2px 4px rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(79,163,255,.55))}}
+/* the light around the figure breathes as a second copy of it that comes and goes: opacity alone, which the graphics chip does by
+   itself. The animated filter it replaces had every page drawn again on every frame for as long as it was open (Omid Dabbaghchi Mokri, 2026-12-26) */
+.ask-v2 #ask-fab .ask-av::before{content:"";position:absolute;inset:0;background:url(/assets/ask-sat.webp) center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(79,163,255,.55));opacity:0;pointer-events:none;animation:ask-av2 4.5s ease-in-out infinite}
+@keyframes ask-av2{50%{opacity:1}}
 /* phones: the figure alone, with no orange button behind it */
 @media (max-width:520px){.ask-v2 #ask-fab{padding:0;background:none;box-shadow:none}.ask-v2 #ask-fab:hover{box-shadow:none}.ask-v2 #ask-fab .ask-av{width:58px;height:58px;margin:0}.ask-v2 #ask-fab .ask-av img{filter:drop-shadow(0 4px 10px rgba(0,0,0,.7))}}
-@media (prefers-reduced-motion:reduce){.ask-v2 #ask-fab .ask-av img{animation:none}}
+@media (prefers-reduced-motion:reduce){.ask-v2 #ask-fab .ask-av::before{animation:none}}
 
 /* answers worked out by the engine (assets/ask-x.js): prices, stop loss, trade maths, calculator */
 .ask-bot:has(.ax){max-width:96%;width:96%}

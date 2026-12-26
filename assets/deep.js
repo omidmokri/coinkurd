@@ -108,7 +108,7 @@
     function ask() { if (!raf) raf = requestAnimationFrame(up); }
     addEventListener('scroll', ask, { passive: true });
     addEventListener('resize', ask, { passive: true });
-    up();
+    ask();
   }
 
   /* ---------------------------------------------------------------- 4. rail of sections */
@@ -138,7 +138,7 @@
     function build() {
       if (el) { el.remove(); el = null; }
       heads = []; links = [];
-      if (w.innerWidth < 1100 || de.scrollHeight < w.innerHeight * 2.2) return;
+      if ((w.matchMedia ? matchMedia('(max-width:1099.98px)').matches : w.innerWidth < 1100) || de.scrollHeight < w.innerHeight * 2.2) return;
       var hs = find();
       if (hs.length < 3) return;
       /* the rail lives in the free margin on the far side of the text; no margin, no rail */
@@ -166,7 +166,7 @@
     addEventListener('resize', again, { passive: true });
     addEventListener('load', function () { setTimeout(build, 900); });          /* pages that draw themselves from data are taller by then */
     try { new MutationObserver(again).observe(de, { attributes: true, attributeFilter: ['lang', 'dir'] }); } catch (e) { }
-    build();
+    (w.requestAnimationFrame || setTimeout)(build);
   }
 
   /* ---------------------------------------------------------------- 5. search that answers while you type */
@@ -312,7 +312,7 @@
     var p = location.pathname, b = null;
     for (var i = 0; i < BANDS.length; i++) if (BANDS[i].re.test(p)) { b = BANDS[i]; break; }
     if (!b) return;
-    var still = RM || lite() || !!(navigator.connection && navigator.connection.saveData);
+    var nc = navigator.connection || {}, still = RM || lite() || !!nc.saveData || /2g|3g/.test(nc.effectiveType || '');   /* on a slow line too the clip (70 to 310 KB) stays a picture */
     var wrap = d.createElement('div'); wrap.className = 'ds-band ds-' + b.cls; wrap.setAttribute('aria-hidden', 'true');
     var v = d.createElement('video');
     v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
@@ -354,6 +354,7 @@
     });
   }
 
-  function start() { [band, arriving, light, progress, rail, search, ripple].forEach(safe); }
+  /* what has to measure the page does it with the first picture, when the browser has laid it out anyway */
+  function start() { [band, light, progress, rail, search, ripple].forEach(safe); (w.requestAnimationFrame || setTimeout)(function () { safe(arriving); }); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();

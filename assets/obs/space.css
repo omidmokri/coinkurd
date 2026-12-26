@@ -104,7 +104,7 @@ html.ob-space[data-world]:not([data-world=deep]) #ob{background:linear-gradient(
 /* ---------- the door of the craft, opening as each page of the Observatory arrives (scripts/build_obs.py DOOR).
    Metal panels lit by the page's own colour, a light that turns from red to green, the name of the world behind it.
    Transforms only; gone after about a second and a half; never takes a click. */
-.ob-door{font-family:Vazirmatn,system-ui,sans-serif;position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;contain:strict;animation:obd-gone 0s linear 1.55s forwards}
+.ob-door{font-family:Vazirmatn,VzF,system-ui,sans-serif;position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;contain:strict;animation:obd-gone 0s linear 1.55s forwards}
 @keyframes obd-gone{to{visibility:hidden}}
 .ob-door i{position:absolute;display:block;will-change:transform;
   background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.08),rgba(255,255,255,0) 60%),linear-gradient(150deg,#2c3448 0%,#151b2c 55%,#1e2538 100%);

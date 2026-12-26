@@ -72,7 +72,7 @@ def prefetch_rules(root):
     """the menu's fixed line of speculation rules, read from the script that writes it"""
     try:
         with open(os.path.join(root, "assets", "ui2.js"), encoding="utf-8") as f:
-            m = re.search(r"var RULES = '([^'\\]+)';", f.read())
+            m = re.search(r"var RULES ?= ?'([^'\\]+)';", f.read())      # with or without the blanks (scripts/squeeze_assets.mjs)
     except OSError:
         return None
     return m.group(1) if m else None

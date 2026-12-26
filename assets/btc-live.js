@@ -8,7 +8,8 @@
   'use strict';
   var d = document, de = d.documentElement, w = window, MP = 'https://mempool.space/api';
   var RM = !!(w.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  function lang() { return de.lang === 'en' || de.lang === 'ckb' ? de.lang : 'fa'; }
+  /* a page in another language (de, fr, zh …) speaks English here, and assets/i18n.js puts its own words in; it used to speak Persian */
+  function lang() { var l = de.lang || 'fa'; return l === 'fa' || l === 'ckb' ? l : 'en'; }
   function L(fa, ckb, en) { var l = lang(); return l === 'en' ? en : l === 'ckb' ? ckb : fa; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function N(v, dg) { return v == null || isNaN(v) ? '—' : Number(v).toLocaleString('en-US', { minimumFractionDigits: dg || 0, maximumFractionDigits: dg || 0 }); }
@@ -956,7 +957,7 @@
       io2.observe(root);
     }
     if (location.hash === '#mempool') setTimeout(function () { var sx = root.closest('[data-bx]') || root; if (alive) sx.scrollIntoView({ block: 'start' }); }, 500);
-    if (d.fonts && d.fonts.ready) d.fonts.ready.then(lines);
+    if (d.fonts && d.fonts.addEventListener) d.fonts.addEventListener('loadingdone', lines);
     /* the coin in the middle: the real one where the browser can draw it, the still one otherwise */
     function startCoin() {
       if (!alive || !w.nxCoin) return;

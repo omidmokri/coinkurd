@@ -50,7 +50,7 @@
   })();
   var tick = null, tickP = null;
   function ticker() { return tickP || (tickP = fetch('/data/ticker.json?v=' + Math.floor(Date.now() / 3e5)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { tick = j; return j; })); }
-  function live() { if (w.liveRefresh) { w.liveRefresh(); return; } if (d.querySelector('script[data-nx-live]')) return; var s = d.createElement('script'); s.src = '/assets/live.js?v=2'; s.setAttribute('data-nx-live', '1'); d.body.appendChild(s); }
+  function live() { if (w.liveRefresh) { w.liveRefresh(); return; } if (d.querySelector('script[data-nx-live]')) return; var s = d.createElement('script'); s.src = '/assets/live.js?v=3'; s.setAttribute('data-nx-live', '1'); d.body.appendChild(s); }
   /* a coin price recorded in tether, shown in the visitor's unit: the US dollar by default, or tether (window.ekUnit, assets/chrome.js) */
   function fmtUsd(p) { var dgt = p >= 1000 ? 0 : p >= 1 ? 2 : p >= .01 ? 5 : 8; return w.ekUnit ? w.ekUnit.fmt(p, dgt) : '$' + p.toLocaleString('en-US', { maximumFractionDigits: dgt }); }
   /* the unit changed: numbers that still show a recorded price follow it (live ones are redrawn by assets/live.js) */
@@ -125,7 +125,7 @@
       return { t: (q[1] === 'f' || q[1] === 'i' ? '' : '$') + num(o.p, dgt), c: o.pc > 0 ? (o.p / o.pc - 1) * 100 : null, at: o.t };
     }
     function paint(q, v) {
-      sy.textContent = sym(q); pb.textContent = v.t;
+      if (sy.textContent !== sym(q)) sy.textContent = sym(q); if (pb.textContent !== v.t) pb.textContent = v.t;
       cg.textContent = v.c == null ? '' : (v.c >= 0 ? '+' : '') + v.c.toFixed(2) + '%';
       cg.classList.toggle('up', v.c != null && v.c >= 0); cg.classList.toggle('down', v.c != null && v.c < 0);
       tv.setAttribute('data-k', q[1]);

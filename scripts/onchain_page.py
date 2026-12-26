@@ -8,6 +8,9 @@ sections it always has, the rules it is held to, the sources with their timestam
 indicators it has no access to — so a reader can judge the analysis instead of trusting it.
 It also shapes the compact form that the extension, the apps and the bot show.
 """
+import os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 METHOD_SECTIONS = [
     ("رژیم بازار", "بازار در کدام حالت است — انباشت، توزیع، روندی، گسترش، فشردگی یا گذار — و چرا"),
     ("داده‌های کلیدی", "عددهای خام قیمت، حجم، موقعیت باز، نرخ تأمین مالی و جریان سفارش‌ها"),
@@ -86,7 +89,7 @@ def analysis_block(load, e, fmt_date, wh_attr=lambda src: ""):
         img = it.get("img") or ""
         txt = e(it.get("fa", "")).replace("\n", "<br>")
         cards += ('<article class="txt" style="border:1px solid var(--acc);border-radius:14px;padding:16px;margin:14px 0">'
-                  + (f'<img class="img" src="{e(img)}" alt=""{wh_attr(img)} loading="lazy">' if img.startswith("/data/analysis/") else "")
+                  + (f'<img class="img" src="{e(img)}" alt=""{wh_attr(img)} loading="lazy">' if img.startswith("/data/analysis/") and os.path.exists(ROOT + img) else "")
                   + f'<small class="note">تحلیل بازار · {fmt_date(it.get("at", ""))}</small>'
                   f'<div lang="fa" dir="rtl">{txt}</div></article>')
     if not cards:

@@ -96,7 +96,7 @@
   function pst() { try { var o = JSON.parse(localStorage.getItem(PK) || 'null'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
   function psv(o) { try { if (o) localStorage.setItem(PK, JSON.stringify(o)); else localStorage.removeItem(PK); } catch (e) { } }
   function pushLive() { var s = pst(); return !!(s.on && canPush && Notification.permission === 'granted' && Date.now() - (+s.ok || 0) < 432e5); }
-  function plang() { var l = (document.documentElement.lang || 'fa').toLowerCase(); return l === 'ckb' || l === 'en' ? l : 'fa'; }
+  function plang() { var l = (document.documentElement.lang || 'fa').toLowerCase(); return l === 'ckb' || l === 'fa' ? l : 'en'; }
   function hsh(t) { var h = 5381; for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return String(h); }
   function swMsg(m) {
     return SW.ready.then(function (reg) {

@@ -1,14 +1,14 @@
-# بۆتی بازرگانیی ئەنتخاب — ڕێنمایی خێرا
+# بۆتی بازرگانیی ئینتیخاب — ڕێنمایی خێرا
 
 ## ئەمە چییە
 
-دابەشکردنێکی ئەنتخابە لەسەر بۆتی سەرچاوەکراوەی
+دابەشکردنێکی ئینتیخابە لەسەر بۆتی سەرچاوەکراوەی
 [Freqtrade](https://www.freqtrade.io/): ڕێکخستنێکی وریا، ٤٦٥ ستراتیژی کۆمەڵگا، و
 بەڵگەنامە بە فارسی، کوردی و ئینگلیزی. خودی بزوێنەرەکە هەمان Freqtradeی سەرەوەیە و
 هیچ گۆڕانی تێدا نەکراوە؛ لە وێنەی فەرمیی Docker دەهێنرێت.
 
 مافی لەبەرگرتنەوە، مۆڵەتنامە و لیستی تەواوی گۆڕانکارییەکان لە
-[`../NOTICE.md`](../NOTICE.md). ئەنتخاب **پەیوەندیی بە پڕۆژەی Freqtradeوە نییە و
+[`../NOTICE.md`](../NOTICE.md). ئینتیخاب **پەیوەندیی بە پڕۆژەی Freqtradeوە نییە و
 لەلایەن ئەوانەوە پەسەند نەکراوە**.
 
 ## ئەمە چی نییە
@@ -20,9 +20,9 @@
 ## دامەزراندن
 
 ```bash
-git clone https://github.com/omidmokri/coinkurd.git
-cd coinkurd/entekhab-bot
-./install.sh
+curl -LO https://entekhab.net/entekhab-bot/entekhab-bot.zip
+unzip entekhab-bot.zip && cd entekhab-bot
+bash install.sh
 ```
 
 پێویستی بە Docker و Docker Compose v2 هەیە. `dry_run` بە بنەڕەت `true`ـە — بۆت بە
@@ -31,13 +31,22 @@ cd coinkurd/entekhab-bot
 ## یەکەم جار
 
 ```bash
-docker compose run --rm entekhab-bot download-data --timerange 20240101- -t 5m 1h
-docker compose run --rm entekhab-bot strategy-updater --strategy-list NotAnotherSMAOffsetStrategyHO
-docker compose run --rm entekhab-bot lookahead-analysis --strategy NotAnotherSMAOffsetStrategyHO
-docker compose run --rm entekhab-bot backtesting --strategy NotAnotherSMAOffsetStrategyHO \
-    --timerange 20250101-20251101 --breakdown month
+docker compose run --rm entekhab-bot download-data -c config/config.entekhab.json -c config/backtest.json \
+    --timerange 20240101- -t 5m 1h
+docker compose run --rm entekhab-bot strategy-updater -c config/config.entekhab.json \
+    --strategy-list NotAnotherSMAOffsetStrategyHO
+docker compose run --rm entekhab-bot lookahead-analysis -c config/config.entekhab.json -c config/backtest.json \
+    --strategy NotAnotherSMAOffsetStrategyHO --timerange 20250101-20250401
+docker compose run --rm entekhab-bot backtesting -c config/config.entekhab.json -c config/backtest.json \
+    --strategy NotAnotherSMAOffsetStrategyHO --timerange 20250101-20251101 --breakdown month
+sed -i 's/^ENTEKHAB_STRATEGY=.*/ENTEKHAB_STRATEGY=NotAnotherSMAOffsetStrategyHO/' .env
 docker compose up -d && docker compose logs -f
 ```
+
+`config/config.entekhab.json` ڕێکخستنی خودی بۆتەکەیە. `config/backtest.json` تەنها بۆ مێژوو و
+تاقیکردنەوەیە و دوای ئەو دەدرێت: لیستی جێگیری دە دراوی گەورە (`pair_whitelist`) لە جێگەی لیستی
+زیندوو بەپێی قەبارە دادەنێت، چونکە باکتێست بە لیستی زیندوو کار ناکات. ناوی ستراتیژییەکە لە
+`.env` دەنووسرێت (`ENTEKHAB_STRATEGY`)؛ فەرمانی گۆڕین بۆ هەر ستراتیژییەک تەنها یەک جار.
 
 ## پێش ئەوەی بە پارەی ڕاستەقینە دەست پێبکەیت
 

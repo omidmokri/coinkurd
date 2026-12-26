@@ -177,12 +177,12 @@ html.ek-mopen #ask,html.ek-mopen #ask-fab{display:none}
 }
 @media (min-width:1500px){.ekm-pi.many{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:899px){
-  .ekm-in{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding-inline:16px}
+  .ekm-in{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;padding-inline:16px}   /* the script holds the tapped group in place (ui2.js follow) */
   .ekm-top{position:sticky;top:-14px;z-index:2;margin:-14px -16px 0;padding:14px 16px 14px;background:rgba(7,8,10,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
     -webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
   #ekm .ekm-top .ek-brand{display:none}
   .ekm-q{max-width:none}
-  #ekm.q .ekm-cats{display:none}
+  #ekm.ekm-s .ekm-cats{display:none}
   .ekm-x{width:46px;padding:0;justify-content:center}
   .ekm-x .ek-i{display:none}
   .ekm-main{flex:0 0 auto;margin-top:14px}
@@ -190,6 +190,9 @@ html.ek-mopen #ask,html.ek-mopen #ask-fab{display:none}
   .ekm-pane{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--u-e)}
   .ekm-pane.on{grid-template-rows:1fr}
   .ekm-pane>.ekm-pi{min-height:0;overflow:hidden}
+  /* a closed group is not styled or laid out until it is opened: nine tenths of the menu's work on a phone, and the first tap is lighter (Omid Dabbaghchi Mokri, 2026-12-26) */
+  .ekm-pane:not(.on)>.ekm-pi{content-visibility:hidden}
+  .ekm-pane>.ekm-pi{transition:content-visibility .42s allow-discrete}
   .ekm-pane.on>.ekm-pi{padding-block:6px 14px}
   #ekm .ek-it{padding:10px 8px}
   .ekm-foot{margin-top:22px;padding-bottom:8px}

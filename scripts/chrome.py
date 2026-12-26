@@ -20,7 +20,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "70"  # bump to bust caches of chrome.css / chrome.js
+VER = "71"  # bump to bust caches of chrome.css / chrome.js
 LANGS = ("fa", "ckb", "en")
 # Arabic is a layer over the English page (assets/ar.js, scripts/i18n_ar.py). Its «ع» switch shows once the owner
 # turns it on (the file data/ar_on), after the dictionaries are filled and checked.
@@ -274,11 +274,11 @@ NAV = [
          L("شبیه‌ساز با قیمت واقعی و همهٔ تاریخ‌های شروع", "هاوشێوەکەر بە نرخی ڕاستەقینە و هەموو بەروارەکانی دەستپێک", "Simulator on real prices, every start date")),
         ("/dex/", "globe", L("معامله در صرافی غیرمتمرکز", "مامەڵە لە ئاڵوگۆڕگەی نامەرکەزی", "Trade on a DEX"),
          L("Hyperliquid و CoW Swap با کیف پول خودتان", "Hyperliquid و CoW Swap بە جزدانی خۆت", "Hyperliquid and CoW Swap from your own wallet")),
-        ("/trade-bot/", "robot", L("ربات معامله‌گر انتخاب", "بۆتی بازرگانیی ئەنتخاب", "Entekhab trading bot"),
+        ("/trade-bot/", "robot", L("ربات معامله‌گر انتخاب", "بۆتی بازرگانیی ئینتیخاب", "Entekhab trading bot"),
          L("توزیع متن‌باز Freqtrade، خودمیزبان — توصیهٔ مالی نیست", "دابەشکردنی سەرچاوەکراوەی Freqtrade، خۆمیوانداری — ئامۆژگاریی دارایی نییە", "A self-hosted, open-source Freqtrade distribution — not financial advice")),
         ("/time/", "calendar", L("تبدیل تاریخ و تقویم", "گۆڕینی ڕێکەوت و ڕۆژژمێر", "Date converter & calendar"),
          L("شمسی، میلادی و قمری، تعطیلات، سن و ساعت جهانی", "هەتاوی، زایینی و کۆچی، پشووەکان، تەمەن و کاتژمێری جیهانی", "Solar, Gregorian and lunar dates, holidays, age, world clock")),
-        ("/chat/", "chat", L("چت انتخاب", "چاتی ئەنتخاب", "Entekhab Chat"),
+        ("/chat/", "chat", L("چت انتخاب", "چاتی ئینتیخاب", "Entekhab Chat"),
          L("گفت‌وگوی ناشناس بر اساس مکان؛ بدون حساب، شماره و سرور", "گفتوگۆی بێناو بەپێی شوێن؛ بێ هەژمار، ژمارە و سێرڤەر", "Anonymous chat by place; no account, no phone number, no server")),
         ("/floor/", "chat", L("فضای مشترک تریدرها", "فەزای هاوبەشی بازرگانان", "Traders' shared space"),
          L("پلی‌بوک، پلن و اتاق زنده با همان نام «فضای من»؛ همه چیز به R و بدون مبلغ", "پلەیبووک، پلان و ژووری زیندوو بە هەمان ناوی «بۆشاییی من»؛ هەموو شتێک بە R و بێ بڕی پارە", "Playbooks, plans and live rooms under your My space name; all in R, no amounts")),
@@ -559,14 +559,14 @@ def footer(lang="fa"):
 # before it, so placed lower the interface's own stylesheet would start a second later.
 # The page-transition opt-in (@view-transition) is written inline too: Chrome reads it reliably only when it is
 # already known while <head> is parsed, not when it arrives with the stylesheet.
-UI2_VER = "21"
-NX_VER = "42"
+UI2_VER = "22"
+NX_VER = "43"
 EARTH_VER = "1"   # assets/space/nx-earth.{js,css}: the homepage's real Earth in the place of the coin. Off since 2026-11-27 11:30: the owner asked for the old home back while he picks a new home concept; the files stay, unused
 # "Deep" — the depth layer of every page except the homepage (owner's request, 2026-11-13): a sky behind the page, surfaces
 # that catch the light, a reading-progress line, a rail of sections and search-as-you-type (assets/deep.{css,js}). It rides
 # with interface v3 only. DEEP_OFF lists the first path segment of the full-screen apps that keep their own stage; the
 # homepage never gets it. To switch the whole layer off, empty the two lines that mention `dp` in UI2_TAG.
-DEEP_VER = "4"
+DEEP_VER = "5"
 DEEP_OFF = "battle|market|kids"
 UI2_TAG = ('<script id="ek-ui">(function(){var v=\'3\',g=\'\',m=/[?&]ui=([123])(?:&|$)/.exec(location.search);'
            "try{var L=localStorage;if(m){if(m[1]==='3')L.removeItem('ek_uic');else L.setItem('ek_uic',m[1])}"

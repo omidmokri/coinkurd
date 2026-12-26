@@ -9,7 +9,7 @@
 | فیلد | یعنی |
 |---|---|
 | `cls` | نام کلاس — همین را به `--strategy` می‌دهید |
-| `tf` | تایم‌فریم اعلام‌شدهٔ استراتژی |
+| `tf` | تایم‌فریم اعلام‌شدهٔ استراتژی؛ اگر در کانفیگ `timeframe` بنویسید، جای این را می‌گیرد |
 | `stoploss` | حد ضرر ثابت؛ `-0.35` یعنی تحمل ۳۵٪ زیان در هر معامله |
 | `api` | `2` یا `3` — نسخهٔ رابط Freqtrade |
 | `needs_migration` | `true` یعنی قبل از اجرا باید تبدیل شود |
@@ -27,10 +27,10 @@
 
 ```bash
 # یکی
-docker compose run --rm entekhab-bot strategy-updater --strategy-list NotAnotherSMAOffsetStrategyHO
+docker compose run --rm entekhab-bot strategy-updater -c config/config.entekhab.json --strategy-list NotAnotherSMAOffsetStrategyHO
 
-# همهٔ پوشه (طول می‌کشد)
-docker compose run --rm entekhab-bot strategy-updater
+# همهٔ پوشه (طول می‌کشد؛ فقط یک بار)
+docker compose run --rm entekhab-bot strategy-updater -c config/config.entekhab.json
 ```
 
 نسخهٔ اصلی در `user_data/strategies_orig_updater/` دست‌نخورده می‌ماند. خود Freqtrade

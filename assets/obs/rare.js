@@ -202,7 +202,7 @@
       h += '<label class="ob-lbl"><span>' + esc(R('variant')) + '</span>' + OB.ui.seg('rr-var', D.variants.map(function (v) { return [v.key, tx(v.label) || v.key]; }), V.vk, 'ob-num rr-var') + '</label>';
     }
     if (!D.xcols) h += '<label class="ob-lbl"><span>' + esc(T('range')) + '</span>' + OB.ui.seg('ob-r', RANGES.map(function (k) { return [k, T('cr_' + k)]; }), V.range, 'ob-rng') + '</label>';
-    box.innerHTML = h;
+    box.setAttribute('data-on', '1'); box.innerHTML = h;
   }
   function exportCsv() {
     var D = V.D, F = V.F; if (!D || !F) return;

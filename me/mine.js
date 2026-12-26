@@ -194,13 +194,8 @@
   }
 
   /* ---------------------------------------------------------------- the posts, the reader's own signals, and the ranking */
-  var P = null, loading = null;
-  function posts() {
-    if (P) return Promise.resolve(P);
-    if (typeof PL !== 'undefined' && Array.isArray(PL)) { P = PL; return Promise.resolve(P); }
-    if (!loading) loading = j('/data/posts_lite.json' + V()).then(function (a) { P = Array.isArray(a) ? a.filter(function (p) { return p && typeof p.id === 'number'; }) : []; P.sort(function (x, y) { return Date.parse(y.date) - Date.parse(x.date); }); return P; }).catch(function () { P = []; return P; });
-    return loading;
-  }
+  /* the page's own list (getPL and plWords in me/index.html): fetched once, whoever asks first */
+  function posts() { return getPL().then(function (a) { return plWords().then(function () { return a || []; }); }).catch(function () { return []; }); }
   function title(p) { var tr = p.tr && p.tr[L3()]; return cl((L3() !== 'fa' && tr && tr.title) || p.title || '').replace(/\s+/g, ' ').slice(0, 150); }
   function coins(p) { return Array.isArray(p.coins) ? p.coins.filter(function (c) { return typeof c === 'string' && /^[A-Z0-9]{1,12}$/.test(c); }) : []; }
   function ents(p) { return Array.isArray(p.ents) ? p.ents.filter(function (x) { return typeof x === 'string' && x.length < 40; }) : []; }
@@ -265,8 +260,8 @@
     if (top.length) h += '<div class="mn-int"><small>' + e(T3.fInt) + '</small>' + top.map(function (k) { return '<button type="button" class="chip mn-tg" data-mute="' + e(k) + '" title="' + e(T3.fMute) + '">' + e(label(k)) + ' <span aria-hidden="true">×</span></button>'; }).join('') + '</div>';
     if (!R.list.length) h += '<p class="disc">' + e(T3.fNone) + '</p>';
     h += '<div class="mn-fd">' + R.list.map(function (p) {
-      var k = (p._b && p._b.k) || (p.category ? 'g:' + p.category : ''), ph = Array.isArray(p.photos) && typeof p.photos[0] === 'string' && /^\/data\/deepimg\/[\w.-]+\.(jpe?g|png|webp)$/i.test(p.photos[0]) ? p.photos[0] : '';
-      return '<article class="mn-card' + (flash[p.id] ? ' fl' : '') + '">' + (ph ? '<a class="mn-im" href="/p/' + p.id + '/" tabindex="-1" aria-hidden="true"><img src="' + e(ph.replace(/\.jpe?g$/i, '-540.webp')) + '" data-j="' + e(ph) + '" onerror="this.onerror=null;this.src=this.dataset.j" alt="" loading="lazy" decoding="async"></a>' : '') +
+      var k = (p._b && p._b.k) || (p.category ? 'g:' + p.category : ''), ph = Array.isArray(p.photos) && typeof p.photos[0] === 'string' && /^\/data\/(?:deepimg|postimg)\/[\w.-]+\.(jpe?g|png|webp)$/i.test(p.photos[0]) ? p.photos[0] : '';
+      return '<article class="mn-card' + (flash[p.id] ? ' fl' : '') + '">' + (ph ? '<a class="mn-im" href="/p/' + p.id + '/" tabindex="-1" aria-hidden="true"><img src="' + e(ph.replace(/(\/deepimg\/[\w.-]+)\.jpe?g$/i, '$1-540.webp')) + '" data-j="' + e(ph) + '" onerror="this.onerror=null;this.src=this.dataset.j" alt="" loading="lazy" decoding="async"></a>' : '') +
         '<div class="mn-cb"><small class="mn-why">' + e(why(p)) + '</small><a class="mn-tt" href="/p/' + p.id + '/">' + e(title(p)) + '</a><small class="mn-meta">' + e(ago(p.date)) + (p.category ? ' · ' + e(label('g:' + p.category)) : '') + (coins(p).length ? ' · <bdi dir="ltr">' + e(coins(p).slice(0, 3).join(' ')) + '</bdi>' : '') + '</small>' +
         (flash[p.id] ? '<small class="mn-ok">' + e(flash[p.id]) + '</small>' : '') +
         '<div class="mn-act"><button type="button" class="mn-ib' + (sv.indexOf(p.id) >= 0 ? ' on' : '') + '" data-sv="' + p.id + '" aria-pressed="' + (sv.indexOf(p.id) >= 0) + '" title="' + e(T3.fSave) + '" aria-label="' + e(T3.fSave) + '">' + (sv.indexOf(p.id) >= 0 ? '★' : '☆') + '</button>' +

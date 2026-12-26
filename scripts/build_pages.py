@@ -213,7 +213,7 @@ def fmt_price(v):
 
 
 CSS = """:root{--bg:#0a0a0a;--ink:#f4f4f2;--mute:#9a9a94;--acc:#f7931a;--line:rgba(255,255,255,.1);--card:#121212}
-*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--ink);font-family:Vazirmatn,system-ui,sans-serif,'Apple Color Emoji','Noto Color Emoji';line-height:1.9}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--ink);font-family:Vazirmatn,VzF,system-ui,sans-serif,'Apple Color Emoji','Noto Color Emoji';line-height:1.9}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .w{max-width:960px;margin:0 auto;padding:0 16px}header{border-bottom:1px solid var(--line);padding:16px 0;position:sticky;top:0;background:rgba(10,10,10,.9);backdrop-filter:blur(10px);z-index:5}
 header .w{display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-family:'Space Grotesk',Vazirmatn,monospace;font-weight:700;color:var(--ink)}.lv-up{animation:lvu 1.2s ease-out}.lv-dn{animation:lvd 1.2s ease-out}@keyframes lvu{from{color:#22c55e}}@keyframes lvd{from{color:#ef4444}}.lvl{display:none;color:#22c55e;font-size:.7rem}html.live-on .lvl{display:inline}.acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.wbtn{display:inline-flex;gap:6px;align-items:center;background:#ffffff10;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:7px 14px;font:inherit;font-size:.85rem;cursor:pointer}.wbtn.on{border-color:var(--acc);color:var(--acc)}.faq{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:8px 0 0}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.bnav{display:none}@media(max-width:700px){.bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:95;background:rgba(10,10,10,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}.bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.62rem;color:var(--mute)}.bnav a span{font-size:1.15rem;line-height:1}body{padding-bottom:62px}}.logo{display:flex;align-items:center;gap:8px}.logo img{height:40px;width:auto;display:block}@media(max-width:640px){.logo span{display:none}}.logo b{color:var(--acc)}
@@ -983,7 +983,7 @@ def build_coin(c, cposts):
         body = body.replace('<h2>وضعیت تکنیکال', '<p class="note">⚠️ دربارهٔ این دارایی هنوز مطلبی در آرشیو نیست و حجم معاملاتش کم است؛ اعداد این صفحه فقط توصیف خودکار بازارند و ریسک نقدشوندگی بالاست.</p><h2>وضعیت تکنیکال', 1)
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": with_symbol(name, c), "about": {"@type": "Thing", "name": name}, "url": f"{SITE}/coins/{c.lower()}/"}
     return page(f"coins/{c.lower()}/", f"قیمت {with_symbol(fn, c)} امروز به تومان و دلار — تحلیل و اخبار", desc, body,
-                head_x + f'<script type="application/ld+json">{sj(ld)}</script><script type="application/ld+json">{sj(faq_ld)}</script><script src="/assets/live.js?v=2" defer></script>')
+                head_x + f'<script type="application/ld+json">{sj(ld)}</script><script type="application/ld+json">{sj(faq_ld)}</script><script src="/assets/live.js?v=3" defer></script>')
 
 
 def build_methodology():
@@ -1670,7 +1670,7 @@ FEED_UI = {
                      "ملخصات أخبار سوق الكريبتو اليومية بالفارسية والكردية السورانية · تحديث تلقائي من بوت Coin_Kurd"),
 }
 FEED_LANG_JS = ("(function(){var K='ck_lang',L;try{L=localStorage.getItem(K)}catch(e){}if(['fa','ckb','ar','en'].indexOf(L)<0)L='fa';window.I18N=1;"
-                "function ap(l){L=l;try{localStorage.setItem(K,l)}catch(e){}var de=document.documentElement;de.lang=l;de.dir=l==='en'?'ltr':'rtl';"
+                "function ap(l){L=l;try{localStorage.setItem(K,l)}catch(e){}var de=document.documentElement,D=l==='en'?'ltr':'rtl';if(de.lang!==l)de.lang=l;if(de.dir!==D)de.dir=D;"
                 "document.querySelectorAll('[data-fl]').forEach(function(x){x.hidden=x.getAttribute('data-fl')!==l});"
                 "document.querySelectorAll('.fd-ck').forEach(function(d){d.open=l==='ckb';var f=d.previousElementSibling;if(f&&f.classList.contains('fd-fa'))f.hidden=l==='ckb'});"
                 "document.querySelectorAll('#langs button,.ek-lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===l)});"
@@ -2123,7 +2123,7 @@ def build_compare():
     css = ".cmp{width:100%;border-collapse:collapse}.cmp td,.cmp th{padding:8px;border-bottom:1px solid var(--line);text-align:start}.num{direction:ltr;unicode-bidi:isolate}.win{color:#22c55e;font-weight:700}"
     css_hub = (".cps{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:8px;margin-top:14px}.cps a{display:flex;align-items:center;gap:6px;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 11px;color:var(--ink);background:rgba(255,255,255,.02)}"
                ".cps a:hover{border-color:var(--acc)}.cps span{display:flex;margin-inline-end:4px}.cps img,.cps s{width:22px;height:22px;border-radius:50%;background:#111;flex:0 0 auto}.cps span>*+*{margin-inline-start:-7px;box-shadow:0 0 0 2px #0b0b0d}"
-               ".cps s{display:grid;place-items:center;text-decoration:none;font-size:.7rem;color:var(--mute)}.cps b{font-family:'Space Grotesk',Vazirmatn,sans-serif;font-size:.88rem}.cps i{font-style:normal;color:var(--mute);font-size:.76rem}")
+               ".cps s{display:grid;place-items:center;text-decoration:none;font-size:.7rem;color:var(--mute)}.cps b{font-family:'Space Grotesk',Vazirmatn,VzF,sans-serif;font-size:.88rem}.cps i{font-style:normal;color:var(--mute);font-size:.76rem}")
     rows = [("price", "قیمت (دلار)", 0), ("ret7", "بازده ۷ روز ٪", 1), ("ret30", "بازده ۳۰ روز ٪", 1), ("ret90", "بازده ۹۰ روز ٪", 1), ("vol30", "نوسان ۳۰ روزه ٪ (کمتر = آرام‌تر)", -1),
             ("taker7", "سهم خریداران ٪", 1), ("funding_ann", "فاندینگ سالانه ٪", 0), ("commits30", "کامیت‌های ۳۰ روز", 1), ("corr_btc", "همبستگی با BTC", 0), ("from_high", "فاصله از سقف ۱۰۰۰ روزه ٪", 1)]
     urls = []
@@ -2229,6 +2229,13 @@ def build_indicators():
     sig = (hub.replace('<link rel="canonical" href="https://entekhab.net/indicators/">', f'<link rel="canonical" href="{SITE}/signals/">')
               .replace("<title>اندیکاتورهای اختصاصی Coin_Kurd و سیگنال‌های TradingView | entekhab.net</title>", "<title>سیگنال‌های اندیکاتورهای Coin_Kurd و نتیجهٔ واقعی آن‌ها | entekhab.net</title>")
               .replace('<script src="/assets/ui.js"></script>', '<script>window.IND_TAB="signals"</script><script src="/assets/ui.js"></script>'))
+    # the signals stand first on their own page, under their own title. Until 2026-12-26 the page opened as the indicators page
+    # and was thrown 7,900 px down (22,300 on a phone) once the data had come, with the title behind the menu (Omid Dabbaghchi Mokri)
+    sec = re.search(r'  <section id="sigS">.*?</section>\n', sig, re.S)
+    if sec and '  <section id="liveS">' in sig:
+        own = re.sub(r'<h2>.*?</h2><p class="lead" data-t="sigL">.*?</p>', "", sec.group(0), count=1, flags=re.S)
+        sig = sig.replace(sec.group(0), "", 1).replace('  <section id="liveS">', own + '  <section id="liveS">', 1)
+        sig = re.sub(r'<h1 data-t="h1">.*?</h1><p data-t="lead">.*?</p>', '<h1 data-t="sigT"></h1><p data-t="sigL"></p>', sig, count=1, flags=re.S)
     os.makedirs(os.path.join(ROOT, "signals"), exist_ok=True)
     open(os.path.join(ROOT, "signals", "index.html"), "w", encoding="utf-8").write(sig)
     urls += [f"{SITE}/indicators/", f"{SITE}/signals/"]
@@ -2243,7 +2250,7 @@ def build_indicators():
 # click in the capture phase (chrome.js then only relabels the header, via its <html lang> observer)
 # and set window.I18N so chrome.js knows the page translates itself.
 LANG_JS = ("(function(){var L;try{L=localStorage.getItem('ck_lang')}catch(e){}if(['fa','ckb','en'].indexOf(L)<0)L='fa';window.I18N=1;function ap(l){L=l;try{localStorage.setItem('ck_lang',l)}catch(e){}"
-           "document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl';"
+           "var H=document.documentElement,D=l==='en'?'ltr':'rtl';if(H.lang!==l)H.lang=l;if(H.dir!==D)H.dir=D;"
            "document.querySelectorAll('[data-lang]:not(#ekh):not(#ekf)').forEach(function(e){e.hidden=e.dataset.lang!==l});"
            "document.querySelectorAll('.lsw button').forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});"
            "window.dispatchEvent(new CustomEvent('ek-lang',{detail:l}))}window.EKL=function(){return L};"

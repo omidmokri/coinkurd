@@ -85,7 +85,8 @@ def page():
     ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": T["title"]["en"], "description": T["desc"]["en"],
           "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "url": "https://entekhab.net/board/",
           "inLanguage": ["fa", "ckb", "en"], "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
-    extra = f"<style>{BR.RCSS}</style><link rel='stylesheet' href='/assets/board/board.css?v={VER}'><script type='application/ld+json'>{BP.sj(ld)}</script>"
+    # the list's place with the cloud line and the class button, which come once our server has answered
+    extra = f"<style>{BR.RCSS}#bd{{min-height:182px}}@media(max-width:700px){{#bd{{min-height:344px}}}}</style><link rel='stylesheet' href='/assets/board/board.css?v={VER}'><script type='application/ld+json'>{BP.sj(ld)}</script>"
     return BP.page("board/", T["title"]["fa"], T["desc"]["fa"], body, extra)
 
 

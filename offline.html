@@ -11,7 +11,7 @@ img{height:120px;width:auto}h1{font-size:1.3rem;margin:18px 0 6px}p{color:#9a9a9
 <div class="l" id="sv"><a href="/">خانه</a><a href="/me/">فضای من</a><a href="/indicators/">اندیکاتورها</a></div>
 <script>/* the pages this browser saved, read from the service worker's store (sw.js). Author: Omid Dabbaghchi Mokri. */
 (function(){var L=(function(){try{return localStorage.getItem("ck_lang")||"fa"}catch(e){return"fa"}})(),k=L==="ckb"?1:L==="en"?2:0;
-var N={"/":["خانه","سەرەکی","Home"],"/today/":["امروز در بازار","ئەمڕۆ لە بازاڕ","Today in the market"],"/me/":["فضای من","بۆشاییی من","My space"],"/indicators/":["اندیکاتورها","ئیندیکاتۆرەکان","Indicators"],"/encyclopedia/":["دانشنامه","زانستنامە","Encyclopedia"],"/glossary/":["واژه‌نامه","فەرهەنگ","Glossary"],"/coins/":["رمزارزها","دراوەکان","Coins"],"/chat/":["چت انتخاب","چاتی ئەنتخاب","Entekhab Chat"],"/market/":["بازار زنده","بازاڕی زیندوو","Live market"],"/terminal/":["ترمینال","تێرمیناڵ","Terminal"]};
+var N={"/":["خانه","سەرەکی","Home"],"/today/":["امروز در بازار","ئەمڕۆ لە بازاڕ","Today in the market"],"/me/":["فضای من","بۆشاییی من","My space"],"/indicators/":["اندیکاتورها","ئیندیکاتۆرەکان","Indicators"],"/encyclopedia/":["دانشنامه","زانستنامە","Encyclopedia"],"/glossary/":["واژه‌نامه","فەرهەنگ","Glossary"],"/coins/":["رمزارزها","دراوەکان","Coins"],"/chat/":["چت انتخاب","چاتی ئینتیخاب","Entekhab Chat"],"/market/":["بازار زنده","بازاڕی زیندوو","Live market"],"/terminal/":["ترمینال","تێرمیناڵ","Terminal"]};
 if(k){document.getElementById("sh").textContent=["","پەڕە پاشەکەوتکراوەکان کە ئێستا دەکرێنەوە","Saved pages you can open now"][k]}
 [].forEach.call(document.querySelectorAll("#sv a"),function(a){var p=a.getAttribute("href");if(N[p])a.textContent=N[p][k]});
 if(!window.caches)return;

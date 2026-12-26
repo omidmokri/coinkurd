@@ -47,7 +47,7 @@
   function ap(l) {
     if (l !== 'fa' && l !== 'ckb' && l !== 'en') { return; }
     lang = l;
-    if (!EMBED) { ls.set('ck_lang', l); de.setAttribute('lang', l); de.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl'); }
+    if (!EMBED) { ls.set('ck_lang', l); var D = l === 'en' ? 'ltr' : 'rtl'; if (de.getAttribute('lang') !== l) { de.setAttribute('lang', l); } if (de.getAttribute('dir') !== D) { de.setAttribute('dir', D); } }   // the same value again restyles the whole page
     (EMBED ? scopes : [doc]).forEach(function (sc) {
       var all = sc.querySelectorAll('[data-lang]');
       for (var i = 0; i < all.length; i++) { var id = all[i].id; if (id === 'ekh' || id === 'ekf' || id === 'ekb') { continue; } all[i].hidden = all[i].getAttribute('data-lang') !== l; }
@@ -107,11 +107,11 @@
     near_ok: ['به گوشی‌های نزدیک رسید', 'گەیشتە مۆبایلەکانی نزیک', 'reached nearby phones'],
     near_n: ['📶 بلوتوث: {1} دستگاه', '📶 بلوتوس: {1} ئامێر', '📶 Bluetooth: {1} devices'],
     near_off: ['📶 بلوتوث خاموش', '📶 بلوتوس کوژاوە', '📶 Bluetooth off'],
-    near_app: ['چت بلوتوثی (بدون اینترنت) در اپ انتخاب کار می‌کند: اندروید و ویندوز.', 'چاتی بلوتوسی (بێ ئینتەرنێت) لە ئەپی ئەنتخاب کار دەکات: ئەندرۆید و ویندۆز.', 'Bluetooth chat (no internet) works in the Entekhab app: Android and Windows.'],
+    near_app: ['چت بلوتوثی (بدون اینترنت) در اپ انتخاب کار می‌کند: اندروید و ویندوز.', 'چاتی بلوتوسی (بێ ئینتەرنێت) لە ئەپی ئینتیخاب کار دەکات: ئەندرۆید و ویندۆز.', 'Bluetooth chat (no internet) works in the Entekhab app: Android and Windows.'],
     near_get: ['دریافت اپ', 'وەرگرتنی ئەپ', 'Get the app'],
     near_on: ['روشن کردن چت بلوتوثی', 'هەڵکردنی چاتی بلوتوسی', 'Turn on Bluetooth chat'],
     near_stop: ['خاموش کردن چت بلوتوثی', 'کوژاندنەوەی چاتی بلوتوسی', 'Turn off Bluetooth chat'],
-    near_why: ['گوشی‌ها و لپ‌تاپ‌هایی که اپ انتخاب دارند، پیام‌ها را بدون اینترنت به هم می‌رسانند؛ هر دستگاه پیام را به نزدیکان خودش هم می‌دهد، پس پیام تا چند دستگاه آن‌طرف‌تر هم می‌رود. پیام خصوصی و گروه همان رمزنگاری سرتاسری را دارند.', 'مۆبایل و لاپتۆپەکانی خاوەن ئەپی ئەنتخاب نامەکان بێ ئینتەرنێت بە یەک دەگەیەنن؛ هەر ئامێرێک نامەکە دەداتە نزیکەکانی خۆیشی، کەواتە نامەکە بۆ چەند ئامێر ئەولاتریش دەچێت. نامەی تایبەت و گرووپ هەمان نهێنیکاریی سەرتاسەرییان هەیە.', 'Phones and laptops with the Entekhab app pass messages to each other with no internet; each one hands them to its own neighbours, so a message travels several devices further. Private messages and groups keep the same end-to-end encryption.'],
+    near_why: ['گوشی‌ها و لپ‌تاپ‌هایی که اپ انتخاب دارند، پیام‌ها را بدون اینترنت به هم می‌رسانند؛ هر دستگاه پیام را به نزدیکان خودش هم می‌دهد، پس پیام تا چند دستگاه آن‌طرف‌تر هم می‌رود. پیام خصوصی و گروه همان رمزنگاری سرتاسری را دارند.', 'مۆبایل و لاپتۆپەکانی خاوەن ئەپی ئینتیخاب نامەکان بێ ئینتەرنێت بە یەک دەگەیەنن؛ هەر ئامێرێک نامەکە دەداتە نزیکەکانی خۆیشی، کەواتە نامەکە بۆ چەند ئامێر ئەولاتریش دەچێت. نامەی تایبەت و گرووپ هەمان نهێنیکاریی سەرتاسەرییان هەیە.', 'Phones and laptops with the Entekhab app pass messages to each other with no internet; each one hands them to its own neighbours, so a message travels several devices further. Private messages and groups keep the same end-to-end encryption.'],
     near_nohw: ['این دستگاه بلوتوث کم‌مصرف (BLE) ندارد.', 'ئەم ئامێرە بلوتوسی کەمخەرج (BLE)ی نییە.', 'This device has no Bluetooth Low Energy.'],
     near_denied: ['اجازهٔ دستگاه‌های نزدیک داده نشد. از تنظیمات اپ اجازه بدهید.', 'ڕێگەی ئامێرە نزیکەکان نەدرا. لە ڕێکخستنەکانی ئەپەوە ڕێگە بدە.', 'Nearby-devices permission was not given. Allow it in the app settings.'],
     near_set: ['تنظیمات اپ', 'ڕێکخستنەکانی ئەپ', 'App settings'],
