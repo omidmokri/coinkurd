@@ -8,7 +8,7 @@
   var P = window.PRO = window.PRO || {}, d = document;
   var ACTS = [
     ['undo', ['Ctrl+Z']], ['redo', ['Ctrl+Y', 'Ctrl+Shift+Z']], ['save', ['Ctrl+S']], ['palette', ['Ctrl+K']], ['symbol', []],
-    ['inds', ['/']], ['alert', ['Alt+A']], ['shot', ['Alt+S']], ['full', ['Shift+F']], ['live', ['Alt+Shift+ArrowLeft']], ['reset', ['Alt+R']],
+    ['inds', ['/']], ['alert', ['Alt+A']], ['shot', ['Alt+S']], ['full', ['Shift+F']], ['maxc', ['Alt+Enter']], ['live', ['Alt+Shift+ArrowLeft']], ['reset', ['Alt+R']],
     ['trend', ['Alt+T']], ['hline', ['Alt+H', 'Ctrl+H']], ['hray', ['Alt+J']], ['vline', ['Alt+V', 'Ctrl+V']], ['cross', ['Alt+C']], ['fib', ['Alt+F']], ['rect', ['Alt+Shift+R']],
     ['del', ['Delete', 'Backspace']], ['hideDraw', ['Ctrl+Alt+H']], ['hideInds', ['Ctrl+Alt+I']], ['keys', ['Ctrl+/']],
     ['scInv', ['Alt+I']], ['scLog', ['Alt+L']], ['scPct', ['Alt+P']],
@@ -144,7 +144,7 @@
       kbMoved: '{k} was the key of “{a}” and now belongs to this action.', kbSaved: 'Saved', kbMenu: 'Keyboard shortcuts',
       kb_scInv: 'Invert the price scale', kb_scLog: 'Logarithmic price scale', kb_scPct: 'Percentage price scale', kb_goto: 'Go to date', kb_watch: 'Add symbol to watchlist', kb_zoomIn: 'Zoom in', kb_zoomOut: 'Zoom out', kb_barL: 'Move the chart one bar left', kb_barR: 'Move the chart one bar right',
       kb_undo: 'Undo', kb_redo: 'Redo', kb_save: 'Save the layout', kb_palette: 'Search commands', kb_symbol: 'Symbol search', kb_inds: 'Indicators',
-      kb_alert: 'New alert', kb_shot: 'Picture of the chart', kb_full: 'Full screen', kb_live: 'Back to the live candle', kb_reset: 'Reset chart view', kb_trend: 'Trend line',
+      kb_alert: 'New alert', kb_shot: 'Picture of the chart', kb_full: 'Full screen', kb_maxc: 'One chart of the layout full size, and back', kb_live: 'Back to the live candle', kb_reset: 'Reset chart view', kb_trend: 'Trend line',
       kb_hline: 'Horizontal line', kb_vline: 'Vertical line', kb_hray: 'Horizontal ray', kb_cross: 'Cross line', kb_fib: 'Fibonacci retracement', kb_rect: 'Rectangle', kb_del: 'Delete the selected drawing',
       kb_hideDraw: 'Hide or show the drawings', kb_hideInds: 'Hide or show the indicators', kb_keys: 'This shortcuts page' },
     fa: { kbNote: 'هر کار می‌تواند تا چهار کلید داشته باشد. + را بزنید و بعد کلیدهای دلخواه را فشار دهید. کلیدی که مال کار دیگری باشد به این کار منتقل می‌شود. کلیدهای شما همراه بقیهٔ تنظیمات‌تان ذخیره می‌شوند.',
@@ -152,7 +152,7 @@
       kbMoved: '{k} قبلاً کلید «{a}» بود و حالا مال این کار است.', kbSaved: 'ذخیره شد', kbMenu: 'کلیدهای میان‌بر',
       kb_scInv: 'وارونه کردن مقیاس قیمت', kb_scLog: 'مقیاس لگاریتمی', kb_scPct: 'مقیاس درصدی', kb_goto: 'رفتن به تاریخ', kb_watch: 'افزودن نماد به واچ‌لیست', kb_zoomIn: 'بزرگ‌نمایی', kb_zoomOut: 'کوچک‌نمایی', kb_barL: 'یک کندل به چپ', kb_barR: 'یک کندل به راست',
       kb_undo: 'آندو (برگشت)', kb_redo: 'ریدو (انجام دوباره)', kb_save: 'ذخیرهٔ چیدمان', kb_palette: 'جست‌وجوی فرمان‌ها', kb_symbol: 'جست‌وجوی نماد', kb_inds: 'اندیکاتورها',
-      kb_alert: 'هشدار تازه', kb_shot: 'عکس چارت', kb_full: 'تمام‌صفحه', kb_live: 'برگشت به کندل زنده', kb_reset: 'بازنشانی نمای چارت', kb_trend: 'خط روند',
+      kb_alert: 'هشدار تازه', kb_shot: 'عکس چارت', kb_full: 'تمام‌صفحه', kb_maxc: 'بزرگ کردن یک چارت از چیدمان و برگشت', kb_live: 'برگشت به کندل زنده', kb_reset: 'بازنشانی نمای چارت', kb_trend: 'خط روند',
       kb_hline: 'خط افقی', kb_vline: 'خط عمودی', kb_hray: 'پرتو افقی', kb_cross: 'خط متقاطع', kb_fib: 'فیبوناچی اصلاحی', kb_rect: 'مستطیل', kb_del: 'حذف ترسیم انتخاب‌شده',
       kb_hideDraw: 'پنهان یا نمایان کردن ترسیم‌ها', kb_hideInds: 'پنهان یا نمایان کردن اندیکاتورها', kb_keys: 'همین صفحهٔ کلیدهای میان‌بر' },
     ckb: { kbNote: 'هەر کارێک دەتوانێت تا چوار کلیلی هەبێت. + دابگرە و پاشان ئەو کلیلانەی دەتەوێت. کلیلێک کە هی کارێکی ترە دەگوازرێتەوە بۆ ئەم کارە. کلیلەکانت لەگەڵ ڕێکخستنەکانی ترت پاشەکەوت دەکرێن.',
@@ -160,7 +160,7 @@
       kbMoved: '{k} پێشتر کلیلی «{a}» بوو و ئێستا هی ئەم کارەیە.', kbSaved: 'پاشەکەوت کرا', kbMenu: 'کلیلە کورتەکان',
       kb_scInv: 'پێچەوانەکردنەوەی پێوەری نرخ', kb_scLog: 'پێوەری لۆگاریتمی', kb_scPct: 'پێوەری لەسەدی', kb_goto: 'چوون بۆ بەروار', kb_watch: 'زیادکردنی هێما بۆ لیستی چاودێری', kb_zoomIn: 'گەورەکردن', kb_zoomOut: 'بچووککردن', kb_barL: 'یەک مۆم بۆ چەپ', kb_barR: 'یەک مۆم بۆ ڕاست',
       kb_undo: 'گەڕانەوە (Undo)', kb_redo: 'دووبارەکردنەوە (Redo)', kb_save: 'پاشەکەوتکردنی ڕێکخستن', kb_palette: 'گەڕانی فەرمانەکان', kb_symbol: 'گەڕان بۆ هێما', kb_inds: 'ئیندیکاتۆرەکان',
-      kb_alert: 'ئاگادارکردنەوەی نوێ', kb_shot: 'وێنەی چارت', kb_full: 'پڕ بە شاشە', kb_live: 'گەڕانەوە بۆ مۆمی زیندوو', kb_reset: 'ڕێکخستنەوەی دیمەنی چارت', kb_trend: 'هێڵی ڕەوت',
+      kb_alert: 'ئاگادارکردنەوەی نوێ', kb_shot: 'وێنەی چارت', kb_full: 'پڕ بە شاشە', kb_maxc: 'گەورەکردنی یەک چارت لە ڕیزبەندییەکە و گەڕانەوە', kb_live: 'گەڕانەوە بۆ مۆمی زیندوو', kb_reset: 'ڕێکخستنەوەی دیمەنی چارت', kb_trend: 'هێڵی ڕەوت',
       kb_hline: 'هێڵی ئاسۆیی', kb_vline: 'هێڵی ستوونی', kb_hray: 'تیشکی ئاسۆیی', kb_cross: 'هێڵی خاچ', kb_fib: 'فیبۆناچی گەڕانەوە', kb_rect: 'لاکێشە', kb_del: 'سڕینەوەی وێنەکێشانی هەڵبژێردراو',
       kb_hideDraw: 'شاردنەوە یان پیشاندانی وێنەکێشانەکان', kb_hideInds: 'شاردنەوە یان پیشاندانی ئیندیکاتۆرەکان', kb_keys: 'ئەم پەڕەی کلیلە کورتانە' },
     ar: { kbNote: 'يمكن لكل إجراء أن يحمل حتى أربعة مفاتيح. اضغط + ثم المفاتيح التي تريدها؛ والمفتاح الذي يخص إجراءً آخر ينتقل إلى هذا الإجراء. تُحفظ مفاتيحك مع بقية إعداداتك.',
@@ -168,7 +168,7 @@
       kbMoved: 'كان {k} مفتاح «{a}» وأصبح الآن لهذا الإجراء.', kbSaved: 'تم الحفظ', kbMenu: 'اختصارات لوحة المفاتيح',
       kb_scInv: 'عكس مقياس السعر', kb_scLog: 'مقياس لوغاريتمي', kb_scPct: 'مقياس نسبة مئوية', kb_goto: 'الانتقال إلى تاريخ', kb_watch: 'إضافة الرمز إلى قائمة المراقبة', kb_zoomIn: 'تكبير', kb_zoomOut: 'تصغير', kb_barL: 'شمعة واحدة لليسار', kb_barR: 'شمعة واحدة لليمين',
       kb_undo: 'تراجع', kb_redo: 'إعادة', kb_save: 'حفظ التخطيط', kb_palette: 'بحث الأوامر', kb_symbol: 'بحث الرمز', kb_inds: 'المؤشرات',
-      kb_alert: 'تنبيه جديد', kb_shot: 'صورة الرسم', kb_full: 'ملء الشاشة', kb_live: 'العودة إلى الشمعة الحية', kb_reset: 'إعادة ضبط عرض الرسم البياني', kb_trend: 'خط اتجاه',
+      kb_alert: 'تنبيه جديد', kb_shot: 'صورة الرسم', kb_full: 'ملء الشاشة', kb_maxc: 'تكبير رسم واحد من التخطيط ثم العودة', kb_live: 'العودة إلى الشمعة الحية', kb_reset: 'إعادة ضبط عرض الرسم البياني', kb_trend: 'خط اتجاه',
       kb_hline: 'خط أفقي', kb_vline: 'خط عمودي', kb_hray: 'شعاع أفقي', kb_cross: 'خط متقاطع', kb_fib: 'تصحيح فيبوناتشي', kb_rect: 'مستطيل', kb_del: 'حذف الرسم المحدد',
       kb_hideDraw: 'إخفاء الرسومات أو إظهارها', kb_hideInds: 'إخفاء المؤشرات أو إظهارها', kb_keys: 'صفحة الاختصارات هذه' }
   };
