@@ -1,13 +1,14 @@
-/* entekhab.net — /market/ backtesting.
+/* Author: Omid Dabbaghchi Mokri. entekhab.net — /market/ backtesting.
    1. The practice account of bar replay: a balance, a position size (% of equity), leverage, fees and slippage,
       stop-loss / take-profit (fixed or trailing) and limit / stop orders. Each revealed bar is walked the way
       TradingView's broker emulator walks it (open → the nearer extreme → the other one → close), so what a bar reaches
       first is decided the same way; a gap fills at the open; a liquidation takes the margin.
-   2. The strategy tester: built-in strategies (and, on BTC, the published Kurdistani signals) run on the chart's history
-      or more of it; a signal at a close is filled at the next bar's open.
-   3. The optimizer: every combination of a strategy's settings in chosen ranges, ranked.
-   4. One report for all: net result, win rate, profit factor, drawdown, Sharpe and Sortino, streaks, long/short split,
-      time in the market, buy & hold, the equity curve, every trade and a CSV of them. Trade marks go on the chart.
+   2. The engine behind the Strategy Tester (stester.js shows it, stopt.js searches its settings): built-in strategies (and,
+      on BTC, the published Kurdistani signals) run on the chart's history or more of it; a signal at a close is filled at
+      the next bar's open. Order size as a share of equity, an amount of cash or a quantity; pyramiding; three kinds of
+      commission; each entry of a pyramid is a trade of its own, as on TradingView.
+   3. The report of the practice account: net result, win rate, profit factor, drawdown, Sharpe and Sortino, streaks,
+      long/short split, time in the market, buy & hold, the equity curve, every trade and a CSV of them.
    Nothing here is a real order: no exchange is contacted. */
 (function () {
   'use strict';
@@ -18,7 +19,11 @@
   function num(v, def, lo, hi) { v = +v; return isFinite(v) && v >= lo && v <= hi ? v : def; }
   function sane(o) {
     o = o && typeof o === 'object' ? o : {};
-    return { bal: num(o.bal, 10000, 1, 1e15), size: num(o.size, 10, 0.1, 100), lev: Math.round(num(o.lev, 1, 1, 125)), fee: num(o.fee, 0.1, 0, 5),
+    /* szt: the size is 0 = % of equity, 1 = cash, 2 = a quantity; feet: the fee is 0 = % of the order, 1 = cash per order,
+       2 = cash per contract; pyr: how many entries in one direction may be open together */
+    var szt = num(o.szt, 0, 0, 2) | 0, feet = num(o.feet, 0, 0, 2) | 0;
+    return { bal: num(o.bal, 10000, 1, 1e15), szt: szt, size: szt ? num(o.size, 1, 1e-12, 1e15) : num(o.size, 10, 0.1, 100), pyr: Math.round(num(o.pyr, 1, 1, 50)),
+      lev: Math.round(num(o.lev, 1, 1, 125)), feet: feet, fee: num(o.fee, feet ? 0 : 0.1, 0, feet ? 1e12 : 5),
       slip: num(o.slip, 0, 0, 5), sl: num(o.sl, 0, 0, 99), tp: num(o.tp, 0, 0, 1000), trail: num(o.trail, 0, 0, 99),
       dir: o.dir === 'long' || o.dir === 'short' ? o.dir : 'both' };
   }
@@ -38,7 +43,10 @@
   function Account(cfg, sym) {
     this.cfg = sane(cfg); this.sym = sym; this.bal = this.cfg.bal; this.start = this.cfg.bal;
     this.pos = null; this.orders = []; this.trades = []; this.curve = []; this.fees = 0; this.lastT = -Infinity; this.px = null;
-    this.seg = 0; this.nb = 0; this.nin = 0;
+    this.seg = 0; this.nb = 0; this.nin = 0; this.rej = 0; this.msum = 0; this.mmax = 0; this.mq = { 1: 0, '-1': 0 };
+    /* run-up and drawdown inside the candles: from the best (hi) and worst (lo) equity a candle or a trade closed at; ddt is
+       TradingView's own figure, which counts only from the best balance of closed trades (pkc) */
+    this.hi = this.lo = this.pkc = this.ddib = this.ddtb = this.ruib = this.bal; this.ddi = this.ddt = this.rui = 0;
   }
   var AP = Account.prototype;
   AP.equity = function (p) { var q = this.pos; return this.bal + (q && p > 0 ? q.qty * (p - q.entry) * q.side : 0); };
@@ -47,29 +55,59 @@
     var lp = q.entry - q.side * q.margin * 0.995 / q.qty;                   /* what is left of the margin at 0.5% maintenance */
     return lp > 0 ? lp : null;
   };
-  /* open (or reverse into) a position at a price. o: { sl, tp } prices; maker: a limit fill, so no slippage */
+  AP.feeOf = function (qty, price) { var c = this.cfg; return c.feet === 1 ? c.fee : c.feet === 2 ? c.fee * qty : qty * price * c.fee / 100; };
+  /* the price went through p while a trade was open: how far each entry and the whole account were up and down */
+  AP.seen = function (p) {
+    var q = this.pos; if (!q || !(p > 0)) return;
+    q.legs.forEach(function (g) { if (p > g.mx) g.mx = p; if (p < g.mn) g.mn = p; });
+    this.swing(this.equity(p));
+  };
+  AP.swing = function (e) {
+    if (this.hi - e > this.ddi) { this.ddi = this.hi - e; this.ddib = this.hi; }
+    if (this.pkc - e > this.ddt) { this.ddt = this.pkc - e; this.ddtb = this.pkc; }
+    if (e - this.lo > this.rui) { this.rui = e - this.lo; this.ruib = this.lo; }
+  };
+  AP.peak = function (e) { if (e > this.hi) this.hi = e; if (e < this.lo) this.lo = e; };
+  /* open, add to (up to cfg.pyr entries) or reverse into a position at a price. o: { sl, tp } prices; maker: a limit fill, so no slippage */
   AP.open = function (side, price, t, o) {
     o = o || {};
     if (!(price > 0) || (side !== 1 && side !== -1)) return false;
-    if (this.pos && this.pos.side === side) return false;
-    if (this.pos) this.close(price, t, 'rev', o.maker);
-    var c = this.cfg, eq = this.equity(price);
+    var c = this.cfg;
+    if (this.pos && this.pos.side === side && this.pos.legs.length >= c.pyr) return false;
+    if (this.pos && this.pos.side !== side) this.close(price, t, 'rev', o.maker);
+    var eq = this.equity(price), q = this.pos;
     if (!(eq > 0)) return false;
-    var entry = o.maker ? price : price * (1 + side * c.slip / 100), margin = eq * c.size / 100, notional = margin * c.lev, qty = notional / entry, fee = notional * c.fee / 100;
-    this.bal -= fee; this.fees += fee;
+    var entry = o.maker ? price : price * (1 + side * c.slip / 100), notional = c.szt === 1 ? c.size * c.lev : c.szt === 2 ? c.size * entry : eq * c.size / 100 * c.lev,
+      margin = notional / c.lev, qty = notional / entry, fee = this.feeOf(qty, entry);
+    if (margin > (eq - (q ? q.margin : 0)) * (1 + 1e-9)) { this.rej++; return false; }      /* the account can't pay for it: the order is not filled */
+    this.bal -= fee; this.fees += fee; if (margin + (q ? q.margin : 0) > this.mmax) this.mmax = margin + (q ? q.margin : 0);
+    var leg = { entry: entry, qty: qty, margin: margin, t: t, fee: fee, eq0: eq, mx: entry, mn: entry };
+    if (q) {
+      q.entry = (q.entry * q.qty + entry * qty) / (q.qty + qty); q.qty += qty; q.margin += margin; q.fee0 += fee; q.legs.push(leg);
+      if (c.sl > 0 && !q.trailed) q.sl = q.entry * (1 - side * c.sl / 100);
+      if (c.tp > 0) q.tp = q.entry * (1 + side * c.tp / 100);
+      this.mq[side] = Math.max(this.mq[side], q.qty); return true;
+    }
     var sl = o.sl > 0 ? +o.sl : c.sl > 0 ? entry * (1 - side * c.sl / 100) : null, tp = o.tp > 0 ? +o.tp : c.tp > 0 ? entry * (1 + side * c.tp / 100) : null;
-    this.pos = { side: side, entry: entry, qty: qty, margin: margin, lev: c.lev, t: t, sl: sl, tp: tp, fee0: fee, eq0: eq, best: entry, trailed: false };
+    this.pos = { side: side, entry: entry, qty: qty, margin: margin, lev: c.lev, t: t, sl: sl, tp: tp, fee0: fee, eq0: eq, best: entry, trailed: false, legs: [leg] }; this.mq[side] = Math.max(this.mq[side], qty);
     return true;
   };
+  /* closes everything; every entry becomes a trade of its own. Returns the trade, or for several entries their sum */
   AP.close = function (price, t, why, maker) {
     var q = this.pos; if (!q || !(price > 0)) return null;
-    var liq = why === 'liq', exit = liq || maker || why === 'tp' ? price : price * (1 - q.side * this.cfg.slip / 100);
-    var gross = liq ? -q.margin : q.qty * (exit - q.entry) * q.side, fee = liq ? 0 : q.qty * exit * this.cfg.fee / 100;
-    this.bal += gross - fee; this.fees += fee;
-    var net = gross - fee - q.fee0;
-    var tr = { side: q.side, entry: q.entry, exit: exit, qty: q.qty, t0: q.t, t1: t, pnl: net, pct: net / q.margin * 100, ret: net / q.eq0 * 100, why: why || 'manual', lev: q.lev };
-    this.trades.push(tr); this.pos = null;
-    return tr;
+    var self = this, liq = why === 'liq', exit = liq || maker || why === 'tp' ? price : price * (1 - q.side * this.cfg.slip / 100);
+    var gross = liq ? -q.margin : q.qty * (exit - q.entry) * q.side, fee = liq ? 0 : this.feeOf(q.qty, exit);
+    this.seen(price);
+    this.bal += gross - fee; this.fees += fee; this.pos = null; this.swing(this.bal);
+    if (this.bal > this.pkc) this.pkc = this.bal; this.peak(this.bal);
+    var out = q.legs.map(function (g) {
+      var f1 = fee * g.qty / q.qty, net = (liq ? -g.margin : g.qty * (exit - g.entry) * q.side) - f1 - g.fee;
+      var tr = { side: q.side, entry: g.entry, exit: exit, qty: g.qty, t0: g.t, t1: t, pnl: net, pct: net / g.margin * 100, ret: net / g.eq0 * 100, why: why || 'manual', lev: q.lev, fee: g.fee + f1, mx: g.mx, mn: g.mn };
+      self.trades.push(tr); return tr;
+    });
+    if (out.length === 1) return out[0];
+    var sum = out.reduce(function (s, x) { return s + x.pnl; }, 0);
+    return Object.assign({}, out[0], { entry: q.entry, qty: q.qty, pnl: sum, pct: sum / q.margin * 100, n: out.length });
   };
   AP.order = function (o) {                                                 /* { side, type: 'limit' | 'stop', price, sl, tp, t } */
     if (!(o.price > 0) || (o.side !== 1 && o.side !== -1) || (o.type !== 'limit' && o.type !== 'stop')) return false;
@@ -103,8 +141,8 @@
         var r = RANK[v[1]];
         if (dist < bd || (dist === bd && r < br)) { bd = dist; br = r; best = v; }
       });
-      if (!best) return;
-      var at = gap ? b : bd === 0 ? cur : best[0];
+      if (!best) { this.seen(b); return; }
+      var at = gap ? b : bd === 0 ? cur : best[0]; this.seen(at);
       if (best[1] === 'ord') {
         var o = best[2], opened;
         this.orders = this.orders.filter(function (x) { return x !== o; });
@@ -134,18 +172,36 @@
       var ts = q.best * (1 - q.side * tr / 100);
       if (q.sl == null || (q.side > 0 ? ts > q.sl : ts < q.sl)) { q.sl = ts; q.trailed = true; }
     }
-    this.nb++; if (this.pos) this.nin++;
+    this.nb++; if (this.pos) { this.nin++; this.msum += this.pos.margin; }
     this.px = b.c; this.mark(b.t, b.c);
     return done;
   };
   AP.mark = function (t, p) {
-    var e = this.equity(p), c = this.curve, L = c[c.length - 1];
+    var e = this.equity(p); this.peak(e);
+    var c = this.curve, L = c[c.length - 1];
     if (L && L.t === t) L.e = e; else c.push({ t: t, e: e });
     if (c.length > 20000) this.curve = c.filter(function (_, i) { return i % 2 === 0 || i === c.length - 1; });
   };
 
   /* ================================================================ statistics */
-  function stats(acct, bars, sec) {
+  /* Sharpe and Sortino the way TradingView's Strategy Report has them: the returns of the calendar months (UTC) less a risk-free
+     2% a year, over their standard deviation (Sortino: over the deviation of the falls alone). A test that covers less than
+     three months is measured by days; less than three days gives no ratio at all */
+  function ratios(C, start) {
+    var by = function (key) {
+      var out = [], last = start, k = null, e = start;
+      C.forEach(function (c) { var x = key(c.t); if (k !== null && x !== k) { out.push(last > 0 ? e / last - 1 : 0); last = e; } k = x; e = c.e; });
+      if (k !== null) out.push(last > 0 ? e / last - 1 : 0);
+      return out;
+    };
+    var per = 'm', R = by(function (t) { var x = new Date(t * 1000); return x.getUTCFullYear() * 12 + x.getUTCMonth(); }), rf = 0.02 / 12;
+    if (R.length < 3) { per = 'd'; R = by(function (t) { return Math.floor(t / 86400); }); rf = 0.02 / 365; }
+    var n = R.length; if (n < 3) return { sharpe: null, sortino: null, per: null, n: n };
+    var m = 0, v = 0, dn = 0; R.forEach(function (x) { m += x / n; });
+    R.forEach(function (x) { v += (x - m) * (x - m) / n; if (x < rf) dn += (x - rf) * (x - rf) / n; });
+    return { sharpe: v > 1e-18 ? (m - rf) / Math.sqrt(v) : null, sortino: dn > 1e-18 ? (m - rf) / Math.sqrt(dn) : null, per: per, n: n };
+  }
+  function stats(acct, bars, sec, lite) {                                   /* lite: for the optimizer, without the 1,000 shuffles */
     var tr = acct.trades, n = tr.length, add = function (s, x) { return s + x; };
     var pn = tr.map(function (x) { return x.pnl; }), w = pn.filter(function (x) { return x > 0; }), l = pn.filter(function (x) { return x <= 0; });
     var gp = w.reduce(add, 0), gl = -l.reduce(add, 0);
@@ -153,12 +209,7 @@
     C.forEach(function (c) { if (c.e > peak) peak = c.e; var x = peak - c.e; if (x > dd) dd = x; if (peak > 0 && x / peak > ddp) ddp = x / peak; });
     var ws = 0, ls = 0, cw = 0, cl = 0;
     pn.forEach(function (x) { if (x > 0) { cw++; cl = 0; if (cw > ws) ws = cw; } else { cl++; cw = 0; if (cl > ls) ls = cl; } });
-    /* risk ratios from the bar-by-bar equity, annualised for a market open around the clock */
-    var rr = [], i; for (i = 1; i < C.length; i++) if (C[i - 1].e > 0 && C[i].t > C[i - 1].t) rr.push(C[i].e / C[i - 1].e - 1);
-    var per = rr.length ? Math.max(1, (C[C.length - 1].t - C[0].t) / rr.length) : sec || 86400, ann = Math.sqrt(365 * 86400 / per);
-    var m = rr.length ? rr.reduce(add, 0) / rr.length : 0;
-    var sdv = rr.length > 1 ? Math.sqrt(rr.reduce(function (s, x) { return s + (x - m) * (x - m); }, 0) / (rr.length - 1)) : 0;
-    var dsd = rr.length ? Math.sqrt(rr.reduce(function (s, x) { return s + (x < 0 ? x * x : 0); }, 0) / rr.length) : 0;
+    var RT = ratios(C, acct.start);
     var side = function (sg) { var a = tr.filter(function (x) { return x.side === sg; }); return { n: a.length, win: a.length ? a.filter(function (x) { return x.pnl > 0; }).length / a.length * 100 : 0, net: a.reduce(function (s, x) { return s + x.pnl; }, 0) }; };
     var endEq = acct.equity(acct.px), first = bars && bars.length ? bars[0] : null, last = bars && bars.length ? bars[bars.length - 1] : null;
     /* growth per year, Calmar, payoff; Monte Carlo: the same trades in 1,000 random orders (how much of the result is luck of the sequence);
@@ -166,7 +217,7 @@
     var yrs = first && last ? (last.t - first.t) / 31557600 : 0, cagr = yrs > 0.02 && endEq > 0 && acct.start > 0 ? (Math.pow(endEq / acct.start, 1 / yrs) - 1) * 100 : null;
     var rets = tr.map(function (x) { return x.ret / 100; }).filter(function (x) { return isFinite(x); }), mc = null, split = null;
     var comp = function (a) { var e = 1; a.forEach(function (x) { e *= 1 + x; }); return (e - 1) * 100; };
-    if (rets.length >= 10) {
+    if (rets.length >= 10 && !lite) {
       var seed = 12345, rnd = function () { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }, fin = [], dds = [];
       for (var k = 0; k < 1000; k++) {
         var a = rets.slice(), e = 1, pk = 1, md = 0;
@@ -188,7 +239,7 @@
       best: n ? Math.max.apply(null, pn) : 0, worst: n ? Math.min.apply(null, pn) : 0,
       dd: dd, ddPct: ddp * 100, ws: ws, ls: ls, fees: acct.fees,
       bars: n && sec ? tr.reduce(function (s, x) { return s + (x.t1 - x.t0) / sec; }, 0) / n : 0,
-      sharpe: sdv > 0 ? m / sdv * ann : 0, sortino: dsd > 0 ? m / dsd * ann : 0,
+      sharpe: RT.sharpe, sortino: RT.sortino, per: RT.per, pern: RT.n,
       expo: acct.nb ? acct.nin / acct.nb * 100 : 0, recov: dd > 0 ? (endEq - acct.start) / dd : null,
       long: side(1), short: side(-1),
       hold: first && last && first.o > 0 ? (last.c / first.o - 1) * 100 : null, from: first ? first.t : null, to: last ? last.t : null,
@@ -232,7 +283,7 @@
       (s.hold != null ? card('btHold', pct(s.hold), ud(s.hold)) : '') +
       card('btTrades', int(s.n)) + card('btWin', s.win.toFixed(1) + '%') + card('btPF', pf, s.pf >= 1 ? 'up' : 'dn') +
       card('btDD', money(s.dd, sym) + ' <small>(' + s.ddPct.toFixed(2) + '%)</small>', 'dn') + card('btRecov', s.recov == null ? '—' : s.recov.toFixed(2), s.recov == null ? '' : ud(s.recov)) +
-      card('btSharpe', s.sharpe.toFixed(2), ud(s.sharpe)) + card('btSortino', s.sortino.toFixed(2), ud(s.sortino)) +
+      card('bk_sharpe', s.sharpe == null ? '—' : s.sharpe.toFixed(2), s.sharpe == null ? '' : ud(s.sharpe)) + card('bk_sortino', s.sortino == null ? '—' : s.sortino.toFixed(2), s.sortino == null ? '' : ud(s.sortino)) +
       card('btAvg', money(s.avg, sym), ud(s.avg)) + card('btAvgW', money(s.avgW, sym), 'up') + card('btAvgL', money(s.avgL, sym), 'dn') +
       card('btBest', money(s.best, sym), 'up') + card('btWorst', money(s.worst, sym), 'dn') + card('btStreak', int(s.ws) + ' / ' + int(s.ls)) +
       card('btBars', s.bars ? s.bars.toFixed(1) : '—') + card('btExpo', s.expo.toFixed(1) + '%') + card('btFees', money(s.fees, sym)) +
@@ -258,9 +309,9 @@
     A.modal(opts.title || T('btReport'), f, { wide: true, nofocus: true });
   }
   function csv(cell, acct) {
-    var lines = ['n,side,entry_time_utc,entry,exit_time_utc,exit,qty,pnl,pnl_pct_of_margin,return_pct_of_equity,reason,leverage'];
+    var lines = ['n,side,entry_time_utc,entry,exit_time_utc,exit,qty,pnl,pnl_pct_of_margin,return_pct_of_equity,reason,leverage,commission,run_up,drawdown,cumulative_pnl'], cum = 0;
     var iso = function (t) { return new Date(t * 1000).toISOString().replace('.000Z', 'Z'); };
-    acct.trades.forEach(function (t, k) { lines.push([k + 1, t.side > 0 ? 'long' : 'short', iso(t.t0), +t.entry.toPrecision(12), iso(t.t1), +t.exit.toPrecision(12), +t.qty.toPrecision(10), +t.pnl.toFixed(8), +t.pct.toFixed(4), +t.ret.toFixed(4), t.why, t.lev].join(',')); });
+    acct.trades.forEach(function (t, k) { lines.push([k + 1, t.side > 0 ? 'long' : 'short', iso(t.t0), +t.entry.toPrecision(12), iso(t.t1), +t.exit.toPrecision(12), +t.qty.toPrecision(10), +t.pnl.toFixed(8), +t.pct.toFixed(4), +t.ret.toFixed(4), t.why, t.lev, +t.fee.toFixed(8), +(Math.max(0, t.side > 0 ? t.mx - t.entry : t.entry - t.mn) * t.qty).toFixed(8), +(Math.max(0, t.side > 0 ? t.entry - t.mn : t.mx - t.entry) * t.qty).toFixed(8), +(cum += t.pnl).toFixed(8)].join(',')); });
     A.download('entekhab_backtest_' + acct.sym + '_' + cell.cfg.tf + '_' + new Date().toISOString().slice(0, 10) + '.csv', '﻿' + lines.join('\n') + '\n', 'text/csv');
   }
   /* trade marks on the chart (entries ▲▼, exits ● with the result), placed on the bars they happened in */
@@ -284,8 +335,13 @@
   }
 
   /* ================================================================ settings and the order form */
+  /* a number box takes the digits of a Persian, Kurdish or Arabic keyboard too (a box of type=number swallows them) */
+  function latin() {
+    var v = this.value.replace(/[\u06f0-\u06f9]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace(/[\u0660-\u0669]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/\u066b/g, '.').replace(/[,\u066c\s]/g, '').replace(/\u2212/g, '-');
+    if (v !== this.value) this.value = v;
+  }
   function field(f, label, name, val) {
-    var r = h('<label class="pm-field"><span></span><input class="pm-in" type="number" step="any" inputmode="decimal"></label>');
+    var r = h('<label class="pm-field"><span></span><input class="pm-in" type="text" inputmode="decimal" autocomplete="off" dir="ltr" maxlength="24"></label>'); $('input', r).oninput = latin;
     $('span', r).textContent = label; var i = $('input', r); i.name = name; if (val != null && val !== '') i.value = val; f.appendChild(r); return i;
   }
   function settings(cell, after) {
@@ -299,6 +355,7 @@
     f.onsubmit = function (e) {
       e.preventDefault(); var o = {};
       $$('input,select', f).forEach(function (i) { o[i.name] = i.value === '' ? 0 : i.value; });
+      if (Object.keys(o).some(function (k) { return k !== 'dir' && !isFinite(+o[k]); })) { A.toast(T('badValue')); return; }
       if (+o.bal === defBal(sym)) o.bal = 10000;    /* the toman (or another currency's) default stays a default */
       CFG = sane(o); saveCfg(); A.closeModal(); if (after) after();
     };
@@ -317,6 +374,7 @@
     f.appendChild(h('<div class="pm-row"><button class="pm-btn pri" type="submit">' + esc(T('place')) + '</button></div>'));
     f.onsubmit = function (e) {
       e.preventDefault();
+      if ([pr, sl, tp].some(function (i) { return !isFinite(+i.value); })) { A.toast(T('badValue')); return; }
       var type = $('select', ty).value, p = type === 'market' ? price : +pr.value, s = +sl.value || null, t = +tp.value || null, R = cell.replay;
       if (!R) { A.closeModal(); return; }
       if (!(p > 0)) { A.toast(T('badValue')); return; }
@@ -442,7 +500,9 @@
   };
   /* signals at a bar's close are filled at the next bar's open; stops, targets and liquidation act inside each bar */
   function runStrategy(sym, bars, id, q, cfg, ctx) {
-    var S = typeof id === 'object' ? id : STRATS[id], acct = new Account(cfg, sym), r = S.sig(bars, q, ctx || {}), sig = r.e || r, ex = r.x || null, dir = acct.cfg.dir, pend = 0, pex = 0;
+    ctx = ctx || {};
+    var S = typeof id === 'object' ? id : STRATS[id], acct = new Account(cfg, sym), r = ctx.pre || S.sig(bars, q, ctx), sig = r.e || r, ex = r.x || null, dir = acct.cfg.dir, pend = 0, pex = 0, i0 = 0;
+    if (ctx.from) while (i0 < bars.length && bars[i0].t < ctx.from) i0++;     /* the bars before it only warm the indicators up */
     var act = function (a, b) {
       if (pex && a.pos && (pex === 2 || a.pos.side === pex)) a.close(b.o, b.t, 'sig');
       if (pend) {
@@ -452,7 +512,7 @@
       }
       pend = pex = 0;
     };
-    for (var i = 0; i < bars.length; i++) {
+    for (var i = i0; i < bars.length && !(ctx.to && bars[i].t > ctx.to); i++) {
       acct.onBar(bars[i], pend || pex ? act : null);
       if (sig[i]) pend = sig[i];
       if (ex && ex[i]) pex = ex[i];
@@ -489,155 +549,28 @@
   function barsFor(cell, want) {
     var src = cell.replay ? cell.bars.slice(0, cell.replay.i + 1) : cell.bars.slice();
     if (!want || want <= src.length || !src.length) return Promise.resolve(src);
-    var key = cell.cfg.sym + '|' + cell.cfg.tf + '|' + src[0].t + '|' + want, H = cell._btHist;
-    if (H && H.key === key) return Promise.resolve(H.bars.concat(src));
-    return older(cell.cfg.sym, cell.cfg.tf, src[0].t, want - src.length).then(function (add) { cell._btHist = { key: key, bars: add }; return add.concat(src); });
+    /* what was read before stays good while the chart scrolls back or a new bar opens; only a longer wish asks the source again */
+    var key = cell.cfg.sym + '|' + cell.cfg.tf + '|' + (cell.cfg.ex || ''), H = cell._btHist, t0 = src[0].t;
+    var join = function (all) { var a = all.filter(function (b) { return b.t < t0; }).concat(src); return a.slice(Math.max(0, a.length - want)); };
+    if (H && H.key === key && H.want >= want) return Promise.resolve(join(H.bars));
+    return older(cell.cfg.sym, cell.cfg.tf, t0, want - src.length).then(function (add) { cell._btHist = { key: key, want: want, bars: add.concat(src) }; return add.concat(src); });
   }
 
   /* ================================================================ the optimizer */
-  function grid(ranges) {                                                   /* every combination; null when there are too many */
+  function grid(ranges, S) {                                                /* every combination; null when there are too many */
     var keys = Object.keys(ranges), vals = keys.map(function (k) {
       var r = ranges[k], out = [];
       if (!(r.step > 0) || r.to < r.from) return [r.from];
-      for (var v = r.from, n = 0; v <= r.to + r.step * 1e-9 && n < 200; v += r.step, n++) out.push(FLOAT[k] ? +v.toFixed(6) : Math.round(v));
+      for (var v = r.from, n = 0; v <= r.to + r.step * 1e-9 && n < 200; v += r.step, n++) out.push(FLOAT[k] || S && S.script ? +v.toFixed(6) : Math.round(v));
       return out.filter(function (x, i) { return out.indexOf(x) === i; });
     });
     var combos = [{}];
     keys.forEach(function (k, j) { var nx = []; combos.forEach(function (c) { vals[j].forEach(function (v) { var o = Object.assign({}, c); o[k] = v; nx.push(o); }); }); combos = nx; });
-    return combos.filter(valid);
+    return combos.filter(function (q) { return valid(q, S); });
   }
-  function valid(q) { return !(q.fast && q.slow && q.fast >= q.slow) && !(q.lo != null && q.hi != null && q.lo >= q.hi) && !(q.exit && q.len && q.exit > q.len) && Object.keys(q).every(function (k) { return q[k] > 0; }); }
-  var METRIC = { net: function (s) { return s.netPct; }, pf: function (s) { return s.pf === Infinity ? 1e9 : s.pf; }, sharpe: function (s) { return s.sharpe; }, win: function (s) { return s.win; }, dd: function (s) { return -s.ddPct; } };
-  function optimize(sym, bars, id, combos, cfg, ctx, sec, prog) {
-    return new Promise(function (res) {
-      var out = [], i = 0, t0 = Date.now();
-      (function chunk() {
-        var until = Date.now() + 40;
-        while (i < combos.length && Date.now() < until) { var a = runStrategy(sym, bars, id, combos[i], cfg, ctx); out.push({ q: combos[i], s: stats(a, bars, sec) }); i++; }
-        if (prog && prog(i, combos.length) === false) return res(null);
-        if (i < combos.length) setTimeout(chunk, 0); else res({ rows: out, ms: Date.now() - t0 });
-      })();
-    });
-  }
-
-  /* ================================================================ the tester dialog */
-  var LENS = [0, 2000, 5000, 10000, 20000];
-  function testerDialog(cell, preset) {
-    var have = cell.replay ? cell.replay.i + 1 : cell.bars.length;
-    if (have < 60) { A.toast(T('needMore')); return; }
-    var sym = cell.cfg.sym, last = P.store.get('ek_pro_btst', {}) || {}, mode = (preset && preset.mode) || last.mode || 'run';
-    var ids = Object.keys(STRATS).filter(function (k) { return !STRATS[k].btc || baseOf(sym) === 'BTC'; });
-    var f = h('<form class="pm-iset pm-btf"><div class="pm-seg pm-btmode"><button type="button" data-m="run"></button><button type="button" data-m="opt"></button></div>' +
-      '<label class="pm-field"><span></span><select class="pm-in" name="st"></select></label><div class="pm-btp"></div>' +
-      '<label class="pm-field"><span></span><select class="pm-in" name="len"></select></label>' +
-      '<label class="pm-field pm-btrank"><span></span><select class="pm-in" name="rank"></select></label><p class="pm-note pm-btacc"></p><p class="pm-note pm-btcnt"></p></form>');
-    $('[data-m="run"]', f).textContent = T('btModeRun'); $('[data-m="opt"]', f).textContent = T('btModeOpt');
-    var sel = $('[name="st"]', f), lenSel = $('[name="len"]', f), rank = $('[name="rank"]', f);
-    sel.previousElementSibling.textContent = T('strategy'); lenSel.previousElementSibling.textContent = T('btHist'); rank.previousElementSibling.textContent = T('btRankBy');
-    ids.forEach(function (k) { sel.appendChild(new Option(T('sg_' + k), k)); });
-    if (ids.indexOf(last.id) >= 0) sel.value = last.id;
-    if (preset && ids.indexOf(preset.id) >= 0) sel.value = preset.id;
-    LENS.forEach(function (n) { if (n && n <= have) return; lenSel.appendChild(new Option(n ? T('btHistN', { n: A.loc(n) }) : T('btHistChart', { n: A.loc(have) }), String(n))); });
-    if (last.len && $('option[value="' + last.len + '"]', lenSel)) lenSel.value = String(last.len);
-    ['net', 'pf', 'sharpe', 'win', 'dd'].forEach(function (k) { rank.appendChild(new Option(T('rk_' + k), k)); }); if (METRIC[last.rank]) rank.value = last.rank;
-    var box = $('.pm-btp', f), cnt = $('.pm-btcnt', f);
-    function qOf(id) { return (last.id === id && last.q) || STRATS[id].p; }
-    function rOf(id, k) {
-      var r = last.id === id && last.r && last.r[k], v = STRATS[id].p[k];
-      if (r) return r;
-      if (FLOAT[k]) return { from: +(v / 2).toPrecision(2), to: +(v * 2).toPrecision(2), step: +(v / 4).toPrecision(2) };
-      var lo = Math.max(2, Math.round(v / 2)), hi = Math.max(lo + 2, Math.round(v * 2));
-      if (k === 'lo') { lo = 15; hi = 40; } if (k === 'hi') { lo = 60; hi = 85; }
-      return { from: lo, to: hi, step: Math.max(1, Math.round((hi - lo) / 8)) };
-    }
-    function params() {
-      var id = sel.value, ks = Object.keys(STRATS[id].p); box.innerHTML = '';
-      ks.forEach(function (k) {
-        if (mode === 'run') { field(box, T('p_' + k), k, qOf(id)[k]); return; }
-        var r = rOf(id, k), row = h('<div class="pm-field pm-btrng"><span></span><div><input class="pm-in" type="number" step="any" data-r="from"><input class="pm-in" type="number" step="any" data-r="to"><input class="pm-in" type="number" step="any" data-r="step"></div></div>');
-        $('span', row).textContent = T('p_' + k) + ' — ' + T('btRange');
-        ['from', 'to', 'step'].forEach(function (x) { var i = $('[data-r="' + x + '"]', row); i.value = r[x]; i.title = T('rg_' + x); i.placeholder = T('rg_' + x); i.setAttribute('aria-label', T('p_' + k) + ' ' + T('rg_' + x)); i.oninput = count; });
-        row.setAttribute('data-k', k); box.appendChild(row);
-      });
-      if (!ks.length) { var p = h('<p class="pm-note"></p>'); p.textContent = T('btNoParams'); box.appendChild(p); }
-      var dsc = h('<p class="pm-note"></p>'); var dt = T('sgd_' + id); if (dt === 'sgd_' + id) dt = T('ind_' + id); dsc.textContent = dt === 'ind_' + id ? '' : dt; box.appendChild(dsc);
-      $('.pm-btrank', f).hidden = mode !== 'opt'; count();
-      $$('[data-m]', f).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-m') === mode); });
-      $('[type="submit"]', f).textContent = T({ opt: 'optRun', run: 'runTest' }[mode]);
-    }
-    function ranges() { var o = {}; $$('.pm-btrng', box).forEach(function (row) { var r = {}; ['from', 'to', 'step'].forEach(function (x) { r[x] = +$('[data-r="' + x + '"]', row).value; }); o[row.getAttribute('data-k')] = r; }); return o; }
-    function cap() { var n = +lenSel.value || have; return Math.max(20, Math.min(1500, Math.floor(6e6 / Math.max(n, 1)))); }
-    function count() {
-      if (mode !== 'opt') { cnt.textContent = ''; return; }
-      var n = grid(ranges()).length; cnt.textContent = T('optN', { n: A.loc(n), m: A.loc(cap()) }); cnt.classList.toggle('dn', n > cap() || !n);
-    }
-    var acc = $('.pm-btacc', f);
-    acc.textContent = T('btAccLine', { b: money(forSym(sym).bal, sym), q: quote(sym), s: CFG.size, l: CFG.lev, f: CFG.fee, d: T('dir_' + CFG.dir) }) + ' ' + T('btFillLine');
-    f.appendChild(h('<div class="pm-row"><button class="pm-btn pri" type="submit"></button><button class="pm-btn" type="button" data-a="set">' + esc(T('btSettings')) + '</button>' + (cell.btMarks && !cell.replay ? '<button class="pm-btn" type="button" data-a="clr">' + esc(T('clearMarks')) + '</button>' : '') + '</div>'));
-    $$('[data-m]', f).forEach(function (b) { b.onclick = function () { mode = b.getAttribute('data-m'); params(); }; });
-    sel.onchange = params; lenSel.onchange = count; params();
-    $('[data-a="set"]', f).onclick = function () { A.closeModal(); settings(cell, function () { testerDialog(cell, { mode: mode }); }); };
-    if ($('[data-a="clr"]', f)) $('[data-a="clr"]', f).onclick = function () { cell.btMarks = null; cell.marks(); A.closeModal(); };
-    f.onsubmit = function (e) {
-      e.preventDefault();
-      var id = sel.value, want = +lenSel.value || 0, keep = { id: id, mode: mode, len: want, rank: rank.value, q: last.q, r: last.r };
-      var go = $('[type="submit"]', f); go.disabled = true;
-      if (mode === 'run') {
-        var q = {};
-        Object.keys(STRATS[id].p).forEach(function (k) { var v = +$('[name="' + k + '"]', box).value; q[k] = isFinite(v) && v > 0 ? v : STRATS[id].p[k]; });
-        if (!valid(q) && Object.keys(q).length) { go.disabled = false; A.toast(T('badParams')); return; }
-        keep.q = q;
-      } else {
-        var rg = ranges(), combos = grid(rg);
-        if (!combos.length) { go.disabled = false; A.toast(T('badParams')); return; }
-        if (combos.length > cap()) { go.disabled = false; A.toast(T('optMax', { n: A.loc(cap()) })); return; }
-        keep.r = rg;
-      }
-      P.store.set('ek_pro_btst', keep); last = keep;
-      cnt.classList.remove('dn'); cnt.textContent = T('loading');
-      Promise.all([barsFor(cell, want), STRATS[id].btc ? sigsFor(sym) : Promise.resolve([])]).then(function (r) {
-        var bars = r[0], ctx = { sigs: r[1] }, cfg = forSym(sym);
-        if (bars.length < 60) { go.disabled = false; A.toast(T('needMore')); return; }
-        if (STRATS[id].btc && !ctx.sigs.length) { go.disabled = false; A.toast(T('netErr')); return; }
-        if (mode === 'run') { A.closeModal(); show(cell, sym, bars, id, keep.q, cfg, ctx, null); return; }
-        optimize(sym, bars, id, combos, cfg, ctx, cell.tfSec(), function (i, n) { if (!f.isConnected) return false; cnt.textContent = T('optProg', { i: A.loc(i), n: A.loc(n) }); }).then(function (res) {
-          if (!res) return;
-          A.closeModal(); results(cell, sym, bars, id, cfg, ctx, res, keep.rank);
-        });
-      }, function () { go.disabled = false; cnt.textContent = ''; A.toast(T('netErr')); });
-    };
-    A.modal(T('tester'), f);
-  }
-  function show(cell, sym, bars, id, q, cfg, ctx, back) {
-    var acct = runStrategy(sym, bars, id, q, cfg, ctx);
-    if (!cell.replay) { cell.btMarks = marksOf(acct); cell.marks(); }
-    report(cell, acct, { bars: bars, title: label(id, q), back: back });
-  }
-  function results(cell, sym, bars, id, cfg, ctx, res, by) {
-    var M = METRIC[by] || METRIC.net, rows = res.rows.slice();
-    rows.sort(function (a, b) { var ea = a.s.n >= 3, eb = b.s.n >= 3; if (ea !== eb) return ea ? -1 : 1; return M(b.s) - M(a.s); });
-    var ks = Object.keys(STRATS[id].p), top = rows.slice(0, 40);
-    var tb = '<table class="pm-tbl pm-btt pm-opt" dir="ltr"><tr><th>#</th>' + ks.map(function (k) { return '<th>' + esc(T('p_' + k)) + '</th>'; }).join('') +
-      '<th>' + esc(T('btNetPct')) + '</th><th>' + esc(T('btTrades')) + '</th><th>' + esc(T('btWin')) + '</th><th>' + esc(T('btPF')) + '</th><th>' + esc(T('btDD')) + '</th><th>' + esc(T('btSharpe')) + '</th></tr>' +
-      top.map(function (r, j) {
-        var s = r.s;
-        return '<tr data-j="' + j + '" tabindex="0"><td>' + (j + 1) + '</td>' + ks.map(function (k) { return '<td class="pm-num">' + r.q[k] + '</td>'; }).join('') +
-          '<td class="pm-num ' + (s.netPct >= 0 ? 'up' : 'dn') + '">' + pct(s.netPct) + '</td><td class="pm-num">' + s.n + '</td><td class="pm-num">' + s.win.toFixed(1) + '%</td><td class="pm-num">' + (s.pf === Infinity ? '∞' : s.pf.toFixed(2)) +
-          '</td><td class="pm-num dn">' + s.ddPct.toFixed(1) + '%</td><td class="pm-num">' + s.sharpe.toFixed(2) + '</td></tr>';
-      }).join('') + '</table>';
-    var pos = res.rows.filter(function (r) { return r.s.netPct > 0; }).length;
-    var f = h('<div class="pm-btr"><div class="pm-bth"><b>' + esc(T('sg_' + id)) + '</b><span>' + esc(P.pair(sym)) + ' · ' + esc(A.tfLabel(cell.cfg.tf)) + ' · ' + esc(T('btBarsN', { n: A.loc(bars.length) })) + '</span></div>' +
-      '<p class="pm-note">' + esc(T('optDone', { n: A.loc(res.rows.length), p: A.loc(pos), s: (res.ms / 1000).toFixed(1), r: T('rk_' + by) })) + '</p>' +
-      '<div class="pm-tw">' + tb + '</div><p class="pm-note">' + esc(T('optNote')) + '</p></div>');
-    $$('tr[data-j]', f).forEach(function (tr) {
-      var go = function () { var r = top[+tr.getAttribute('data-j')]; A.closeModal(); show(cell, sym, bars, id, r.q, cfg, ctx, function () { results(cell, sym, bars, id, cfg, ctx, res, by); }); };
-      tr.onclick = go; tr.onkeydown = function (e) { if (e.key === 'Enter') go(); };
-    });
-    A.modal(T('optTitle'), f, { wide: true, nofocus: true });
-  }
-
+  function valid(q, S) { return !(q.fast && q.slow && q.fast >= q.slow) && !(q.lo != null && q.hi != null && q.lo >= q.hi) && !(q.exit && q.len && q.exit > q.len) && Object.keys(q).every(function (k) { return q[k] > 0 || !!(S && S.zero && S.zero[k] && isFinite(q[k])); }); }
   /* ================================================================ wiring into the replay bar and the toolbar */
-  P.btStats = stats; P.btRun = runStrategy; P.Account = Account; P.btStrats = STRATS; P.btGrid = grid; P.btOlder = older;
+  P.btStats = stats; P.btRun = runStrategy; P.Account = Account; P.btStrats = STRATS; P.btGrid = grid; P.btValid = valid; P.btFloat = FLOAT; P.btOlder = older;
   P.bt = {
     cfg: function () { return CFG; },
     newAccount: function (sym) { return new Account(forSym(sym), sym); },
@@ -668,10 +601,9 @@
       report(cell, R.acct, { bars: cell.bars.slice(R.start || 0, R.i + 1), title: T('btReplay'), reset: function () { var a = P.bt.newAccount(cell.cfg.sym), b = cell.bars[R.i]; a.lastT = b.t; a.px = b.c; R.acct = a; P.bt.refresh(cell); A.emit('replay', cell); } });
     },
     settings: function (cell, after) { settings(cell, after); },
-    tester: testerDialog,
     /* for the docked Strategy Tester (stester.js) */
     sane: sane, forSym: forSym, barsFor: barsFor, sigsFor: sigsFor, csv: csv, quote: quote, stats: stats, label: label,
     setCfg: function (o) { CFG = sane(o); saveCfg(); },
-    money: money, pct: pct
+    money: money, pct: pct, defBal: defBal, field: field
   };
 })();
