@@ -188,6 +188,10 @@
   /* ---------------------------------------------------------------- state (saved automatically) */
   var ROT = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP', 'DOGE', 'XAUT', 'ADA', 'LINK', 'AVAX', 'TRX', 'LTC', 'DOT', 'NEAR', 'SUI', 'UNI'];
   var LAYOUTS = { '1': 1, '2v': 2, '2h': 2, '3': 3, '3v': 3, '4': 4, '6': 6, '8': 8, '9': 9, '12': 12, '16': 16 };
+  var LAYORD = ['1', '2v', '2h', '3', '3v', '4', '6', '8', '9', '12', '16'];
+  /* the columns and rows of each layout, as shares: where its borders stand before anyone drags one (Omid Dabbaghchi Mokri) */
+  var LAYSZ = { '2v': [[1, 1], [1]], '2h': [[1], [1, 1]], '3': [[2, 1], [1, 1]], '3v': [[1, 1, 1], [1]], '4': [[1, 1], [1, 1]], '6': [[1, 1, 1], [1, 1]], '8': [[1, 1, 1, 1], [1, 1]],
+    '9': [[1, 1, 1], [1, 1, 1]], '12': [[1, 1, 1, 1], [1, 1, 1]], '16': [[1, 1, 1, 1], [1, 1, 1, 1]] };
   var TYPES = ['candle', 'life', 'hollow', 'volcandle', 'weave', 'heikin', 'bars', 'highlow', 'line', 'linemk', 'step', 'area', 'hlcarea', 'baseline', 'columns', 'renko', 'lbreak', 'kagi', 'pnf', 'range'];
   /* owner 2026-12-21 (Omid Dabbaghchi Mokri): each chart type has its own icon, shown in the type list and on the
      toolbar buttons of the starred types, as TradingView shows them */
@@ -247,6 +251,10 @@
     var o = D;
     if (LAYOUTS[s.layout]) o.layout = s.layout;
     if (s.sync && typeof s.sync === 'object') ['sym', 'tf', 'cross', 'time', 'range', 'ind'].forEach(function (k) { o.sync[k] = !!s.sync[k]; });
+    if (s.sz && typeof s.sz === 'object') Object.keys(LAYSZ).forEach(function (l) {      /* borders the visitor dragged: shares of the width and of the height */
+      var z = s.sz[l], ok = function (a, b) { return Array.isArray(a) && a.length === b.length && a.every(function (v) { return typeof v === 'number' && v > 0.02 && v < 50; }); };
+      if (z && ok(z[0], LAYSZ[l][0]) && ok(z[1], LAYSZ[l][1])) (o.sz = o.sz || {})[l] = [z[0].slice(), z[1].slice()];
+    });
     if (Array.isArray(s.charts) && s.charts.length) o.charts = s.charts.slice(0, 16).map(function (c) {
       var n = newChart(c && SYM_RE.test(c.sym) && hasLogo(c.sym) ? c.sym : 'BTC');
       if (c && P.parseTF(c.tf)) n.tf = c.tf;
@@ -806,7 +814,7 @@
       if (e.target.closest && e.target.closest('.pm-selbar, .pm-leg, .pm-macro, .pm-menu, .pm-odhud button')) return;   /* the ODM panel's own buttons keep theirs; elsewhere on it, the line under it */
       e.preventDefault(); if (st.active !== self0.i) setActive(self0.i); cellMenu(self0, e);
     });
-    this.el.addEventListener('pointerdown', function () { setActive(self.i); }, true);
+    this.el.addEventListener('pointerdown', function (e) { setActive(self.i); self._altAt = e.altKey && !e.ctrlKey && !e.shiftKey && !e.button && !curTool ? Date.now() : 0; }, true);
     this.chart = LW.createChart(this.box, Object.assign({ autoSize: true }, allOpts(this)));
     this.ovl = new Overlay(this); this.chart.panes()[0].attachPrimitive(this.ovl.prim);
     /* the wheel over a price scale stretches or squeezes that pane's prices, as in TradingView; over the chart it still zooms time */
@@ -1076,6 +1084,7 @@
       }
       if (this.pendingRange) { var pr = this.pendingRange; this.pendingRange = null; this.showRange(pr); }
       if (this.pendingGo) { var pg = this.pendingGo; this.pendingGo = null; goDate(this, pg); }
+      syncJoin(this);
       this.msg(null); this.legend();
       emit('data', this);
     } else if (what === 'tick') {
@@ -1918,7 +1927,7 @@
     while (lo <= hi) { var m = (lo + hi) >> 1; if (D[m].t === t) { i = m; break; } if (D[m].t < t) lo = m + 1; else hi = m - 1; }
     if (i >= 0) { this.legendLast(D[i], D[i - 1]); this.legendInds(i); emit('xbar', { cell: this, i: i }); }
     if (prog) return;
-    syncCross(this, t);
+    syncCross(this, t, p);
     var hit = this.ovl.hitEvent(p.point.x, p.point.y), mk = p.hoveredObjectId && this.markInfo && this.markInfo[p.hoveredObjectId];
     if (hit) this.tip(evTip(hit), p.point); else if (mk) this.tip(markTip(mk, this), p.point); else this.tip(null);
   };
@@ -1963,7 +1972,7 @@
       });
     }
     if (r.from < 40 && this.feed && !this.feed.full && !this.feed.busy) this.feed.more();
-    if (st.sync.time && !syncing && st.active === this.i) syncTime(this);
+    if ((st.sync.time || st.sync.range) && !syncing && syncLead() === this) syncTime(this);
     this.ovl.update();
   };
   /* owner 2026-12-15, as on TradingView: once the chart is scrolled back into history a round arrow at its bottom right
@@ -1989,6 +1998,7 @@
     var mk = p.hoveredObjectId && this.markInfo && this.markInfo[p.hoveredObjectId];
     if (mk && mk.kind === 'post') window.open('/p/' + encodeURIComponent(mk.id) + '/', '_blank', 'noopener');
     if (mk && mk.kind === 'news') newsBox(mk.items);
+    if (!mk) { if (this._altAt && Date.now() - this._altAt < 600) { this._altAt = 0; if (toggleMax(this)) return; } syncClick(this, p.point.x); }
     emit('click', this, p);
   };
   Cell.prototype.sizeClass = function () { var w = this.el.clientWidth, hh = this.el.clientHeight; this.el.classList.toggle('pm-small', w < 430 || hh < 300); this.el.classList.toggle('pm-tiny', w < 300 || hh < 200); var me = this; clearTimeout(this._crT); this._crT = setTimeout(function () { me.chromeUpd(); }, 120); };
@@ -2339,26 +2349,93 @@
   }
 
   /* ================================================================ sync between charts */
-  var syncing = false;
-  function syncCross(src, t) {
+  /* As in TradingView (Omid Dabbaghchi Mokri, 2026-12-26):
+     crosshair  the same moment in every chart, and the same price where the coin is the same;
+     time       every chart shows the same moment, each with its own zoom: scrolling one moves the others, a click on a candle brings that moment to them;
+     range      every chart shows the same dates: scrolling or zooming any of them sets all.
+     The chart that leads is the one the person last touched, picked or not; a move made by this code never starts another one. */
+  var syncing = false, syncSrc = null, syncA = null;
+  function syncLead() { return cells.indexOf(syncSrc) >= 0 ? syncSrc : active(); }
+  ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+    d.addEventListener(ev, function (e) {
+      if (!root || cells.length < 2) return;
+      var x = e.target && e.target.closest && e.target.closest('.pm-cell'), c = null;
+      if (x && ev !== 'keydown') cells.forEach(function (q) { if (q.el === x) c = q; });
+      syncSrc = c;                                        /* outside the charts: the buttons and keys act on the chart in use */
+    }, { capture: true, passive: true });
+  });
+  function syncCross(src, t, p) {
     if (!st.sync.cross || cells.length < 2 || syncing) return;
     syncing = true;
+    var pr = null;
+    if (t != null && p && p.point && !p.paneIndex) try { pr = src.main.coordinateToPrice(p.point.y); } catch (e) { }
     cells.forEach(function (c) {
       if (c === src) return;
       c._prog = Date.now();
       try {
         if (t == null || !c.disp.length) { c.chart.clearCrosshairPosition(); return; }
         var D = c.disp, lg = Math.floor(P.t2l(D, t, c.tfSec())); if (lg < 0 || lg > D.length - 1) { c.chart.clearCrosshairPosition(); return; }
-        c.chart.setCrosshairPosition(D[lg].c, D[lg].t, c.main);
+        c.chart.setCrosshairPosition(pr != null && isFinite(pr) && c.cfg.sym === src.cfg.sym && !src.blind && !c.blind ? pr : D[lg].c, D[lg].t, c.main);
       } catch (e) { }
     });
     syncing = false;
   }
+  /* a place on the chart is counted in candles (their left edge = a whole number), so one moment has one place on every timeframe */
+  function syncView(c) { var r = c.disp.length && c.chart.timeScale().getVisibleLogicalRange(); return r ? { a: r.from, b: r.to + 1 } : null; }
+  function syncPut(c, a, b) { try { c.chart.timeScale().setVisibleLogicalRange({ from: a, to: b - 1 }); } catch (e) { } }
+  function syncOne(src, c, v) {
+    if (c === src || c.blind || c.replay || !c.disp.length) return;
+    var D = src.disp, s = src.tfSec(), D2 = c.disp, s2 = c.tfSec(), a, b, w, f;
+    if (st.sync.range && !src.xform() && !c.xform()) {
+      a = P.t2l(D2, P.l2t(D, v.a, s), s2); b = P.t2l(D2, P.l2t(D, v.b, s), s2);
+      if (b - a < 2) a = b - 2;
+      syncPut(c, a, b); return;
+    }
+    if (!st.sync.time) return;
+    var v2 = syncView(c); if (!v2) return; w = v2.b - v2.a;
+    if (!syncA && v.b >= D.length) b = D2.length + Math.min(v.b - D.length, w * 0.8);      /* the leader shows its live candle: so do the others, as far from the edge */
+    else { f = syncA ? syncA.f : 1; b = P.t2l(D2, P.l2t(D, v.a + f * (v.b - v.a), s), s2) + (1 - f) * w; }
+    if (Math.abs(b - v2.b) > 0.01) syncPut(c, b - w, b);
+  }
   function syncTime(src) {
-    var r = src.chart.timeScale().getVisibleRange(); if (!r) return;
+    if (syncing || cells.length < 2 || !src || src.blind || src.replay) return;
+    var v = syncView(src); if (!v) return;
+    if (syncA) { var live = v.b >= src.disp.length; if (live && !syncA.live) syncA = null; else syncA.live = live; }
     syncing = true;
-    cells.forEach(function (c) { if (c !== src && c.disp.length) { try { c.chart.timeScale().setVisibleRange(r); } catch (e) { } } });
-    syncing = false;
+    try { cells.forEach(function (c) { syncOne(src, c, v); }); } finally { syncing = false; }
+  }
+  /* a chart whose candles or older history just came in takes its place beside the others */
+  function syncJoin(c) {
+    if (!(st.sync.time || st.sync.range) || cells.length < 2 || syncing) return;
+    var src = syncLead(); if (c === src) { syncTime(src); return; }
+    if (src.blind || src.replay) return;
+    var v = syncView(src); if (!v) return;
+    syncing = true; try { syncOne(src, c, v); } finally { syncing = false; }
+  }
+  /* a click on a candle: that moment comes to the same place on the other charts */
+  function syncClick(src, x) {
+    if (!st.sync.time || st.sync.range || curTool || cells.length < 2 || src.replay || src.blind) return;
+    var v = syncView(src), W = 0; try { W = src.chart.timeScale().width(); } catch (e) { } if (!v || !W) return;
+    var f = x / W; if (f < 0 || f > 1 || v.a + f * (v.b - v.a) > src.disp.length) return;
+    syncSrc = src; syncA = { f: f, live: v.b >= src.disp.length }; syncTime(src);
+  }
+  /* the coin of one chart on another: its exchange goes with it, as the exchange is part of the symbol in TradingView */
+  function symOn(c, sym, ex) {
+    if (c.blind) return;
+    ex = ex || undefined;
+    if (c.cfg.sym === sym && (P.inst(sym) || {}).kind === 'usdt' && (c.cfg.ex || undefined) !== ex) { c.cfg.ex = ex; if (c.replay && P.replayStop) P.replayStop(c, true); c.load(); save(); return; }
+    if (c.cfg.sym !== sym) { c.cfg.ex = ex; c.setSym(sym); }
+  }
+  function setSync(k, on) {
+    st.sync[k] = on; var a = active(), O = cells.filter(function (c) { return c !== a && !c.blind; });
+    if (on && a && !a.blind) {
+      if (k === 'ind') syncInds(a);
+      if (k === 'sym') O.forEach(function (c) { symOn(c, a.cfg.sym, a.cfg.ex); });
+      if (k === 'tf') O.forEach(function (c) { c.setTF(a.cfg.tf); c.setType(a.cfg.type); if (a.xform() && JSON.stringify(c.cfg.tp || {}) !== JSON.stringify(a.cfg.tp || {})) c.setTP(a.cfg.tp); });
+      if (k === 'time' || k === 'range') { syncSrc = null; syncA = null; syncTime(a); }
+    }
+    if (!on && k === 'cross') cells.forEach(function (c) { try { c._prog = Date.now(); c.chart.clearCrosshairPosition(); } catch (e) { } });
+    paintTop(); save();
   }
 
   /* ================================================================ drawings: changes, undo/redo, text */
@@ -2446,6 +2523,7 @@
       case 'alert': if (P.alertDialog) P.alertDialog(a); else { var ab = $('#pm-alert'); if (ab) ab.click(); } break;
       case 'shot': pngShot(); break;
       case 'full': fullscreen(); break;
+      case 'maxc': return toggleMax(a);
       case 'reset': resetView(a); break;
       case 'live': cells.forEach(function (c) { try { if (c.chart) c.chart.timeScale().scrollToRealTime(); } catch (er) { } }); break;
       case 'hline': case 'hray': case 'vline': case 'cross': {
@@ -2530,22 +2608,85 @@
     var a = active(); if (a && curTool) a.drawer.setTool(curTool);
     paintTop(); save(); emit('active', a);
   }
-  function buildGrid() {
-    var n = LAYOUTS[st.layout] || 1;
+  /* keep: only the layout changed, so the charts that stay are left as they are, with their place in time and their zoom */
+  function buildGrid(keep) {
+    var n = LAYOUTS[st.layout] || 1, i;
     while (st.charts.length < n) {
       var used = st.charts.map(function (c) { return c.sym; }), sym = ROT.filter(function (s) { return used.indexOf(s) < 0; })[0] || 'BTC';
-      var base = st.charts[0], nc = newChart(st.sync.sym ? base.sym : sym); nc.tf = base.tf; nc.type = base.type; if (st.sync.ind) nc.inds = cloneInds(base.inds);
+      var base = st.charts[0], nc = newChart(st.sync.sym ? base.sym : sym); nc.tf = base.tf; nc.type = base.type;
+      if (st.sync.sym && base.ex) nc.ex = base.ex; if (base.tp) nc.tp = tpSane(base.tp);
+      nc.inds = cloneInds(base.inds);                     /* a new chart opens with the indicators of the first one, as in TradingView */
       st.charts.push(nc);
     }
-    cells.forEach(function (c) { c.destroy(); }); cells = [];
-    grid.setAttribute('data-l', st.layout);
-    for (var i = 0; i < n; i++) { var c = new Cell(i); cells.push(c); grid.appendChild(c.el); }
+    keep = keep && cells.length && cells.every(function (c) { return c.cfg === st.charts[c.i]; });
+    maxed(null); syncSrc = null; syncA = null;
+    if (!keep) { cells.forEach(function (c) { c.destroy(); }); cells = []; }
+    /* fewer charts: the one in use is never the one that goes */
+    if (keep && st.active >= n) {
+      var o = n - 1, q = st.active, A = cells[q], B = cells[o], t = st.charts[q]; st.charts[q] = st.charts[o]; st.charts[o] = t;
+      cells[o] = A; cells[q] = B; A.i = o; B.i = q; A.el.setAttribute('data-i', o); B.el.setAttribute('data-i', q); grid.insertBefore(A.el, B.el); st.active = o;
+    }
+    while (cells.length > n) cells.pop().destroy();
+    grid.setAttribute('data-l', st.layout); $$('.pm-gsp', grid).forEach(function (x) { x.remove(); });
+    for (i = cells.length; i < n; i++) { var c = new Cell(i); cells.push(c); grid.appendChild(c.el); }
     if (st.active >= n) st.active = 0;
     cells.forEach(function (c) { c.el.classList.toggle('on', c.i === st.active); });
     grid.classList.toggle('multi', n > 1);
+    gridSizes(); splitters();
     paintTop(); emit('grid');
   }
-  function setLayout(l) { if (!LAYOUTS[l]) return; st.layout = l; buildGrid(); save(); }
+  function setLayout(l) { if (!LAYOUTS[l]) return; var same = l === st.layout; st.layout = l; if (same) { maxed(null); return; } buildGrid(true); save(); }
+  /* the borders between charts: dragged with the mouse or a finger, a double click gives the even sizes back (TradingView) */
+  var maxC = null;
+  function gridTracks() { var g = getComputedStyle(grid); return [g.gridTemplateColumns.split(' ').filter(Boolean).length, g.gridTemplateRows.split(' ').filter(Boolean).length]; }
+  function gridSizes() {
+    grid.style.gridTemplateColumns = grid.style.gridTemplateRows = '';
+    var L = LAYSZ[st.layout], z = st.sz && st.sz[st.layout]; if (!L || maxC) return false;
+    var n = gridTracks(); if (n[0] !== L[0].length || n[1] !== L[1].length) return false;       /* a phone stacks some layouts another way: those stay even */
+    if (z) { var f = function (a) { return a.map(function (v) { return 'minmax(0,' + (+v.toFixed(4)) + 'fr)'; }).join(' '); }; grid.style.gridTemplateColumns = f(z[0]); grid.style.gridTemplateRows = f(z[1]); }
+    return true;
+  }
+  function splitters() {
+    $$('.pm-gsp', grid).forEach(function (x) { x.remove(); });
+    var L = LAYSZ[st.layout]; if (!L || maxC || !gridSizes()) return;
+    [0, 1].forEach(function (ax) {
+      for (var k = 1; k < L[ax].length; k++) (function (k) {
+        var e = h('<div class="pm-gsp ' + (ax ? 'pm-gsr' : 'pm-gsc') + '" role="separator" aria-orientation="' + (ax ? 'horizontal' : 'vertical') + '"></div>');
+        e.onpointerdown = function (ev) {
+          if (ev.button) return; ev.preventDefault(); ev.stopPropagation(); try { e.setPointerCapture(ev.pointerId); } catch (er) { }
+          var now = getComputedStyle(grid)[ax ? 'gridTemplateRows' : 'gridTemplateColumns'].split(' ').map(parseFloat), p0 = ax ? ev.clientY : ev.clientX, min = ax ? 90 : 130, sum = now[k - 1] + now[k], raf = 0, dv = 0, went = 0;
+          min = Math.min(min, sum / 2); e.classList.add('on');
+          function put() {
+            raf = 0; var a = Math.max(min, Math.min(sum - min, now[k - 1] + dv)), t = now.slice(), tot = now.reduce(function (x, y) { return x + y; }, 0); t[k - 1] = a; t[k] = sum - a;
+            var z = (st.sz && st.sz[st.layout]) || [L[0].slice(), L[1].slice()]; z = [z[0].slice(), z[1].slice()]; z[ax] = t.map(function (v) { return v / tot * t.length; });
+            st.sz = st.sz || {}; st.sz[st.layout] = z; gridSizes(); placeSp();
+          }
+          e.onpointermove = function (m) { dv = (ax ? m.clientY : m.clientX) - p0; if (Math.abs(dv) > 2) went = 1; if (went && !raf) raf = requestAnimationFrame(put); };
+          e.onpointerup = e.onpointercancel = function () { e.onpointermove = e.onpointerup = e.onpointercancel = null; e.classList.remove('on'); if (raf) { cancelAnimationFrame(raf); put(); } if (went) save(); };
+        };
+        e.ondblclick = function (ev) { ev.preventDefault(); ev.stopPropagation(); if (st.sz) delete st.sz[st.layout]; gridSizes(); placeSp(); save(); };
+        e._ax = ax; e._k = k; grid.appendChild(e);
+      })(k);
+    });
+    placeSp();
+    if (!grid._ro && window.ResizeObserver) { grid._ro = new ResizeObserver(function () { if (!$('.pm-gsp', grid) && !(LAYSZ[st.layout] && cells.length > 1)) return; var ok = gridSizes(); if (ok !== !!$('.pm-gsp', grid)) splitters(); else placeSp(); }); grid._ro.observe(grid); }
+  }
+  function placeSp() {
+    var g = getComputedStyle(grid), T0 = [g.gridTemplateColumns, g.gridTemplateRows].map(function (x) { return x.split(' ').map(parseFloat); }), gap = parseFloat(g.columnGap) || 0;
+    $$('.pm-gsp', grid).forEach(function (e) {
+      var p = 0; for (var i = 0; i < e._k; i++) p += T0[e._ax][i] + gap; p -= gap / 2;
+      e.style[e._ax ? 'top' : 'left'] = p + 'px';
+      if (e._ax && st.layout === '3') e.style.left = (T0[0][0] + gap) + 'px';                     /* the big chart has no border across it */
+    });
+  }
+  /* one chart over the whole place and back: Alt+Enter, Alt+click or the chart's own menu, as in TradingView */
+  function maxed(c) {
+    if (maxC === c) return;
+    maxC = c; if (!grid) return;
+    grid.classList.toggle('maxed', !!c); cells.forEach(function (x) { x.el.classList.toggle('pm-mx', x === c); });
+    if (c) { grid.style.gridTemplateColumns = grid.style.gridTemplateRows = ''; $$('.pm-gsp', grid).forEach(function (x) { x.remove(); }); } else if (cells.length) splitters();
+  }
+  function toggleMax(c) { if (cells.length < 2) return false; if (st.active !== c.i) setActive(c.i); maxed(maxC ? null : c); return true; }
 
   /* ---- top toolbar */
   function tfLabel(tf) { var m = /^(\d+)([smhdwM])$/.exec(tf); if (!m) return tf; return m[1] + T('u_' + (m[2] === 'M' ? 'mo' : m[2])); }
@@ -2587,7 +2728,7 @@
     var nm = $('#pm-name'); if (nm) nm.textContent = st.name || T('draft');
     paintUndo();
   }
-  function applySym(sym) { st.rsym = [sym].concat((st.rsym || []).filter(function (x) { return x !== sym; })).slice(0, 12); if (st.sync.sym) cells.forEach(function (c) { if (!c.blind) c.setSym(sym); }); else active().setSym(sym); paintTop(); }
+  function applySym(sym) { st.rsym = [sym].concat((st.rsym || []).filter(function (x) { return x !== sym; })).slice(0, 12); var a = active(); a.setSym(sym); if (st.sync.sym && !a.blind) cells.forEach(function (c) { if (c !== a) symOn(c, a.cfg.sym, a.cfg.ex); }); paintTop(); }
   function applyTF(tf) { if (!P.parseTF(tf)) { toast(T('badTf')); return; } if (st.sync.tf) cells.forEach(function (c) { if (!c.blind) c.setTF(tf); }); else if (!active().blind) active().setTF(tf); paintTop(); }
   function favToggle(tf) {
     var k = st.fav.indexOf(tf); if (k >= 0) st.fav.splice(k, 1); else if (P.parseTF(tf)) st.fav.push(tf);
@@ -2637,7 +2778,7 @@
     var m = menu(anchor, items, { cls: 'pm-tvm' }); m.classList.add('pm-tfmenu');
     var cur = $('.pm-tfi.on', m); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });   /* the chart's own interval in view */
   }
-  function applyType(t) { var a = active(); if (st.sync.tf) cells.forEach(function (c) { c.setType(t); }); else a.setType(t); paintTop(); }
+  function applyType(t) { var a = active(); if (st.sync.tf) cells.forEach(function (c) { if (!c.blind || c === a) c.setType(t); }); else a.setType(t); paintTop(); }
   function tyFavToggle(t) {
     st.tyf = st.tyf || []; var k = st.tyf.indexOf(t); if (k >= 0) st.tyf.splice(k, 1); else if (TYPES.indexOf(t) >= 0) st.tyf.push(t);
     st.tyf.sort(function (x, y) { return TYPES.indexOf(x) - TYPES.indexOf(y); }); paintTop(); save();
@@ -2679,14 +2820,14 @@
   }
   function layoutMenu(anchor) {
     var small = innerWidth < 760, row = h('<div class="pm-lays"></div>');
-    Object.keys(LAYOUTS).forEach(function (l) {
+    LAYORD.forEach(function (l) {
       if (small && LAYOUTS[l] > 4) return;
       var b = h('<button type="button" class="pm-layb' + (st.layout === l ? ' on' : '') + '" data-l="' + l + '" title="' + LAYOUTS[l] + '"><i></i></button>');
       var n = LAYOUTS[l]; $('i', b).innerHTML = new Array(n + 1).join('<s></s>');
       b.onclick = function () { closeMenu(); setLayout(l); }; row.appendChild(b);
     });
     var items = [{ head: T('layout') }, { html: row }, { head: T('sync') }];
-    ['sym', 'tf', 'cross', 'time', 'range', 'ind'].forEach(function (k) { items.push({ label: T('sync_' + k), on: st.sync[k], stay: true, act: function (b) { st.sync[k] = !st.sync[k]; b.classList.toggle('on', st.sync[k]); if (k === 'ind' && st.sync.ind) syncInds(active()); if (k === 'sym' && st.sync.sym) { var s = active().cfg.sym; cells.forEach(function (c) { c.setSym(s); }); } if (k === 'tf' && st.sync.tf) { var t = active().cfg.tf; cells.forEach(function (c) { c.setTF(t); }); } save(); } }); });
+    ['sym', 'tf', 'cross', 'time', 'range', 'ind'].forEach(function (k) { items.push({ label: T('sync_' + k), on: st.sync[k], stay: true, act: function (b) { setSync(k, !st.sync[k]); b.classList.toggle('on', st.sync[k]); } }); });
     menu(anchor, items);
   }
 
@@ -4180,19 +4321,20 @@
     if (L.navb === 'hidden') { if (el) el.hidden = true; return; }
     if (!el) {
       el = this._nav = h('<div class="pm-navb" dir="ltr"><button type="button" data-n="zo" title="' + esc(T('c2ZoomOut')) + '">−</button><button type="button" data-n="zi" title="' + esc(T('c2ZoomIn')) + '">+</button>' +
-        '<button type="button" data-n="l" title="' + esc(T('c2ScrollL')) + '">‹</button><button type="button" data-n="r" title="' + esc(T('c2ScrollR')) + '">›</button><button type="button" data-n="rs" title="' + esc(T('ctxReset')) + '">⟲</button></div>');
+        '<button type="button" data-n="l" title="' + esc(T('c2ScrollL')) + '">‹</button><button type="button" data-n="r" title="' + esc(T('c2ScrollR')) + '">›</button><button type="button" data-n="rs" title="' + esc(T('ctxReset')) + '">⟲</button>' +
+        '<button type="button" data-n="mx" title="' + esc(T('kb_maxc')) + '">⤢</button></div>');
       this.el.appendChild(el);
       $$('button', el).forEach(function (b) {
         b.onpointerdown = function (e) { e.stopPropagation(); };
         b.onclick = function (e) {
-          e.stopPropagation(); var ts = self.chart.timeScale(), k = b.getAttribute('data-n'), o = ts.options();
+          e.stopPropagation(); var ts = self.chart.timeScale(), k = b.getAttribute('data-n'), o = ts.options(); if (k === 'mx') { toggleMax(self); return; }
           if (k === 'zi' || k === 'zo') ts.applyOptions({ barSpacing: Math.max(0.5, Math.min(300, o.barSpacing * (k === 'zi' ? 1.25 : 0.8))) });
           else if (k === 'l' || k === 'r') ts.scrollToPosition(ts.scrollPosition() + (k === 'l' ? -10 : 10), true);
           else { ts.applyOptions({ barSpacing: st.look.space, rightOffset: st.look.roff }); ts.scrollToRealTime(); self.cfg.scale.auto = 1; self.applyPrec(); paintTop(); save(); }
         };
       });
     }
-    el.hidden = false; el.className = 'pm-navb pm-v-' + L.navb;
+    el.hidden = false; el.className = 'pm-navb pm-v-' + L.navb; $('[data-n=mx]', el).hidden = cells.length < 2;
     var th = 0; try { th = this.chart.timeScale().height(); } catch (e) { } el.style.bottom = (th + 24) + 'px';
   };
   /* «Pane» buttons: move an indicator pane up or down, make it fill the chart, fold it, remove it */
@@ -4857,7 +4999,7 @@
     $('#pm-ex').onclick = function (e) {
       var a = active();
       menu(e.currentTarget, [{ head: T('exTitle') }].concat(P.exList().map(function (id) {
-        return { label: P.exName(id), hint: id === 'binance' ? T('exAuto') : P.EX[id].q, on: (a.cfg.ex || 'binance') === id, act: function () { a.setEx(id); } };
+        return { label: P.exName(id), hint: id === 'binance' ? T('exAuto') : P.EX[id].q, on: (a.cfg.ex || 'binance') === id, act: function () { a.setEx(id); if (st.sync.sym && !a.blind) cells.forEach(function (c) { if (c !== a && !c.blind && c.cfg.sym === a.cfg.sym) c.setEx(id); }); } };
       })).concat([{ sep: 1 }, { html: (function () { var p = h('<p class="pm-mnote"></p>'); p.textContent = T('exNote'); return p; })() }]));
     };
     $('#pm-code').onclick = function () { scriptEditor(null); };

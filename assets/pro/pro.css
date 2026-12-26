@@ -101,6 +101,15 @@ body{margin:0}
 .pm-grid[data-l="9"]{grid-template:repeat(3,1fr)/repeat(3,1fr)}
 .pm-grid[data-l="12"]{grid-template:repeat(3,1fr)/repeat(4,1fr)}
 .pm-grid[data-l="16"]{grid-template:repeat(4,1fr)/repeat(4,1fr)}
+.pm-grid.multi{position:relative}
+.pm-grid.maxed{grid-template:1fr/1fr!important;overflow:hidden!important}.pm-grid.maxed .pm-cell:not(.pm-mx){display:none}.pm-grid.maxed .pm-cell.pm-mx{grid-area:1/1!important}
+/* the borders between charts can be dragged: a wide place to grip, a thin line that shows under the mouse */
+.pm-gsp{position:absolute;z-index:6;touch-action:none}
+.pm-gsc{top:0;bottom:0;width:10px;margin-left:-5px;cursor:col-resize}.pm-gsr{left:0;right:0;height:10px;margin-top:-5px;cursor:row-resize}
+.pm-gsp::after{content:'';position:absolute;background:var(--acc);opacity:0;transition:opacity .15s}
+.pm-gsc::after{top:0;bottom:0;left:4px;width:2px}.pm-gsr::after{left:0;right:0;top:4px;height:2px}
+.pm-gsp:hover::after,.pm-gsp.on::after{opacity:.9}
+.m3d-host .pm-gsp{display:none}
 .pm-cell{position:relative;min-width:0;min-height:0;background:#0b0b0c;display:flex;flex-direction:column;overflow:hidden}
 .pm-grid.multi .pm-cell.on{box-shadow:inset 0 0 0 1px rgba(247,147,26,.6);z-index:1}
 .pm-chart{flex:1 1 auto;min-height:0;position:relative;isolation:isolate}
@@ -322,7 +331,7 @@ span.pm-imp{width:auto;height:auto;border-radius:6px;padding:0 6px;color:#111;fo
 .pm-lays{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:2px 4px 6px}
 .pm-layb{height:34px;border:1px solid var(--line);background:none;border-radius:8px;cursor:pointer;padding:4px}
 .pm-layb.on{border-color:var(--acc)}
-.pm-layb i{display:grid;width:100%;height:100%;gap:2px}
+.pm-layb i{direction:ltr;display:grid;width:100%;height:100%;gap:2px}
 .pm-layb s{background:#3a3a40;border-radius:2px;display:block}
 .pm-layb[data-l="2v"] i,.pm-layb[data-l="3v"] i{grid-auto-flow:column}
 .pm-layb[data-l="4"] i{grid-template-columns:1fr 1fr}.pm-layb[data-l="6"] i,.pm-layb[data-l="9"] i{grid-template-columns:repeat(3,1fr)}
@@ -1273,6 +1282,7 @@ html.pm-mob .pm-cell .pm-tcb.pm-v-hover,html.pm-mob .pm-cell .pm-pbx.pm-v-hover,
 .pm-plus{position:absolute;z-index:5;width:18px;height:18px;border-radius:50%;border:0;background:#2962ff;color:#fff;font:700 14px/18px sans-serif;padding:0;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .pm-navb{position:absolute;z-index:4;left:50%;transform:translateX(-50%);display:flex;gap:4px}
 .pm-navb button,.pm-pb button,.pm-tc button{border:1px solid rgba(255,255,255,.14);background:rgba(24,24,28,.88);color:#dcdcd6;font:600 14px/1 sans-serif;width:28px;height:28px;border-radius:7px;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.pm-navb [hidden]{display:none}
 .pm-navb button:hover,.pm-pb button:hover,.pm-tc button:hover{background:#2962ff;border-color:#2962ff;color:#fff}
 .pm-pbx,.pm-tcb{position:absolute;inset:0;pointer-events:none;z-index:4}
 .pm-pb{position:absolute;display:flex;gap:3px;pointer-events:auto}
