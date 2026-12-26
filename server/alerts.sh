@@ -4,7 +4,7 @@
 # that visitors ticked «فضای من» or e-mail on, and tells the account service which one rang. It signs its calls with the key the
 # notification service already has. Limits: half a processor core at most, 256 MB. Run again any time: it only replaces its own files.
 set -euo pipefail
-COMMIT="d3b1b06de25271b3567e231e4365a5653a14f260"
+COMMIT="bdfc4fa5a7b23396802d6eef92f65b59b6d2fbd3"
 DIR=/opt/entekhab/alerts; DATA=/var/lib/entekhab/alerts; KEY=/var/lib/entekhab/push/vapid.json; RUID=10900
 PUB="BDtusigAVdRG9TtJUaSu5AH6sCxY8O32OU45hI8ackgvtmRbcVHh-ZqS2K5kIuLO4wUohxrJ_drIzru0shSm3Mg"
 say(){ echo; echo "== $*"; }; ok(){ echo "[ok] $*"; }; die(){ echo "[!!] $*"; exit 1; }
@@ -22,7 +22,7 @@ echo "before: load $(cut -d' ' -f1-3 /proc/loadavg) on $(nproc) cores, $(free -m
 say "2/4 files"
 mkdir -p "$DIR/site" "$DATA"; chown "$RUID:$RUID" "$DATA"; chmod 700 "$DATA"; cd "$DIR"; NEW=$(mktemp -d); trap 'rm -rf "$NEW"' EXIT
 get(){ curl -fsSL --retry 3 "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/$1" -o "$NEW/$2"; echo "$3  $NEW/$2" | sha256sum -c --quiet || die "$1 did not match its checksum: nothing was changed"; }
-get server/alerts/alerts.mjs alerts.mjs a6ff7011764b6e0ad8dbd182a64c8c85692c92c9e34e9450440f9cede011a710
+get server/alerts/alerts.mjs alerts.mjs fca7dd20a56b2953802a19849588ce63733b6ff68a45ba6522601199d69f67f1
 get server/alerts/docker-compose.yml docker-compose.yml fae5d23af5ada72f844dbb957f547d5529e52dfd9ab5f3dbcd5c47bc9c734551
 get assets/pro/ind.js s_ind.js ab854bd5d2b9767f3c24d97cd2a56bfe57cf6b259ff375c7b0b3578938cae747
 get assets/pro/ind2.js s_ind2.js b67afeb9945ce92a63941285edc1661509cb85f6c4bc2128f39f1425434b1ef0
