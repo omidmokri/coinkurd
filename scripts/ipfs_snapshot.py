@@ -57,6 +57,10 @@ def load_excludes():
 
 
 POST_RE = re.compile(r"(?:^|/)p/(\d+)/")
+# a channel post's own picture, saved under its id (scripts/postimg.py)
+POSTIMG_RE = re.compile(r"^data/postimg/(\d+)\.[A-Za-z0-9]+$")
+# /lite/ is a twin of every built page (scripts/build_lite.py), so a rule written for the site applies to it too
+LITE = "lite/"
 
 
 def old_post_ids(t, days):
@@ -83,21 +87,26 @@ def old_post_ids(t, days):
 def excluded(rel, size, pats, max_mb, old_posts=()):
     if size > max_mb * 1024 * 1024:
         return "over %d MB" % max_mb
+    # every rule is read twice: once for the page itself and once for its twin under /lite/
+    names = [rel] + ([rel[len(LITE):]] if rel.startswith(LITE) else [])
     for p in pats:
-        if p.startswith("!") and (rel.startswith(p[1:]) if p.endswith("/") else fnmatch.fnmatch(rel, p[1:])):
+        if p.startswith("!") and any(n.startswith(p[1:]) if p.endswith("/") else fnmatch.fnmatch(n, p[1:]) for n in names):
             return None  # kept on purpose
     if old_posts:
         m = POST_RE.search(rel)
         if m and m.group(1) in old_posts:
             return "posts older than the kept days"
+        # the picture of a post whose page is not in the copy: nothing left to show it
+        m = POSTIMG_RE.match(rel)
+        if m and m.group(1) in old_posts:
+            return "pictures of those posts"
     for p in pats:
         if p.startswith("!"):
             continue
-        if p.endswith("/"):
-            if rel.startswith(p):
-                return p
-        elif fnmatch.fnmatch(rel, p):
-            return p
+        hit = p.endswith("/") and any(n.startswith(p) for n in names)
+        hit = hit or (not p.endswith("/") and any(fnmatch.fnmatch(n, p) for n in names))
+        if hit:
+            return ("lite twin of " + p) if rel.startswith(LITE) else p
     return None
 
 

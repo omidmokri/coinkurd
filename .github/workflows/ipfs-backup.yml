@@ -17,7 +17,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: ["claude/project-thread-4g6rz6"]   # test runs only: build and check, publish nothing
+    branches: ["check-web3", "claude/project-thread-4g6rz6"]   # test runs only: build and check, publish nothing
     paths: ["scripts/ipfs_*", ".github/workflows/ipfs-backup.yml"]
 
 permissions:
