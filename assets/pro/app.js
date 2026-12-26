@@ -5106,7 +5106,7 @@
     $('#pm-tpl').onclick = function (e) { tplMenu(e.currentTarget); };
     $('#pm-rep').onclick = function () { if (P.replayToggle) P.replayToggle(active()); };
     $('#pm-3d').onclick = function () { open3d(active()); };
-    $('#pm-bt').onclick = function () { if (P.stester) P.stester.toggle(active()); else if (P.bt) P.bt.tester(active()); };
+    $('#pm-bt').onclick = function () { if (P.stester) P.stester.show(active()); };
     $('#pm-alert').onclick = function () { if (P.alertDialog) P.alertDialog(active()); };
     $('#pm-lay').onclick = function (e) { layoutMenu(e.currentTarget); };
     $('#pm-undo').onclick = doUndo; $('#pm-redo').onclick = doRedo;

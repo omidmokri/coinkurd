@@ -1,4 +1,4 @@
-/* /market/ backtesting (assets/pro/backtest.js): the practice account, the strategy tester, the optimizer grid and the
+/* Author: Omid Dabbaghchi Mokri. /market/ backtesting (assets/pro/backtest.js): the practice account, the strategy tester, the optimizer grid and the
    history loader, checked against hand-worked cases. Run: node tests/test_pro_bt.js */
 'use strict';
 const path = require('path');
@@ -132,6 +132,28 @@ ok(a.pos && a.pos.side === -1, 'the short signal reverses');
 const H = []; for (let i = 0; i < 48; i++) H.push(bar(D[10].t + i * 3600, 100, 101, 99, 100));
 a = P.btRun('BTC', H, 'ek', {}, { bal: 10000 }, { sigs });
 ok(a.trades.length === 0 && a.pos && a.pos.t === D[11].t, 'on hourly bars too: entry at the first hour after the daily close');
+
+/* 8b. order size, commission, pyramiding */
+a = acct({ szt: 1, size: 2000, fee: 0 }); a.open(1, 100, 0); ok(near(a.pos.qty, 20) && near(a.pos.margin, 2000), 'cash size: 2000 / 100 = 20 units');
+a = acct({ szt: 2, size: 3, feet: 1, fee: 5 }); a.open(1, 100, 0); a.close(110, 1, 'manual'); ok(near(a.trades[0].pnl, 30 - 10) && near(a.fees, 10), 'a quantity, and 5 of commission per order');
+a = acct({ szt: 2, size: 3, feet: 2, fee: 0.5 }); a.open(-1, 100, 0); a.close(90, 1, 'manual'); ok(near(a.trades[0].pnl, 30 - 3), 'commission per unit, both sides');
+a = acct({ szt: 1, size: 20000 }); ok(a.open(1, 100, 0) === false && a.rej === 1 && !a.pos && a.bal === 10000, 'an order the account can’t pay for is not filled, and counted');
+a = acct({ szt: 2, size: 10, pyr: 2, fee: 0.1 }); a.open(1, 100, 0); ok(a.open(1, 120, 1) && !a.open(1, 130, 2), 'two entries, not three'); ok(near(a.pos.entry, 110) && near(a.pos.qty, 20), 'the average entry');
+let tr = a.close(130, 3, 'sig'); ok(a.trades.length === 2 && near(a.trades[0].pnl, 300 - 1 - 1.3) && near(a.trades[1].pnl, 100 - 1.2 - 1.3) && near(tr.pnl, 400 - 4.8) && near(a.bal, 10000 + tr.pnl), 'each entry is a trade of its own, and the sum is the change of the balance');
+/* the highest and lowest price of a trade stop at its end */
+a = acct(); a.open(1, 100, 0); a.onBar(bar(1, 101, 104, 99, 103)); a.onBar(bar(2, 103, 150, 60, 70), (x, b) => x.close(b.o, b.t, 'sig'));
+ok(a.trades[0].mx === 104 && a.trades[0].mn === 99, 'closed at the open: not the rest of that candle ' + a.trades[0].mx + ' ' + a.trades[0].mn);
+/* drawdown inside candles: 100 units, equity 10000 → close 110 (11000) → low 90 (9000): 2000; from closed balance alone: 1000 */
+a = acct(); a.open(1, 100, 0); a.onBar(bar(1, 100, 110, 100, 110)); a.onBar(bar(2, 110, 111, 90, 105)); ok(near(a.ddi, 2000) && near(a.ddt, 1000), 'drawdown inside candles ' + a.ddi + ', TradingView’s from the closed balance ' + a.ddt);
+/* a test that begins later: the earlier bars only feed the averages */
+a = P.btRun('BTC', W, 'macross', { fast: 9, slow: 21 }, { bal: 10000, size: 100, fee: 0 }, { from: W[300].t }); const wh = P.btRun('BTC', W, 'macross', { fast: 9, slow: 21 }, { bal: 10000, size: 100, fee: 0 });
+ok(a.trades.length && a.trades.every((t) => t.t0 >= W[300].t) && a.trades.slice(1).every((t) => wh.trades.some((u) => u.t0 === t.t0 && near(u.pct, t.pct))) && a.curve[0].t === W[300].t, 'the first bar of the dates starts the account');
+/* no strategy looks ahead: its signals on the first n bars are the same whether or not later bars exist */
+for (const id of Object.keys(P.btStrats)) { if (id === 'ek') continue; const S0 = P.btStrats[id], f = S0.sig(W, S0.p, {}), fe = f.e || f; ok([400, 401, 477, 550].every((k) => { const z = S0.sig(W.slice(0, k), S0.p, {}), ze = z.e || z; return ze.every((v, i) => (v || 0) === (fe[i] || 0)); }), id + ' does not look ahead'); }
+/* Sharpe: too short gives none; three months are measured by months */
+a = acct(); a.mark(1767225600, 100); ok(P.btStats(a, D, 86400).sharpe === null, 'one day gives no Sharpe');
+a = acct(); [[0, 10000], [31, 10500], [59, 10290]].forEach((x) => a.curve.push({ t: 1767225600 + x[0] * 86400, e: x[1] }));
+{ const R0 = [0, 0.05, -0.02], m0 = 0.01, sd0 = Math.sqrt((0.0001 + 0.0016 + 0.0009) / 3), z = P.btStats(a, D, 86400); ok(near(z.sharpe, (m0 - 0.02 / 12) / sd0) && z.per === 'm', 'Sharpe of 0%, +5%, −2% by hand ' + z.sharpe); }
 
 /* 9. the optimizer grid */
 let g = P.btGrid({ fast: { from: 5, to: 15, step: 5 }, slow: { from: 10, to: 30, step: 10 } });

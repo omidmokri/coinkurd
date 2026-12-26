@@ -813,40 +813,7 @@ async function mockNet(page, stats) {
   /* ---------- backtesting: the strategy tester, its optimizer and report, and the replay practice account with orders */
   if (!ONLY || ONLY === 'bt') {
     const { page, ctx } = await newPage(1280, 860, 'fa');
-    await page.click('#pm-bt'); await page.waitForSelector('.pm-btf'); await page.waitForTimeout(120);
-    const opts = await page.evaluate(() => [...document.querySelectorAll('.pm-btf [name="st"] option')].map(o => o.value));
-    ok('the tester lists nine strategies on BTC, the Kurdistani signals among them', opts.length === 9 && opts.includes('ek'), opts.join(','));
-    await page.selectOption('.pm-btf [name="st"]', 'macross'); await page.fill('.pm-btf [name="fast"]', '9'); await page.fill('.pm-btf [name="slow"]', '21');
-    await page.click('.pm-btf [type="submit"]'); await page.waitForSelector('.pm-btr .pm-btg');
-    const b1 = await page.evaluate(() => {
-      const c = PRO.app.active(), bars = c.bars, a = PRO.btRun(c.cfg.sym, bars, 'macross', { fast: 9, slow: 21 }, PRO.bt.cfg()), s = PRO.btStats(a, bars, c.tfSec());
-      const cards = [...document.querySelectorAll('.pm-btr .pm-btc')].map(e => e.textContent), rows = document.querySelectorAll('.pm-btr .pm-btt tr').length - 1;
-      return { n: s.n, net: s.netPct, cards: cards.length, txt: cards.join('|'), rows, marks: (c.btMarks || []).length, curve: !!document.querySelector('.pm-btr canvas.pm-eqc') };
-    });
-    const shown = (b1.txt.match(/[+−]\d+\.\d\d%/) || [''])[0].replace('−', '-');
-    ok('the report shows the same result as a direct run: trades, return, every trade, the curve, marks on the chart', b1.n > 3 && b1.rows === Math.min(300, b1.n) && Math.abs(parseFloat(shown) - b1.net) < 0.006 && b1.cards >= 20 && b1.curve && b1.marks >= b1.n * 2, JSON.stringify(b1).slice(0, 300));
-    await shot(page, '60_fa_bt_report');
-    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('.pm-btr [data-a="csv"]')]);
-    const csv = fs.readFileSync(await dl.path(), 'utf8').replace(/^﻿/, '').trim().split('\n');
-    ok('the CSV has a header and one line per trade', csv[0].startsWith('n,side,entry_time_utc') && csv.length === b1.n + 1, csv.length + ' lines');
-    await page.evaluate(() => PRO.app.closeModal());
-    /* the optimizer */
-    await page.click('#pm-bt'); await page.waitForSelector('.pm-btf'); await page.click('.pm-btf [data-m="opt"]');
-    const cnt = await page.evaluate(() => document.querySelector('.pm-btcnt').textContent);
-    await page.click('.pm-btf [type="submit"]'); await page.waitForSelector('.pm-opt', { timeout: 20000 });
-    const o1 = await page.evaluate(() => { const r = [...document.querySelectorAll('.pm-opt tr[data-j]')].filter(x => +x.children[4].textContent >= 3); return { n: document.querySelectorAll('.pm-opt tr[data-j]').length, nets: r.map(x => parseFloat(x.children[3].textContent.replace('−', '-'))) }; });
-    ok('the optimizer tests every combination and ranks them by return', o1.n >= 10 && o1.nets.length && o1.nets.every((v, i) => !i || v <= o1.nets[i - 1] + 0.006) && /[0-9۰-۹]/.test(cnt), cnt + ' ' + JSON.stringify(o1).slice(0, 200));
-    await shot(page, '61_fa_bt_optimizer');
-    await page.click('.pm-opt tr[data-j="0"]'); await page.waitForSelector('.pm-btr .pm-btg');
-    ok('a row opens its full report, with a way back', await page.evaluate(() => !!document.querySelector('.pm-btr [data-a="back"]')));
-    await page.click('.pm-btr [data-a="back"]'); await page.waitForSelector('.pm-opt');
-    await page.evaluate(() => PRO.app.closeModal());
-    /* more history than the chart holds */
-    await page.click('#pm-bt'); await page.waitForSelector('.pm-btf'); await page.click('.pm-btf [data-m="run"]');
-    await page.selectOption('.pm-btf [name="len"]', '5000'); await page.click('.pm-btf [type="submit"]'); await page.waitForSelector('.pm-btr .pm-btg', { timeout: 20000 });
-    const h5 = await page.evaluate(() => { const H = PRO.app.active()._btHist, b = H && H.bars.concat(PRO.app.active().bars); return { n: b && b.length, gaps: b ? b.filter((x, i) => i && x.t - b[i - 1].t !== 3600).length : -1, head: document.querySelector('.pm-btr .pm-bth').textContent }; });
-    ok('a test on the last 5,000 bars loads the older ones, without gaps', h5.n === 5000 && h5.gaps === 0, JSON.stringify(h5));
-    await page.evaluate(() => PRO.app.closeModal());
+    /* the Strategy Tester itself and its optimizer: tests/tools_bt.js (node tests/pro_tools.js, ONLY=bt) */
     /* the replay practice account: a limit order, its fill, stop-loss and target, the report */
     await page.evaluate(() => { const c = PRO.app.active(); PRO._replay.begin(c, c.bars.slice(), c.bars.length - 400); });
     await page.waitForSelector('.pm-repbar [data-a="order"]');
@@ -884,20 +851,8 @@ async function mockNet(page, stats) {
     lv.form = fv;
     ok('settings: 5× leverage, 20% of the account, a liquidation line', lv.lev === 5 && Math.abs(lv.m - 0.2) < 1e-9 && lv.liq && lv.lines >= 2, JSON.stringify(lv));
     await page.evaluate(() => PRO.replayStop(PRO.app.active()));
-    /* not BTC: no Kurdistani signals; phones: the report fits */
-    await page.evaluate(() => PRO.app.active().setSym('ETH')); await page.waitForFunction(() => PRO.app.active().disp.length > 100);
-    await page.click('#pm-bt'); await page.waitForSelector('.pm-btf');
-    ok('other markets do not offer the BTC signals', await page.evaluate(() => ![...document.querySelectorAll('.pm-btf [name="st"] option')].some(o => o.value === 'ek')));
     await page.evaluate(() => { localStorage.removeItem('ek_pro_bt'); PRO.app.closeModal(); });
     await ctx.close();
-    for (const lang of ['ckb', 'ar', 'en']) {
-      const { page: pg, ctx: cx } = await newPage(390, 844, lang);
-      await pg.evaluate(() => PRO.bt.tester(PRO.app.active())); await pg.waitForSelector('.pm-btf');
-      await pg.click('.pm-btf [type="submit"]'); await pg.waitForSelector('.pm-btr .pm-btg');
-      const fit = await pg.evaluate(() => { const m = document.querySelector('.pm-mbox'), r = m.getBoundingClientRect(); return { w: r.width, l: r.left, r: r.right, vw: innerWidth, sw: document.documentElement.scrollWidth, dir: m.dir }; });
-      ok(`[${lang} 390] the backtest report fits the phone screen`, fit.l >= 0 && fit.r <= fit.vw + 0.5 && fit.sw <= fit.vw, JSON.stringify(fit));
-      await shot(pg, '63_' + lang + '_bt_phone'); await cx.close();
-    }
   }
 
   /* ---------- a slow connection: panels.js and replay.js arrive late; the panels, calendar flags and alert checks still start */
@@ -1085,7 +1040,7 @@ async function mockNet(page, stats) {
     ok('market watch «Crypto (TRY)»: every coin with its price in lira', sc.length === 3 && sc.every(x => /^[A-Z0-9]+_TRY=[\d,.]+$/.test(x)), sc.join(' | '));
     await page.keyboard.press('Escape');
     /* the backtest starts with about 10,000 USDT in lira, as a round number */
-    const bal = await page.evaluate(() => { PRO.bt.tester(PRO.app.active()); const f = [...document.querySelectorAll('.pm-mbox label, .pm-mbox .pm-field, .pm-mbox')].map(e => e.textContent).join(' '); return f; });
+    const bal = await page.evaluate(async () => { PRO.stester.add(PRO.app.active(), 'macross'); await new Promise(r => setTimeout(r, 900)); const t = document.querySelector('.pm-stk').textContent; PRO.stester.remove(PRO.app.active()); PRO.stester.hide(); return t; });
     ok('the strategy tester counts in lira', /TRY/.test(bal), bal.slice(0, 200));
     await page.keyboard.press('Escape');
     /* reload: a chart in a currency and a chart in toman stay (they used to be sent back to BTC on every visit) */
