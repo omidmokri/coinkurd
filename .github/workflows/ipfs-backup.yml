@@ -6,7 +6,7 @@ name: Web3 backup (IPFS copy of the site)
 # then pins it on Filebase (free plan), moves the IPNS name to it, keeps the CAR as a GitHub Release and
 # records the address in data/ipfs.json. If GitHub Pages is ever down, entekhab.net still opens from IPFS.
 # Free only: no paid plan, no card. Keys live in repo secrets FILEBASE_KEY, FILEBASE_SECRET (PINATA_JWT unused:
-# Pinata's free plan takes neither CAR uploads nor pin-by-CID).
+# Pinata's free plan takes neither CAR uploads nor pin-by-CID, and Pinata stays off unless PINATA_ON is set).
 on:
   schedule:
     - cron: "17 2 * * *"

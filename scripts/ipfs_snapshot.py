@@ -3,8 +3,9 @@
 #
 # The site that goes on IPFS is the very artifact the Pages build uploaded (it has already passed
 # scripts/leak_guard.py, which runs before every upload), so nothing private can reach IPFS.
-# The free pinning plans are small (Pinata: 1 GB in all, Filebase: 5 GB and 10 GB of traffic a month),
-# so build caches and very large files that the pages never load are left out (scripts/ipfs_exclude.txt).
+# The free pinning plan is small, so build caches and very large files that the pages never load are left out
+# (scripts/ipfs_exclude.txt). Every rule is read for the page itself and for its twin under /lite/, and a post
+# whose page is not in the copy takes its picture with it: nothing is kept that no page can show.
 #
 # Usage: python -I scripts/ipfs_snapshot.py OUT_DIR
 # Needs GITHUB_TOKEN (actions: read) and GITHUB_REPOSITORY in the environment.
@@ -215,12 +216,15 @@ def main():
     for p, files in hits.items():
         print("::warning::%d kept files mention left-out /%s, e.g. %s" % (len(files), p, ", ".join(files[:4])))
 
-    limit = int(os.environ.get("IPFS_MAX_SITE_MB", "850"))
+    # Filebase's free plan holds 5 GB and keeps the last two copies (scripts/ipfs_publish.py KEEP_FILEBASE), so a copy
+    # has 2.5 GB; the limit stays well under it to catch runaway growth, not to fit a plan. Pinata is off (PINATA_ON):
+    # if it is ever switched on, its free 1 GB needs a copy under about 950 MB.
+    limit = int(os.environ.get("IPFS_MAX_SITE_MB", "1400"))
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as o:
         o.write("artifact_id=%s\nbuilt_at=%s\nsize_mb=%.0f\n" % (art["id"], art["created_at"], kept / 1e6))
     if kept > limit * 1_000_000:
-        sys.exit("Snapshot is %.0f MB, over the %d MB that fits Pinata's free 1 GB; trim scripts/ipfs_exclude.txt."
-                 % (kept / 1e6, limit))
+        sys.exit("Snapshot is %.0f MB, over the %d MB a copy may take on Filebase's free 5 GB with two copies kept; "
+                 "trim scripts/ipfs_exclude.txt." % (kept / 1e6, limit))
 
 
 if __name__ == "__main__":
