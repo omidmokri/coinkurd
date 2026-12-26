@@ -13,7 +13,7 @@
    Page errors and console errors count as failures. */
 const path = require('path'), fs = require('fs'), http = require('http');
 const ROOT = path.resolve(__dirname, '..');
-const PW = process.env.PW || ['/home/claude/t/node_modules/playwright-core', '/tmp/pw/node_modules/playwright'].find(p => fs.existsSync(p)) || 'playwright';
+const PW = process.env.PW || ['/tmp/pw/node_modules/playwright', '/tmp/pw/node_modules/playwright-core'].find(p => fs.existsSync(p)) || 'playwright';
 const CHROME = process.env.CHROME || ['/tmp/chromium', '/usr/bin/google-chrome'].find(p => fs.existsSync(p));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 
