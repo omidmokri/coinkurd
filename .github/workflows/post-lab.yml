@@ -13,10 +13,9 @@ jobs:
       - run: |
           pip install -q requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools playwright 2>&1 | tail -1
           mkdir -p /tmp/o; date -u
-          (time python scripts/report_deck.py /tmp/o/e e --ai) > /tmp/o/log.txt 2>&1 || true; tail -30 /tmp/o/log.txt
-          (time python scripts/report_deck.py /tmp/o/m m) > /tmp/o/log2.txt 2>&1 || true; tail -8 /tmp/o/log2.txt
-          python -c "import sys;sys.path.insert(0,'scripts');import bot_album" >> /tmp/o/log2.txt 2>&1 || true
-          cd /tmp/o && git init -q && git checkout -q -b x && git add -A && git -c user.name="Omid Dabbaghchi Mokri" -c user.email=omidmokri@users.noreply.github.com commit -qm deck
+          git fetch -q --depth 1 origin post-lab && git show FETCH_HEAD:lab/dry.py > /tmp/dry.py
+          python -c "import sys;sys.path.insert(0,'scripts');sys.argv=['x'];exec(open('/tmp/dry.py').read())" > /tmp/o/log.txt 2>&1 || true; cat /tmp/o/log.txt
+          cd /tmp/o && git init -q && git checkout -q -b x && git add -A && git -c user.name="Omid Dabbaghchi Mokri" -c user.email=omidmokri@users.noreply.github.com commit -qm dry
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" x:post-shots-deck
         env:
           CHROME: /usr/bin/google-chrome
