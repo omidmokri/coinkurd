@@ -7,7 +7,7 @@
 
   /* ---------- brands people are tricked with, and their real addresses (the same list as the site's checker, server/guard) */
   X.BRANDS = {
-    binance: ['binance.com', 'binance.us', 'binance.info', 'binance.org', 'binance.vision', 'binance.charity'], coinbase: ['coinbase.com', 'coinbase.cloud'], metamask: ['metamask.io', 'metamask.com'], trustwallet: ['trustwallet.com'],
+    binance: ['binance.com', 'binance.us', 'binance.info', 'binance.org', 'binance.vision', 'binance.charity', 'trbinance.com', 'binance.th', 'binance.com.tr'], coinbase: ['coinbase.com', 'coinbase.cloud'], metamask: ['metamask.io', 'metamask.com'], trustwallet: ['trustwallet.com'],
     kraken: ['kraken.com'], bybit: ['bybit.com', 'bybit.eu', 'bybitglobal.com'], okx: ['okx.com'], kucoin: ['kucoin.com'], bitget: ['bitget.com'], gate: ['gate.io', 'gate.com'],
     mexc: ['mexc.com'], htx: ['htx.com'], huobi: ['huobi.com'], bingx: ['bingx.com'], lbank: ['lbank.com'], toobit: ['toobit.com'], coinex: ['coinex.com'],
     uniswap: ['uniswap.org'], pancakeswap: ['pancakeswap.finance'], opensea: ['opensea.io'], ledger: ['ledger.com'], trezor: ['trezor.io'],
@@ -19,13 +19,17 @@
   X.OFFICIAL = new Set(Object.values(X.BRANDS).flat());
   /* plain words too: a site may carry them honestly, so they count only beside a bait word, and some never */
   const PLAIN = new Set(['ledger', 'phantom', 'tether', 'telegram', 'okx', 'htx', 'mexc', 'lbank', 'coinex', 'kraken']), NEVER = new Set(['gate', 'entekhab']);
+  /* names that are nothing but the brand: one wrong letter in them is no accident, whatever the ending */
+  const BIG = new Set(['binance', 'coinbase', 'metamask', 'trustwallet', 'tonkeeper', 'hyperliquid', 'coingecko', 'coinmarketcap', 'tradingview', 'pancakeswap', 'uniswap', 'etherscan']);
   /* real words and real sites that happen to look like a brand */
-  const FINE = new Set(['finance', 'finances', 'refinance', 'balance', 'kracken', 'openseas', 'tresor', 'uniswab']);
+  const FINE = new Set(['finance', 'finances', 'refinance', 'balance', 'kracken', 'openseas', 'tresor', 'uniswab', 'bilance', 'metamark', 'openseason', 'ibank', 'wallexperts']);
   const BAIT = /wallet|login|signin|sign-in|secure|support|claim|airdrop|verify|verif|validat|connect|bonus|gift|reward|recover|restore|sync|unlock|giveaway|promo|kyc|auth|account|help|update|dapp|refund|withdraw/;
   const MULTI = new Set(['co.uk', 'org.uk', 'ac.uk', 'com.au', 'net.au', 'co.jp', 'com.br', 'com.tr', 'co.ir', 'ac.ir', 'org.ir', 'gov.ir', 'com.cn', 'co.in', 'co.kr', 'com.ru', 'co.za', 'com.mx', 'com.ar', 'com.sa', 'com.eg', 'com.iq', 'gov.iq', 'edu.iq', 'com.hk', 'com.sg', 'co.id', 'com.ua']);
   /* addresses that only point somewhere else, and places where anyone at all can put a page */
   const SHORT = new Set('bit.ly tinyurl.com t.co goo.gl is.gd v.gd ow.ly buff.ly rebrand.ly cutt.ly shorturl.at rb.gy t.ly tiny.cc s.id lnkd.in soo.gd yun.ir b2n.ir plink.ir zaya.io linktr.ee'.split(' '));
   const ANYONE = 'sites.google.com docs.google.com drive.google.com forms.gle github.io gitlab.io pages.dev workers.dev vercel.app netlify.app web.app firebaseapp.com blogspot.com wordpress.com weebly.com wixsite.com glitch.me notion.site r2.dev onrender.com ngrok-free.app ngrok.io trycloudflare.com godaddysites.com webflow.io framer.app square.site ipfs.io dweb.link mediafire.com mega.nz telegra.ph'.split(' ');
+  /* whole services that carry millions of pages: a bad page on one never means the service itself is bad */
+  X.SHARED = new Set([...SHORT, ...ANYONE, ...'google.com github.com dropbox.com onedrive.live.com live.com sharepoint.com microsoft.com amazonaws.com s3.amazonaws.com cloudfront.net azurewebsites.net herokuapp.com t.me x.com twitter.com facebook.com instagram.com youtube.com linkedin.com discord.com discord.gg medium.com reddit.com apple.com icloud.com yahoo.com'.split(' ')]);
   X.RISKY = 'exe msi msix appx scr com bat cmd ps1 vbs vbe js jse wsf hta lnk url dll jar iso img vhd xll chm reg apk dmg pkg docm xlsm pptm'.split(' ');
 
   X.regDomain = h => { const p = h.split('.'); if (p.length <= 2) return h; const t = p.slice(-2).join('.'); return MULTI.has(t) ? p.slice(-3).join('.') : t; };
@@ -55,39 +59,43 @@
   X.like = function (host) {
     const dom = X.regDomain(host); if (X.OFFICIAL.has(dom) || /^[\d.]+$|:/.test(host)) return null;
     const raw = host.split('.'), show = raw.map(X.puny), odd = show.some((l, i) => l !== raw[i]), suf = dom.split('.').length - 1, main = show[show.length - suf - 1], subs = show.slice(0, show.length - suf - 1);
-    const flat = show.slice(0, show.length - suf).join('.'), bait = BAIT.test(flat), words = flat.split(/[.-]/).filter(Boolean); let soft = null;
+    const flat = show.slice(0, show.length - suf).join('.'), words = flat.split(/[.-]/).filter(Boolean); let soft = null;
     for (const b in X.BRANDS) {
-      if (NEVER.has(b)) continue; const to = X.BRANDS[b][0], tld = to.split('.').slice(1), hit = how => ({ b, to, how });
+      if (NEVER.has(b)) continue; const to = X.BRANDS[b][0], tld = to.split('.').slice(1), hit = (how, hard) => ({ b, to, how, hard: !!hard });
+      /* the brand is taken out first: "trustwallet" itself holds the word wallet */
+      const bait = BAIT.test(flat.split(b).join(' ')), mainBait = main.split('-').some(x => x !== b && BAIT.test(x) && x.replace(BAIT, '').length < 3);
       /* letters of another script, or digits for letters: only a trick writes a brand so */
-      for (const w of [main, main.replace(/-/g, ''), ...words]) { const t = X.twin(w); if (t !== w && t === b) return hit('twin'); if (b.length >= 5 && w !== b && (digits(w) === b || digits(w).replace(/l/g, 'i') === b.replace(/l/g, 'i') || w.replace(/rn/g, 'm').replace(/vv/g, 'w') === b)) return hit('twin'); }
+      for (const w of [main, main.replace(/-/g, ''), ...words]) { const t = X.twin(w); if (t !== w && t === b) return hit('twin', 1); if (b.length >= 5 && w !== b && !FINE.has(w) && (digits(w) === b || (b.length > 5 && w === main && digits(w).replace(/l/g, 'i') === b.replace(/l/g, 'i')) || w.replace(/rn/g, 'm').replace(/vv/g, 'w') === b)) return hit('twin', 1); }
       const here = words.includes(b) || (b.length >= 6 && !PLAIN.has(b) && main.replace(/-/g, '').includes(b) && !FINE.has(main));
       /* the real address worn as a front: binance.com.something.io */
-      for (let i = 0; i + tld.length < show.length - suf; i++) if (show[i] === b && tld.every((x, j) => show[i + 1 + j] === x)) return hit('front');
-      if (here && bait && b !== main) return hit('bait'); if (PLAIN.has(b)) continue;
-      if (b.length >= 7 && main !== b && !FINE.has(main) && [main, main.replace(/-/g, '')].some(w => X.near(w, b) === 1)) return hit('typo');
-      if (here && !soft) soft = hit('name');
+      for (let i = 0; i + tld.length < show.length - suf; i++) if (show[i] === b && tld.every((x, j) => show[i + 1 + j] === x)) return hit('front', 1);
+      /* a plain word needs its bait right there in the registered name; a short name inside a longer word needs it as well */
+      const loose = !words.includes(b) && b.length < 7; if (here && b !== main && (PLAIN.has(b) || loose ? mainBait || (loose && BAIT.test(main.split(b).join(' '))) : bait)) return hit('bait', 1); if (PLAIN.has(b)) continue;
+      if (b.length >= 7 && main !== b && !FINE.has(main) && [main, main.replace(/-/g, ''), ...main.split('-')].some(w => !FINE.has(w) && X.near(w, b) === 1)) { const h = hit('typo', BIG.has(b) || bait || X.BRANDS[b].some(d => d.split('.').slice(1).join('.') === dom.split('.').slice(1).join('.'))); if (h.hard) return h; soft = soft || h; continue; }
+      if (here && !loose && !soft) soft = hit('name');
     }
-    if (!soft && odd) return { b: '', to: '', how: 'letters' };
+    if (!soft && odd) return { b: '', to: '', how: 'letters', hard: false };
     return soft;
   };
-  X.HARD = new Set(['twin', 'typo', 'front', 'bait']);
+  /* an ending a person's typing or a sentence leaves on a link; a loop from the ends, so a long tail costs nothing */
+  X.trim = s => { s = String(s || '').trim(); let a = 0, b = s.length; while (a < b && '<("\'«['.includes(s[a])) a++; while (b > a && '>)"\'»،؛.,!؟]'.includes(s[b - 1])) b--; return s.slice(a, b); };
 
   X.parse = function (raw) {
-    let s = String(raw || '').trim().replace(/^[<("'«]+|[>)"'»،؛.,!؟]+$/g, ''); if (!s || s.length > 4000 || /\s/.test(s)) return null; if (!/^[a-z][a-z0-9+.-]*:/i.test(s) || /^[^/]*\.[^/]*:\d/.test(s)) s = 'https://' + s;
-    let x; try { x = new URL(s); } catch (e) { return null; } if (!/^https?:$/.test(x.protocol)) return null; const h = x.hostname.toLowerCase().replace(/\.$/, ''); if (!h.includes('.') && !h.includes(':')) return null; return { x, host: h.replace(/^www\./, ''), full: h };
+    let s = String(raw || ''); if (!s) return null; if (!/^https?:\/\//i.test(s)) { if (s.length > 4000) return null; s = X.trim(s); if (!s || /\s/.test(s)) return null; } if (!/^[a-z][a-z0-9+.-]*:/i.test(s) || /^[^/]*\.[^/]*:\d/.test(s)) s = 'https://' + s;
+    let x; try { x = new URL(s); } catch (e) { return null; } if (!/^https?:$/.test(x.protocol)) return null; const h = x.hostname.toLowerCase().replace(/\.$/, ''); if ((!h.includes('.') && !h.includes(':')) || h.length > 253) return null; return { x, host: h.replace(/^www\./, ''), full: h };
   };
   X.isIP = h => /^\d+\.\d+\.\d+\.\d+$/.test(h) || h.startsWith('[');
-  X.homeNet = h => h === 'localhost' || /^(127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h) || /^\[(::1|f[cd]|fe80)/.test(h) || /\.(local|lan|internal|home\.arpa)$/.test(h);
+  X.homeNet = h => h === 'localhost' || (X.isIP(h) && (/^(127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h) || /^\[(::1|f[cd]|fe80)/.test(h))) || /\.(local|lan|internal|home\.arpa)$/.test(h);
 
   /* a link → {host, dom, ok official, why [{k, lv r|a|g, v}], lv bad|warn|ok, like} */
   X.link = function (raw) {
     const p = X.parse(raw); if (!p) return null; const { x, host } = p, dom = X.regDomain(host), R = { url: x.href, host, dom, official: X.OFFICIAL.has(dom), why: [], like: null }, add = (k, lv, v) => R.why.push({ k, lv, v: v || '' });
     /* binance.com@evil.io opens evil.io; a plain user name before the @ is only unusual */
     if (x.username || x.password) { let u = x.username + ':' + x.password; try { u = decodeURIComponent(u); } catch (e) { } if (/[^.]\.[a-z]{2}/i.test(u) || Object.keys(X.BRANDS).some(b => !NEVER.has(b) && u.toLowerCase().includes(b))) add('user', 'r', host); else if (!X.homeNet(host)) add('user', 'a', host); }
-    if (X.isIP(host)) { if (!X.homeNet(host)) add('ip', 'a', host); } else { const l = X.like(host); R.like = l; if (l) add(l.how, X.HARD.has(l.how) ? 'r' : 'a', l.to || host.split('.').map(X.puny).join('.')); }
+    if (X.isIP(host)) { if (!X.homeNet(host)) add('ip', 'a', host); } else { const l = X.like(host); R.like = l; if (l) add(l.how, l.hard ? 'r' : 'a', l.to || host.split('.').map(X.puny).join('.')); }
     if (x.protocol === 'http:' && !X.homeNet(host)) add('http', 'a'); if (x.port && !X.homeNet(host)) add('port', 'a', x.port);
     if (SHORT.has(host)) add('short', 'a'); else if (ANYONE.some(d => under(host, d))) add('anyone', 'a', dom);
-    const f = X.file(x.pathname.split('/').pop()); if (f.two) add('two', 'r', f.name); else if (f.risky) add('file', 'a', f.name);
+    const f = X.file(x.pathname.slice(-400).split('/').pop()); if (f.two) add('two', 'r', f.name); else if (f.risky) add('file', 'a', f.name);
     if (R.official && !R.why.some(w => w.lv === 'r')) add('official', 'g', dom);
     R.lv = R.why.some(w => w.lv === 'r') ? 'bad' : R.why.some(w => w.lv === 'a') ? 'warn' : 'ok'; return R;
   };
@@ -122,11 +130,11 @@
   /* a message → its links, its addresses and what it asks for */
   X.text = function (raw) {
     const t = String(raw || '').slice(0, 8000), found = t.match(/\bhttps?:\/\/[^\s<>"'،]+|(?<![\w@.])(?:[\p{L}\d-]{1,63}\.){1,8}(?:com|net|org|io|xyz|app|info|top|site|online|live|pro|vip|cc|me|finance|exchange|ir|co|club|link|shop|store|biz|us|ru|cn|in|asia|life|world|fun|bond|sbs|cfd|lat|icu|dev|page|network|cloud|tech)(?![\p{L}\d])(?:\/[^\s<>"'،]*)?/giu) || [];
-    const links = [...new Set(found)].slice(0, 6).map(X.link).filter(Boolean), addrs = [...new Set(t.split(/[\s,;،؛()"'<>]+/).filter(w => X.kind(w)))].slice(0, 6);
+    const links = [...new Set(found)].slice(0, 6).map(l => X.link(X.trim(l))).filter(Boolean), addrs = [...new Set(t.split(/[\s,;،؛()"'<>]+/).filter(w => X.kind(w)))].slice(0, 6);
     const rules = X.RULES.filter(r => r[2].test(t)).map(r => ({ k: r[0], lv: r[1] })), red = rules.some(r => r.lv === 'r') || links.some(l => l.lv === 'bad'), am = rules.length + links.filter(l => l.lv === 'warn').length;
     return { links, addrs, rules, lv: red ? 'bad' : am ? 'warn' : 'ok', empty: !links.length && !addrs.length && !rules.length };
   };
   /* whatever was pasted: one link, one address, or a message */
-  X.what = function (raw) { const s = String(raw || '').trim(); if (!s) return null; const k = X.kind(s); if (k) return { t: 'addr', a: s, k }; if (!/\s/.test(s) && /\./.test(s)) { const l = X.link(s); if (l) return { t: 'link', l }; } return { t: 'text', m: X.text(s) }; };
+  X.what = function (raw) { const s = String(raw || '').trim(); if (!s) return null; const k = X.kind(s); if (k) return { t: 'addr', a: s, k }; if (!/\s/.test(s) && /\./.test(s)) { const l = X.link(X.trim(s)); if (l) return { t: 'link', l }; } return { t: 'text', m: X.text(s) }; };
   return X;
 });

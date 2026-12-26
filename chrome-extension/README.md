@@ -30,7 +30,7 @@ Manifest V3 · نسخهٔ ۱.۱۲.۰ · سازگار با Chrome، Edge، Brave�
 
 بررسی دستی (لینک، نشانی، پیام، همین صفحه) اجازهٔ تازه‌ای نمی‌خواهد.
 
-**چه چیزی از مرورگر بیرون می‌رود:** فقط ۴ بایت اول SHA-256 نام سایت، آن هم وقتی در فهرست محلی باشد یا خواننده بررسی بخواهد. هیچ نشانی صفحه، متن، نشانی کیف پول یا نام دانلود فرستاده، ذخیره یا ثبت نمی‌شود؛ از هشدارها فقط تعداد می‌ماند.
+**چه چیزی از مرورگر بیرون می‌رود:** فقط ۲ بایت اول SHA-256 نام سایت (که چند سایت فهرست مشترک دارند)، آن هم وقتی در فهرست محلی باشد یا خواننده بررسی بخواهد. هیچ نشانی صفحه، متن، نشانی کیف پول یا نام دانلود فرستاده، ذخیره یا ثبت نمی‌شود؛ از هشدارها فقط تعداد می‌ماند.
 
 | پرونده | کار |
 |---|---|
@@ -86,5 +86,5 @@ The official extension of entekhab.net and the Coin_Kurd channel: live prices fo
 - Host `https://data-api.binance.vision/*`: reads public live prices for the tooltip coin and alert coins.
 - Remote code: none — all JavaScript is packaged in the extension.
 
-**Data usage:** The extension does not collect or transmit personal data. For the scam lists it asks our server for the full hashes behind the first 4 bytes of the SHA-256 of a site's name (thousands of names share them), so the server cannot tell which site was opened. Privacy policy: https://entekhab.net/privacy/
+**Data usage:** The extension does not collect or transmit personal data. For the scam lists it asks our server for the full hashes behind the first 2 bytes of the SHA-256 of a site's name (a dozen listed names and countless others share them), so the server cannot tell which site was opened. Privacy policy: https://entekhab.net/privacy/
 **Homepage / support:** https://entekhab.net/extension/ · https://t.me/Coin_Kurd

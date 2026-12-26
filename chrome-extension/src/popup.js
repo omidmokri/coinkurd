@@ -432,6 +432,7 @@ const bg = m => new Promise(r => chrome.runtime.sendMessage(m, x => { void chrom
 function secRender() {
   const w = EKW.w(L), on = Object.keys(SEC).filter(k => S[k]).length, n = S.secN || {}; for (const k in SEC) $('#' + k).checked = !!S[k];
   $('#secCard').className = 'sec-card ' + (on === 3 ? 'ok' : on ? 'warn' : 'bad'); $('#secState').textContent = w(on === 3 ? 'onAll' : on ? 'onSome' : 'onNone'); $('#secAll').hidden = on === 3;
+  $('#gNo').hidden = !(S.guardOn && !S.gPre); $('#gNo').textContent = w('gNo');
   $('#secN').hidden = !on; $('#secN').textContent = w('stat', { a: +n.site || 0, b: +n.page || 0, c: +n.dl || 0 }); $('#secN').title = w('statH');
 }
 async function secTurn(keys) {
@@ -454,7 +455,7 @@ function secFull(q) { const a = EKV.mk('a', 'sv-f', EKW.w(L)('cFull')); a.href =
 /* runs inside the open page, once, only when the reader presses "Check this page" (activeTab); it only reads */
 async function pageFacts() {
   const n = s => { try { return document.querySelectorAll(s).length; } catch (e) { return 0; } }, perm = []; for (const [k, name] of [['pgeo', 'geolocation'], ['pcam', 'camera'], ['pmic', 'microphone'], ['pnot', 'notifications'], ['pclip', 'clipboard-read']]) { try { if ((await navigator.permissions.query({ name })).state === 'granted') perm.push(k); } catch (e) { } }
-  const ASK = /(seed|recovery|secret|backup)[\s_-]*(phrase|words?)|mnemonic|عبارت\s*(بازیابی|پشتیبان)|کلمات\s*بازیابی|ڕستەی\s*(گەڕاندنەوە|نهێنی)|عبارة\s*(الاسترداد|الاستعادة)/i, near = e => [e.placeholder, e.name, e.id, e.getAttribute('aria-label'), e.labels && e.labels[0] && e.labels[0].textContent].filter(Boolean).join(' ').slice(0, 400);
+  const about = (document.title + ' ' + location.hostname + ' ' + (document.body ? document.body.innerText : '')).slice(0, 20000), COIN = /wallet|\bcrypto(currency)?\b|metamask|blockchain|web3|\bledger\b|trezor|phantom|airdrop|bitcoin|ethereum|کیف\s*پول|رمزارز|جزدان|محفظ|berîk/i.test(about), SURE = /seed[\s_-]*(phrase|words)|mnemonic[\s_-]*(phrase|words)|(12|24)[\s_-]*words?[\s_-]*(phrase|seed|recovery|backup)/i, MAY = /(recovery|secret|backup)[\s_-]*(phrase|words)|mnemonic|private[\s_-]*key|عبارت\s*(بازیابی|پشتیبان)|کلمات\s*بازیابی|کلید\s*خصوصی|ڕستەی\s*(گەڕاندنەوە|نهێنی)|عبارة\s*(الاسترداد|الاستعادة)/i, ASK = { test: s => SURE.test(s) || (COIN && MAY.test(s)) }, near = e => [e.placeholder, e.name, e.id, e.getAttribute('aria-label'), e.labels && e.labels[0] && e.labels[0].textContent].filter(Boolean).join(' ').slice(0, 400);
   const f = [...document.querySelectorAll('input,textarea')].filter(e => !/^(hidden|checkbox|radio|submit|button|file|range|color)$/.test(e.type)).slice(0, 400), many = f.length >= 12 && f.length <= 60 && ASK.test((document.body ? document.body.innerText : '').slice(0, 8000));
   const out = [...document.forms].slice(0, 50).map(x => { try { return new URL(x.getAttribute('action') || '', location.href); } catch (e) { return null; } }).filter(u => u && /^https?:$/.test(u.protocol) && u.hostname !== location.hostname).map(u => u.hostname);
   return { perm, pass: n('input[type=password]'), seed: many || f.some(e => ASK.test(near(e))), out: [...new Set(out)].slice(0, 5), http: location.protocol === 'http:' };

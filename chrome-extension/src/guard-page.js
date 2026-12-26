@@ -7,8 +7,8 @@ const TX = {
   kmr: ['Ev malper di lîsteyên xapandinê de ye', 'Ev navnîşan di lîsteyên giştî yên malperên phishing û xapandina krîptoyê de ye. Ev malper pir caran hevoka vegerandinê didizin an bi îmzeyekê berîkê vala dikin.', 'Vegere cihê ewle', 'Dizanim, dîsa jî veke', 'Çavkanî: MetaMask, ScamSniffer, Phishing.Database û OpenPhish. Malperên ku tu vedikî ji tu cihî re nayên şandin.', 'ltr'],
   en: ['This site is on scam lists', 'This address is on public lists of crypto phishing and scam sites. Such sites usually steal recovery phrases or empty a wallet with a single signature.', 'Back to safety', 'I understand, open it anyway', 'Source: MetaMask, ScamSniffer, Phishing.Database and OpenPhish. The sites you open are not sent anywhere.', 'ltr'],
 };
-/* the address travels after the # and stays in this browser; it is shown as text and opened only if it is a web address */
-let url = '', host = ''; try { const u = new URL(decodeURIComponent(location.hash.slice(1))); if (/^https?:$/.test(u.protocol)) { url = u.href; host = EKS.parse(url).host; } } catch (e) { }
+/* the address waits in the browser's memory under a random name; it is shown as text and opened only if it is a web address */
+let url = '', host = '';
 const HOW = location.search;                                /* '' listed · ?l look-alike · ?m not confirmed · ?b the reader's own list */
 /* the reader's own block list (site firewall): another title, no "open anyway" (Omid Dabbaghchi Mokri) */
 const MINE = HOW === '?b';
@@ -19,7 +19,9 @@ const TB = {
   kmr: ['Te ev malper bi xwe asteng kiriye', 'Ev navnîşan di lîsteya malperên astengkirî ya pêveka Entekhab de ye. Ji bo vekirina wê dîsa, wê di pêvekê de ji lîsteyê rake.', 'Ji bo vê malperê lîsteya te bi xwe hat bikaranîn, ne lîsteyên giştî.'],
   en: ['You blocked this site', 'This address is on the Entekhab extension\'s list of blocked sites. To open it again, remove it from the list in the extension\'s settings.', 'Your own list was used for this site, not the public lists.'],
 };
-chrome.storage.local.get('lang').then(({ lang }) => {
+(async () => {
+  const { lang } = await chrome.storage.local.get('lang'), was = await chrome.runtime.sendMessage({ sec: 'gp', id: location.hash.slice(1) }).catch(() => null);
+  try { const u = new URL(was); if (/^https?:$/.test(u.protocol)) { url = u.href; host = EKS.parse(url).host; } } catch (e) { }
   const t = TX[lang] || TX.fa, w = EKW.w(lang), $ = id => document.getElementById(id);
   document.documentElement.lang = lang || 'fa'; document.documentElement.dir = t[5];
   $('h').textContent = t[0]; $('p').textContent = t[1]; $('back').textContent = t[2]; $('go').textContent = t[3]; $('s').textContent = t[4]; $('host').textContent = host.split('.').map(EKS.puny).join('.');
@@ -35,4 +37,4 @@ chrome.storage.local.get('lang').then(({ lang }) => {
   }
   if (HOW === '?m') { $('h').textContent = w('wMayH'); $('p').textContent = w('wMayP'); }
   if (MINE) { const b = TB[lang] || TB.fa; $('h').textContent = b[0]; $('p').textContent = b[1]; $('s').textContent = b[2]; $('go').hidden = true; }
-});
+})();

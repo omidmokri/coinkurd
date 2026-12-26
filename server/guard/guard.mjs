@@ -11,7 +11,7 @@
    POST /guard/seen  {h:[sha256]}  has this server itself scanned that very file lately? ok | bad, for the files under public posts of
                                     /floor/ (v7). Only the fingerprint and the answer stay, in memory, for 30 days; no name, no sender, no file.
    GET  /guard/health
-   GET  /guard/prefix, /guard/hit?p=xxxxxxxx   list data for the browser extension's guard (4-byte hash prefixes only)
+   GET  /guard/prefix, /guard/hit?p=xxxx   list data for the browser extension's guard (asked by the first 2 bytes of a hash)
    Nothing a visitor sends is written to disk or kept after the answer. Lists are public and free; they refresh every
    6 hours in memory. Calls per address and per day are limited. Node only, no packages. */
 import http from 'node:http';
@@ -82,6 +82,8 @@ const L = { url: new Set(), addr: new Map(), allow: new Set(), fuzzy: [], at: 0,
 /* v8 (2026-12-27): the lists are read line by line and kept only as SHA-256 fingerprints. Until v7 every download was held as
    text, then as an array, then in a table, several times over; when the lists grew, that passed the 384 MB this service may
    use and it was restarted again and again, with no lists at all. A name now costs 33 bytes for each source, once. */
+/* services that carry millions of pages: one bad page on them must not mark the whole service (the page itself stays in L.url) */
+const SHARED = 'google.com docs.google.com drive.google.com sites.google.com forms.gle storage.googleapis.com github.com github.io gitlab.io pages.dev workers.dev r2.dev vercel.app netlify.app web.app firebaseapp.com blogspot.com wordpress.com weebly.com weeblysite.com wixsite.com wixstudio.com glitch.me notion.site onrender.com ngrok-free.app ngrok.io trycloudflare.com godaddysites.com webflow.io framer.app framer.website square.site ipfs.io dweb.link mediafire.com mega.nz telegra.ph t.me bit.ly tinyurl.com t.co goo.gl is.gd v.gd ow.ly buff.ly rebrand.ly cutt.ly shorturl.at rb.gy t.ly tiny.cc s.id lnkd.in linktr.ee dropbox.com onedrive.live.com live.com 1drv.ms sharepoint.com microsoft.com office.com amazonaws.com s3.amazonaws.com cloudfront.net azurewebsites.net windows.net herokuapp.com x.com twitter.com facebook.com instagram.com whatsapp.com youtube.com linkedin.com discord.com discord.gg medium.com reddit.com apple.com icloud.com yahoo.com canva.com qrco.de yun.ir b2n.ir plink.ir'.split(' ');
 const NAMES = ['MetaMask', 'ScamSniffer', 'Phishing.Database', 'OpenPhish'], MOST = 3e6;
 const h32 = d => crypto.createHash('sha256').update(d).digest();
 const cleanDom = d => { d = String(d || '').trim().toLowerCase().replace(/^\*\./, '').replace(/^www\./, ''); return !d || d.length > 253 || d.includes(' ') ? '' : d; };
@@ -119,10 +121,10 @@ async function loadLists() {
 }
 /* every listed name's SHA-256, sorted, and beside it which lists name it. The checker looks names up here, and so does the
    browser extension: it keeps only the first 4 bytes of each and asks for the full hashes behind one 4-byte prefix when a
-   visited site matches, so the server never learns which site the reader opened (thousands of names share a prefix). */
+   visited site matches, asking by 2 bytes only since 1.12, which a dozen listed names share, so the server does not learn which site it was. */
 async function buildHashes() {
   const bags = NAMES.map((k, i) => [SRC[k] && SRC[k].bag, 1 << i]).filter(b => b[0]), total = bags.reduce((a, b) => a + b[0].n, 0); if (!total) return;
-  const skip = new Set([...OFFICIAL, ...L.allow].map(d => h32(d).toString('hex'))), at = new Uint32Array(65537), hb = Buffer.allocUnsafe(total * 32), sb = Buffer.allocUnsafe(total), one = Buffer.allocUnsafe(32), rest = () => new Promise(r => setImmediate(r));
+  const skip = new Set([...OFFICIAL, ...L.allow, ...SHARED].map(d => h32(d).toString('hex'))), at = new Uint32Array(65537), hb = Buffer.allocUnsafe(total * 32), sb = Buffer.allocUnsafe(total), one = Buffer.allocUnsafe(32), rest = () => new Promise(r => setImmediate(r));
   const each = async f => { for (const [g, bit] of bags) for (let i = 0; i < g.n; i++) { f(g.b[i >> 15], (i & 32767) * 32, bit); if (!(i & 65535)) await rest(); } };
   await each((b, o) => { at[b.readUInt16BE(o) + 1]++; }); for (let i = 0; i < 65536; i++) at[i + 1] += at[i];   /* first into 65,536 drawers by the first two bytes */
   const put = at.slice(); await each((b, o, bit) => { const p = put[b.readUInt16BE(o)]++; b.copy(hb, p * 32, o, o + 32); sb[p] = bit; });
@@ -136,7 +138,7 @@ async function buildHashes() {
   let n = 0; const pre = Buffer.allocUnsafe(m * 4); let q = 0, prev = -1;
   for (let i = 0; i < m; i++) { if (skip.has(hb.toString('hex', i * 32, i * 32 + 32))) continue; if (n !== i) { hb.copy(hb, n * 32, i * 32, i * 32 + 32); sb[n] = sb[i]; } const p = hb.readUInt32BE(n * 32); if (p !== prev) { pre.writeUInt32BE(p, q * 4); q++; prev = p; } n++; if (!(i & 131071)) await rest(); }
   const small = n * 32 < hb.length * 0.9; L.hb = small ? Buffer.from(hb.subarray(0, n * 32)) : hb.subarray(0, n * 32); L.sb = small ? Buffer.from(sb.subarray(0, n)) : sb.subarray(0, n);
-  L.pre = pre.subarray(0, q * 4).toString('base64'); L.preN = q; L.preAt = Date.now();
+  L.pre = pre.subarray(0, q * 4).toString('base64'); L.preN = q; L.preAt = Date.now(); L.preBody = JSON.stringify({ v: L.preAt, n: L.preN, p: L.pre });   /* made once, not for every reader */
 }
 function firstAt(p) { const hb = L.hb; let lo = 0, hi = hb.length / 32; while (lo < hi) { const mid = (lo + hi) >> 1; if (hb.readUInt32BE(mid * 32) < p) lo = mid + 1; else hi = mid; } return lo; }
 function hashesFor(p) {   /* binary search on the sorted hashes for one 4-byte prefix */
@@ -144,6 +146,8 @@ function hashesFor(p) {   /* binary search on the sorted hashes for one 4-byte p
   for (let i = firstAt(p); i < n && hb.readUInt32BE(i * 32) === p && out.length < 64; i++) out.push(hb.toString('hex', i * 32, i * 32 + 32));
   return out;
 }
+/* the same for only the first 2 bytes: a dozen names or so in one answer, so the one asked about stays among them */
+function hashesFor2(p) { const hb = L.hb; if (!hb) return []; const n = hb.length / 32, out = []; for (let i = firstAt(p * 65536); i < n && hb.readUInt16BE(i * 32) === p && out.length < 1000; i++) out.push(hb.toString('hex', i * 32, i * 32 + 32)); return out; }
 function listed(host) {   /* the names of the lists that hold this site or a site above it, '' when none does */
   const hb = L.hb; if (!hb) return ''; const p = host.split('.'), n = hb.length / 32;
   for (let i = 0; i < p.length - 1; i++) { const h = h32(p.slice(i).join('.')), k = h.readUInt32BE(0); for (let j = firstAt(k); j < n && hb.readUInt32BE(j * 32) === k; j++) if (h.compare(hb, j * 32, j * 32 + 32) === 0) return NAMES.filter((_, b) => L.sb[j] & (1 << b)).join(','); }
@@ -408,11 +412,11 @@ export function handle(req, res) {
   if (req.method === 'OPTIONS') { res.writeHead(204, cors(o)); return res.end(); }
   if (path === '/guard/health' && req.method === 'GET') return send(200, { ok: true, v: 8, rss: Math.round(process.memoryUsage().rss / 1048576), lists: L.n, mb: MB.size, hq: HQ.length, vtToday: vtN, src: L.src || {}, srcErr: SRCERR, listsAt: L.at ? new Date(L.at).toISOString() : null, ai: !!GEMINI, aiErr: AIERR || null, vt: !!VT });
   if (req.method === 'GET' && (path === '/guard/prefix' || path === '/guard/hit')) {   /* public list data for the extension: any origin */
-    const pub = (code, body, age) => { res.writeHead(code, { 'access-control-allow-origin': '*', 'content-type': 'application/json', 'cache-control': `public, max-age=${age}`, 'x-content-type-options': 'nosniff' }); res.end(JSON.stringify(body)); };
+    const pub = (code, body, age) => { res.writeHead(code, { 'access-control-allow-origin': '*', 'content-type': 'application/json', 'cache-control': `public, max-age=${age}`, 'x-content-type-options': 'nosniff' }); res.end(typeof body === 'string' ? body : JSON.stringify(body)); };
     if (!L.pre) return pub(503, { error: 'lists not ready' }, 60);
-    if (path === '/guard/prefix') return pub(200, { v: L.preAt, n: L.preN, p: L.pre }, 3600);
-    const hx = (/[?&]p=([0-9a-f]{8})(?:&|$)/.exec(req.url || '') || [])[1]; if (!hx) return pub(400, { error: 'p' }, 60);
-    return pub(200, { h: hashesFor(parseInt(hx, 16)) }, 3600);
+    if (path === '/guard/prefix') return pub(200, L.preBody, 3600);
+    const hx = (/[?&]p=([0-9a-f]{8}|[0-9a-f]{4})(?:&|$)/.exec(req.url || '') || [])[1]; if (!hx) return pub(400, { error: 'p' }, 60);
+    return pub(200, { h: hx.length === 4 ? hashesFor2(parseInt(hx, 16)) : hashesFor(parseInt(hx, 16)) }, 3600);   /* 4 bytes: extension 1.11 and older */
   }
   if (!kind || req.method !== 'POST') return send(404, { error: 'not found' });
   if (kind !== 'hashes' && !ORIGINS.includes(origin)) return send(403, { error: 'origin' });
@@ -436,7 +440,7 @@ export function handle(req, res) {
     } catch (e) { console.error(kind, String(e && e.message || e).slice(0, 200)); send(503, { error: 'check' }); }
   });
 }
-export const _t = { buildHashes, listed, hashesFor, Bag, SRC, checkUrl, checkAddr, checkText, checkFile, regDomain, lev, L, loadLists, RULES, checkHashes, checkSeen, SEEN, vtStep, HC, HQ, setMB: x => { MB = x; },
+export const _t = { hashesFor2, buildHashes, listed, hashesFor, Bag, SRC, checkUrl, checkAddr, checkText, checkFile, regDomain, lev, L, loadLists, RULES, checkHashes, checkSeen, SEEN, vtStep, HC, HQ, setMB: x => { MB = x; },
   pageLook, certOf, privateIP: x => privateIP(x), test: (ask, inside) => { if (ask) resolve = ask; if (inside) privateIP = inside; } };   /* the last ones are for tests/test_guard_net.mjs */
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
