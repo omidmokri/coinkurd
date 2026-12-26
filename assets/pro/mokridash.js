@@ -26,6 +26,8 @@
     '🔒': sv('<rect x="3" y="7" width="10" height="6.6" rx="1.6"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2"/>'),
     '💵': sv('<path d="M8 1.6l5.2 2v4c0 3.3-2.2 5.7-5.2 6.8-3-1.1-5.2-3.5-5.2-6.8v-4z"/><path d="M5.7 8l1.6 1.6 3-3.2"/>'),
     '💰': sv('<circle cx="8" cy="8" r="6.2"/><circle cx="8" cy="8" r="2.5"/>'),
+    '🩸': sv('<path d="M8 1.8c2.6 3.3 4.2 5.3 4.2 7.7a4.2 4.2 0 0 1-8.4 0C3.8 7.1 5.4 5.1 8 1.8z"/><path d="M6.2 9.6h3.6"/>'),
+    '↩': sv('<path d="M5.6 3L2.8 5.8 5.6 8.6M3 5.8h6.7a3.3 3.3 0 0 1 0 6.6H6"/>'),
     '➕': sv('<path d="M8 3v10M3 8h10"/>'),
     '🔔': sv('<path d="M3.4 11.4h9.2l-1.2-1.8V6.8a3.4 3.4 0 0 0-6.8 0v2.8z"/><path d="M6.7 13.6h2.6"/>'),
     '🧭': sv('<circle cx="8" cy="8" r="6.2"/><path d="M10.6 5.4L9.2 9.2l-3.8 1.4 1.4-3.8z"/>'),
@@ -34,13 +36,14 @@
     '▲': sv('<path d="M8 3.4l5 9H3z"/>', 1), '▼': sv('<path d="M8 12.6l5-9H3z"/>', 1),
     '🤖': sv('<rect x="3" y="5" width="10" height="8" rx="2"/><path d="M8 5V2.6M6 8.6v.1M10 8.6v.1"/>')
   };
-  var SIGN = /(🛑|🔒|💵|💰|➕|🔔|🧭|⚡|⚠|▲|▼|🤖)\uFE0F?/, NUM = /[+−-]?[\d٠-٩][\d٠-٩.,٫٬]*(?:%|R\b)?/;
+  var SIGN = /(🛑|🔒|💵|💰|🩸|↩|➕|🔔|🧭|⚡|⚠|▲|▼|🤖)\uFE0F?/, NUM = /[+−-]?[\d٠-٩][\d٠-٩.,٫٬]*(?:%|R\b)?/;
   function bare(s) { return String(s || '').replace(/[\u200e\u200f\u2066-\u2069]/g, '').replace(/^\s+|\s+$/g, ''); }
   /* a line of the strategy: its signs as icons, its figures kept left to right inside a right-to-left line */
   function rich(s) {
-    return bare(s).split(new RegExp(SIGN.source, 'g')).map(function (q, i0) {
+    var t = bare(s); if (D && D.m && D.m.rtl) t = t.replace(/→/g, '←');
+    return t.split(new RegExp(SIGN.source, 'g')).map(function (q, i0) {
       if (IC[q]) return IC[q];
-      return (i0 ? q.replace(/^\s+/, '') : q).split(/([+−-]?[\dA-Za-z٠-٩][\d٠-٩A-Za-z.,٫٬:/%×_-]*(?: (?=[\d+−])[+−-]?[\d.,]+[%R]?)*)/).map(function (z, i) { return i % 2 && /[\d٠-٩]/.test(z) ? '<bdi class="n" dir="ltr">' + esc(z) + '</bdi>' : esc(z); }).join('');
+      return (i0 ? q.replace(/^\s+/, '') : q).split(/([+−×-]?[\dA-Za-z٠-٩][\d٠-٩A-Za-z.,٫٬:/%×_-]*(?: (?=[\d+−])[+−-]?[\d.,]+[%R]?)*)/).map(function (z, i) { return i % 2 && /[\d٠-٩]/.test(z) ? '<bdi class="n" dir="ltr">' + esc(z) + '</bdi>' : esc(z); }).join('');
     }).join('');
   }
   /* what a colour of the strategy means here: up, down, gold, quiet or plain; the shade is the page's own, dark or light */
@@ -216,8 +219,8 @@
     if (!D.m) { hide(); return; }
     D.q = q;
     var ph = mob(), room = D.body.clientWidth, side = D.body.querySelector('.pm-side'), sw = !ph && side && side.offsetWidth || 0;
-    var fit = !ph && room - sw - 42 - 300 >= 560, open = S.on == null ? fit : S.on, H = ph ? 0 : D.body.clientHeight, tall = ph || H >= 830 * D.m.z, tight = !ph && H < 540;
-    var sig = [open, ph, tall, tight, S.tab, D.m.lg].join('|');
+    var fit = !ph && room - sw - 42 - 300 >= 560, open = S.on == null ? fit : S.on, H = ph ? 0 : D.body.clientHeight;
+    var sig = [open, ph, H, S.tab, D.m.lg].join('|');
     /* on a phone the open dashboard stands under the chart, not beside it */
     if (ph && D.dock.parentNode !== D.pro) D.pro.insertBefore(D.dock, D.body.nextSibling); else if (!ph && D.dock.parentNode !== D.body) D.body.insertBefore(D.dock, side);
     D.dock.style.order = !ph && /left/.test(D.m.pos) && placed(q) ? '-1' : '';
@@ -225,13 +228,22 @@
     [D.dock, D.bar, D.tip].forEach(function (e) { e.setAttribute('dir', D.m.rtl ? 'rtl' : 'ltr'); e.setAttribute('lang', D.m.lg === 'kmr' ? 'ku' : D.m.lg); e.style.setProperty('--z', D.m.z); });
     if ((D.m.lg === 'kmr' || D.m.lg === 'en') && !d.getElementById('mk-inter')) { var l = d.createElement('link'); l.id = 'mk-inter'; l.rel = 'stylesheet'; l.href = '/assets/fonts/lang/inter.css'; d.head.appendChild(l); }
     var top = D.sc0 === D.sc ? (D.dock.querySelector('.mk-sc') || {}).scrollTop : 0; D.sc0 = D.sc; bye();
-    if (open) { D.dock.className = 'mk mk-dock' + (tight ? ' tight' : '') + (tall ? ' tall' : ''); D.dock.setAttribute('aria-label', (W[D.m.lg] || W.fa).dash); D.dock.innerHTML = headHtml(D.o, D.m) + '<div class="mk-sc">' + body(D.o, tall) + '</div>'; if (top) D.dock.querySelector('.mk-sc').scrollTop = top; } else D.bar.innerHTML = strip(D.o, D.m);
+    if (open) {
+      D.dock.setAttribute('aria-label', (W[D.m.lg] || W.fa).dash); D.dock.innerHTML = headHtml(D.o, D.m) + '<div class="mk-sc"></div>'; D.dock.hidden = false;
+      var sc = D.dock.querySelector('.mk-sc');
+      /* everything at once where the column is high enough; closer together, then behind three tabs, where it is not */
+      (ph ? [[1, 0]] : [[1, 0], [1, 1], [0, 0], [0, 1]]).some(function (v) { D.dock.className = 'mk mk-dock' + (v[1] ? ' tight' : '') + (v[0] ? ' tall' : ''); if (sc._v !== v[0]) { sc._v = v[0]; sc.innerHTML = body(D.o, !!v[0]); } return sc.scrollHeight <= sc.clientHeight + 1; });
+      if (top) sc.scrollTop = top;
+    } else D.bar.innerHTML = strip(D.o, D.m);
     D.dock.hidden = !open; D.bar.hidden = open; D.pro.classList.add('mk-on'); D.pro.classList.toggle('mk-half', open && ph);
   }
   /* the visitor chose a side for the panel in the strategy's settings: the column goes there */
   function placed(q) { var v = q.r.x.pn && q.r.x.pn.ov && q.r.x.pn.ov.in_3; return typeof v === 'string' && /left/i.test(v); }
   function act(e) {
-    var b = e.target.closest('[data-ma],[data-mt]'); if (!b || !D || !D.q) return;
+    var b = e.target.closest('[data-ma],[data-mt]'); if (!D || !D.q) return;
+    /* a finger has no hover: a tap on a figure reads its explanation, a second one closes it */
+    if (!b) { var h = e.target.closest('[data-tip]'); if (e.pointerType !== 'mouse') { if (h && h !== over) hov(e); else bye(); } return; }
+    bye();
     if (b.hasAttribute('data-mt')) { S.tab = b.getAttribute('data-mt'); keep(); sync(); var n = D.dock.querySelector('[data-mt="' + S.tab + '"]'); if (n) n.focus({ preventScroll: true }); return; }
     var a = b.getAttribute('data-ma'), r = D.q.r, c = D.q.cell;
     if (a === 'fold' || a === 'open') { S.on = a === 'open'; keep(); sync(); var f = (S.on ? D.dock.querySelector('[data-ma=fold]') : D.bar.querySelector('[data-ma=open]')); if (f) f.focus({ preventScroll: true }); }
@@ -243,17 +255,19 @@
   /* the strategy's explanations: a card beside the figure, never on the candles' newest part when there is room */
   var over = null;
   function hov(e) {
-    var t = e.target.closest && e.target.closest('[data-tip]'); if (t === over) return; if (!t) { bye(); return; } if (e.pointerType === 'touch') { /* a tap reads it too */ }
+    var t = e.target.closest && e.target.closest('[data-tip]'); if (t === over) return; if (e.type === 'pointerover' && e.pointerType !== 'mouse' || e.type === 'focusin' && !t) return; if (!t || e.type === 'focusin' && !t.matches(':focus-visible')) { bye(); return; }
     over = t; D.tip.innerHTML = t.getAttribute('data-tip').split('\n').map(function (l) { return '<p>' + (l.trim() ? rich(l) : '&nbsp;') + '</p>'; }).join(''); D.tip.hidden = false;
-    var r = t.getBoundingClientRect(), o = D.pro.getBoundingClientRect(), w = D.tip.offsetWidth, h = D.tip.offsetHeight;
-    var x = Math.max(8, Math.min(o.width - w - 8, r.left - o.left + r.width / 2 - w / 2)), y = r.top - o.top - h - 8; if (y < 6) y = Math.min(o.height - h - 6, r.bottom - o.top + 8);
+    var r = t.getBoundingClientRect(), o = D.pro.getBoundingClientRect(), k = (t.closest('.mk-dock') || D.pro).getBoundingClientRect(), w = D.tip.offsetWidth, h = D.tip.offsetHeight;
+    var x = Math.max(k.left - o.left + 7, Math.min(k.right - o.left - w - 7, r.left - o.left + r.width / 2 - w / 2)), y = r.top - o.top - h - 8; if (y < 6) y = Math.min(o.height - h - 6, r.bottom - o.top + 8);
     D.tip.style.left = x + 'px'; D.tip.style.top = Math.max(6, y) + 'px';
   }
   function bye() { over = null; if (D) D.tip.hidden = true; }
 
   /* pine.js asks before it lays the tables on the candles; the 3D view asks the same */
   function takes(g) { var y = !!(g && g.x && g.x.id === P.Mokri.pid && g.sc && g.sc.T); if (y) soon(); return y; }
-  P.MDash = { takes: takes, sync: sync, read: read, parts: parts, state: function () { return D && { on: !D.dock.hidden || !D.bar.hidden, open: !D.dock.hidden, bar: !D.bar.hidden, m: D.m, o: D.o }; } };
+  /* for the tests: the whole dashboard of a picture as text */
+  function html(sc, shut) { var d0 = D; D = { m: read(sc) }; try { var o = parts(D.m); return shut ? strip(o, D.m) : headHtml(o, D.m) + body(o, true); } finally { D = d0; } }
+  P.MDash = { html: html, takes: takes, sync: sync, read: read, parts: parts, state: function () { return D && { on: !D.dock.hidden || !D.bar.hidden, open: !D.dock.hidden, bar: !D.bar.hidden, m: D.m, o: D.o }; } };
   function start() { if (!P.app || !P.app.on) { setTimeout(start, 120); return; } ['active', 'inds', 'grid', 'sym', 'tf', 'data', 'lang', 'ready', 'tick'].forEach(function (n) { P.app.on(n, soon); }); window.addEventListener('resize', soon); window.addEventListener('keydown', function (e) { if (e.key === 'Escape') bye(); }); soon(); }
   start();
 })();

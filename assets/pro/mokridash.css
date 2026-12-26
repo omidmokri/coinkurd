@@ -13,6 +13,7 @@
 .mk :focus-visible{outline:2px solid var(--or);outline-offset:1px;border-radius:6px}
 
 /* the column */
+.mk-dock[dir=ltr]{flex-basis:calc(312px*var(--z,1))!important;width:calc(312px*var(--z,1))}
 .mk-dock{flex:0 0 calc(300px*var(--z,1));width:calc(300px*var(--z,1));display:flex;flex-direction:column;min-height:0;background:var(--bg);border-inline:1px solid var(--ln);overflow:hidden}
 .mk-sc{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--s2) transparent;display:flex;flex-direction:column}
 .mk-hd{flex:0 0 auto;display:flex;align-items:center;gap:2px;padding:7px 14px 7px 8px;border-bottom:1px solid var(--ln)}
@@ -73,11 +74,11 @@
 .mk-tb{display:flex;gap:2px;padding:7px 12px 3px}.mk .mk-tb button{flex:1 1 0;padding:4px 6px;border-radius:8px;color:var(--q);font-size:calc(12px*var(--z,1))}
 .mk .mk-tb button:hover{color:var(--tx)}.mk .mk-tb button[aria-selected=true]{background:var(--s2);color:var(--tx);font-weight:700}
 .mk-sec{padding:2px 14px 10px}.tall .mk-sec{border-top:1px solid var(--ln);padding-top:8px}.mk-sec h4{margin:0 0 3px;font-size:calc(12px*var(--z,1));color:var(--q);font-weight:700}
-.mk-t{width:100%;border-collapse:collapse;table-layout:fixed}
+.mk-t{width:100%;border-collapse:collapse;table-layout:fixed}.mk-t.en{table-layout:auto}
 .mk-t th{font-weight:400;font-size:calc(11px*var(--z,1));color:var(--q);padding:3px 0;text-align:center;white-space:nowrap}
 .mk-t td{padding:4.5px 0;text-align:center;border-top:1px solid var(--ln);white-space:nowrap;line-height:1.4}
 .mk-t th:first-child,.mk-t td:first-child{text-align:start}.mk-t th:last-child,.mk-t td:last-child{text-align:end}
-.mk-t.en th:first-child{width:30%}.mk-t.en th:last-child{width:26%}.mk-t.en td:first-child{font-weight:700}.mk-t.lv td:last-child,.mk-t.en td:last-child{font-weight:700}
+.mk-t.en th:not(:first-child),.mk-t.en td:not(:first-child){padding-inline-start:7px}.mk-t.en td:first-child{font-weight:700}.mk-t.lv td:last-child,.mk-t.en td:last-child{font-weight:700}
 .mk-t tr.act td{background:rgba(var(--au0),.075)}.mk-t tr.act td:first-child{box-shadow:inset -2px 0 0 var(--or)}.mk[dir=ltr] .mk-t tr.act td:first-child{box-shadow:inset 2px 0 0 var(--or)}
 .mk-t tr.act td:first-child{padding-inline-start:9px}.mk-t tr.act td:last-child{padding-inline-end:5px}
 .mk-lv{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--tx)}.mk-lv em{font-style:normal;font-family:system-ui,sans-serif;font-size:.92em;width:1em;text-align:center}.mk-lv.up bdi,.mk-lv.dn bdi{color:var(--tx)}
@@ -101,13 +102,13 @@
 .mk-s4{display:flex;align-items:baseline;gap:6px;flex:0 0 auto}.mk-s4 b{font-weight:700;font-size:15px}.mk-s5{flex:0 0 auto;display:flex}.mk-s5 .mk-run{height:22px;gap:2px}.mk-s5 .mk-run i{width:4px}.mk-s6{flex:0 0 auto;color:var(--q);display:flex}.mk-s6 .mk-i{margin:0;width:16px;height:16px}
 
 /* the explanation of a figure */
-.mk-tip{position:absolute;z-index:70;max-width:290px;background:var(--s2);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:8px 11px;box-shadow:0 12px 34px rgba(0,0,0,.45);pointer-events:none;font-size:12px;line-height:1.65}
+.mk-tip{position:absolute;z-index:70;max-width:284px;width:max-content;background:var(--s2);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:8px 11px;box-shadow:0 12px 34px rgba(0,0,0,.45);pointer-events:none;font-size:12px;line-height:1.65}
 #pro.pm-light .mk-tip{background:#fff;box-shadow:0 12px 34px rgba(40,40,20,.18)}.mk-tip p{margin:0}
 .mk [data-tip]{cursor:help}
 
 /* phone: chart above, dashboard below; the chart keeps its own half */
 @media (max-width:899px){
-  .mk-dock{flex:0 0 50%;width:100%;border-inline:0;border-top:1px solid var(--ln)}
+  #pro .mk-dock{flex:0 0 50%!important;width:100%;border-inline:0;border-top:1px solid var(--ln)}
   .mk .mk-b{width:40px;height:36px}.mk .mk-b.lg{height:30px;width:40px}
   .mk .mk-go{height:54px;gap:6px 12px;flex-wrap:wrap;padding:5px 12px;align-content:center}.mk-go .mk-s3,.mk-go .mk-s5{display:none}.mk-s1{flex:0 1 auto;min-width:0}.mk-s4{margin-inline-start:auto}.mk-go .mk-s2{display:none}
   .mk-dock .mk-sw{flex-basis:92px}.mk .mk-tb button{padding-block:9px}
