@@ -57,7 +57,8 @@ jobs:
     needs: plan
     if: contains(needs.plan.outputs.what, 'app')
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { v: [ { n: a, api: 34, gpu: swiftshader_indirect }, { n: b, api: 34, gpu: swangle_indirect }, { n: c, api: 35, gpu: lavapipe } ] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -78,28 +79,28 @@ jobs:
           SDK=$ANDROID_HOME; export PATH=$SDK/cmdline-tools/latest/bin:$SDK/platform-tools:$SDK/emulator:$PATH ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q libpulse0 libgl1 libnss3 libxcomposite1 libxcursor1 libxi6 libxtst6 >/dev/null
           yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager --install "emulator" "platform-tools" "system-images;android-35;google_apis;x86_64" >/dev/null
-          for n in a b; do echo no | avdmanager create avd -n $n -k "system-images;android-35;google_apis;x86_64" -d pixel_5 --force >/dev/null; printf 'hw.ramSize=3072\nhw.bluetooth=yes\nhw.keyboard=yes\n' >> $ANDROID_AVD_HOME/$n.avd/config.ini; done
-          nohup emulator -avd a -port 5554 -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none > /tmp/emu-a.log 2>&1 &
+          sdkmanager --install "emulator" "platform-tools" "system-images;android-${{ matrix.v.api }};google_apis;x86_64" >/dev/null
+          for n in a b; do echo no | avdmanager create avd -n $n -k "system-images;android-${{ matrix.v.api }};google_apis;x86_64" -d pixel_5 --force >/dev/null; printf 'hw.ramSize=2560\nhw.cpu.ncore=2\nhw.bluetooth=yes\nhw.keyboard=yes\n' >> $ANDROID_AVD_HOME/$n.avd/config.ini; done
+          nohup emulator -avd a -port 5554 -no-window -gpu ${{ matrix.v.gpu }} -noaudio -no-boot-anim -no-snapshot -camera-back none > /tmp/emu-a.log 2>&1 &
           sleep 20
-          nohup emulator -avd b -port 5556 -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none > /tmp/emu-b.log 2>&1 &
+          nohup emulator -avd b -port 5556 -no-window -gpu ${{ matrix.v.gpu }} -noaudio -no-boot-anim -no-snapshot -camera-back none > /tmp/emu-b.log 2>&1 &
           for d in emulator-5554 emulator-5556; do
             timeout 600 adb -s $d wait-for-device; for i in $(seq 1 120); do [ "$(adb -s $d shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 5; done
             adb -s $d root; sleep 3; adb -s $d wait-for-device; adb -s $d shell "setprop persist.sys.locale fa-IR; setprop ctl.restart zygote"; sleep 25
             for i in $(seq 1 60); do [ "$(adb -s $d shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && adb -s $d shell pm list packages 2>/dev/null | grep -q webview && break; sleep 4; done
-            adb -s $d shell settings put system screen_off_timeout 1800000; adb -s $d shell input keyevent 82; adb -s $d shell settings put system font_scale 1.0
+            adb -s $d shell settings put system screen_off_timeout 1800000; adb -s $d shell input keyevent 82; adb -s $d shell settings put system font_scale 1.0; adb -s $d shell settings put global animator_duration_scale 0; adb -s $d shell settings put global window_animation_scale 0; adb -s $d shell settings put global transition_animation_scale 0
             adb -s $d shell cmd bluetooth_manager enable || adb -s $d shell svc bluetooth enable
             adb -s $d install -r /tmp/app.apk; adb -s $d shell dumpsys webviewupdate | grep -i "current" | head -2; echo "$d ready"
           done
       - name: Film
         timeout-minutes: 25
-        run: export PATH=$ANDROID_HOME/platform-tools:$PATH; timeout 1200 node film/app.mjs /tmp/shots 2>&1 | tee /tmp/film.log; cp /tmp/film.log /tmp/shots/; exit ${PIPESTATUS[0]}
+        run: export PATH=$ANDROID_HOME/platform-tools:$PATH; timeout 1200 node film/app.mjs /tmp/shots 2>&1 | tee /tmp/film.log; e=${PIPESTATUS[0]}; cp /tmp/film.log /tmp/emu-*.log /tmp/shots/; free -m; exit $e
       - if: always()
         timeout-minutes: 3
         run: export PATH=$ANDROID_HOME/platform-tools:$PATH; for d in emulator-5554 emulator-5556; do timeout 40 adb -s $d logcat -d -t 4000 | grep -iE "EkMesh|AndroidRuntime|chromium" | tail -60 > /tmp/shots/log-$d.txt; done || true
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: app-shots, path: /tmp/shots, retention-days: 5 }
+        with: { name: "app-shots-${{ matrix.v.n }}", path: /tmp/shots, retention-days: 5 }
   web:
     needs: plan
     if: contains(needs.plan.outputs.what, 'web')
