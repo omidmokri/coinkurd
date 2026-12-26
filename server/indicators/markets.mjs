@@ -193,6 +193,22 @@ const OK_NAT = { '1m': '1m', '3m': '3m', '5m': '5m', '15m': '15m', '30m': '30m',
 const MX_NAT = { '1m': '1m', '5m': '5m', '15m': '15m', '30m': '30m', '1h': '60m', '4h': '4h', '1d': '1d', '1w': '1W', '1M': '1M' };
 async function binanceRows(pair, iv, want, T, hosts = ['https://data-api.binance.vision', 'https://api.binance.com']) {
   for (const h of hosts) {
+    // a long history: its pages are asked six at a time, each with its own start and end, the newest first. One after another
+    // the four histories of a run (about 70 pages) took longer than a short look's own work (Omid Dabbaghchi Mokri, 2026-12-26)
+    const sec = TFX[iv] || 0;
+    if (SPAN.getStore() && want > 2000 && sec > 0 && sec <= DAY && DAY % sec === 0) {
+      try {
+        const N = pagesOf(want, 1000), top = Math.floor(Date.now() / 1000 / sec) * sec, page = p => { const z = top - p * 1000 * sec; return `&startTime=${(z - 999 * sec) * 1000}&endTime=${(z + sec) * 1000 - 1}`; };
+        let rows = [];
+        for (let p = 0; p < N; p += 6) {
+          const got = await Promise.all(Array.from({ length: Math.min(6, N - p) }, (_, i) => getJ(`${h}/api/v3/klines?symbol=${pair}&interval=${iv}&limit=1000${page(p + i)}`, 8000, 0, T)));
+          if (got.some(j => !Array.isArray(j))) throw new Error('src');
+          for (const j of got) rows = j.map(k => [k[0] / 1000, ...nums(k)]).concat(rows);
+          if (!got[got.length - 1].length || rows.length >= want + 1000) break;      // before the market's first day
+        }
+        if (rows.length) return rows;
+      } catch { }                                                    // the pages one by one, as before
+    }
     try {
       let rows = [], end = '';
       for (let p = 0; p < pagesOf(want, 1000) && rows.length < want; p++) {

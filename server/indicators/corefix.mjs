@@ -19,7 +19,7 @@ export const CORE_VER = '2026-12-23a';   // a new one makes the server check the
 export const CORE_FIXES = [
   // 9: drawings made with force_overlay = true are read too when the script itself sits on the price chart
   ["  const live = (k, max) => { const row = ctx.plots && ctx.plots[k] && ctx.plots[k].data; const all = []; for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) if (z && !z._deleted) all.push(z); return all.slice(-Math.max(1, Math.min(500, max | 0 || 50))); };",
-   "  const live = (k, max) => { { const sc = (ctx.strategy && ctx.strategy.config || {})['max_' + String(k).replace(/_/g, '') + '_count'] | 0; if (sc > 50) max = Math.max(max | 0, sc); } const all = []; for (const kk of [k, k.replace(/__$/, '_overlay__')]) { const row = ctx.plots && ctx.plots[kk] && ctx.plots[kk].data; for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) if (z && !z._deleted) all.push(z); } return all.slice(-Math.max(1, Math.min(500, max | 0 || 50))); };"],
+   "  const live = (k, max) => { { const sc = (ctx.strategy && ctx.strategy.config || {})['max_' + String(k).replace(/_/g, '') + '_count'] | 0; if (sc > 50) max = Math.max(max | 0, sc); } const all = []; for (const kk of [k, k.replace(/__$/, '_overlay__')]) { const row = ctx.plots && ctx.plots[kk] && ctx.plots[kk].data; for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) if (z && !z._deleted) all.push(z); } return all.slice(-(5 + Math.max(1, Math.min(500, max | 0 || 50)))); };"],
   // labels the chart does not show: how many the script made, deleted, or left without a place (a time or a price),
   // with a few of their texts, kept in the scene as LD so the reason can be read from the result alone
   ["  for (const z of live('__labels__', ind.max_labels_count)) {\n    const t = tOf(z.xloc, z.x); if (t === null || (z.yloc === 'pr' && !fin(z.y))) continue;",
@@ -27,7 +27,7 @@ export const CORE_FIXES = [
    + "  { const row = ctx.plots && [].concat(ctx.plots.__labels__ && ctx.plots.__labels__.data || [], ind.overlay !== false && ctx.plots.__labels_overlay__ && ctx.plots.__labels_overlay__.data || []), seen = new Set(); let on = 0;\n"
    + "    for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) { if (!z) continue; LD.all++;\n"
    + "      if (z._deleted) { LD.del++; const k = String(TX(z.text) || '').slice(0, 40); if (LD.ds.length < 12 && !seen.has(k)) { seen.add(k); LD.ds.push(k); } } else on++; }\n"
-   + "    LD.cut = Math.max(0, on - Math.max(1, Math.min(500, ind.max_labels_count | 0 || 50))); }\n"
+   + "    LD.cut = Math.max(0, on - 5 - Math.max(1, Math.min(500, ind.max_labels_count | 0 || 50))); }\n"
    + "  const ldv = v => (typeof v === 'number' && Number.isFinite(v) ? v : String(v).slice(0, 20));\n"
    + "  for (const z of live('__labels__', ind.max_labels_count)) {\n"
    + "    const t = tOf(z.xloc, z.x); if (t === null || (z.yloc === 'pr' && !fin(z.y))) { if (t === null) LD.nx++; else LD.ny++; if (LD.s.length < 12) LD.s.push([String(TX(z.text) || '').slice(0, 40), String(z.xloc), ldv(z.x), String(z.yloc), ldv(z.y)]); continue; }"],
@@ -39,7 +39,7 @@ export const CORE_FIXES = [
   ["export function libPatch(src) {",
    "function foOf(ctx) {\n"
    + "  const o = {}, n = v => (typeof v === 'number' && Number.isFinite(v) ? +v.toPrecision(9) : null);\n"
-   + "  const get = (k, f) => { const r = ctx.plots && ctx.plots[k] && ctx.plots[k].data, a = []; for (const x of Array.isArray(r) ? r : []) for (const z of Array.isArray(x && x.value) ? x.value : []) if (z && !z._deleted) a.push(f(z)); return a.slice(-500); };\n"
+   + "  const get = (k, f) => { const r = ctx.plots && ctx.plots[k] && ctx.plots[k].data, a = []; for (const x of Array.isArray(r) ? r : []) for (const z of Array.isArray(x && x.value) ? x.value : []) if (z && !z._deleted) a.push(f(z)); return a.slice(-505); };\n"
    + "  const L = get('__labels_overlay__', z => [n(z.y), String(z.yloc || 'pr')]), G = get('__lines_overlay__', z => [n(z.y1), n(z.y2)]), B = get('__boxes_overlay__', z => [n(z.top), n(z.bottom)]);\n"
    + "  if (L.length) o.L = L; if (G.length) o.G = G; if (B.length) o.B = B; return o;\n}\n"
    + "export function libPatch(src) {"],
@@ -590,6 +590,36 @@ export function patchPinets(body, ext = 0, steps = null, ht = 0) {
   for (const [re, f] of PINETS_FIXES) { if (re.test(body)) body = body.replace(re, f); else missed.push(String(re).slice(1, 30)); }
   let n = 0; body = body.replace(/this\.context\.indicator\?\.max_(labels|lines|boxes|polylines)_count\?\?50/g, (m, k) => { n++; return '(this.context.indicator?.max_' + k + '_count??((this.context.strategy?.config?.max_' + k + '_count|0)||50))'; });
   if (!n) missed.push('strategy drawing limits');
+  // v. old lines, labels, boxes and polylines are taken away the way TradingView does it (measured there on BTCUSDT 1h,
+  //    2026-12-26): their number may grow to five over the script's limit, and only then is it cut back to the limit, all at
+  //    once. The oldest go first, but one that a variable still holds (now, or as far back as the script reads that variable's
+  //    history) stays; one held only in an array, a map or an object does not. If more than five over the limit would still
+  //    stay, the oldest of those go too, down to the limit. The engine cut to the limit at every new one and took also
+  //    those a variable held, so a script that asks its old lines for their price got no answer. Omid Dabbaghchi Mokri
+  {
+    const step = (what, re, f) => { if (re.test(body)) body = body.replace(re, f); else missed.push('old drawings: ' + what); };
+    step('fields', /this\.beforeStart=NaN,this\.varip=void 0\}/, () => 'this.beforeStart=NaN,this.varip=void 0,this.dw=-1,this.ib=-1,this.vr=0}');
+    step('init', /init\(e,i,r=0\)\{let n;return /, m => '__dw1(s,v){if(typeof v==="object"&&v!==null&&v._createdAtBar!==void 0&&v._deleted!==void 0){if(s.dw<0){s.dw=0;(this.__dwS||(this.__dwS=[])).push(s)}s.ib=this.idx}else if(s.dw>=0)s.ib=this.idx}'
+      + '__dwDrop(a,l){const H=new Set;for(const s of this.__dwS||[]){if(!s.vr&&s.ib<this.idx-1)continue;const d=s.data,z=d.length-1;for(let k=s.vr||s.ib===this.idx?0:1;k<=s.dw&&k<=z;k++){const v=d[z-k];if(typeof v==="object"&&v!==null)H.add(v)}}'
+      + 'const w=a.length-l,o=[],b=[],t=a[a.length-1];for(const x of a){if(o.length>=w)break;x!==t&&!H.has(x)?o.push(x):b.push(x)}if(a.length-o.length>l+5)for(const x of b){if(o.length>=w)break;o.push(x)}return o}'
+      + 'init(e,i,r=0){const s=this.__init0(e,i,r);if(s instanceof y)this.__dw1(s,s.data[s.data.length-1]);return s}__init0(e,i,r=0){let n;return ');
+    step('var', /const s=this\.typedSeries\(\[n\],n\);return r&&\(s\.varip=!0\),s\}/, () => 'const s=this.typedSeries([n],n);s.vr=1;this.__dw1(s,n);return r&&(s.varip=!0),s}');
+    step('set', /set\(e,i\)\{if\(e instanceof y\)\{e\.set\(0,typeof i=="number"\?this\.precision\(i\):i\);return\}/, () => 'set(e,i){if(e instanceof y){if(typeof i=="number")e.set(0,this.precision(i));else{e.set(0,i);this.__dw1(e,i)}return}');
+    step('get', /e instanceof y\)return e\.get\(i\);if\(Array\.isArray\(e\)\)\{const r=e\.length-1-i;/, m => m.replace('return e.get(i)', '{i>0&&e.dw>=0&&e.dw<i&&(e.dw=i);return e.get(i)}'));
+    step('param', /if\(i\)\{const n=new y\(e\.data,e\.offset\+i\);/, m => m.replace('if(i){', 'if(i){i>0&&e.dw>=0&&e.dw<i&&(e.dw=i);'));
+    let k = 0;
+    body = body.replace(/if\((\w)\.length>(\w)\)\{const (\w)=\1\.length-\2;let (\w)=0;for\(const (\w) of this\._(lines|labels|boxes|polylines)\)\{if\(\4>=\3\)break;/g,
+      (m, i, e, r, n, z) => { k++; return 'if(' + i + '.length>' + e + '+5){let ' + n + '=0;for(const ' + z + ' of this.context.__dwDrop(' + i + ',' + e + ')){'; });
+    if (k !== 4) missed.push('old drawings: limits ' + k);
+  }
+  // w. "var x = f()" with a function of the script's own: Pine works f() out once, on the variable's first bar. The engine called
+  //    it on every bar and threw the answer away, so the lines and labels such a function makes were made again on
+  //    every bar (seen against TradingView, 2026-12-26). Omid Dabbaghchi Mokri
+  {
+    const re = /(createInitVarCall\(([\w$]+),([\w$]+),([\w$]+)=!1\)\{[\s\S]{0,260}?return \4&&[\w$]+\.push\(this\.createLiteral\(!0\)\),)(this\.createCallExpression\([\w$]+,[\w$]+\))\}/;
+    if (re.test(body)) body = body.replace(re, (m, h, t, e, i, c) => h + '{type:"LogicalExpression",operator:"||",left:{...' + t + '},right:' + c + '}}');
+    else missed.push('var from a function');
+  }
   // n. a strategy's order size is cut to the market's own smallest step, as on TradingView (0.00001 for BTCUSDT on Binance);
   //    without it the engine cuts at 0.000001 and the money figures drift by a few cents (Omid Dabbaghchi Mokri)
   if (steps) {
