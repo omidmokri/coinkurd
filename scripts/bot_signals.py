@@ -54,11 +54,18 @@ TEHRAN, ERBIL = timezone(timedelta(hours=3, minutes=30)), timezone(timedelta(hou
 COINS = {"BTC": ("بیت‌کوین", "بیتکۆین"), "ETH": ("اتریوم", "ئیتێریۆم"), "SOL": ("سولانا", "سۆلانا"), "BNB": ("بی‌ان‌بی", "بی ئێن بی"),
          "XRP": ("ریپل", "ڕیپڵ"), "ADA": ("کاردانو", "کاردانۆ"), "DOGE": ("دوج‌کوین", "دۆجکۆین"), "AVAX": ("آوالانچ", "ئاڤالانچ"),
          "LINK": ("چین‌لینک", "چەینلینک"), "TON": ("تون‌کوین", "تۆنکۆین"), "TRX": ("ترون", "ترۆن"), "HYPE": ("هایپرلیکویید", "هایپەرلیکوید"),
-         "ZEC": ("زی‌کش", "زیکاش"), "XLM": ("استلار", "ستێلار"), "BCH": ("بیت‌کوین کش", "بیتکۆین کاش"), "LTC": ("لایت‌کوین", "لایتکۆین"), "NEAR": ("نیر", "نیەر")}
+         "ZEC": ("زی‌کش", "زیکاش"), "XLM": ("استلار", "ستێلار"), "BCH": ("بیت‌کوین کش", "بیتکۆین کاش"), "LTC": ("لایت‌کوین", "لایتکۆین"), "NEAR": ("نیر", "نیەر"),
+         "UNI": ("یونی‌سواپ", "یونیسواپ"), "HBAR": ("هدرا", "هێدێرا"), "ORDI": ("اوردی", "ئۆردی"), "INJ": ("اینجکتیو", "ئینجێکتیڤ"), "FX_XAUUSD": ("طلا", "زێڕ")}
+# owner, 2026-12-26: gold, UNI, HBAR, ZEC, NEAR, HYPE, ORDI and INJ on the same timeframes as the others
+GOLD = "FX_XAUUSD"                                          # the ounce in dollars; no exchange here trades it, so its candles come from the engine
+MORE = (GOLD, "UNI", "HBAR", "ZEC", "NEAR", "HYPE", "ORDI", "INJ")
+MORE_ON = False                                             # switched on when the engine keeps up with them; each begins at that moment
 # the nine coins of the strategies, and the fifteen biggest coins for Eagle (CoinGecko by market value, 2026-12-25, without
 # stable coins, tokens of gold or funds, and without LEO, XMR and WBT, which Binance does not trade)
 NINE = ("BTC", "ETH", "SOL", "BNB", "XRP", "ADA", "DOGE", "AVAX", "LINK")
 FIFTEEN = ("BTC", "ETH", "BNB", "XRP", "SOL", "TRX", "HYPE", "ZEC", "DOGE", "LINK", "ADA", "XLM", "BCH", "LTC", "NEAR")
+quote = lambda s: "USD" if s == GOLD else "USDT"
+pair = lambda s: "XAU/USD" if s == GOLD else f"{s}/USDT"
 TFS = {"60": "1h", "240": "4h", "1D": "1d", "D": "1d", "15": "15m", "1h": "1h", "4h": "4h", "1d": "1d"}
 TF_FA = {"15m": "۱۵ دقیقه", "1h": "۱ ساعته", "4h": "۴ ساعته", "1d": "روزانه", "1w": "هفتگی"}
 TF_KU = {"15m": "١٥ خولەکی", "1h": "١ کاتژمێری", "4h": "٤ کاتژمێری", "1d": "ڕۆژانە", "1w": "هەفتانە"}
@@ -79,8 +86,10 @@ CLOSED = {MOKRI}                                            # its run holds clos
 AT_OPEN = {OMID}                                            # its orders fill at the open of the candle after the signal, the others' in or at the end of theirs
 HEAD = {OMID: 0.33}                                         # the part of the picture's height its table takes at the top
 WIDE = {MOKRI: 0.75, OMID: 0.45, ROJ: 0.52, RSI: 0.6, EAGLE: 0.5}                             # room for the indicator's own table, as a share of the candles shown
+# not followed: gold on Mokri Strategy (see AUTOPILOT.md)
+OFF = {(MOKRI, GOLD, tf) for tf in ("15m", "1h", "4h", "1d")}
 REST = 610                                                  # the engine runs one market at most once in ten minutes
-CAP = {"day": 14, "15m": 5, "hour": 4}                      # new trades from the engine in 24 hours, of them on 15m, in one hour
+CAP = {"day": 24, "15m": 9, "hour": 6}                      # new trades from the engine in 24 hours, of them on 15m, in one hour
 ECODE = re.compile(r"^(?:MK|R)?[LS](x|X|a|b|c|h|r)?$")
 STEP = re.compile(r"^T\d+$")                                # Mokri Strategy's step entries («➕1 4h»): trades of their own, each with its own stop
 # exits that happen the moment the price touches a level; every other exit waits for its candle to close
@@ -154,6 +163,14 @@ def start_of(now, tf):
     return int((now - off) // sec * sec + off)
 
 
+def bar_of(now, tf, sc):
+    """the same for a market whose 4-hour candles do not begin at midnight (gold: 22:00 UTC, 21:00 in summer) and that has pauses:
+    the newest candle there is, counted on from it"""
+    sec, t = SEC[tf], times(sc["x"])
+    past = [q for q in t if q <= now]
+    return past[-1] if past and now < past[-1] + sec else int(t[-1] + (now - t[-1]) // sec * sec) if now >= t[-1] else start_of(now, tf)
+
+
 def marks(sym, tf, sc, now):
     """Eagle's «Buy» and «Sell» marks on closed candles, one event for a candle and a side; only from a run that began after that candle had closed"""
     t, sec, o = times(sc["x"]), SEC[tf], {}
@@ -167,7 +184,7 @@ def marks(sym, tf, sc, now):
                 continue
             up = n.endswith("Buy")
             i_ = f"{EAGLE}|{sym}|{tf}|{'B' if up else 'S'}|{t[i]}"
-            x = o.setdefault(i_, {"id": i_, "ent": i_, "sym": sym, "quote": "USDT", "tf": tf, "ind": EAGLE, "dir": "long" if up else "short", "mk": False, "at": t[i] + sec, "bar": t[i],
+            x = o.setdefault(i_, {"id": i_, "ent": i_, "sym": sym, "quote": quote(sym), "tf": tf, "ind": EAGLE, "dir": "long" if up else "short", "mk": False, "at": t[i] + sec, "bar": t[i],
                                   "side": "buy" if up else "sell", "price": None, "code": "", "part": "", "kind": "entry", "marks": []})
             x["marks"].append(n)
     return sorted(o.values(), key=lambda x: (x["at"], x["id"]))
@@ -183,7 +200,7 @@ def events(ind, sym, tf, sc, now):
         step = ind == MOKRI and bool(STEP.match(ei))
         if not t.get("q") or not (step or ECODE.match(ei) and (ei[-1] == "L") == up) or not t.get("ep"):
             continue
-        x = {"sym": sym, "quote": "USDT", "tf": tf, "ind": ind, "dir": "long" if up else "short", "mk": ei.startswith("MK"), "ent": eid(ind, sym, tf, t)}
+        x = {"sym": sym, "quote": quote(sym), "tf": tf, "ind": ind, "dir": "long" if up else "short", "mk": ei.startswith("MK"), "ent": eid(ind, sym, tf, t)}
         late = 0 if ind in AT_OPEN else sec                 # an order that fills at the open of a candle was settled by the close before it
         if t["et"] + late <= now:
             o.setdefault(x["ent"], dict(x, id=x["ent"], at=t["et"] + late, bar=t["et"], side="buy" if up else "sell", price=float(t["ep"]), code="" if step else ei, part="", kind="entry"))
@@ -204,6 +221,8 @@ def events(ind, sym, tf, sc, now):
 def fits_candle(x):
     """a trade of the engine against Binance's own candle: the price was really there; None when Binance does not answer"""
     t = x["bar"]
+    if x["sym"] == GOLD:
+        return fits_gold(x)
     for b in BINANCE:
         try:
             r = requests.get(b + "/api/v3/klines", params={"symbol": x["sym"] + "USDT", "interval": x["tf"], "startTime": int(t) * 1000, "limit": 1}, headers=UA, timeout=15)
@@ -217,6 +236,26 @@ def fits_candle(x):
                 return int(k[0]) == int(t) * 1000 and float(k[3]) * 0.998 <= x["price"] <= float(k[2]) * 1.002
         except Exception as ex:
             log.info("binance: %s", ex)
+    return None
+
+
+def fits_gold(x):
+    """the same for gold, on the candles the engine itself reads; a candle that never moved (a lone quote while the market is shut) carries no signal"""
+    try:
+        r = requests.get(ENGINES[0] + "candles", params={"s": GOLD, "tf": x["tf"]}, headers=dict(UA, origin=SITE), timeout=20)
+        k = next((k for k in r.json().get("k") or [] if int(k[0]) == int(x["bar"]) * 1000), None) if r.ok else None
+        if not k:
+            return None
+        if not float(k[2]) > float(k[3]):
+            return False
+        if x["ind"] == EAGLE:
+            x["price"] = float(k[4])
+            return int(k[6]) < time.time() * 1000
+        if x["kind"] == "entry" and x["ind"] in (ROJ, OMID):
+            return near(float(k[1 if x["ind"] in AT_OPEN else 4]), x["price"], 0.0005)
+        return float(k[3]) * 0.9995 <= x["price"] <= float(k[2]) * 1.0005
+    except Exception as ex:
+        log.info("gold's candles: %s", str(ex)[:120])
     return None
 
 
@@ -250,12 +289,17 @@ def times(x):
     return t
 
 
-def scene(ind, sym, tf):
+def scene(ind, sym, tf, tag=None):
+    """what the engine drew last. The reader does not call itself the site: the site's reading of a chart asks for a new long run,
+    and that kept the server busy with runs nobody needed. tag: of the picture held already; the same one again is just True"""
     for base in ENGINES:
         try:
-            r = requests.get(base + "scene/" + ind, params={"s": sym, "tf": tf}, headers=dict(UA, origin=SITE), timeout=40)
+            r = requests.get(base + "scene/" + ind, params={"s": sym, "tf": tf}, headers=dict(UA, **({"if-none-match": tag} if tag else {})), timeout=40)
+            if tag and r.status_code == 304:
+                return True
             j = r.json() if r.ok else {}
             if j.get("v") == 3 and isinstance(j.get("x"), list) and len(j["x"]) > 50:
+                j["etag"] = r.headers.get("etag")
                 return j
         except Exception as ex:
             log.info("engine %s: %s", base[8:30], str(ex)[:120])
@@ -486,6 +530,8 @@ def pct(x, entry):
 
 
 def price_now(sym):
+    if sym == GOLD:
+        return None                                         # no exchange here trades the ounce
     for b in BINANCE:
         try:
             r = requests.get(b + "/api/v3/ticker/price", params={"symbol": sym + "USDT"}, headers=UA, timeout=10)
@@ -509,7 +555,7 @@ def rtl(text):
 
 def words(x, tr=None, lv=None, entry=None, cur=None):
     """the caption (Persian, then a short Sorani part); every line rests on the alert or on the engine's own trade"""
-    P = f"{x['sym']}/{x['quote']}"
+    P = pair(x["sym"]) if x["sym"] == GOLD else f"{x['sym']}/{x['quote']}"
     h, hk = head(x)
     t = datetime.fromtimestamp(x["at"], timezone.utc)
     ico = ("🎯" if tr and re.search("🎯|💯|💰", str(tr.get("xc"))) else "🏁") if x["kind"] == "exit" else "🟢" if x["dir"] == "long" or x["side"] == "buy" else "🔴"
@@ -569,6 +615,8 @@ def words(x, tr=None, lv=None, entry=None, cur=None):
     m = code_means(x)
     if m:
         L.append("🔤 " + m)
+    if x["sym"] == GOLD:
+        L.append("🏅 قیمت انس جهانی به دلار؛ منبع: Dukascopy و Swissquote.")
     L += ["", *[q for q in K if q], "", f"📊 {esc(n_fa)} · <a href=\"{SITE}/market/{live(x)}\">چارت زنده روی سایت</a>",
           "🎓 آموزشیه، توصیه‌ی مالی نیست. · بۆ فێربوونە، ئامۆژگاری دارایی نییە."]
     return rtl("\n".join(L))
@@ -604,7 +652,7 @@ def b64(path):
 def view(x, tr, sc):
     """from which candle to which: the whole story of the trade (its line or pattern, the entry, now)"""
     sec = SEC[x["tf"]]
-    end = start_of(x["at"], x["tf"])
+    end = bar_of(x["at"], x["tf"], sc) if x["sym"] == GOLD else start_of(x["at"], x["tf"])
     a = end - 95 * sec
     if tr:
         a = min(a, tr["et"] - 30 * sec)
@@ -640,9 +688,10 @@ def frame(x, lv, chart_png, tr):
     logo = b64("assets/brand/coinkurd-logo.png")
     coin = ""
     try:
-        r = requests.get(f"{SITE}/data/logos/{x['sym']}.png", headers=UA, timeout=10)
-        if r.ok and r.headers.get("content-type", "").startswith("image/"):
-            coin = f'<img class=c src="data:image/png;base64,{base64.b64encode(r.content).decode()}">'
+        r = requests.get(SITE + ("/assets/pro/ic/ons.svg" if x["sym"] == GOLD else f"/data/logos/{x['sym']}.png"), headers=UA, timeout=10)
+        kind = r.headers.get("content-type", "").split(";")[0]
+        if r.ok and kind.startswith("image/"):
+            coin = f'<img class=c src="data:{kind};base64,{base64.b64encode(r.content).decode()}">'
     except Exception:
         pass
     n_fa = SHOWN.get(x["ind"], ("", ""))[0]
@@ -658,7 +707,7 @@ def frame(x, lv, chart_png, tr):
 .lv{{display:flex;border-top:1px solid #1c2230;height:92px}}.lv div{{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-inline-start:1px solid #1c2230}}
 .lv div:first-child{{border:0}}.lv span{{font-size:16px;color:#9aa6bb}}.lv b{{font-size:27px;direction:ltr}}
 .ft{{display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 24px;border-top:1px solid #1c2230;font-size:18px;color:#c9b27a}}.ft img{{height:46px}}
-</style><body><div class=top>{coin}<div class=m><b><bdi dir=ltr>{x['sym']}/{x['quote']}</bdi></b><span>{TF_FA[x['tf']]} · {n_fa}</span></div>
+</style><body><div class=top>{coin}<div class=m><b><bdi dir=ltr>{pair(x['sym']) if x['sym'] == GOLD else x['sym'] + '/' + x['quote']}</bdi></b><span>{TF_FA[x['tf']]} · {n_fa}</span></div>
 <div class=tag><b>{h}</b><span>{fa(t.astimezone(TEHRAN).strftime('%H:%M'))} تهران · {fa(t.astimezone(ERBIL).strftime('%H:%M'))} هولیر</span></div></div>
 <img class=ch src="data:image/png;base64,{base64.b64encode(chart_png).decode()}">
 <div class=lv>{''.join(f'<div><span>{a}</span><b style="color:{c}">{b}</b></div>' for a, b, c in cells)}</div>
@@ -740,6 +789,9 @@ class Desk:
             self.d = {"since": time.time(), "sent": {}, "pos": {}, "later": {}}
         self.d.setdefault("esince", time.time())            # the engine's trades from here on
         self.d.setdefault("eagle", time.time())             # Eagle's marks from here on
+        self.d.setdefault("on", {})
+        for m in MORE if MORE_ON else ():                                      # each new market from the moment it was switched on
+            self.d["on"].setdefault(m, time.time())
         self.d.setdefault("loose", [])                      # alerts posted before the engine showed their trade
         self.d.setdefault("new", [])                        # new trades posted: [time, coin, timeframe, side, indicator, from the engine]
         self.save()
@@ -796,7 +848,7 @@ class Desk:
         now = now or time.time()
         for x in xs:
             i, sent = x["id"], self.d["sent"]
-            if i in sent or i in self.jobs or x["at"] < self.d["eagle" if x["ind"] == EAGLE else "esince"]:
+            if i in sent or i in self.jobs or x["at"] < self.since(x):
                 continue
             q = self.said(x)
             if q:                                           # the TradingView alert of this same event was posted already
@@ -822,6 +874,11 @@ class Desk:
                 self.jobs[i] = {"x": x, "seen": now, "entry": None}
             elif ok is False:
                 log.info("not on Binance's candle, asked again later: %s %s", i, x["price"])
+
+    def since(self, x):
+        """nothing older than the day its indicator and its market were switched on"""
+        a = self.d["eagle" if x["ind"] == EAGLE else "esince"]
+        return a if x["ind"] == EAGLE and x["sym"] in FIFTEEN else max(a, self.d["on"].get(x["sym"], 0))
 
     def said(self, x):
         """the alert of this same event, posted before the engine had shown its trade"""
@@ -943,35 +1000,49 @@ class Scan:
         self.desk, self.due, self.live, self.n = desk, {}, {}, {"ok": 0, "old": 0, "none": 0}
         # trades posted before their indicator left the list are followed to their end
         old = {(q[4], q[1], q[2]) for q in desk.d["new"] if q[4] and q[4] not in (*SCAN, EAGLE)}
-        self.keys = sorted(old) + [(EAGLE, s, tf) for tf in ("1w", "1d") for s in FIFTEEN] + [(i, s, tf) for tf in ("1d", "4h", "1h", "15m") for i, tfs in SCAN.items() if tf in tfs for s in NINE]
+        self.keys = list(dict.fromkeys(sorted(old) + [(EAGLE, s, tf) for tf in ("1w", "1d") for s in (*FIFTEEN, *(m for m in MORE if MORE_ON and m not in FIFTEEN))] +
+                                       [(i, s, tf) for tf in ("1d", "4h", "1h", "15m") for i, tfs in SCAN.items() if tf in tfs for s in (*NINE, *(MORE if MORE_ON else ())) if (i, s, tf) not in OFF]))
+        self.held = {}                                      # key -> (tag of its picture, its events, its last candle)
 
-    def round(self, now=None, many=8, get=None):
+    def round(self, now=None, many=24, get=None):
         now, get = now or time.time(), get or scene
         ks = sorted((k for k in self.keys if self.due.get(k, (0, 0))[0] <= now), key=lambda k: self.due.get(k, (0, 0))[0])[:many]
         if not ks:
             return
-        with ThreadPoolExecutor(4) as ex:
-            got = list(ex.map(lambda k: get(*k), ks))
+        with ThreadPoolExecutor(6) as ex:
+            got = list(ex.map(lambda k: get(*k, (self.held.get(k) or [None])[0]), ks))
         out = []
         for k, sc in zip(ks, got):
-            sec, tries = SEC[k[2]], self.due.get(k, (0, 0))[1] + 1
-            bar = start_of(now, k[2])
-            fresh = bool(sc) and times(sc["x"])[-1] >= bar - (sec if k[0] in CLOSED else 0)
-            self.n["ok" if fresh else "old" if sc else "none"] += 1
+            sec, was = SEC[k[2]], self.held.get(k)
+            same = sc is True and bool(was)                 # the engine's picture is the one read before: its events are known
+            if sc is True:
+                sc = None
+            last = was[2] if same else times(sc["x"])[-1] if sc else None
+            bar = start_of(now, k[2]) if k[1] != GOLD or last is None else int(last + max(0, now - last) // sec * sec)
+            fresh = last is not None and last >= bar - (sec if k[0] in CLOSED else 0)
+            self.n["ok" if fresh else "old" if last is not None else "none"] += 1
             if sc:
                 ev = events(*k, sc, now)
-                out += [x for x in ev if fresh or x["at"] <= times(sc["x"])[-1]]
-                last = {x["ent"]: x for x in ev if x["kind"] == "entry" and (self.desk.d["sent"].get(x["ent"]) or [0, 0])[1]}
-                self.live[k] = any(eid(*k, t) in last and not t.get("xt") for t in sc.get("TR") or [])
+                ev = [x for x in ev if fresh or x["at"] <= last]
+                sent = {x["ent"]: x for x in ev if x["kind"] == "entry" and (self.desk.d["sent"].get(x["ent"]) or [0, 0])[1]}
+                self.live[k] = any(eid(*k, t) in sent and not t.get("xt") for t in sc.get("TR") or [])
+                self.held[k] = (sc.get("etag"), [x for x in ev if now - x["at"] < 3 * 86400], last)
+                out += ev
+            elif same:
+                out += was[1]
             if fresh:                                       # next: just after the next close, or sooner to see an exit in time
                 nxt = bar + sec + 4
                 if self.live.get(k) and k[0] not in CLOSED and now + 2 * REST < nxt:
                     nxt = now + REST                        # never so late that the run after the close would have to wait
                 self.due[k] = (nxt, 0)
-            elif sc:
-                self.due[k] = (now + (20 if tries < 9 else 60 if tries < 20 else 600), tries)
+            elif last is not None:
+                # After a candle with nothing new the engine keeps its picture, so an old one is no fault. A new trade shows within
+                # minutes of the close: looked for often then, seldom later (an unchanged picture is not sent again)
+                old = now - bar
+                self.due[k] = (min(now + (30 if old < 900 else 90 if old < 2700 else 600), bar + sec + 4), 1)
             else:
-                self.due[k] = (now + (60 if tries < 4 else 3600), tries)
+                tries = self.due.get(k, (0, 0))[1] + 1
+                self.due[k] = (now + (60 if tries < 4 else 900), tries)
         self.desk.offer(sorted(out, key=lambda x: (-SEC[x["tf"]], x["at"], x["kind"] == "exit", x["ind"] != ROJ)), now)
         for x in (j["x"] for j in self.desk.jobs.values()):
             k = (x["ind"], x["sym"], x["tf"])
