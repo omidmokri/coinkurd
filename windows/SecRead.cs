@@ -408,7 +408,7 @@ namespace Entekhab
                 else
                 {
                     p = null; for (int i = cmd.IndexOf(' '); i > 0 && p == null; i = cmd.IndexOf(' ', i + 1)) { var c = cmd.Substring(0, i); if (File.Exists(c)) p = c; else if (File.Exists(c + ".exe")) p = c + ".exe"; }
-                    if (p == null) { var m = Regex.Match(cmd, @"^(.+?\.exe)\b", RegexOptions.IgnoreCase); p = m.Success ? m.Groups[1].Value : cmd; }
+                    if (p == null) { var m = Regex.Match(cmd, @"^(.+?\.exe)\b", RegexOptions.IgnoreCase); p = m.Success ? m.Groups[1].Value : Path.IsPathRooted(cmd) ? cmd : cmd.Split(' ')[0]; }
                 }
                 if (!Path.IsPathRooted(p))
                     foreach (var d in new[] { Environment.GetFolderPath(Environment.SpecialFolder.System), Environment.GetFolderPath(Environment.SpecialFolder.Windows) })

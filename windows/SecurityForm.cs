@@ -328,7 +328,8 @@ namespace Entekhab
             Task.Run(() =>
             {
                 var (st, n, why) = Read(Sec.Run(tool, args, false, k == "full" ? 24 * 3600 * 1000 : 3 * 3600 * 1000));
-                if (st != "failed") try { var t = Av.Threats(out _); if (t != null) n = Math.Max(n, t.Count(x => x.At > began.AddSeconds(-5))); if (n > 0) st = "found"; } catch { }
+                // in a folder's scan, what the live watch took out of the way first counts too; what lies elsewhere does not
+                if (st != "failed") try { var t = Av.Threats(out _); if (t != null) n = Math.Max(n, t.Count(x => k == "folder" ? x.At > began.AddSeconds(-30) && x.Where.StartsWith(target.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase) : x.At > began)); if (n > 0) st = "found"; } catch { }
                 lock (Gate) { state = st; found = n; detail = why; ended = DateTime.UtcNow; }
                 Changed?.Invoke();
             });

@@ -120,7 +120,7 @@ namespace Entekhab
 
             // a page gone bad: commands and paths it was never given
             foreach (var m in new[] { "{id:9001,c:'cut',p:'C:\\\\\\\\Windows\\\\\\\\explorer.exe\\\" & calc'}", "{id:9002,c:'allow',r:'Entekhab block: x\\\" dir=in'}", "{id:9003,c:'startset',k:'s999',on:false}", "{id:9004,c:'open',p:'calc.exe'}", "{id:9005,c:'fwon',n:'7'}", "{id:9006,c:'undo',i:'../x'}", "{id:9007,c:'format'}" })
-            { var before = SecLog.All().Count; await f.Script("window.__r=null;chrome.webview.addEventListener('message',e=>{const d=JSON.parse(e.data);if(d.id>9000)window.__r=d.err||'done'},{once:false});chrome.webview.postMessage(JSON.stringify(" + m + "))"); await until("window.__r", 8000); Ok("refused: " + m.Substring(9, 14), await val("window.__r") == "bad" && SecLog.All().Count == before, await val("window.__r")); }
+            { var before = SecLog.All().Count; await f.Script("window.__r=null;chrome.webview.addEventListener('message',e=>{const d=JSON.parse(e.data);if(d.id>9000)window.__r=d.err||'done'},{once:false});chrome.webview.postMessage(JSON.stringify(" + m + "))"); await until("window.__r", 8000); Ok("refused: " + m.Substring(9, Math.Min(14, m.Length - 9)), await val("window.__r") == "bad" && SecLog.All().Count == before, await val("window.__r")); }
             await Task.Delay(300);
         }
 
