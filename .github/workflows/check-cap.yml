@@ -1,0 +1,29 @@
+name: check-cap
+# The «Market cap» window of /market/ in headless Chrome; pictures go to the side branch shots-cap. Publishes nothing. (Omid Dabbaghchi Mokri)
+on:
+  push:
+    branches: ["check-cap"]
+permissions:
+  contents: write
+concurrency:
+  group: check-cap
+  cancel-in-progress: true
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            assets/pro
+            tests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund playwright@1.63.0
+      - run: |
+          export PW=/tmp/pw/node_modules/playwright; mkdir -p /tmp/o; [ -f tests/cap_local ] && export LOCAL=1
+          xargs -d '\n' -P 4 -I{} sh -c 'x="$1"; timeout 150 node tests/cap_live.mjs /tmp/o "${x%%|*}" "${x#*|}"' _ {} < tests/cap_list 2>&1 | tee /tmp/o/log.txt
+      - run: |
+          cd /tmp/o && git init -q; git checkout -q -b w; git add -A; git -c user.name="market-check" -c user.email="actions@users.noreply.github.com" commit -q -m "market cap check ${{ github.sha }}"; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/shots-cap

@@ -1,8 +1,9 @@
-/* entekhab.net — /market/: four more tools (the "Tools" button of the top bar).
+/* entekhab.net — /market/: four more tools (the "Tools" button of the top bar). Author: Omid Dabbaghchi Mokri
      1. Derivatives desk   funding, open interest and long/short ratios of a perpetual contract, from Binance Futures'
                            public market data, read in the visitor's own browser. Read-only: no account, no order.
-     2. Market heatmap     every coin of the site's market map (data/mm.json) as a tile: size by market value or
-                           volume, colour by the change over the chosen period. A tile opens that coin's chart.
+     2. Market cap         every coin of the site's market map (data/mm.json) as a tile: size by market value or
+                           volume, colour by the change over the chosen period. The coin under the pointer is framed and
+                           named in a box beside it. A tile opens that coin's chart (on a touch screen the second tap).
      3. Ratio and spread   one chart made of two symbols: RT_<A>__<B> is A ÷ B, SP_<A>__<B> is A − B, candle by
                            candle on the candles both have (open with open, high with high, low with low, close with
                            close, as TradingView does; the high and low are widened to hold the open and the close).
@@ -317,7 +318,7 @@
     paintCards(); live(); hist(); timer = setInterval(live, P.saver ? 60000 : 15000);
   }
 
-  /* ================================================================ 2. market heatmap */
+  /* ================================================================ 2. market cap (the coins as tiles) */
   var SEC = ['btc', 'l1', 'l2', 'defi', 'ai', 'meme', 'rwa', 'exch', 'infra', 'game', 'privacy', 'stable', 'other'], HS = { tf: 5, size: 'mc', sec: 'all', stable: 0 };
   function heatColor(v, span) {
     var a = Math.max(-1, Math.min(1, v / span)), k = Math.abs(a);
@@ -326,10 +327,11 @@
   }
   function heat() {
     var box = h('<div class="pm-xh"><div class="pm-xhb"><div class="pm-idt" data-g="tf"></div><div class="pm-idt" data-g="size"></div><select class="pm-in" data-g="sec"></select><label class="pm-sc"><input type="checkbox" data-g="st"> <span></span></label></div><div class="pm-xhm" role="list"></div><div class="pm-xht" hidden></div><p class="pm-note"></p></div>');
-    var map = $('.pm-xhm', box), tip = $('.pm-xht', box), note = $('.pm-note', box), J = null, ro = null;
+    var map = $('.pm-xhm', box), tip = $('.pm-xht', box), note = $('.pm-note', box), J = null, ro = null, R = [], cur = -1, ptr = '', mx = 0, my = 0, raf = 0;
+    var frame = el('i', 'pm-xhf'), pop = el('div', 'pm-xhp'); pop.hidden = true; pop.setAttribute('aria-hidden', 'true'); pop.dir = A.RTL() ? 'rtl' : 'ltr';
     $('label span', box).textContent = T('xt_hStable'); $('[data-g=st]', box).checked = !!HS.stable;
-    var m = A.modal(T('xt_heat'), box, { wide: 1, nofocus: true, onclose: function () { if (ro) ro.disconnect(); } });
-    if (m) $('.pm-mbox', m).classList.add('pm-xwide');
+    var m = A.modal(T('xt_heat'), box, { wide: 1, nofocus: true, onclose: function () { if (ro) ro.disconnect(); if (raf) cancelAnimationFrame(raf); } });
+    $('.pm-mbox', m).classList.add('pm-xwide'); m.appendChild(pop);
     var sel = $('[data-g=sec]', box); [['all', T('cat_all')]].concat(SEC.map(function (s) { return [s, T('xt_sec_' + s)]; })).forEach(function (o) { var op = new Option(o[1], o[0]); if (o[0] === HS.sec) op.selected = true; sel.appendChild(op); });
     sel.onchange = function () { HS.sec = sel.value; draw(); };
     $('[data-g=st]', box).onchange = function () { HS.stable = this.checked ? 1 : 0; draw(); };
@@ -340,31 +342,75 @@
     }
     function draw() {
       if (!J) return;
-      var W = map.clientWidth, H = map.clientHeight; map.textContent = ''; tip.hidden = true;
+      var W = map.clientWidth, H = map.clientHeight; map.textContent = ''; tip.hidden = true; R = []; off();
       var rows = (J.c || []).filter(function (c) { return c && typeof c.s === 'string' && /^[A-Za-z0-9.$_-]{1,14}$/.test(c.s) && typeof c[HS.size] === 'number' && c[HS.size] > 0 && Array.isArray(c.ch) && typeof c.ch[HS.tf] === 'number' && isFinite(c.ch[HS.tf]) && (HS.sec === 'all' ? (HS.stable || c.sec !== 'stable') : c.sec === HS.sec); });
       rows.sort(function (a, b) { return b[HS.size] - a[HS.size]; });
       if (!rows.length) { map.appendChild(el('div', 'pm-enote', T('noMatch'))); return; }
       var abs = rows.map(function (c) { return Math.abs(c.ch[HS.tf]); }).sort(function (a, b) { return a - b; }), span = Math.max(1, abs[Math.floor(abs.length * 0.9)] || 1);
-      X.treemap(rows.map(function (c) { return { v: c[HS.size] }; }), W, H).forEach(function (r) {
+      X.treemap(rows.map(function (c) { return { v: c[HS.size] }; }), W, H).forEach(function (r, k) {
         var c = rows[r.i], v = c.ch[HS.tf], t = el('button', 'pm-xt'); t.type = 'button'; t.setAttribute('role', 'listitem');
         t.style.cssText = 'left:' + r.x.toFixed(1) + 'px;top:' + r.y.toFixed(1) + 'px;width:' + Math.max(0, r.w - 1).toFixed(1) + 'px;height:' + Math.max(0, r.h - 1).toFixed(1) + 'px;background:' + heatColor(v, span);
         var big = Math.min(r.w, r.h * 1.6);
         if (r.w > 34 && r.h > 18) { var s = el('b', null, c.s.toUpperCase()); s.style.fontSize = Math.max(9, Math.min(26, big / 4.2)).toFixed(1) + 'px'; t.appendChild(s); }
         if (r.w > 44 && r.h > 34) { var p = el('span', null, sgn(v)); p.style.fontSize = Math.max(9, Math.min(15, big / 7)).toFixed(1) + 'px'; t.appendChild(p); }
         t.setAttribute('aria-label', c.s.toUpperCase() + ' ' + sgn(v));
-        function show() {
-          tip.hidden = false; tip.textContent = '';
-          tip.appendChild(el('b', null, (c.n ? String(c.n).slice(0, 40) + ' · ' : '') + c.s.toUpperCase())); tip.appendChild(el('span', v >= 0 ? 'up' : 'dn', sgn(v)));
-          tip.appendChild(el('span', null, '$' + P.fmt(+c.p, P.prec(+c.p)))); tip.appendChild(el('span', null, T('xt_hCap') + ' $' + P.fmtV(+c.mc))); tip.appendChild(el('span', null, T('xt_hVol') + ' $' + P.fmtV(+c.v)));
-          if (SEC.indexOf(c.sec) >= 0) tip.appendChild(el('span', null, T('xt_sec_' + c.sec)));
-        }
-        t.onmouseenter = show; t.onfocus = show;
         var S = c.s.toUpperCase();
-        t.onclick = function () { show(); if (c.bn && /^[A-Z0-9]{1,12}$/.test(S) && (!P.hasLogo || P.hasLogo(S))) { A.closeModal(); A.applySym(S); } };
+        t._k = k; R.push({ c: c, v: v, r: r, t: t, W: W, H: H, open: !!(c.bn && /^[A-Z0-9]{1,12}$/.test(S) && (!P.hasLogo || P.hasLogo(S))) });
         map.appendChild(t);
       });
-      note.textContent = T('xt_hNote', { n: rows.length, t: J.t && isFinite(Date.parse(J.t)) ? iso(Date.parse(J.t) / 1000, 1) + ' UTC' : '—' });
+      map.appendChild(frame);
+      note.textContent = T('xt_hNote', { n: rows.length, t: J.t && isFinite(Date.parse(J.t)) ? '\u2066' + iso(Date.parse(J.t) / 1000, 1) + ' UTC\u2069' : '—' });
     }
+    /* the coin under the pointer: a frame on its tile, a box beside the pointer, and the line under the map. A number and
+       its unit are one left-to-right piece (bdi), so they stay whole inside a right-to-left sentence */
+    function num(txt, cls) { var b = el('bdi', cls, txt); b.dir = 'ltr'; return b; }
+    function money(v) { return v > 0 ? '$' + P.fmtV(+v) : '—'; }
+    function price(c) { return c.p > 0 ? '$' + P.fmt(+c.p, P.prec(+c.p)) : '—'; }
+    function part(label, n) { var s = el('span', null, label + ' '); s.appendChild(n); return s; }
+    function off() { cur = -1; pop.hidden = true; frame.style.display = 'none'; }
+    function pick(k) {
+      if (k === cur) return; var q = R[k]; if (!q) { off(); return; } cur = k;
+      var c = q.c, S = c.s.toUpperCase(), cls = q.v >= 0 ? 'up' : 'dn', name = c.n ? String(c.n).slice(0, 60) : '';
+      tip.hidden = false; tip.textContent = ''; tip.appendChild(el('b')).appendChild(num((name ? name + ' · ' : '') + S)); tip.appendChild(num(sgn(q.v), cls)); tip.appendChild(num(price(c)));
+      tip.appendChild(part(T('xt_hCap'), num(money(c.mc)))); tip.appendChild(part(T('xt_hVol'), num(money(c.v))));
+      if (SEC.indexOf(c.sec) >= 0) tip.appendChild(el('span', null, T('xt_sec_' + c.sec)));
+      pop.textContent = '';
+      var hd = el('div', 'pm-xhp1'), ch = el('div', 'pm-xhp2'), dl = el('dl');
+      hd.appendChild(num(S, 'pm-xhps')); if (name && name.toUpperCase() !== S) hd.appendChild(num(name, 'pm-xhpn')); pop.appendChild(hd);
+      ch.appendChild(num(sgn(q.v), cls)); ch.appendChild(num(String((J.tf || [])[HS.tf] || ''), 'pm-xhpt')); pop.appendChild(ch);
+      [[T('value'), price(c)], [T('xt_hCap'), money(c.mc)], [T('xt_hVol'), money(c.v)]].forEach(function (o) { dl.appendChild(el('dt', null, o[0])); dl.appendChild(el('dd')).appendChild(num(o[1])); }); pop.appendChild(dl);
+      if (ptr === 'touch' && q.open) pop.appendChild(el('small', null, T('xt_rGo') + ' ›'));
+      /* the frame stays whole on the smallest tile and at the edge of the map */
+      var x = Math.max(0, q.r.x - 2), y = Math.max(0, q.r.y - 2), z = frame.style;
+      z.display = 'block'; z.left = x + 'px'; z.top = y + 'px'; z.width = Math.min(q.W, q.r.x + q.r.w + 1) - x + 'px'; z.height = Math.min(q.H, q.r.y + q.r.h + 1) - y + 'px';
+      pop.hidden = false; pop._w = pop.offsetWidth; pop._h = pop.offsetHeight;
+    }
+    function place() {                                                   /* beside the pointer, always inside the window */
+      raf = 0; if (cur < 0) return;
+      var o = m.getBoundingClientRect(), w = $('.pm-mbox', m).getBoundingClientRect(), g = ptr === 'touch' ? 22 : 16, x = mx + g, y = my + g;
+      if (x + pop._w > w.right - 8) x = mx - g - pop._w;
+      if (ptr === 'touch') { x = mx - pop._w / 2; y = my - g - pop._h; if (y < w.top + 8) y = my + g; } else if (y + pop._h > w.bottom - 8) y = my - g - pop._h;
+      x = Math.max(w.left + 8, Math.min(w.right - 8 - pop._w, x)); y = Math.max(w.top + 8, Math.min(w.bottom - 8 - pop._h, y));
+      pop.style.transform = 'translate3d(' + Math.round(x - o.left) + 'px,' + Math.round(y - o.top) + 'px,0)';
+    }
+    function tile(e) { var t = e.target.closest ? e.target.closest('.pm-xt') : null; return t && map.contains(t) ? t : null; }
+    function go(k) { var q = R[k]; if (q && q.open) { A.closeModal(); A.applySym(q.c.s.toUpperCase()); } }
+    function over(e) { if (e.pointerType === 'touch') return; ptr = 'mouse'; mx = e.clientX; my = e.clientY; var t = tile(e); if (t) pick(t._k); if (!raf) raf = requestAnimationFrame(place); }
+    map.addEventListener('pointermove', over); map.addEventListener('pointerover', over);
+    map.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') off(); });
+    m.addEventListener('pointerdown', function (e) { ptr = e.pointerType === 'touch' ? 'touch' : 'mouse'; if (ptr === 'touch' && !tile(e)) off(); }, true);
+    m.addEventListener('keydown', function () { ptr = 'key'; }, true);
+    m.addEventListener('scroll', function () { if (ptr === 'touch') off(); }, true);
+    map.addEventListener('focusin', function (e) {
+      var t = tile(e); if (!t || ptr === 'mouse' || ptr === 'touch') return;
+      var b = t.getBoundingClientRect(); mx = b.left + b.width / 2; my = b.top + b.height / 2; pick(t._k); place();
+    });
+    map.addEventListener('focusout', function () { if (ptr === 'key') off(); });
+    map.addEventListener('click', function (e) {
+      var t = tile(e); if (!t) return;
+      if (ptr === 'touch' && cur !== t._k) { mx = e.clientX; my = e.clientY; pick(t._k); place(); return; }      /* the first tap names the coin, the second opens its chart */
+      go(t._k);
+    });
     map.appendChild(el('div', 'pm-enote', T('loading')));
     P.getJSON('/data/mm.json?v=' + Math.floor(Date.now() / 3e5), 20000).then(function (j) {
       if (!j || !Array.isArray(j.c)) throw new Error('bad'); J = j; if (!(HS.tf < (j.tf || []).length)) HS.tf = Math.max(0, (j.tf || []).indexOf('1d'));
