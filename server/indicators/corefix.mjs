@@ -596,11 +596,13 @@ export function patchPinets(body, ext = 0, steps = null, ht = 0) {
   //    history) stays; one held only in an array, a map or an object does not. If more than five over the limit would still
   //    stay, the oldest of those go too, down to the limit. The engine cut to the limit at every new one and took also
   //    those a variable held, so a script that asks its old lines for their price got no answer. Omid Dabbaghchi Mokri
+  //    A plain variable (no var) whose history the script never reads holds nothing, not even on the bar it is filled (seen
+  //    there the same day): the line it points to goes like any other. Omid Dabbaghchi Mokri
   {
     const step = (what, re, f) => { if (re.test(body)) body = body.replace(re, f); else missed.push('old drawings: ' + what); };
     step('fields', /this\.beforeStart=NaN,this\.varip=void 0\}/, () => 'this.beforeStart=NaN,this.varip=void 0,this.dw=-1,this.ib=-1,this.vr=0}');
     step('init', /init\(e,i,r=0\)\{let n;return /, m => '__dw1(s,v){if(typeof v==="object"&&v!==null&&v._createdAtBar!==void 0&&v._deleted!==void 0){if(s.dw<0){s.dw=0;(this.__dwS||(this.__dwS=[])).push(s)}s.ib=this.idx}else if(s.dw>=0)s.ib=this.idx}'
-      + '__dwDrop(a,l){const H=new Set;for(const s of this.__dwS||[]){if(!s.vr&&s.ib<this.idx-1)continue;const d=s.data,z=d.length-1;for(let k=s.vr||s.ib===this.idx?0:1;k<=s.dw&&k<=z;k++){const v=d[z-k];if(typeof v==="object"&&v!==null)H.add(v)}}'
+      + '__dwDrop(a,l){const H=new Set;for(const s of this.__dwS||[]){if(!s.vr&&(s.dw<1||s.ib<this.idx-1))continue;const d=s.data,z=d.length-1;for(let k=s.vr||s.ib===this.idx?0:1;k<=s.dw&&k<=z;k++){const v=d[z-k];if(typeof v==="object"&&v!==null)H.add(v)}}'
       + 'const w=a.length-l,o=[],b=[],t=a[a.length-1];for(const x of a){if(o.length>=w)break;x!==t&&!H.has(x)?o.push(x):b.push(x)}if(a.length-o.length>l+5)for(const x of b){if(o.length>=w)break;o.push(x)}return o}'
       + 'init(e,i,r=0){const s=this.__init0(e,i,r);if(s instanceof y)this.__dw1(s,s.data[s.data.length-1]);return s}__init0(e,i,r=0){let n;return ');
     step('var', /const s=this\.typedSeries\(\[n\],n\);return r&&\(s\.varip=!0\),s\}/, () => 'const s=this.typedSeries([n],n);s.vr=1;this.__dw1(s,n);return r&&(s.varip=!0),s}');
