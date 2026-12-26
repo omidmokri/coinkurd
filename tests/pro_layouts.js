@@ -244,7 +244,10 @@ const SHAPE = { '1': [1, 1], '2v': [2, 1], '2h': [1, 2], '3v': [3, 1], '3': [2, 
     for (const l of ['1', '2v', '2h', '3', '3v', '4']) {
       await page.tap('.pm-mmore'); await page.waitForSelector('.pm-mgrid'); await page.waitForTimeout(350); const n = await page.evaluate(() => [...document.querySelectorAll('.pm-mgi')].findIndex(b => b.textContent.trim() === PRO.app.T('layout')));
       await page.locator('.pm-mgi').nth(n).tap(); await page.waitForSelector('.pm-lays'); await page.waitForTimeout(350); if (l === '3') await shot(page, 'phone_menu'); await page.tap('.pm-layb[data-l="' + l + '"]'); await page.waitForTimeout(400);
-      await full(page); const s = await see(page), v = await page.evaluate(() => { const g = document.querySelector('#pm-grid').getBoundingClientRect(); return { x: g.left, w: g.width, b: g.bottom, sw: document.documentElement.scrollWidth, iw: innerWidth }; });
+      await full(page); const pc = await (async () => { const g = await see(page); await page.tap('.pm-mmore'); await page.waitForSelector('.pm-mgrid'); await page.waitForTimeout(350); await page.locator('.pm-mgi').nth(n).tap(); await page.waitForSelector('.pm-lays'); await page.waitForTimeout(350);
+        const r = await page.evaluate(l => { const b = document.querySelector('.pm-layb[data-l="' + l + '"]'), R = b.querySelector('i').getBoundingClientRect(); return [...b.querySelectorAll('s')].map(s => { const r = s.getBoundingClientRect(); return [(r.left - R.left + r.width / 2) / R.width, (r.top - R.top + r.height / 2) / R.height]; }); }, l); await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+        const X = Math.max(...g.c.map(c => c.x + c.w)), y0 = Math.min(...g.c.map(c => c.y)), Y = Math.max(...g.c.map(c => c.y + c.h)); return Math.max(...g.c.map((c, i) => Math.max(Math.abs((c.x + c.w / 2) / X - r[i][0]), Math.abs((c.y - y0 + c.h / 2) / (Y - y0) - r[i][1])))); })();
+      ok('phone ' + l + ': its picture in the menu shows the same places', pc < 0.1, pc.toFixed(2)); const s = await see(page), v = await page.evaluate(() => { const g = document.querySelector('#pm-grid').getBoundingClientRect(); return { x: g.left, w: g.width, b: g.bottom, sw: document.documentElement.scrollWidth, iw: innerWidth }; });
       ok('phone ' + l + ': every chart is on the screen, readable, with candles', s.n === N[l] && s.c.every(c => c.bars > 100 && c.w >= 150 && c.h >= 90 && c.x >= v.x - 1 && c.x + c.w <= v.x + v.w + 1 && c.y + c.h <= v.b + 1) && v.sw <= v.iw + 1, { c: s.c.map(c => [c.w | 0, c.h | 0].join('×')), v }); await shot(page, 'phone_' + l);
     }
     await ctx.close();
@@ -252,7 +255,7 @@ const SHAPE = { '1': [1, 1], '2v': [2, 1], '2h': [1, 2], '3v': [3, 1], '3': [2, 
 
   /* ---- sixteen charts on a weak computer: the processor four times slower */
   await part('big', async () => {
-    const { page, ctx } = await open({}); const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    const { page, ctx } = await open({}); page.setDefaultTimeout(60000); const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     const busy = async n => { const b = await page.evaluate(() => new Promise(r => { let l = performance.now(), t0 = l, w = 0, k = 0; const f = () => { const n = performance.now(); w += Math.max(0, n - l - 20); l = n; k++; if (n - t0 > 4000) r({ busy: Math.round(w / (n - t0) * 100), k }); else setTimeout(f, 0); }; f(); })); console.log('  load', n, JSON.stringify(b)); return b.busy; };
     const t0 = Date.now(); await lay(page, '16'); const t1 = Date.now() - t0; ok('sixteen charts are there within 15 s', (await see(page)).c.every(c => c.bars > 100) && t1 < 15000, t1 + ' ms');
     const idle = await busy('sixteen charts at rest'); ok('at rest the page leaves the processor free', idle < 35, idle + ' %'); await shot(page, 'big_0');

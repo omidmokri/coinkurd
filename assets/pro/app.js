@@ -2655,6 +2655,7 @@
   function gridSizes() {
     grid.style.gridTemplateColumns = grid.style.gridTemplateRows = '';
     var L = LAYSZ[st.layout], z = st.sz && st.sz[st.layout]; if (!L || maxC) return false;
+    if (st.layout === '3' && matchMedia('(max-width:600px)').matches) return false;
     var n = gridTracks(); if (n[0] !== L[0].length || n[1] !== L[1].length) return false;       /* a phone stacks some layouts another way: those stay even */
     if (z) { var f = function (a) { return a.map(function (v) { return 'minmax(0,' + (+v.toFixed(4)) + 'fr)'; }).join(' '); }; grid.style.gridTemplateColumns = f(z[0]); grid.style.gridTemplateRows = f(z[1]); }
     return true;

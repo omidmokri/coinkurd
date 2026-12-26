@@ -103,6 +103,14 @@ body{margin:0}
 .pm-grid[data-l="16"]{grid-template:repeat(4,1fr)/repeat(4,1fr)}
 .pm-grid.multi{position:relative}
 .pm-grid.maxed{grid-template:1fr/1fr!important;overflow:hidden!important}.pm-grid.maxed .pm-cell:not(.pm-mx){display:none}.pm-grid.maxed .pm-cell.pm-mx{grid-area:1/1!important}
+/* on a narrow screen three charts stand one big over two small, or one under the other, and the pictures in the menu show just that; more than four scroll in two columns */
+@media (max-width:759px){
+  .pm-grid[data-l="6"],.pm-grid[data-l="8"],.pm-grid[data-l="9"],.pm-grid[data-l="12"],.pm-grid[data-l="16"]{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(200px,1fr);grid-template-rows:none;overflow-y:auto}
+}
+@media (max-width:600px){
+  .pm-grid[data-l="3"]{grid-template:3fr 2fr/1fr 1fr}.pm-grid[data-l="3"] .pm-cell:first-child{grid-row:auto;grid-column:1/3}
+  .pm-grid[data-l="3v"]{grid-template:1fr 1fr 1fr/1fr}
+}
 /* the borders between charts can be dragged: a wide place to grip, a thin line that shows under the mouse */
 .pm-gsp{position:absolute;z-index:6;touch-action:none}
 .pm-gsc{top:0;bottom:0;width:10px;margin-left:-5px;cursor:col-resize}.pm-gsr{left:0;right:0;height:10px;margin-top:-5px;cursor:row-resize}
@@ -337,6 +345,7 @@ span.pm-imp{width:auto;height:auto;border-radius:6px;padding:0 6px;color:#111;fo
 .pm-layb[data-l="4"] i{grid-template-columns:1fr 1fr}.pm-layb[data-l="6"] i,.pm-layb[data-l="9"] i{grid-template-columns:repeat(3,1fr)}
 .pm-layb[data-l="8"] i,.pm-layb[data-l="12"] i,.pm-layb[data-l="16"] i{grid-template-columns:repeat(4,1fr)}
 .pm-layb[data-l="3"] i{grid-template:1fr 1fr/2fr 1fr}.pm-layb[data-l="3"] s:first-child{grid-row:1/3}
+@media (max-width:600px){.pm-layb[data-l="3"] i{grid-template:3fr 2fr/1fr 1fr}.pm-layb[data-l="3"] s:first-child{grid-row:auto;grid-column:1/3}.pm-layb[data-l="3v"] i{grid-auto-flow:row}}
 .pm-seg{display:flex;border:1px solid var(--line);border-radius:99px;padding:2px;gap:2px}
 .pm-seg button{flex:1;border:0;background:none;border-radius:99px;padding:5px;cursor:pointer}
 .pm-seg button.on{background:var(--acc);color:#1a1207;font-weight:700}
@@ -395,9 +404,6 @@ html[dir=ltr] body.pm-on .pm-bot{padding-right:64px}
   .pm-ws{max-width:120px}
   .pm-leg{right:58px}
   .pm-ohlc span:nth-child(n+5){display:none}
-  .pm-grid[data-l="2v"],.pm-grid[data-l="3"],.pm-grid[data-l="3v"]{grid-template:repeat(auto-fit,minmax(0,1fr))/1fr}
-  .pm-grid[data-l="3"] .pm-cell:first-child{grid-row:auto}
-  .pm-grid[data-l="6"],.pm-grid[data-l="8"],.pm-grid[data-l="9"],.pm-grid[data-l="12"],.pm-grid[data-l="16"]{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(200px,1fr);grid-template-rows:none;overflow-y:auto}
   .pm-repbar{bottom:30px;gap:1px;padding:3px}
   .pm-rb{padding:4px 6px}
   /* phones: the bars scroll sideways, but the panels button (watchlist, alerts, calendar) stays pinned at the end,
