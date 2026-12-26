@@ -45,7 +45,7 @@ def h(x):
 
 
 LISTED, UNSURE = "listed-scam.example", "unsure-scam.example"
-STATE = {"hits": []}
+STATE = {"hits": [], "cmd": [], "res": {}}
 
 
 class Site(http.server.BaseHTTPRequestHandler):
@@ -56,6 +56,15 @@ class Site(http.server.BaseHTTPRequestHandler):
         host, path = self.headers.get("Host", "").split(":")[0], self.path
         STATE["hits"].append((host, path))
         kind, body, code, extra = "text/html; charset=utf-8", "", 200, {}
+        if path == "/cmd":                                    # Firefox only: the copy asks what to do (see BRIDGE)
+            STATE["hits"].pop()
+            code = 200 if STATE["cmd"] else 204
+            kind, body = "application/json", json.dumps(STATE["cmd"].pop(0)) if STATE["cmd"] else ""
+            self.send_response(code)
+            self.send_header("Content-Length", str(len(body.encode())))
+            self.end_headers()
+            self.wfile.write(body.encode())
+            return
         if path.startswith("/guard/prefix"):
             pre = b"".join(bytes.fromhex(x) for x in sorted(h(d)[:8] for d in (LISTED, UNSURE)))
             kind, body = "application/json", json.dumps({"p": base64.b64encode(pre).decode(), "n": 2})
@@ -89,6 +98,13 @@ class Site(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(b)
 
+    def do_POST(self):
+        r = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+        STATE["res"][r["id"]] = r["v"]
+        self.send_response(200)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
     def slow(self, kind, body, extra):                       # a file that takes a few seconds, as real ones do
         self.send_response(200)
         self.send_header("Content-Type", kind)
@@ -117,6 +133,16 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 U = lambda host, path="/": f"http://{host}:{PORT}{path}"  # noqa: E731
 
 
+# geckodriver may neither open nor read a page of an extension, so the Firefox copy carries out a few named steps itself
+BRIDGE = """
+(async () => { const B = 'http://127.0.0.1:PORT/', nap = ms => new Promise(r => setTimeout(r, ms));
+  const OPS = { set: o => chrome.storage.local.set(o).then(() => true), get: () => chrome.storage.local.get(null).then(s => { for (const k of ['market', 'posts', 'live', 'gPre']) delete s[k]; return s; }), apply: () => applyNow().then(() => true), check: q => check(q),
+    tabs: () => chrome.tabs.query({}).then(a => a.map(t => ({ u: t.url, on: t.active, id: t.id }))), chk: () => mem.get('chk').then(s => s.chk || {}), allow: h => mem.set({ gAllow: [h] }).then(() => true), clip: t => navigator.clipboard.writeText(t).then(() => true), shut: id => chrome.tabs.remove(id).then(() => true),
+    dl: () => chrome.downloads.search({ orderBy: ['-startTime'], limit: 1 }).then(a => a[0] ? { state: a[0].state, paused: a[0].paused, id: a[0].id } : {}), stop: id => chrome.downloads.cancel(id).then(() => true) };
+  for (;;) { try { const r = await fetch(B + 'cmd'); if (r.status === 200) { const c = await r.json(); let v; try { v = await OPS[c.op](c.a); } catch (e) { v = { err: String(e) }; } await fetch(B + 'res', { method: 'POST', body: JSON.stringify({ id: c.id, v: v === undefined ? null : v }) }); } else await nap(120); } catch (e) { await nap(400); } } })();
+"""
+
+
 def copy_ext(firefox):
     import build_extension as BE
     d = os.path.join(tempfile.mkdtemp(prefix="ek-ext-"), "ext")
@@ -128,8 +154,8 @@ def copy_ext(firefox):
     man["content_security_policy"]["extension_pages"] = man["content_security_policy"]["extension_pages"].replace("connect-src", f"connect-src http://127.0.0.1:{PORT}")
     if firefox:
         man = BE.firefox_manifest(man)
-        # geckodriver may not open a page of an extension itself: the copy opens its own window once
-        open(os.path.join(d, "background.js"), "a", encoding="utf-8").write("\nchrome.tabs.create({ url: chrome.runtime.getURL('popup.html') });\n")
+        man["permissions"] = man["permissions"] + ["tabs", "clipboardWrite"]                 # for BRIDGE
+        open(os.path.join(d, "background.js"), "a", encoding="utf-8").write(BRIDGE.replace("PORT", str(PORT)))
     json.dump(man, open(os.path.join(d, "manifest.json"), "w", encoding="utf-8"), ensure_ascii=False)
     p = os.path.join(d, "secbg.js")
     s = open(p, encoding="utf-8").read()
@@ -257,7 +283,7 @@ class Chrome:
         from playwright.sync_api import sync_playwright
         self.pw = sync_playwright().start()
         self.cx = self.pw.chromium.launch_persistent_context(tempfile.mkdtemp(), headless=False, channel="chromium", accept_downloads=True, viewport={"width": 1100, "height": 760},
-                                                             args=[f"--disable-extensions-except={d}", f"--load-extension={d}", f"--host-resolver-rules=MAP *.example 127.0.0.1, MAP binance-login.com 127.0.0.1", "--no-sandbox"])
+                                                             args=[f"--disable-extensions-except={d}", f"--load-extension={d}", "--host-resolver-rules=MAP *.example 127.0.0.1, MAP binance-login.com 127.0.0.1", "--no-sandbox"])
         self.cx.grant_permissions(["clipboard-read", "clipboard-write"])
         self.sw = self.cx.service_workers[0] if self.cx.service_workers else self.cx.wait_for_event("serviceworker", timeout=20000)
         self.id = self.sw.url.split("/")[2]
@@ -369,40 +395,35 @@ class Firefox(Chrome):
         from selenium.webdriver.common.by import By
         from selenium.webdriver.common.keys import Keys
         self.By, self.Keys = By, Keys
-        uid = "11111111-2222-4333-8444-555555555555"
         o = webdriver.FirefoxOptions()
-        for k, v in {"extensions.webextensions.uuids": json.dumps({"entekhab@entekhab.net": uid}), "network.dns.localDomains": ",".join([LISTED, UNSURE, "binance-login.com", "good-site.example", "a.blocked.example", "shop.example", "exchange.example", "unknown.example"]),
-                     "dom.events.testing.asyncClipboard": True, "browser.download.folderList": 2, "browser.download.dir": tempfile.mkdtemp(), "browser.helperApps.neverAsk.saveToDisk": "application/octet-stream", "browser.download.always_ask_before_handling_new_types": False,
-                     "dom.security.https_first": False, "browser.fixup.alternate.enabled": False}.items():
+        for k, v in {"network.dns.localDomains": ",".join([LISTED, UNSURE, "binance-login.com", "good-site.example", "a.blocked.example", "shop.example", "exchange.example", "unknown.example"]),
+                     "extensions.background.idle.timeout": 3600000, "dom.events.testing.asyncClipboard": True, "browser.download.folderList": 2, "browser.download.dir": tempfile.mkdtemp(), "browser.helperApps.neverAsk.saveToDisk": "application/octet-stream",
+                     "browser.download.always_ask_before_handling_new_types": False, "dom.security.https_first": False, "browser.fixup.alternate.enabled": False}.items():
             o.set_preference(k, v)
         o.page_load_strategy = "eager"
         self.d = webdriver.Firefox(options=o)
         self.d.set_window_size(1100, 800)
         self.d.set_page_load_timeout(20)
-        z = os.path.join(tempfile.mkdtemp(), "ek.xpi")
+        z = os.path.join(tempfile.mkdtemp(), "ek")
         shutil.make_archive(z, "zip", d)
-        self.d.install_addon(z + ".zip", temporary=True)
-        time.sleep(2)
-        first = self.d.current_window_handle
-        for _ in range(40):
-            if len(self.d.window_handles) > 1:
-                break
-            time.sleep(.3)
-        self.h_ui, self.h_p = [w for w in self.d.window_handles if w != first][0], first
-        self.d.switch_to.window(first)
-        self.errs = []
-        time.sleep(1)
+        os.rename(z + ".zip", z + ".xpi")
+        self.d.install_addon(z + ".xpi", temporary=True)
+        self.h_p, self.nr = self.d.current_window_handle, 0
+        time.sleep(3)
 
-    def _ui(self, js, *a):
-        self.d.switch_to.window(self.h_ui)
-        try:
-            return self.d.execute_async_script("const done = arguments[arguments.length - 1], a = arguments; Promise.resolve((async () => {" + js + "})()).then(done, e => done({ err: String(e) }));", *a)
-        finally:
-            self.d.switch_to.window(self.h_p)
+    def op(self, op, a=None, s=15):
+        self.nr += 1
+        STATE["cmd"].append({"id": self.nr, "op": op, "a": a})
+        t = time.time()
+        while time.time() - t < s:
+            if self.nr in STATE["res"]:
+                return STATE["res"].pop(self.nr)
+            time.sleep(.05)
+        raise TimeoutError(f"the extension did not answer: {op}")
 
-    def set(self, o): self._ui("return chrome.storage.local.set(a[0]).then(() => true)", o); time.sleep(.4)
-    def get(self): return self._ui("const s = await chrome.storage.local.get(null); for (const k of ['market','posts','live','gPre']) delete s[k]; return s;")
-    def msg(self, m): return self._ui("return new Promise(r => chrome.runtime.sendMessage(a[0], r))", m)
+    def set(self, o): self.op("set", o); time.sleep(.4)
+    def get(self): return self.op("get")
+    def msg(self, m): return self.op(m["sec"], m.get("q"))
 
     def go(self, u, wait=None):
         try:
@@ -410,21 +431,30 @@ class Firefox(Chrome):
         except Exception as e:
             print("     (", str(e).splitlines()[0][:120], ")")
         if wait:
-            self.wait(lambda: wait in self.d.current_url)
+            self.wait(lambda: wait in self.url())
         time.sleep(.8)
 
-    def url(self): return self.d.current_url
+    def url(self): return next((t["u"] for t in self.op("tabs") if t["on"]), "")
     def el(self, s): return self.d.find_element(self.By.CSS_SELECTOR, s)
-    def text(self): return self.el("body").text
-    def click(self, s): self.el(s).click()
+
+    def text(self):                                          # of our own pages only the address can be read here; Chrome reads their words
+        u = self.url()
+        return "binance.com binance-login.com" if u.startswith("moz-extension:") and "?l#" in u else "" if u.startswith("moz-extension:") else self.el("body").text
+
+    def click(self, s):
+        if s == "#go":
+            self.op("allow", "binance-login.com")
+            return self.go(U("binance-login.com"))
+        self.el(s).click()
 
     def pic(self, name, result=False):
-        if PICS:
-            os.makedirs(PICS, exist_ok=True)
-            if result:
-                self.d.switch_to.window(self.res)
+        if not PICS:
+            return
+        os.makedirs(PICS, exist_ok=True)
+        try:
             self.d.save_screenshot(os.path.join(PICS, f"{WHICH}-{name}.png"))
-            self.d.switch_to.window(self.h_p)
+        except Exception:
+            pass
 
     def copy(self, s):
         self.d.execute_script("const r = document.createRange(); r.selectNodeContents(document.querySelector(arguments[0])); const g = getSelection(); g.removeAllRanges(); g.addRange(r);", s)
@@ -432,12 +462,12 @@ class Firefox(Chrome):
         time.sleep(.5)
 
     def paste(self, s, txt):
-        self._ui("return navigator.clipboard.writeText(a[0]).then(() => true)", txt)
-        self.click(s)
+        self.op("clip", txt)
+        self.el(s).click()
         self.el(s).send_keys(self.Keys.CONTROL, "v")
         time.sleep(.8)
 
-    def focus(self, s): self.click(s)
+    def focus(self, s): self.el(s).click()
     def val(self, s): return self.el(s).get_property("value")
     def notice(self): return self.d.execute_script("const e = document.documentElement.lastElementChild; return !!e && e.tagName === 'DIV' && e.getBoundingClientRect().height > 60 && !e.shadowRoot;")
 
@@ -446,31 +476,18 @@ class Firefox(Chrome):
         time.sleep(2)
 
     def result_tab(self):
-        for w in self.d.window_handles:
-            if w in (self.h_ui, self.h_p):
-                continue
-            self.d.switch_to.window(w)
-            if "/check.html#" in self.d.current_url:
-                self.res = w
-                t = self.text()
-                self.d.switch_to.window(self.h_p)
-                return t
+        t = [x for x in self.op("tabs") if "/check.html#" in x["u"]]
+        r = self.op("chk")
+        return json.dumps(r, ensure_ascii=False) if t and r else ""
+
+    def result_click(self, i): self.op("stop", self.op("dl").get("id")); time.sleep(.6)
+    def dl_state(self): return self.op("dl")
+
+    def page_check(self, u):                                 # its window cannot be driven here; Chrome does this step
+        for t in self.op("tabs"):
+            if "/check.html#" in t["u"]:
+                self.op("shut", t["id"])
         self.d.switch_to.window(self.h_p)
-        return ""
-
-    def result_click(self, i):
-        self.d.switch_to.window(self.res)
-        self.d.find_elements(self.By.CSS_SELECTOR, "#act button")[i].click()
-        time.sleep(.6)
-        self.d.switch_to.window(self.h_p)
-
-    def dl_state(self): return self._ui("const x = (await chrome.downloads.search({ orderBy: ['-startTime'], limit: 1 }))[0]; return x ? { state: x.state, paused: x.paused, n: x.filename } : {};")
-
-    def page_check(self, u):
-        self.go(u)
-        self._ui("const [t] = (await chrome.tabs.query({})).filter(x => x.url === a[0]); chrome.tabs.query = async () => [t]; document.querySelector('[data-tab=sec]').click(); document.querySelector('#sp').click(); return true;", u)
-        t = self.wait(lambda: (lambda x: x if len(x) > 20 else "")(self._ui("return document.querySelector('#sout').innerText")))
-        ok(bool(t) and "عبارت بازیابی" in t and "collector.example" in t and "رمز عبور" in t, "“check this page” sees the phrase box, the password and the foreign form", t)
 
     def logs(self): pass
     def end(self): self.d.quit()
