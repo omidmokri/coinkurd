@@ -38,12 +38,13 @@
   };
   var SIGN = /(🛑|🔒|💵|💰|🩸|↩|➕|🔔|🧭|⚡|⚠|▲|▼|🤖)\uFE0F?/, NUM = /[+−-]?[\d٠-٩][\d٠-٩.,٫٬]*(?:%|R\b)?/;
   function bare(s) { return String(s || '').replace(/[\u200e\u200f\u2066-\u2069]/g, '').replace(/^\s+|\s+$/g, ''); }
+  var ONE = /([+−×-]?[\dA-Za-z٠-٩][\d٠-٩A-Za-z.,٫٬:/%×_-]*)/, RUN = new RegExp('(' + ONE.source.slice(1, -1) + '(?: ' + ONE.source.slice(1, -1) + ')*)');
   /* a line of the strategy: its signs as icons, its figures kept left to right inside a right-to-left line */
   function rich(s) {
     var t = bare(s); if (D && D.m && D.m.rtl) t = t.replace(/→/g, '←');
     return t.split(new RegExp(SIGN.source, 'g')).map(function (q, i0) {
       if (IC[q]) return IC[q];
-      return (i0 ? q.replace(/^\s+/, '') : q).split(/([+−×-]?[\dA-Za-z٠-٩][\d٠-٩A-Za-z.,٫٬:/%×_-]*(?: (?=[\d+−])[+−-]?[\d.,]+[%R]?)*)/).map(function (z, i) { return i % 2 && /[\d٠-٩]/.test(z) ? '<bdi class="n" dir="ltr">' + esc(z) + '</bdi>' : esc(z); }).join('');
+      return (i0 ? q.replace(/^\s+/, '') : q).split(D && D.m && D.m.rtl ? RUN : ONE).map(function (z, i) { return i % 2 && /[\d٠-٩]/.test(z) ? '<bdi class="n" dir="ltr">' + esc(z) + '</bdi>' : esc(z); }).join('');
     }).join('');
   }
   /* what a colour of the strategy means here: up, down, gold, quiet or plain; the shade is the page's own, dark or light */
