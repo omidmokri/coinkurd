@@ -4,7 +4,7 @@
      2. Market heatmap     every coin of the site's market map (data/mm.json) as a tile: size by market value or
                            volume, colour by the change over the chosen period. A tile opens that coin's chart.
    Nothing is predicted and nothing is filled in: a figure that cannot be read says so. The maths is in P.xcalc (pure;
-   tests/test_pro_xtools.js). The ratio chart is in ratio.js.
+   tests/test_pro_xtools.js). The ratio chart is in ratio.js, the seasonality in season.js.
    Author: Omid Dabbaghchi Mokri */
 (function () {
   'use strict';
@@ -12,43 +12,6 @@
   var X = P.xcalc = P.xcalc || {};
 
   /* ================================================================ maths (pure) */
-  /* daily candles -> month table. years: {y: [12 returns in % or null]}, and for each month the average, the median,
-     how often it rose and how many years it has. A month counts only when its first and last trading days are both in
-     the data (the first month of a listing and the month still running are left out). */
-  X.months = function (bars, nowSec) {
-    var by = {}, keys = [], i;
-    for (i = 0; i < bars.length; i++) {
-      var b = bars[i], dt = new Date(b.t * 1000), k = dt.getUTCFullYear() * 12 + dt.getUTCMonth();
-      if (!by[k]) { by[k] = { k: k, last: b.c, n: 1 }; keys.push(k); } else { by[k].last = b.c; by[k].n++; }
-    }
-    keys.sort(function (a, b) { return a - b; });
-    var cur = nowSec != null ? (function (x) { return x.getUTCFullYear() * 12 + x.getUTCMonth(); })(new Date(nowSec * 1000)) : null;
-    var years = {}, col = [];
-    for (i = 0; i < 12; i++) col.push([]);
-    for (i = 1; i < keys.length; i++) {
-      var p = by[keys[i - 1]], m = by[keys[i]];
-      if (keys[i] !== keys[i - 1] + 1 || keys[i] === cur || !(p.last > 0)) continue;       /* a gap, or the month still open */
-      var r = (m.last / p.last - 1) * 100, y = Math.floor(keys[i] / 12), mo = keys[i] % 12;
-      (years[y] = years[y] || [null, null, null, null, null, null, null, null, null, null, null, null])[mo] = r;
-      col[mo].push(r);
-    }
-    return { years: years, stats: col.map(X.stat) };
-  };
-  X.stat = function (a) {
-    if (!a.length) return { n: 0, avg: null, med: null, win: null };
-    var s = a.slice().sort(function (x, y) { return x - y; }), sum = 0, w = 0;
-    a.forEach(function (v) { sum += v; if (v > 0) w++; });
-    return { n: a.length, avg: sum / a.length, med: s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2, win: w / a.length * 100 };
-  };
-  /* close-to-close change of each day, grouped by weekday (0 = Sunday, UTC) */
-  X.weekdays = function (bars) {
-    var g = [[], [], [], [], [], [], []];
-    for (var i = 1; i < bars.length; i++) {
-      if (bars[i].t - bars[i - 1].t > 4 * 86400 || !(bars[i - 1].c > 0)) continue;           /* after a long gap the change is not one day's */
-      g[new Date(bars[i].t * 1000).getUTCDay()].push((bars[i].c / bars[i - 1].c - 1) * 100);
-    }
-    return g.map(X.stat);
-  };
   /* squarified treemap: items [{v}] (v > 0, largest first) into the rectangle; returns [{x, y, w, h, i}] */
   X.treemap = function (items, W, H) {
     var out = [], total = 0, i;
@@ -240,56 +203,17 @@
     }, function () { map.textContent = ''; map.appendChild(el('div', 'pm-enote', T('xt_hDown'))); });
   }
 
-  /* ================================================================ 4. seasonality */
-  function dailyBars(sym) {
-    var I = P.inst(sym) || {}, now = Date.now();
-    var st = (I.kind === 'usdt' || I.kind === 'perp') && P.storeRows ? P.storeRows(sym, '1d', 100000, null).then(function (S) { if (!S.rows.length) throw new Error('empty'); return S.rows; }) : Promise.reject(new Error('no store'));
-    return st.catch(function () { return P.history(sym, '1d', I.kind === 'usdt' || I.kind === 'perp' ? now - 7900 * 86400e3 : 0, now); });
-  }
-  function season() {
-    var sym = A.active().cfg.sym, box = h('<div class="pm-xs"><div class="pm-xsh"><b></b><span></span></div><div class="pm-tw"><table class="pm-tbl pm-xst"></table></div><h4 class="pm-h4"></h4><div class="pm-xsw"></div><p class="pm-note"></p></div>');
-    $('.pm-xsh b', box).textContent = P.pair(sym); $('.pm-h4', box).textContent = T('xt_sWeek'); $('.pm-note', box).textContent = T('xt_sNote');
-    var m = A.modal(T('xt_season'), box, { wide: 1, nofocus: true }); if (m) $('.pm-mbox', m).classList.add('pm-xwide');
-    var tb = $('.pm-xst', box), wk = $('.pm-xsw', box), info = $('.pm-xsh span', box);
-    info.textContent = T('loading');
-    var MON = [], DAY = [], loc = lang() === 'ckb' ? 'ckb' : lang();
-    for (var i = 0; i < 12; i++) { try { MON.push(new Date(Date.UTC(2024, i, 15)).toLocaleDateString(loc === 'fa' ? 'en' : loc, { month: 'short', timeZone: 'UTC' })); } catch (e) { MON.push(String(i + 1)); } }
-    for (i = 0; i < 7; i++) { try { DAY.push(new Date(Date.UTC(2024, 0, 7 + i)).toLocaleDateString(loc, { weekday: 'long', timeZone: 'UTC' })); } catch (e) { DAY.push(String(i)); } }
-    function cell(v, span, tag) { var c = el(tag || 'td', 'pm-num', v == null ? '' : sgn(v, 1)); c.dir = 'ltr'; if (v != null) c.style.background = heatColor(v, span); return c; }
-    dailyBars(sym).then(function (bars) {
-      bars = (bars || []).filter(function (b) { return b && b.t > 0 && b.c > 0; });
-      if (bars.length < 60) { info.textContent = T('xt_sShort'); return; }
-      var R = X.months(bars, Date.now() / 1000), ys = Object.keys(R.years).map(Number).sort(function (a, b) { return b - a; });
-      info.textContent = T('xt_sFrom', { d: iso(bars[0].t), n: bars.length });
-      var hd = el('tr'); hd.appendChild(el('th', null, T('xt_sYear'))); MON.forEach(function (mn) { hd.appendChild(el('th', null, mn)); }); var th = el('thead'); th.appendChild(hd); tb.appendChild(th);
-      var body = el('tbody');
-      [['xt_sAvg', 'avg'], ['xt_sMed', 'med'], ['xt_sWin', 'win']].forEach(function (q) {
-        var tr = el('tr', 'pm-xsa'); tr.appendChild(el('th', null, T(q[0])));
-        R.stats.forEach(function (s) { var c; if (q[1] === 'win') { c = el('td', 'pm-num', s.n ? s.win.toFixed(0) + '%' : ''); c.dir = 'ltr'; if (s.n) c.style.background = heatColor(s.win - 50, 50); c.title = T('xt_sYears', { n: s.n }); } else c = cell(s.n ? s[q[1]] : null, 20); tr.appendChild(c); });
-        body.appendChild(tr);
-      });
-      ys.forEach(function (y) { var tr = el('tr'); tr.appendChild(el('th', null, String(y))); R.years[y].forEach(function (v) { tr.appendChild(cell(v, 30)); }); body.appendChild(tr); });
-      tb.appendChild(body);
-      var W = X.weekdays(bars), order = [1, 2, 3, 4, 5, 6, 0];
-      order.forEach(function (k) {
-        var s = W[k]; if (!s.n) return;
-        var c = el('div', 'pm-xc'); c.appendChild(el('small', null, DAY[k])); var b = el('b', s.avg >= 0 ? 'up' : 'dn', sgn(s.avg, 2)); b.dir = 'ltr'; c.appendChild(b);
-        c.appendChild(el('i', null, T('xt_sWin') + ' ' + s.win.toFixed(0) + '% · ' + T('xt_sDays', { n: s.n }))); wk.appendChild(c);
-      });
-    }, function () { info.textContent = T('xt_sDown'); });
-  }
-
   /* ================================================================ the door */
   function door(f) { return function () { if (boot()) f(); }; }
-  P.xtools = P.xtools || {}; P.xtools.deriv = door(deriv); P.xtools.heat = door(heat); P.xtools.season = door(season);
-  function tool(k) { return function () { if (P.xtools[k]) P.xtools[k](); }; }              /* each lives in a file of its own: ratio.js */
+  P.xtools = P.xtools || {}; P.xtools.deriv = door(deriv); P.xtools.heat = door(heat);
+  function tool(k) { return function () { if (P.xtools[k]) P.xtools[k](); }; }              /* each lives in a file of its own: deriv.js, ratio.js, season.js */
   P.xtMenu = function (anchor) {
     if (!boot()) return;
     /* owner 2026-12-14: backtest, portfolio and screener moved here from the top bar; the script editor and alerts too */
     var press = function (id) { return function () { var b = d.getElementById(id); if (b) setTimeout(function () { b.click(); }, 0); }; };
     A.menu(anchor, [{ label: T('testerShort'), icon: 'bt', act: press('pm-bt') }, { label: T('pfShort'), icon: 'wallet', act: press('pm-pf') }, { label: T('screenerBtn'), icon: 'scan', act: press('pm-scr') },
       { label: T('scriptShort'), icon: 'code', act: press('pm-code') }, { label: T('alert'), icon: 'bell', act: press('pm-alert') }, { sep: 1 },
-      { label: T('xt_deriv'), icon: 'deriv', act: deriv }, { label: T('xt_heat'), icon: 'grid', act: heat }, { label: T('xt_ratio'), icon: 'ratio', act: tool('ratio') }, { label: T('xt_season'), icon: 'cal', act: season },
+      { label: T('xt_deriv'), icon: 'deriv', act: deriv }, { label: T('xt_heat'), icon: 'grid', act: heat }, { label: T('xt_ratio'), icon: 'ratio', act: tool('ratio') }, { label: T('xt_season'), icon: 'cal', act: tool('season') },
       /* owner 2026-12-13: the timeframe matrix and the risk centre live in Tools */
       { sep: 1 }, { label: T('mtfTitle'), icon: 'matrix', act: function () { if (P.mtf) P.mtf(); } }, { label: T('rcTitle'), icon: 'shield', act: function () { if (P.riskCentre) P.riskCentre(); } },
       /* owner 2026-12-14: the keyboard shortcuts, each one changeable (keys.js) */
