@@ -703,7 +703,7 @@ async function warmDeep() {
   // the coins of the group's signals, after every closed candle of each timeframe, before everything else
   const sig = {}, late = [];
   const look = async (s, tf, id, again, g) => {
-    const e = (await recIdx(s, tf))[id + (again ? DSUF : '')], key = again ? alsoKey() : deepKey(), k = s + '|' + tf + '|' + id, need = sigNeed(e, key, k, tf, now); g[1]++;
+    const e = (await recIdx(s, tf))[id + (again ? DSUF : '')], key = again ? alsoKey(id) : deepKey(), k = s + '|' + tf + '|' + id, need = sigNeed(e, key, k, tf, now); g[1]++;
     if (!need) { g[0]++; return; }
     if (e && e[0]) late.push(Math.round(now - Math.max(e[0], CHK[k] && CHK[k].a || 0) - 2 * secOf(tf)));
     if (need === 's') { const lk = k + (again ? DSUF : ''); const lq = DQ.get(lk); if (!(lq && lq.pri >= 3) && !LN.some(l => l.cur && !l.cur.over && l.cur.key === lk)) wantShort(s, tf, id); return; }   // a long run that waits behind the site's charts does not hold the look back
@@ -718,7 +718,7 @@ async function warmDeep() {
   const feed = {};
   for (const tf of DEEP.feed.tfs) for (const s of DEEP.feed.syms) for (const id of DEEP.feed.ids) {
     if (!wantable(s, tf)) continue; const e = (await recIdx(s, tf))[id + DSUF], g = feed[tf] || (feed[tf] = [0, 0]), k = s + '|' + tf + '|' + id + DSUF; g[1]++;
-    if (e && e[0] && e[2] === alsoKey() && e[0] + 2 * secOf(tf) > now) { g[0]++; continue; }
+    if (e && e[0] && e[2] === alsoKey(id) && e[0] + 2 * secOf(tf) > now) { g[0]++; continue; }
     if (!rested(k)) continue;
     if (want(s, tf, id, 3, true)) { const t = TRY.get(k); TRY.set(k, [t ? t[0] + 1 : 1, Date.now()]); }
   }
@@ -736,7 +736,7 @@ async function warmDeep() {
   let n = 0, ok = 0, need = 0;
   for (const [s, tf, ids, suf = '', due = 0] of plan) for (const id of ids) {
     if (!wantable(s, tf)) continue;
-    const e = (await recIdx(s, tf))[id + suf], old = !e || !e[0] || (e[0] + 2 * secOf(tf) <= now && now - e[1] >= Math.max(1800, Math.min(secOf(tf), 6 * 3600))) || e[2] !== (suf ? alsoKey() : deepKey());
+    const e = (await recIdx(s, tf))[id + suf], old = !e || !e[0] || (e[0] + 2 * secOf(tf) <= now && now - e[1] >= Math.max(1800, Math.min(secOf(tf), 6 * 3600))) || e[2] !== (suf ? alsoKey(id) : deepKey());
     if (!old && !due) { ok++; continue; }
     need++; const k = s + '|' + tf + '|' + id + suf; if (n >= room || !rested(k)) continue;
     if (want(s, tf, id, 1, !!suf)) { n++; const t = TRY.get(k); TRY.set(k, [t ? t[0] + 1 : 1, Date.now()]); }
@@ -934,7 +934,7 @@ async function routes(ctx, deep = false) {
           if (cq && cq.short) { if (cq.s === b.s && cq.tf === b.tf && !live) await shortDone(cq, (b.scn || {})[cq.id]); return json(route, 200, { ok: true, n: 0 }); }   // looked at, never kept
           if (a && !live) for (const id of Object.keys(b.res || {})) { const k = b.s + '|' + b.tf + '|' + id; if (CHK[k]) longDone(k, (b.scn || {})[id], await readScn(b.s, b.tf, isDeep(id) ? id : id + DSUF)); }
           if (a && !live) for (const id of Object.keys(b.res || {})) { const g = DEEP.good || (DEEP.good = {}), x = g[id] || (g[id] = [0, 0, '']); x[0]++; x[1] = Math.floor(Date.now() / 1000); x[2] = b.s + ' ' + b.tf; }   // finished and kept
-          for (const id of Object.keys(b.res || {})) if (typeof b.res[id] === 'string') b.res[id] = cutRes(b.res[id], 1000, live && !isLive(id) ? 1 : isDeep(id) ? deepKey() : alsoKey());
+          for (const id of Object.keys(b.res || {})) if (typeof b.res[id] === 'string') b.res[id] = cutRes(b.res[id], 1000, live && !isLive(id) ? 1 : isDeep(id) ? deepKey() : alsoKey(id));
           for (const id of Object.keys(b.scn || {})) if (typeof b.scn[id] === 'string') b.scn[id] = cutScn(b.scn[id]);
           for (const o of [b.res, b.scn]) for (const id of Object.keys(o || {})) if (!isDeep(id)) { if (isAlso(id) || isFeedId(id)) o[id + DSUF] = o[id]; delete o[id]; }
         }
@@ -982,7 +982,7 @@ let deepAt = 0;
 // what a stored result was made with: another depth, rule or revision means it is made again
 const deepKey = () => DEEP.min + DEEP.ext + DEEP.ht * 100000 + (DEEP.rev | 0);
 // a result of the second run made by an engine before the copies of request.security's arrays (corefix p) is not shown
-const alsoKey = () => deepKey() + 3e8;   // 3e8: worked out again with TradingView's rule for old lines (corefix v, w; 2026-12-26); the one before (2e8) is shown until then
+const alsoKey = id => deepKey() + (id === 'kurdistan-omid-d-mokri' ? 4e8 : 3e8);   // 3e8: worked out again with TradingView's rule for old lines (corefix v, w; 2026-12-26); 4e8: Omid D Mokri once more, as its published copy draws (corefix asPublished); the one before is shown until then
 async function deepCfg() {
   if (Date.now() - DEEP.at < 600e3) return false; DEEP.at = Date.now();
   const n = (v, a, b, d) => (Number.isInteger(v) && v >= a && v <= b ? v : d), o = [DEEP.min, DEEP.helpers, DEEP.ext, DEEP.ht, DEEP.rev, DEEP.also, DEEP.live, JSON.stringify(DEEP.feed)].join(), mx = DEEP.mext + '|' + DEEP.ht;
@@ -1189,10 +1189,10 @@ const api = http.createServer(async (req, res) => {
         // history gives other lines and other trades than TradingView; a newer one is asked at the next closed bar
         if (closed && isFeed(id, s, tf)) {          // the feed's own result, closed bars only, or none
           let d = null; try { d = all && all[id + DSUF] ? JSON.parse(all[id + DSUF]) : null; } catch { }
-          if (!d || (d.dm | 0) !== alsoKey()) return send(res, req, 404, { error: 'not_ready' }); rec = d; use = id + DSUF;
+          if (!d || (d.dm | 0) !== alsoKey(id)) return send(res, req, 404, { error: 'not_ready' }); rec = d; use = id + DSUF;
         } else if (isAlso(id) && DEEP_TFS.includes(tf) && !(tf === '15m' && SIG_IDS.includes(id) && SIG_SYMS.includes(s) && !WARM_SYMS.slice(0, DEEP.atop).includes(s))) {
           let d = null; try { d = all && all[id + DSUF] ? JSON.parse(all[id + DSUF]) : null; } catch { }
-          const now = Date.now() / 1000, sec = secOf(tf), n = isLive(id) ? 1 : 2, lb = d ? lastBar(d) : 0, ok = d && ((d.dm | 0) === alsoKey() || (d.dm | 0) === alsoKey() - 1e8);
+          const now = Date.now() / 1000, sec = secOf(tf), n = isLive(id) ? 1 : 2, lb = d ? lastBar(d) : 0, ok = d && ((d.dm | 0) === alsoKey(id) || (d.dm | 0) === alsoKey(id) - 1e8);
           const hot = WARM_SYMS.slice(0, DEEP.atop).includes(s), k = isLive(id) || sec >= 3600 ? n : hot ? 3 : 8;   // 15 minutes: every bar on the two main markets, every two hours on the others
           if (!ok || lb + k * sec <= now || (isLive(id) && now - (d.r | 0) > Math.max(600, coolOf(tf) / 1000))) if (mayAsk) want(s, tf, id, hot ? 2 : 1, true);
           if (ok && lb + n * sec + (isLive(id) ? Math.max(1800, sec) : LATE[tf] || Math.max(7200, sec)) > now) { rec = d; use = id + DSUF; }

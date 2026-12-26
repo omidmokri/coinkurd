@@ -15,6 +15,23 @@
 //   9. drawings made with force_overlay = true (labels, lines, boxes, …): the engine keeps them apart (__labels_overlay__
 //      and the like) and the runner read only the usual ones; TradingView draws them on the price chart, so they are read
 //      with the others, and FO lists them for a script that has a pane of its own
+// Kurdistan Omid D Mokri is shown as the copy published on TradingView (version 2, 2026-11-10) draws it, measured 2026-12-26 on
+// BTCUSDT 1h and 1d. In memory only, for this one script only; if the place is not found exactly once, nothing changes. A new
+// published version needs a new comparison. Written into the page as text: uses nothing from outside. Omid Dabbaghchi Mokri
+export const asPublished = function asPublished(s) {
+  if (typeof s !== 'string' || !s.includes('Trades in the backtest come from') || !s.includes('CLONE: min touches')) return s;   // two setting names only it has
+  const L = s.split('\n'), ind = x => /^[ \t]*/.exec(x)[0].replace(/\t/g, '    ').length, put = x => (/^\s*(\w+)\.set\(/.exec(x) || [])[1], at = [];
+  for (let i = 2; i + 3 < L.length; i++) {
+    const d = ind(L[i]), w = put(L[i - 1]);
+    if (!w || put(L[i - 2]) !== w || ind(L[i - 1]) !== d || ind(L[i - 2]) !== d || !/^\s*if\s/.test(L[i]) || !/^\s*if\s/.test(L[i + 2]) || ind(L[i + 2]) !== d) continue;
+    if (put(L[i + 1]) !== w || put(L[i + 3]) !== w || ind(L[i + 1]) <= d || ind(L[i + 3]) <= d) continue;
+    let j = i + 4; while (j < L.length && !L[j].trim()) j++;
+    if (j >= L.length || ind(L[j]) < d) at.push(i);
+  }
+  if (at.length !== 1) return s;
+  for (let k = 0; k < 4; k++) L[at[0] + k] = '';
+  return L.join('\n');
+};
 export const CORE_VER = '2026-12-23a';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 9: drawings made with force_overlay = true are read too when the script itself sits on the price chart
@@ -64,7 +81,7 @@ export const CORE_FIXES = [
    "      if (/^-?\\d+$/.test(d)) kind = keepA.some(x => /^\\s*(minval|maxval|step)\\s*=\\s*-?\\d*\\.\\d*[1-9]/.test(x)) ? 'float' : 'int';"],
   // 3 + 4 + 5: before every run, v4 or not
   ["  code = constInputs(code);\n  const pt = new PineTS(",
-   "  code = fixLoopsChars(code);\n  code = constInputs(code);\n  const pt = new PineTS("],
+   "  code = asPublished(fixLoopsChars(code));\n  code = constInputs(code);\n  const pt = new PineTS("],
   ["function constInputs(code) {",
    "function fixLoopsChars(code) {\n"
    + "  const { o, keep } = hide(code);\n"
@@ -347,7 +364,7 @@ export const CORE_FIXES = [
   ["  s = ownReserved(loopHist(ternIdx(s))); if (!lib) s = overloads(s);",
    "  s = ownReserved(loopHist(ternIdx(s))); if (!lib) s = overloads(fnClash(s));"],
   ["function fixLoopsChars(code, lib) {",
-   "function fnClash(s) {\n  const own = new Set(); for (const m of s.matchAll(/^(?:export\\s+)?([A-Za-z_]\\w*)\\s*\\([^\\n]*?\\)\\s*=>/gm)) own.add(m[1]);\n  if (!own.size) return s;\n  const other = new Set();\n  for (const m of s.matchAll(/^(?:export\\s+)?type\\s+([A-Za-z_]\\w*)/gm)) other.add(m[1]);\n  for (const m of s.matchAll(/^\\s*import\\s+[^\\n]*?\\bas\\s+([A-Za-z_]\\w*)/gm)) other.add(m[1]);\n  for (const n of own) { if (!other.has(n)) continue; let t = n + '__f'; while (new RegExp('\\\\b' + t + '\\\\b').test(s)) t += '_';\n    s = s.replace(new RegExp('(?<![\\\\w.])' + n + '(?=\\\\s*\\\\()', 'g'), t); }\n  return s;\n}\nfunction fixLoopsChars(code, lib) {"],
+   asPublished.toString() + "\nfunction fnClash(s) {\n  const own = new Set(); for (const m of s.matchAll(/^(?:export\\s+)?([A-Za-z_]\\w*)\\s*\\([^\\n]*?\\)\\s*=>/gm)) own.add(m[1]);\n  if (!own.size) return s;\n  const other = new Set();\n  for (const m of s.matchAll(/^(?:export\\s+)?type\\s+([A-Za-z_]\\w*)/gm)) other.add(m[1]);\n  for (const m of s.matchAll(/^\\s*import\\s+[^\\n]*?\\bas\\s+([A-Za-z_]\\w*)/gm)) other.add(m[1]);\n  for (const n of own) { if (!other.has(n)) continue; let t = n + '__f'; while (new RegExp('\\\\b' + t + '\\\\b').test(s)) t += '_';\n    s = s.replace(new RegExp('(?<![\\\\w.])' + n + '(?=\\\\s*\\\\()', 'g'), t); }\n  return s;\n}\nfunction fixLoopsChars(code, lib) {"],
 ];
 // Changes to the engine (pinets.js), same rule: only scripts that would otherwise stop are touched.
 //   a. a library function the saved library does not export (Trendoscope/ta/1 atr): the built-in ta function of that name
