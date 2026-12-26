@@ -134,7 +134,7 @@
       K.done(rl); K.done(sh);
       var bgc = S.pal.c[ix(p)], ink = (bgc[0] * 299 + bgc[1] * 587 + bgc[2] * 114) / 1000 > 143 ? '#0b0d12' : '#fff', L = S.lb, wt = function (up) { return '<small>' + K.esc(T((q.d > 0) === up ? (up ? 'm3j_top' : 'm3j_bot') : 'm3j_end')) + '</small>'; };
       put(L[0], x + w, yt, '<b>100</b> ' + K.ltr(K.esc(K.fp(q.top))) + ' ' + wt(true)); put(L[1], x + w, yb, '<b>0</b> ' + K.ltr(K.esc(K.fp(q.low))) + ' ' + wt(false));
-      put(L[2], x + w, yp, '<b style="background:' + S.pal.full[ix(p)] + ';color:' + ink + '">' + Math.round(p * 100) + '%</b>');
+      put(L[2], x + w, yp, '<b style="background:' + S.pal.full[ix(p)] + ';color:' + ink + '">' + Math.round(p * 100) + '%</b> <small>' + K.esc(T('m3j_what')) + '</small>');
       if (H / one > 90 && Math.abs(p - 0.5) * H / one > 22) put(L[3], x + w, yb + H / 2, '<b>50</b> ' + K.ltr(K.esc(K.fp(q.mid))));
     }
     /* the number, the price tag right after it, and the two prices keep off each other */

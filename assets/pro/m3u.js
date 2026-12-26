@@ -45,12 +45,13 @@
     ours: '<path d="M3 17 9 9l4 4 8-9"/><path d="M15 4h6v6"/>', cut: '<path d="M12 3v18"/><path d="M5 7l7-3 7 3v10l-7 4-7-4z" stroke-dasharray="3 2.4"/>', rule: '<path d="M3 15 15 3l6 6L9 21z"/><path d="m7 11 2 2M10 8l3 3M13 5l2 2"/>',
     reset: '<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/>', save: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>', full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><path d="M12 17.5h.01"/>',
     corr: '<path d="M4 18l5-3 6 2 5-3V6l-5 3-6-2-5 3z"/>', otab: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 10v9"/>', prof: '<path d="M5 4v16M5 7h6M5 11h12M5 15h8"/>', relief: '<path d="M3 18l5-8 4 5 3-4 6 7z"/>', call: '<path d="M5 5h14v9h-8l-4 4v-4H5z"/>', netf: '<path d="M7 5v14M4 8l3-3 3 3M17 19V5M14 16l3 3 3-3"/>',
+    liq: '<circle cx="7" cy="6" r="2.6"/><circle cx="15.5" cy="18.5" r="3.2"/><path d="M4 13h4l3-3 3 4 6-2"/>', strip: '<path d="M3 12h18"/><path d="M6 12V8M10 12V5M14 12V9M18 12V6M6 12v4M10 12v3M14 12v6M18 12v3"/>', gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
     draws: '<path d="M4 20l3-1 9-9-2-2-9 9z"/><path d="M14 6l2-2 2 2-2 2"/>', ahead: '<path d="M3 12h9"/><path d="M12 12c4 0 5-5 9-6M12 12c4 0 5 5 9 6"/>'
   };
   function ic(k) { return '<svg class="mu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[k] + '</svg>'; }
 
   /* ---------------------------------------------------------------- the buttons that do the work */
-  var ANG = ['front', 'turned', 'tape', 'profile', 'above', 'ride'], OTH = ['one', 'whole', 'floors', 'walls', 'days', 'fan', 'plan'], STY = ['candles', 'life', 'weave', 'blocks', 'two', 'net', 'imb'], VOL = ['prof', 'relief', 'netf', 'call'];
+  var ANG = ['front', 'turned', 'tape', 'profile', 'above', 'ride'], OTH = ['one', 'whole', 'floors', 'walls', 'days', 'fan', 'plan'], STY = ['candles', 'life', 'weave', 'blocks', 'two', 'net', 'imb'], VOL = ['liq', 'prof', 'relief', 'netf', 'call', 'strip'];
   function src(k) {
     var u = K.V().ui; if (ANG.indexOf(k) >= 0 || OTH.indexOf(k) >= 0) return u.cams.querySelector('[data-k="' + k + '"]'); if (STY.indexOf(k) >= 0 || VOL.indexOf(k) >= 0) return u.sub.querySelector('[data-k="' + k + '"]');
     if (['ours', 'corr', 'otab', 'cut', 'rule'].indexOf(k) >= 0) return K.V().el.querySelector('.m3d-xrow [data-x="' + k + '"]'); return u.tr.querySelector('[data-a="' + k + '"]');
@@ -68,10 +69,15 @@
     bar.setAttribute('aria-label', T('mu_menu')); [dim, bar, end, pop].forEach(function (e) { V.el.appendChild(e); });
     [bar, end].forEach(function (e) { e.addEventListener('click', function (ev) { var b = ev.target.closest('[data-p],[data-k]'); if (!b) return; ev.stopPropagation(); var q = b.getAttribute('data-p'), k = b.getAttribute('data-k'); if (q) toggle(U.open === q ? null : q, b); else { press(k); later(); } }); });
     pop.addEventListener('click', function (ev) {
+      var g = ev.target.closest('[data-g],[data-lr],[data-lv]'); if (g) { ev.stopPropagation(); if (g.hasAttribute('data-g')) { var gk = g.getAttribute('data-g'); U.cfg = U.cfg === gk ? null : gk; } else if (g.hasAttribute('data-lr')) K.resetLy(g.getAttribute('data-lr') || null); else { var lv = g.getAttribute('data-lv').split('|'); K.setLy(lv[0], lv[1], /^[0-9.]+$/.test(lv[2]) ? +lv[2] : lv[2]); } U.hold = false; body(); room(); return; }
       var b = ev.target.closest('[data-k]'); if (!b) return; var k = b.getAttribute('data-k'); if (b.getAttribute('aria-disabled') === 'true') return; press(k);
       /* a place to look from is one choice: the panel has done its work. Layers are several: it stays */
       if (U && (U.open === 'view' || U.open === 'more' || U.open === 'tools' && (k === 'cut' || k === 'rule') || U.open === 'style' && U.ph)) toggle(null); later();
     });
+    /* a slider or a colour is followed while it moves; the panel itself is not written anew under the finger */
+    var lt = 0, lq = 0; function put(e) { var q = e.getAttribute('data-l').split('|'), v = e.type === 'range' ? +e.value / 100 : e.value; K.setLy(q[0], q[1], v); }
+    pop.addEventListener('input', function (ev) { var e = ev.target; if (!e.hasAttribute || !e.hasAttribute('data-l')) return; U.hold = true; if (e.type === 'range') { var o = e.parentNode.querySelector('output'); if (o) o.textContent = e.value + '%'; } else e.parentNode.style.setProperty('--c', e.value); clearTimeout(lq); var n = performance.now(), w = Math.max(70, (K.V().buildMs || 0) * 1.6); if (n - lt > w) { lt = n; put(e); } else lq = setTimeout(function () { lt = performance.now(); if (U) put(e); }, w); });
+    pop.addEventListener('change', function (ev) { var e = ev.target; if (!e.hasAttribute || !e.hasAttribute('data-l')) return; clearTimeout(lq); put(e); U.hold = false; later(); });
     dim.addEventListener('click', function () { toggle(null); });
     /* a sheet is put away by pulling it down */
     var y0 = null; pop.addEventListener('pointerdown', function (e) { if (!U.ph || !(e.target.closest('.mu-grip') || e.target.closest('.mu-hd'))) return; y0 = e.clientY; pop.style.transition = 'none'; try { pop.setPointerCapture(e.pointerId); } catch (x) { } });
@@ -94,7 +100,8 @@
     if (!U) return null; var V = U.V, o = V.el.getBoundingClientRect(), h = function (e, m) { return e && !e.hidden && e.offsetHeight ? e.getBoundingClientRect()[m] - o[m === 'bottom' ? 'top' : m] : 0; }, t = 8, b = 8, r = 0, l = 0;
     if (U.ph) { if (U.ly) { var w = U.bar.offsetWidth + 6; if (V.el.dir === 'rtl') l = w; else r = w; } else { b = U.bar.offsetHeight + 6; } t = Math.max(34, U.ly ? 0 : V.ui.leg.offsetHeight + 12); V.el.style.setProperty('--mu-lg', t + 'px'); if (!one() && V.ui.sub.offsetHeight) t += V.ui.sub.offsetHeight + 12; }
     else { t = U.bar.offsetHeight + 16; if (!one() && V.ui.sub.offsetHeight) t += V.ui.sub.offsetHeight + 6; b = (V.ui.leg.offsetHeight || 0) + 14; }
-    var rb = V.el.querySelector('.pm-repbar'); if (!V.ui.play.hidden || rb) b += Math.max(U.ph ? 54 : 46, rb ? rb.offsetHeight + 8 : 0); var mc = [].slice.call(V.el.querySelectorAll('.m3d-mcard')).filter(function (e) { return !e.hidden && e.offsetHeight; })[0]; if (mc) { if (!U.ph || U.ly) { if (V.el.dir === 'rtl') l += mc.offsetWidth + 12; else r += mc.offsetWidth + 12; } else b += mc.offsetHeight + 8; } V.room = { t: t, r: r, b: b, l: l }; return V.room;
+    var mz = V.el.querySelector('.mz'), mh = mz && mz.offsetHeight ? mz.offsetHeight : 0; if (mh && !U.ph) b = Math.max(b, mh + 16);
+    var rb = V.el.querySelector('.pm-repbar'); if (!V.ui.play.hidden || rb) b += Math.max(U.ph ? 54 : 46, rb ? rb.offsetHeight + 8 : 0); var mc = [].slice.call(V.el.querySelectorAll('.m3d-mcard')).filter(function (e) { return !e.hidden && e.offsetHeight; })[0]; if (mc) { if (!U.ph || U.ly) { if (V.el.dir === 'rtl') l += mc.offsetWidth + 12; else r += mc.offsetWidth + 12; } else b += mc.offsetHeight + 8; } if (mh && U.ph) { V.el.style.setProperty('--mz-b', (b + 4) + 'px'); b += mh + 8; } else if (mh) V.el.style.setProperty('--mz-b', '6px'); V.room = { t: t, r: r, b: b, l: l }; return V.room;
   }
 
   /* ---------------------------------------------------------------- drawing it */
@@ -121,16 +128,34 @@
   function fill(box, s) { var a = d.activeElement, q = box.contains(a) && a.getAttribute ? (a.getAttribute('data-p') ? '[data-p="' + a.getAttribute('data-p') + '"]' : a.getAttribute('data-k') ? '[data-k="' + a.getAttribute('data-k') + '"]' : '') : '', was = box.contains(a); box.innerHTML = s; if (was) { var n = q && box.querySelector(q) || U.V.cv; try { n.focus({ preventScroll: true }); } catch (x) { } } }
   function V0() { return U.V.room || null; }
   function tile(k, say) { var V = K.V(), s = k === 'one' ? {} : st(k), on = k === 'one' ? V.mode === 'one' : OTH.indexOf(k) >= 0 ? cur() === k : ANG.indexOf(k) >= 0 ? V.cam_ === k : s.on; return '<button type="button" class="mu-tile' + (on ? ' on' : '') + (say ? ' wide' : '') + '" data-k="' + k + '" aria-pressed="' + on + '"' + (s.off ? ' aria-disabled="true"' : '') + '>' + pic(k === 'one' ? 'blocks' : k) + '<span><b>' + K.esc(name(k)) + '</b>' + (s.ti ? '<small>' + K.esc(s.ti) + '</small>' : say ? '<small>' + K.esc(T('mu_d_' + k)) + '</small>' : '') + '</span></button>'; }
-  function sw(k, tx, say) { var s = st(k); if (s.gone) return ''; return '<button type="button" class="mu-sw' + (s.on ? ' on' : '') + '" data-k="' + k + '" role="switch" aria-checked="' + s.on + '"' + (s.off ? ' aria-disabled="true"' : '') + '>' + ic(k) + '<span><b>' + K.esc(tx) + '</b><small>' + K.esc(s.ti || say) + '</small></span><i class="mu-tg"></i></button>'; }
+  function sw(k, tx, say) {
+    var s = st(k); if (s.gone) return ''; var on = s.on && !s.off, nt = K.note(k), b = '<button type="button" class="mu-sw' + (on ? ' on' : '') + '" data-k="' + k + '" role="switch" aria-checked="' + on + '"' + (s.off ? ' aria-disabled="true"' : '') + '>' + ic(k) + '<span><b>' + K.esc(tx) + '</b><small' + (s.ti || nt ? ' class="wy"' : '') + '>' + K.esc(s.ti || nt || say) + '</small></span><i class="mu-tg"></i></button>';
+    if (!one()) return b; if (!K.LDEF[k] || s.off) return '<div class="mu-rw">' + b + '<span class="mu-gap"></span></div>'; return '<div class="mu-rw' + (U.cfg === k ? ' op' : '') + '">' + b + gear(k, tx) + '</div>' + (U.cfg === k ? conf(k) : '');
+  }
+  function gear(k, tx) { return '<button type="button" class="mu-gear" data-g="' + k + '" aria-expanded="' + (U.cfg === k) + '" title="' + K.esc(T('m3y_set', { l: tx })) + '" aria-label="' + K.esc(T('m3y_set', { l: tx })) + '">' + ic('gear') + '</button>'; }
+  /* the settings of one layer: only what that layer has */
+  function conf(k) {
+    var D = K.LDEF[k], O = K.LOPT[k] || {}, L = K.ly(k), P0 = K.V().pal, s = '', lab = function (f) { return K.esc(T('m3y_' + f + '_' + k) === 'm3y_' + f + '_' + k ? T('m3y_' + f) : T('m3y_' + f + '_' + k)); }, num = function (v) { return v ? '≥ ' + (k === 'liq' ? K.usd(v) : Math.round(v * 100) + '%') : T('m3y_all'); };
+    ['sz', 'op'].forEach(function (f) { if (D[f] == null) return; var p = Math.round(L[f] * 100); s += '<label class="mu-l"><span>' + lab(f) + '</span><input type="range" min="' + (f === 'op' ? 15 : 50) + '" max="' + (f === 'op' ? 100 : 200) + '" step="5" value="' + p + '" data-l="' + k + '|' + f + '" dir="ltr"><output dir="ltr">' + p + '%</output></label>'; });
+    /* a least amount that would leave the same things to see is not offered */
+    var N = {}; function opts(f) { if (f !== 'min' || K.cnt(k, 0) == null) return O[f]; var was = -1; return O[f].filter(function (v) { var n = N[v] = K.cnt(k, v); if ((n === was || !n) && v !== L[f] && v) return false; was = n; return true; }); }
+    function seg(f, name) { return '<div class="mu-l"><span>' + lab(f) + '</span><div class="mu-seg" role="group">' + opts(f).map(function (v) { return '<button type="button" data-lv="' + k + '|' + f + '|' + v + '" aria-pressed="' + (L[f] === v) + '"' + (L[f] === v ? ' class="on"' : '') + '>' + (f === 'pos' ? K.esc(T('m3y_p_' + k + '_' + v)) : K.ltr(K.esc(name(v))) + (f === 'min' && N[v] != null ? '<small>' + N[v] + '</small>' : '')) + '</button>'; }).join('') + '</div></div>'; }
+    if (D.min != null && opts('min').length > 1) s += seg('min', num); if (D.n != null) s += seg('n', function (v) { return v === 9 ? T('m3y_all') : String(v); }); if (D.pos != null) s += seg('pos');
+    if (D.a != null) { var dc = { liq: [P0.liq, P0.liq], candles: [P0.up, P0.dn], relief: [P0.acc], ahead: [P0.cone] }[k] || [P0.buy, P0.sell]; s += '<div class="mu-l"><span>' + K.esc(T('m3y_col')) + '</span><div class="mu-cl">' + ['a', 'b'].filter(function (f) { return D[f] != null; }).map(function (f, i) { var c = L[f] || hex(dc[i]); return '<label class="mu-c" style="--c:' + c + '"><input type="color" value="' + c + '" data-l="' + k + '|' + f + '"><i></i><small>' + lab(f) + '</small></label>'; }).join('') + '</div></div>'; }
+    if (Object.keys(K.C().ly[k] || {}).length) s += '<button type="button" class="mu-lr" data-lr="' + k + '">' + ic('reset') + K.esc(T('m3y_reset')) + '</button>';
+    return '<div class="mu-cf">' + s + '</div>';
+  }
+  function hex(c) { return '#' + K.col(c).getHexString(); }
   function hd(t) { return '<h4>' + K.esc(t) + '</h4>'; }
   function body() {
+    if (U.hold) return;
     var w = U.open, s = '', O = one();
     if (w === 'view') s = hd(T('mu_angle')) + '<div class="mu-grid c3">' + ANG.map(function (k) { return tile(k); }).join('') + '</div>' + hd(T('mu_other')) + '<div class="mu-grid c2">' + OTH.map(function (k) { return tile(k, 1); }).join('') + '</div>';
-    if (w === 'style') s = '<div class="mu-grid c2">' + STY.map(function (k) { return tile(k, 1); }).join('') + '</div>';
+    if (w === 'style') { var fk = K.C().style; s = '<div class="mu-grid c2">' + STY.map(function (k) { return tile(k, 1); }).join('') + '</div>'; fk = fk === 'candles' ? 'candles' : fk === 'life' || fk === 'weave' ? null : 'form'; if (fk) s += '<button type="button" class="mu-sw mu-go mu-fs" data-g="' + fk + '" aria-expanded="' + (U.cfg === fk) + '">' + ic('gear') + '<span><b>' + K.esc(T('m3y_setS', { l: name(K.C().style) })) + '</b></span>' + ic('chev') + '</button>' + (U.cfg === fk ? conf(fk) : ''); }
     if (w === 'layers') {
       if (O) s += hd(T('mu_gVol')) + VOL.map(function (k) { return sw(k, st(k).tx, T('mu_l_' + k)); }).join('');
       var a = ['corr', 'otab'].map(function (k) { return sw(k, st(k).tx, T('mu_l_' + k)); }).join(''); if (O && a) s += hd(st('ours').tx) + a;
-      var b = ['draws', 'ahead'].map(function (k) { return sw(k, st(k).tx, T('mu_l_' + k)); }).join(''); if (b) s += hd(T('mu_gMine')) + b; if (!s) s = '<p class="mu-none">' + K.esc(T('mu_none')) + '</p>';
+      var b = ['draws', 'ahead'].map(function (k) { return sw(k, st(k).tx, T('mu_l_' + k)); }).join(''); if (b) s += hd(T('mu_gMine')) + b; if (!s) s = '<p class="mu-none">' + K.esc(T('mu_none')) + '</p>'; else if (O && Object.keys(K.C().ly || {}).length) s += '<button type="button" class="mu-lr all" data-lr="">' + ic('reset') + K.esc(T('m3y_resetAll')) + '</button>';
     }
     if (w === 'tools') s = ['ours', 'cut', 'rule'].map(function (k) { return sw(k, k === 'ours' ? st('ours').tx : T(k === 'cut' ? 'm3x_cut' : 'm3x_rule'), T('mu_l_' + k)); }).join('');
     if (w === 'more') s = ['reset', 'save', 'full', 'help'].map(function (k) { return '<button type="button" class="mu-sw mu-go" data-k="' + k + '">' + ic(k) + '<span><b>' + K.esc(T('m3_' + k)) + '</b></span></button>'; }).join('');
@@ -138,7 +163,7 @@
     if (U._p !== s) { U._p = s; var bd = U.pop.lastChild, y = bd.scrollTop; fill(bd, s); bd.scrollTop = y; }
   }
   function toggle(w, btn) {
-    if (!U) return; U.open = w; U._p = null; U.dim.hidden = !w || !U.ph; if (w) K.hideTip();
+    if (!U) return; U.hold = false; if (U.open !== w) U.cfg = null; U.open = w; U._p = null; U.dim.hidden = !w || !U.ph; if (w) K.hideTip();
     if (!w) { if (U.pop.contains(d.activeElement)) try { U.V.cv.focus({ preventScroll: true }); } catch (x) { } U.pop.hidden = true; paint(); return; }
     body(); U.pop.hidden = false; U.pop.className = 'mu-pop w-' + w; U.pop.style.cssText = '';
     if (!U.ph && btn) { var o = U.el.getBoundingClientRect(), r = btn.getBoundingClientRect(), pw = U.pop.offsetWidth, x = U.el.dir === 'rtl' ? r.right - o.left - pw : r.left - o.left; U.pop.style.left = Math.max(8, Math.min(o.width - pw - 8, x)) + 'px'; U.pop.style.top = (r.bottom - o.top + 9) + 'px'; U.pop.style.maxHeight = (o.height - (r.bottom - o.top) - 24) + 'px'; }

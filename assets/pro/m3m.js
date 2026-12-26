@@ -57,7 +57,7 @@
     var pad = (hi - lo) * 0.12 || hi * 0.01; lo -= pad; hi += pad;
     var Y = function (p) { return ((p - lo) / (hi - lo) - 0.5) * HY; }, Zof = {}, n = on.length; on.forEach(function (i, k) { Zof[i] = -k * GAP; });
     var zb = -(n - 1) * GAP, x0 = -WX / 2, x1 = WX / 2, y0 = -HY / 2, y1 = HY / 2;
-    V.X = function () { return 0; }; V.Y = Y; V.ext = { x0: x0, x1: x1 + 10, y0: y0, y1: y1, z0: zb - 4, z1: 10, floor: y0 - 1, ah: 0, lo: lo, hi: hi };
+    V.X = function () { return 0; }; V.Y = Y; V.ext = { x0: x0, x1: x1 + (K.M ? 16 : 10), y0: y0, y1: y1, z0: zb - 4, z1: 10, floor: y0 - 1, ah: 0, lo: lo, hi: hi };
     var pos = [], tick = K.niceTicks(lo, hi, K.M ? 5 : 8), cU = K.col(pal.up), cD = K.col(pal.dn);
     tick.forEach(function (p) { on.forEach(function (i) { pos.push(x0, Y(p), Zof[i], x1, Y(p), Zof[i]); }); K.label(x0 - 0.8, Y(p), 0, ltr(K.fp(p).replace(/\.0+$/, '')), 'm3d-px', 2); });
     root.add(K.lines(pos, null, { color: pal.grid, opacity: pal.gridA }));
@@ -81,19 +81,19 @@
     /* the levels */
     F.M = meet(F.X.map(function (x, i) { return on.indexOf(i) >= 0 ? x : null; }), F.tol).filter(function (m) { return m.p > lo && m.p < hi; });
     var acc = K.col(pal.acc), bg = K.col(pal.bg), shared = F.M.filter(function (m) { return m.n >= 2; }).sort(function (a, b) { return b.n - a.n || Math.abs(a.p - F.price) - Math.abs(b.p - F.price); }).slice(0, 14), single = F.M.filter(function (m) { return m.n === 1; });
-    var bars = K.boxes(shared.length * 6 + 1, K.basic()), glow = [];
+    var bars = K.boxes(shared.length * 6 + 1, K.basic()), glow = [], lead = [];      /* the prices are written past the last floor, so they lie on no candle of the floors behind; a thin line leads there */
     shared.forEach(function (m) {
       var y = Y(m.p), w = m.n >= 4 ? 0.62 : m.n === 3 ? 0.44 : 0.26, c = K.mix(acc, bg, m.n >= 4 ? 0 : m.n === 3 ? 0.08 : 0.28), zs = m.ks.map(function (i) { return Zof[i]; }), za = Math.max.apply(null, zs), ze = Math.min.apply(null, zs), inf = { k: 'x', m: m, html: levelHtml };
       m.ks.forEach(function (i) { put(bars, 0, y, Zof[i], WX, w * 0.62, w * 0.62, c, inf); });
       put(bars, x1, y, (za + ze) / 2, w * 1.5, w * 1.5, za - ze + w * 1.5, c, inf);
       glow.push([x1, y, (za + ze) / 2, za - ze, m.n, w]);
-      K.label(x1 + 1.4, y, za, '<b>' + ltr(K.fp(m.p)) + '</b> <small>' + m.ks.map(function (i) { return K.esc(K.colName(TF[i].sec)); }).join(' · ') + '</small>', 'm3d-lvl n' + m.n, 10 + m.n);
+      if (ze > zb) lead.push(x1, y, ze, x1, y, zb); K.label(x1 + 1.4, y, zb, '<b>' + ltr(K.fp(m.p)) + '</b> <small>' + m.ks.map(function (i) { return K.esc(K.colName(TF[i].sec)); }).join(' · ') + '</small>', 'm3d-lvl n' + m.n, 10 + m.n);
     });
-    root.add(K.done(bars)); V.pick.push(bars);
+    root.add(K.done(bars)); V.pick.push(bars); if (lead.length) root.add(K.lines(lead, null, { color: pal.acc, opacity: 0.3 }));
     glow.forEach(function (q) { if (q[4] < 3) return; var g = new THREE.Mesh(new THREE.PlaneGeometry(q[3], q[5] * 9), K.basic({ color: pal.acc, transparent: true, opacity: q[4] >= 4 ? 0.16 : 0.09, depthWrite: false, side: THREE.DoubleSide, blending: pal.light ? THREE.NormalBlending : THREE.AdditiveBlending })); g.rotation.y = Math.PI / 2; g.position.set(q[0], q[1], q[2]); root.add(g); });
     if (!CF.only && single.length) { var sp = []; single.forEach(function (m) { var z = Zof[m.ks[0]]; sp.push(x0, Y(m.p), z + 0.05, x1, Y(m.p), z + 0.05); }); root.add(K.lines(sp, null, { color: pal.light ? '#64748b' : '#8fa2c4', opacity: 0.5 })); }
     /* the price now, through every pane */
-    var yn = Y(F.price); if (F.price > lo && F.price < hi) { var np = []; on.forEach(function (i) { for (var q = 0; q < 40; q++) np.push(x0 + q * WX / 40, yn, Zof[i] + 0.1, x0 + (q + 0.5) * WX / 40, yn, Zof[i] + 0.1); }); np.push(x1, yn, 0, x1, yn, zb); root.add(K.lines(np, null, { color: pal.text, opacity: 0.55 })); K.label(x1 + 1.4, yn, 0, ltr(K.fp(F.price)), 'm3d-tag', 30); }
+    var yn = Y(F.price); if (F.price > lo && F.price < hi) { var np = []; on.forEach(function (i) { for (var q = 0; q < 40; q++) np.push(x0 + q * WX / 40, yn, Zof[i] + 0.1, x0 + (q + 0.5) * WX / 40, yn, Zof[i] + 0.1); }); np.push(x1, yn, 0, x1, yn, zb); root.add(K.lines(np, null, { color: pal.text, opacity: 0.55 })); K.label(x1 + 1.4, yn, zb, ltr(K.fp(F.price)), 'm3d-tag', 30); }
     F.on = on; F.shared = shared; F.single = single.length; K.legend(); V.dirty = true;
   }
   function spanOf(s) { return s <= 172800 ? Math.round(s / 3600) + 'h' : Math.round(s / 86400) + 'd'; }
@@ -151,7 +151,7 @@
     var n = D.bars.length - 1, cw = WX / 2 / H, body = K.boxes(n, K.lam()), wick = K.boxes(n, K.basic());
     for (var i = 1; i <= n; i++) { var b = D.bars[i], up = b.c >= b.o, c = K.col(up ? pal.up : pal.dn), f = function (p) { return Y((p / D.c - 1) * 100); }, cx = X(i - H - 0.5), inf = { k: 'x', q: b, tf: { sec: 3600 }, html: candleHtml };
       put(body, cx, (f(b.o) + f(b.c)) / 2, 0, cw * 0.66, Math.max(Math.abs(f(b.o) - f(b.c)), 0.08), 1.2, c, inf); put(wick, cx, (f(b.h) + f(b.l)) / 2, 0, 0.16, Math.max(f(b.h) - f(b.l), 0.05), 0.16, c, inf); }
-    K.onTop([wick, body]); root.add(K.done(body)); root.add(K.done(wick)); V.pick.push(body, wick); K.label(-WX / 2, Y(D.me[0]), 0, '<b>' + K.esc(T('m3d_today')) + '</b>', 'm3d-flr l', 9);
+    K.onTop([wick, body]); root.add(K.done(body)); root.add(K.done(wick)); V.pick.push(body, wick); var TOP0 = D.bars.slice(1, 10).reduce(function (a, b) { return Math.max(a, Y((b.h / D.c - 1) * 100)); }, -1e9) + 0.8; K.label(-WX / 2, TOP0, 0, '<b>' + K.esc(T('m3d_today')) + '</b>', 'm3d-flr l', 9);
     /* the past days: a ribbon standing on its own line, the 24 hours that were alike in grey, what came after them in colour */
     D.near.forEach(function (x, k) {
       var z = -(k + 1) * G2, e = x.post[H], c = K.col(e > 0 ? pal.up : pal.dn), g = K.col(pal.ridge), inf = { k: 'x', x: x, n: k + 1, html: dayHtml }, segs = [], v, h;
@@ -170,11 +170,20 @@
     K.legend(); V.dirty = true;
   }
   function dayHtml() { var x = this.x, mx = Math.max.apply(null, x.post), mn = Math.min.apply(null, x.post); return '<div class="m3d-th">' + K.esc(K.ffull(x.t + 3600)) + '</div>' + K.row(T('m3d_24'), ltr(pc(x.post[H], 2)), x.post[H] > 0 ? 'up' : 'dn') + K.row(T('m3d_best'), ltr(pc(mx, 2))) + K.row(T('m3d_worst'), ltr(pc(mn, 2))) + '<div class="m3d-tn">' + K.esc(T('m3d_rank', { n: this.n, a: D.all })) + '</div>'; }
+  function coin() { var V = K.V(), s = V.cell.cfg.sym, I = P.inst ? P.inst(s) : null; return I && I.base ? I.base : s; }
+  /* what the floors are, what each kind of line means, and the nearest shared price on either side */
+  function floorCard() {
+    var V = K.V(), p = V.pal, k = function (c, dash, t) { return '<div class="m3k"><i style="border-top:' + (dash ? '2px dashed ' : '3px solid ') + c + '"></i><span>' + K.esc(t) + '</span></div>'; }, near = function (up) { return F.shared.filter(function (m) { return up ? m.p > F.price : m.p <= F.price; }).sort(function (a, b) { return Math.abs(a.p - F.price) - Math.abs(b.p - F.price); })[0]; }, a = near(true), b = near(false),
+      s = '<div class="m3d-th">' + K.esc(T('m3f_t', { s: coin(), n: F.on.length })) + '</div><div class="m3t-sub">' + K.esc(T('m3f_t2')) + '</div>' + k(p.acc, 0, T('m3f_kS')); if (!CF.only && F.single) s += k(p.light ? '#64748b' : '#8fa2c4', 0, T('m3f_kO')); s += k(p.text, 1, T('m3f_kN'));
+    if (a) s += K.row(T('m3f_up'), ltr(K.fp(a.p) + ' (' + pc((a.p / F.price - 1) * 100) + ')')); if (b) s += K.row(T('m3f_dn'), ltr(K.fp(b.p) + ' (' + pc((b.p / F.price - 1) * 100) + ')')); if (!a && !b) s += '<div class="m3d-tn">' + K.esc(T('m3f_none')) + '</div>';
+    return s + '<div class="m3d-tn">' + K.esc(T('m3f_note')) + '</div>';
+  }
   /* the count, always on screen in this view */
   function card() {
-    var V = K.V(), q = V.ui.mcard; if (V.mode !== 'days' || !D) { if (q) q.hidden = true; return; }
+    var V = K.V(), q = V.ui.mcard, fl = V.mode === 'floors' && F && F.on; if (!fl && (V.mode !== 'days' || !D)) { if (q) q.hidden = true; return; }
     if (!q) { q = V.ui.mcard = K.h('<div class="m3d-card m3d-mcard"></div>'); V.el.appendChild(q); }
-    q.hidden = false; q.innerHTML = '<div class="m3d-th">' + K.esc(T('m3d_title', { n: D.near.length })) + '</div><div class="m3d-ud"><b class="up">▲ ' + D.up + '</b><i><s style="width:' + D.up / D.near.length * 100 + '%"></s></i><b class="dn">▼ ' + D.down + '</b></div>' +
+    q.hidden = false; if (fl) { q.innerHTML = floorCard(); return; }
+    q.innerHTML = '<div class="m3d-th">' + K.esc(T('m3d_t', { s: coin(), n: D.near.length })) + '</div><div class="m3t-sub">' + K.esc(T('m3d_t2')) + '</div><div class="m3d-ud"><b class="up">▲ ' + D.up + '</b><i><s style="width:' + D.up / D.near.length * 100 + '%"></s></i><b class="dn">▼ ' + D.down + '</b></div>' +
       K.row(T('m3d_med'), ltr(pc(D.med))) + K.row(T('m3d_range'), ltr(pc(D.lo) + ' … ' + pc(D.hi))) + K.row(T('m3d_base', { n: D.all }), ltr(D.allUp.toFixed(0) + '% ▲')) + '<div class="m3d-tn">' + K.esc(T('m3d_note', { n: D.near.length })) + '</div>';
   }
 
@@ -200,7 +209,7 @@
   }
   function click(k) {
     if (!F) return; if (k.indexOf('f:') === 0) { var id = k.slice(2); if (!CF.hide[id] && shownF().length <= 2) return; CF.hide[id] = !CF.hide[id]; } else CF[k] = !CF[k];
-    var V = K.V(), n = V.ext && V.ext.z0; buildFloors(); if (V.ext.z0 !== n) K.goCam(V.cam_ || 'turned'); K.paintUi();
+    var V = K.V(), n = V.ext && V.ext.z0; buildFloors(); card(); if (V.ext.z0 !== n) K.goCam(V.cam_ || 'turned'); K.paintUi();
   }
   function legend(it, sw) {
     var V = K.V(), tx = function (s) { it.push('<span class="m3d-li m3d-lt">' + K.esc(s) + '</span>'); };

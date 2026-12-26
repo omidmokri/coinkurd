@@ -1,0 +1,22 @@
+/* Layers, their settings and the zoom of the 3D view, on the live /market/ with real prices. Author: Omid Dabbaghchi Mokri
+   Usage: PW=…/playwright node tests/m3l_live.mjs OUT NAME JSON      LOCAL=1: /assets/pro from this checkout
+   JSON: { do: ['layers','settings','zoom'], w, h, lang, coin, light, ours, tfs, styles, cams, draw } */
+import fs from 'fs'; import path from 'path'; import { createRequire } from 'module'; import { fileURLToPath } from 'url'; import * as T from './m3l_core.mjs';
+const { chromium } = createRequire(import.meta.url)(process.env.PW || 'playwright'), ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const [,, OUT, NAME, J] = process.argv, O = Object.assign({ do: ['layers'], w: 1100, h: 640, lang: 'fa', coin: 'BTC', tfs: ['1h'], styles: ['candles'], cams: ['front'], draw: 1 }, JSON.parse(J || '{}')), ph = O.w < 900; fs.mkdirSync(OUT, { recursive: true }); process.env.SHOT = OUT;
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), err = [], res = [];
+const ctx = await b.newContext({ viewport: { width: O.w, height: O.h }, isMobile: ph, hasTouch: ph, timezoneId: 'UTC', serviceWorkers: 'block' }), p = await ctx.newPage(); p.setDefaultTimeout(60000); p.on('pageerror', e => err.push(e.message));
+if (process.env.LOCAL === '1') await p.route(/entekhab\.net\/assets\/pro\/[a-z0-9]+(-[a-z]+)?\.(js|css)/i, r => { if (/\/words-[a-z]+\.js/.test(r.request().url())) return r.fulfill({ contentType: 'application/javascript', body: ['i18n.js', 'ind2s.js'].map(x => fs.readFileSync(path.join(ROOT, 'assets/pro', x), 'utf8')).join('\n') + '\nPRO.HAVE = { fa: 1, ckb: 1, ar: 1 }; PRO.words = function () { return false; };' }); const f = path.join(ROOT, 'assets/pro', path.basename(new URL(r.request().url()).pathname)); return fs.existsSync(f) ? r.fulfill({ path: f, contentType: f.endsWith('.css') ? 'text/css' : 'application/javascript' }) : r.continue(); });
+await p.addInitScript(o => { try { localStorage.setItem('ek_lifeg', '0'); if (!localStorage.getItem('ek_m3d')) localStorage.setItem('ek_m3d', JSON.stringify({ cam: o.cams[0], style: o.styles[0], ours: !!o.ours, foc: !!o.ours, prof: false, relief: false, call: false, netf: false, draws: true })); } catch (e) { } }, O);
+const say = (...a) => console.log(NAME, ...a);
+try {
+  for (const tf of O.tfs) {
+    await p.goto(`https://entekhab.net/market/?lang=${O.lang}&r=${tf}#ours=kurdistani-mokri-strategy&s=${O.coin}&tf=${tf}`, { waitUntil: 'domcontentloaded', timeout: 60000 }); await p.waitForFunction(() => window.PRO && PRO.app && PRO.app.cells()[0] && PRO.app.cells()[0].bars.length > 200, null, { timeout: 60000 });
+    await p.evaluate(tf => { const c = PRO.app.cells()[0]; if (c.cfg.tf !== tf) c.setTF(tf); PRO.app.paintTop(); }, tf); await p.waitForTimeout(2500);
+    if (O.light) await p.evaluate(() => { const b = document.querySelector('#pm-theme'); if (b && !document.querySelector('.pm-light')) b.click(); });
+    if (O.draw) await p.evaluate(() => { const D = PRO.app.DRAW(), c = PRO.app.cells()[0], b = c.bars, x = b[b.length - 30], y = b[b.length - 60]; D[c.cfg.sym] = [{ k: 'hline', pts: [{ t: x.t, p: x.c }], s: { c: '#ffcc00' } }, { k: 'trend', pts: [{ t: y.t, p: y.c }, { t: x.t, p: x.c }], s: { c: '#33ccff' } }]; });
+    await p.evaluate(() => PRO.m3d && PRO.m3d.open ? PRO.m3d.open(PRO.app.cells()[0]) : document.querySelector('#pm-3d').click()); await p.waitForFunction(() => PRO.m3d && PRO.m3d.state() && !PRO.m3d.state().loading && PRO.m3d.state().cols > 5, null, { timeout: 90000 }); await p.waitForTimeout(4000); await T.stillOf(p)();
+    for (const w of O.do) { const r = await T[w](p, { styles: O.styles, cams: O.cams, tag: [O.coin, tf, ph ? 'phone' : 'laptop'].join(' '), say, wheel: !ph }); res.push([w, tf, r]); console.log(NAME, 'RESULT', w, tf, JSON.stringify(r)); await p.screenshot({ path: path.join(OUT, `${NAME}_${tf}_${w}.jpg`), type: 'jpeg', quality: 84 }); }
+  }
+} catch (e) { console.log(NAME, 'FAIL', String(e.message || e).slice(0, 400)); await p.screenshot({ path: path.join(OUT, `${NAME}_fail.jpg`), type: 'jpeg', quality: 70 }).catch(() => 0); }
+console.log(NAME, 'END parts', res.length, 'of', O.tfs.length * O.do.length, 'faults', res.reduce((a, x) => a + x[2].out.length, 0), 'errors', JSON.stringify(err.slice(0, 3))); await b.close();

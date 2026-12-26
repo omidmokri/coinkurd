@@ -27,7 +27,7 @@
       if (t.ep > bars[i0].h * 1.002 || t.ep < bars[i0].l * 0.998) off++;
       var v = [0], bad = 0, best = 0, i, b, x; for (i = i0; i < i1; i++) { b = bars[i]; x = at(t, b.t + cs - 1, b.c); v.push(x); bad = Math.min(bad, x); best = Math.max(best, x);
         if (i > i0 || t.et <= b.t) { bad = Math.min(bad, at(t, b.t - 1, t.side > 0 ? b.l : b.h)); best = Math.max(best, at(t, b.t - 1, t.side > 0 ? b.h : b.l)); } }
-      v.push(t.net); bad = Math.min(bad, t.net); best = Math.max(best, t.net); out.push({ t: t, v: v, n: v.length - 1, bad: bad, best: best, win: t.net > 0 });
+      v.push(t.net); bad = Math.min(bad, t.net); best = Math.max(best, t.net); out.push({ t: t, v: v, n: v.length - 1, xp: t.legs.reduce(function (s, l) { return s + l.q * l.xp; }, 0) / t.q, bad: bad, best: best, win: t.net > 0 });
     });
     var W = out.filter(function (x) { return x.win; }), Z = out.filter(function (x) { return !x.win; }), f = function (A, k) { return A.map(function (x) { return x[k]; }); };
     return { all: out, W: W, L: Z, left: left, open: open, w50: qt(f(W, 'bad'), 0.5), w90: qt(f(W, 'bad'), 0.1), l50: qt(f(Z, 'bad'), 0.5), lb50: qt(f(Z, 'best'), 0.5), n: Math.max(8, Math.round(qt(f(out, 'n'), 0.85) || 8)), off: off };
@@ -52,37 +52,87 @@
   function buildFan() {
     var V = K.V(), THREE = K.THREE(), pal = V.pal, root = V.root, WX = K.WX, HY = K.HY * (K.M ? 0.9 : 1.32), A = S.all.slice().sort(function (a, b) { return b.t.et - a.t.et; }), n = A.length, N = S.n, gap = K.clamp((K.M ? 44 : 60) / n, 0.16, 3), zb = -(n + 1) * gap - 2;
     var ends = A.map(function (x) { return x.v[Math.min(N, x.n)]; }).concat(A.map(function (x) { return x.bad; })), lo = Math.min(-0.5, qt(ends, 0.02)), hi = Math.max(0.5, qt(ends.concat(A.map(function (x) { return x.best; })), 0.97)), pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+    F = { A: A, one: null, pin: null };
     var X = function (h) { return Math.min(h, N) / N * WX - WX / 2; }, Y = function (v) { return ((K.clamp(v, lo, hi) - lo) / (hi - lo) - 0.5) * HY; }, fl = -HY / 2 - 1, cU = K.col(pal.up), cD = K.col(pal.dn), bg = K.col(pal.bg);
     V.X = X; V.Y = Y; V.ext = { x0: -WX / 2, x1: WX / 2 + (K.M ? WX * 0.08 : 4), y0: -HY / 2, y1: HY / 2, z0: zb, z1: 4, floor: fl, ah: 0, lo: lo, hi: hi };
-    var pos = []; K.niceTicks(lo, hi, K.M ? 5 : 8).forEach(function (v) { pos.push(-WX / 2, Y(v), zb, WX / 2, Y(v), zb, -WX / 2, Y(v), zb, -WX / 2, Y(v), 3); K.label(-WX / 2 - 0.8, Y(v), 3, ltr(pc(v, Math.abs(v) < 1 && v ? 1 : 0)), 'm3d-px', 12); });
+    var pos = []; K.niceTicks(lo, hi, K.M ? 5 : 8).forEach(function (v) { pos.push(-WX / 2, Y(v), zb, WX / 2, Y(v), zb, -WX / 2, Y(v), zb, -WX / 2, Y(v), 3); K.label(-WX / 2 - 0.8, Y(v), 3, v ? ltr(pc(v, Math.abs(v) < 1 ? 1 : 0)) : '<b>' + K.esc(T('m3t_zero')) + '</b>', 'm3d-px', v ? 12 : 13); });
     K.niceTicks(0, N, K.M ? 4 : 7).forEach(function (h) { if (h > N) return; pos.push(X(h), fl, 3, X(h), fl, zb); K.label(X(h), fl, 3.8, h ? ltr(String(h)) + ' ' + K.esc(T('m3t_c')) : K.esc(T('m3t_entry')), 'm3d-day', h ? 3 : 11); });
     root.add(K.lines(pos, null, { color: pal.grid, opacity: pal.gridA * 1.5 })); root.add(K.lines([-WX / 2, Y(0), zb, WX / 2, Y(0), zb, -WX / 2, Y(0), 3, WX / 2, Y(0), 3, -WX / 2, Y(0), 3, -WX / 2, Y(0), zb], null, { color: pal.text, opacity: 0.5 }));
     /* every trade: its road, and a dot where it was closed */
     var seg = [], sc = [], dot = K.boxes(n, K.basic()), hit = K.boxes(n, K.basic({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }));
     A.forEach(function (x, k) {
-      var z = -(k + 1) * gap - 1, far = k / n, c = K.mix(x.win ? cU : cD, bg, 0.12 + far * 0.38), m = Math.min(N, x.n), inf = { k: 'x', x: x, html: tradeHtml };
+      var z = -(k + 1) * gap - 1, far = k / n, c = K.mix(x.win ? cU : cD, bg, 0.04 + Math.pow(far, 0.8) * 0.56), m = Math.min(N, x.n), inf = { k: 'x', x: x, html: tradeHtml };
       for (var i = 1; i <= m; i++) { if ((x.v[i - 1] >= hi && x.v[i] >= hi) || (x.v[i - 1] <= lo && x.v[i] <= lo)) continue; seg.push(X(i - 1), Y(x.v[i - 1]), z, X(i), Y(x.v[i]), z); sc.push(c.r, c.g, c.b, c.r, c.g, c.b); }
       if (x.n > N) return;      /* it ran on past the right edge: no closing dot there */
-      put(dot, X(m), Y(x.v[m]), z, 0.75, 0.75, 0.3, x.win ? cU : cD, inf); put(hit, X(m), Y(x.v[m]), z, 2.4, 2.4, 0.4, cU, inf);
+      put(dot, X(m), Y(x.v[m]), z, 0.75, 0.75, 0.3, c, inf); put(hit, X(m), Y(x.v[m]), z, 2.4, 2.4, 0.4, cU, inf);
     });
-    root.add(K.lines(seg, sc, { opacity: pal.light ? 0.75 : 0.62 })); root.add(K.done(dot)); root.add(K.done(hit)); V.pick.push(hit);
+    F.fade = []; var all = K.lines(seg, sc, { opacity: pal.light ? 0.85 : 0.72 }); dim(all); dim(K.done(dot)); root.add(K.done(hit)); F.z = function (k) { return -(k + 1) * gap - 1; };
+    ages(A, gap, fl);
     /* the middle half of each side, as long as at least a third of it (and five) are still open */
-    [[S.W, cU], [S.L, cD]].forEach(function (g, j) {
+    var side = []; [[S.W, cU], [S.L, cD]].forEach(function (g, j) {
       var G = g[0], min = Math.max(5, G.length / 3), a = [], line = [], z = 2 + j * 0.4, p = null; if (G.length < 5) return;
       for (var h = 0; h <= N; h++) { var v = G.filter(function (x) { return x.n >= h; }).map(function (x) { return x.v[h]; }); if (v.length < min) break; var q = [X(h), Y(qt(v, 0.25)), Y(qt(v, 0.75)), Y(qt(v, 0.5))]; if (p) { a.push(p[0], p[1], z, q[0], q[1], z, q[0], q[2], z, p[0], p[1], z, q[0], q[2], z, p[0], p[2], z); line.push([p[0], p[3], q[0], q[3]]); } p = q; }
-      if (!a.length) return; var gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); root.add(new THREE.Mesh(gg, K.basic({ color: g[1], transparent: true, opacity: pal.light ? 0.2 : 0.24, depthWrite: false, side: THREE.DoubleSide }))); thick(line, z + 0.1, 0.55, g[1]);
+      if (!a.length) return; var gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); dim(new THREE.Mesh(gg, K.basic({ color: g[1], transparent: true, opacity: pal.light ? 0.2 : 0.24, depthWrite: false, side: THREE.DoubleSide }))); thick(line, z + 0.1, 0.55, g[1]); side.push({ y: line[line.length - 1][3], x: line[line.length - 1][2], z: z + 0.2, c: g[1], cls: j ? 'dn' : 'up', b: T(j ? 'm3t_nL' : 'm3t_nW'), s: K.M ? '' : T('m3t_nBand'), pri: 14 - j });
     });
     /* how far the winners first went the wrong way */
-    [[S.w50, 'm3t_w50', cU, 12], [S.w90, 'm3t_w90', cU, 11]].forEach(function (q) { if (!isFinite(q[0]) || q[0] > -0.005) return; var y = Y(q[0]), D = []; for (var i = 0; i < 60; i++) D.push(-WX / 2 + i * WX / 60, y, 3, -WX / 2 + (i + 0.55) * WX / 60, y, 3); root.add(K.lines(D, null, { color: q[2], opacity: 0.95 })); K.label(WX / 2 + 0.6, y, 3, '<b class="up">' + ltr(pc(q[0])) + '</b> <small>' + K.esc(T(q[1])) + '</small>', 'm3d-dy', q[3]); });
+    [[S.w50, 'm3t_n50', cU, 12], [S.w90, 'm3t_n90', cU, 11]].forEach(function (q) { if (!isFinite(q[0]) || q[0] > -0.005 || S.W.length < 5) return; var y = Y(q[0]), D = []; for (var i = 0; i < 60; i++) D.push(-WX / 2 + i * WX / 60, y, 3, -WX / 2 + (i + 0.55) * WX / 60, y, 3); dim(K.lines(D, null, { color: q[2], opacity: 0.95 })); side.push({ y: y, x: WX / 2, z: 3, c: cU, cls: 'up', b: pc(q[0]), s: K.M && q[3] < 12 ? '' : T(q[1]), pri: q[3], ltr: 1, off: K.M && q[3] < 12 }); });
+    names(side, HY);
+    /* one thin line and its dot, named where there is room: the highest close that is still inside the picture */
+    var tp = null; A.forEach(function (x, k) { if (x.n > N || x.n < N * 0.25 || x.v[x.n] > hi) return; if (!tp || x.v[x.n] > tp.x.v[tp.x.n]) tp = { x: x, k: k }; }); if (tp && !K.M) K.label(X(tp.x.n), Y(tp.x.v[tp.x.n]), F.z(tp.k), K.esc(T('m3t_nDot')), 'm3d-call m3d-nm', 9, null, { side: 't' });
+    F.X = X; F.Y = Y; F.N = N; F.lo = lo; F.hi = hi; F.cU = cU; F.cD = cD;
     floorOf(fl, zb);
   }
   function thick(L0, z, w, c) {
     var THREE = K.THREE(), m = K.boxes(L0.length, K.basic()), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), A = new THREE.Vector3(0, 0, 1), p = new THREE.Vector3(), s = new THREE.Vector3();
-    L0.forEach(function (l, i) { var dx = l[2] - l[0], dy = l[3] - l[1], len = Math.sqrt(dx * dx + dy * dy); Q.setFromAxisAngle(A, Math.atan2(dy, dx)); p.set((l[0] + l[2]) / 2, (l[1] + l[3]) / 2, z); s.set(len + w * 0.4, w, 0.2); M4.compose(p, Q, s); m.setMatrixAt(i, M4); m.setColorAt(i, c); m.userData.t[i] = 0; m.count = i + 1; }); K.V().root.add(K.done(m));
+    L0.forEach(function (l, i) { var dx = l[2] - l[0], dy = l[3] - l[1], len = Math.sqrt(dx * dx + dy * dy); Q.setFromAxisAngle(A, Math.atan2(dy, dx)); p.set((l[0] + l[2]) / 2, (l[1] + l[3]) / 2, z); s.set(len + w * 0.4, w, 0.2); M4.compose(p, Q, s); m.setMatrixAt(i, M4); m.setColorAt(i, c); m.userData.t[i] = 0; m.count = i + 1; }); dim(K.done(m)); return m;
   }
+  /* what steps back when one trade is looked at */
+  var F = null;
+  function dim(o) { o.material.transparent = true; o.userData.op = o.material.opacity; if (F && F.fade) F.fade.push(o); K.V().root.add(o); return o; }
+  /* the names stand in the free room at the right, one under the other, each with a line back to what it names */
+  function names(L0, HY) {
+    var V = K.V(), WX = K.WX, step = HY * (K.M ? 0.1 : 0.105), A = L0.filter(function (q) { return !q.off; }).sort(function (a, b) { return b.y - a.y; }), x1 = WX / 2 + (K.M ? 0.8 : 2.4), pos = [], cs = []; A.forEach(function (q) { q.at = q.y; });
+    for (var r = 0; r < 40; r++) for (var i = 1; i < A.length; i++) { var o = step - (A[i - 1].at - A[i].at); if (o > 0) { A[i - 1].at += o / 2; A[i].at -= o / 2; } }
+    /* the lowest part of the right side belongs to the dates along the depth */
+    var lift = Math.max(0, -HY * 0.06 - (A.length ? A[A.length - 1].at : 0)); A.forEach(function (q) { q.at += lift; });
+    A.forEach(function (q) { pos.push(q.x, q.y, q.z, WX / 2 + (K.M ? 0.2 : 0.8), q.at, 3, WX / 2 + (K.M ? 0.2 : 0.8), q.at, 3, x1 - 0.3, q.at, 3); for (var k = 0; k < 4; k++) cs.push(q.c.r, q.c.g, q.c.b); K.label(x1, q.at, 3, '<b class="' + q.cls + '">' + (q.ltr ? ltr(q.b) : K.esc(q.b)) + '</b> <small>' + K.esc(q.s) + '</small>', 'm3d-dy m3d-nmr', q.pri); });
+    if (pos.length) dim(K.lines(pos, cs, { opacity: 0.55 }));
+  }
+  /* the dates along the depth: the newest trade in front, the oldest at the back */
+  function day(t) { var l = (document.documentElement.getAttribute('lang') || 'en').split('-')[0], j = P.app && P.app.st().cal === 'jalali', z = P.app && P.app.st().tz;
+    /* browsers know no Kurdish month names */
+    if (l === 'ckb' && !j) try { var q = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: z && z !== 'local' ? z : undefined }).formatToParts(new Date(t * 1000)), g = function (k) { return q.filter(function (x) { return x.type === k; })[0].value; }; return g('day') + 'ی ' + ['کانوونی دووەم', 'شوبات', 'ئازار', 'نیسان', 'ئایار', 'حوزەیران', 'تەممووز', 'ئاب', 'ئەیلوول', 'تشرینی یەکەم', 'تشرینی دووەم', 'کانوونی یەکەم'][+g('month') - 1] + 'ی ' + g('year'); } catch (e) { }
+    try { return new Intl.DateTimeFormat((l === 'fa' ? 'fa-IR' : l === 'ckb' ? 'ckb-IQ' : l) + '-u-ca-' + (j ? 'persian' : 'gregory') + '-nu-latn', { day: 'numeric', month: 'short', year: 'numeric', timeZone: z && z !== 'local' ? z : undefined }).format(new Date(t * 1000)); } catch (e) { return new Date(t * 1000).toISOString().slice(0, 10); } }
+  function ages(A, gap, fl) {
+    var n = A.length, WX = K.WX, m = K.M ? 3 : n * gap > 40 ? 5 : 4, pos = [], seen = ''; for (var i = 0; i < m; i++) { var k = Math.round(i * (n - 1) / (m - 1)), z = -(k + 1) * gap - 1, s = day(A[k].t.et); if (s === seen) continue; seen = s; pos.push(WX / 2, fl, z, WX / 2 + 1.4, fl, z);
+      K.label(WX / 2 + 1.8, fl, z, (i === 0 ? '<small>' + K.esc(T('m3t_new')) + '</small> ' : i === m - 1 ? '<small>' + K.esc(T('m3t_old')) + '</small> ' : '') + K.esc(s), 'm3d-dy m3d-age', i === 0 || i === m - 1 ? 8 : 4); }
+    pos.push(WX / 2, fl, 3, WX / 2, fl, -(n + 1) * gap - 2); K.V().root.add(K.lines(pos, null, { color: K.V().pal.text, opacity: 0.35 }));
+  }
+
+  /* ================================================================ one trade, under the pointer or held by a click */
+  function near2(mx, my) {
+    var V = K.V(), f = F; if (!f || !f.X || V.mode !== 'fan') return null; var W = V.cv.clientWidth, H = V.cv.clientHeight, key = [W, H].concat(Array.prototype.slice.call(V.cam.matrixWorld.elements).map(function (q) { return q.toFixed(3); })).join();
+    if (f.key !== key) { f.key = key; var p = new (K.THREE().Vector3)(); V.cam.updateMatrixWorld(); f.scr = f.A.map(function (x, k) { var m = Math.min(f.N, x.n), a = new Float32Array((m + 1) * 2), z = f.z(k); for (var i = 0; i <= m; i++) { p.set(f.X(i), f.Y(x.v[i]), z).project(V.cam); a[i * 2] = (p.x + 1) / 2 * W; a[i * 2 + 1] = (1 - p.y) / 2 * H; } return a; }); }
+    var best = null, bd = K.M ? 18 : 8; f.scr.forEach(function (a, k) { for (var i = 2; i < a.length; i += 2) { var x0 = a[i - 2], y0 = a[i - 1], dx = a[i] - x0, dy = a[i + 1] - y0; if (Math.min(x0, a[i]) - bd > mx || Math.max(x0, a[i]) + bd < mx) continue; var s = K.clamp(((mx - x0) * dx + (my - y0) * dy) / (dx * dx + dy * dy || 1), 0, 1), q = Math.hypot(mx - x0 - dx * s, my - y0 - dy * s); if (q < bd - 0.01) { bd = q; best = k; } } });
+    return best;
+  }
+  function look1(k) {
+    var V = K.V(), f = F; if (!f || f.one === k) return; f.one = k; if (f.hl) { f.hl.forEach(function (o) { V.root.remove(o); if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); if (o.dispose) o.dispose(); }); f.hl = null; } if (f.tag) { f.tag.el.remove(); V.labels.splice(V.labels.indexOf(f.tag), 1); f.tag = null; }
+    f.fade.forEach(function (o) { o.material.opacity = o.userData.op * (k == null ? 1 : 0.16); }); V.lab.classList.toggle('m3d-hush', k != null); V.dirty = true; if (k == null) return;
+    var x = f.A[k], m = Math.min(f.N, x.n), z = f.z(k), c = x.win ? f.cU : f.cD, L = [], i, was = f.fade; for (i = 1; i <= m; i++) { if ((x.v[i - 1] >= f.hi && x.v[i] >= f.hi) || (x.v[i - 1] <= f.lo && x.v[i] <= f.lo)) continue; L.push([f.X(i - 1), f.Y(x.v[i - 1]), f.X(i), f.Y(x.v[i])]); }
+    f.fade = null; var r = thick(L, z, 0.5, c); f.fade = was; f.hl = [r]; if (x.n <= f.N) { var b = K.boxes(1, K.basic()); put(b, f.X(m), f.Y(x.v[m]), z, 1.4, 1.4, 0.4, c); V.root.add(K.done(b)); f.hl.push(b); } K.onTop(f.hl);
+    f.tag = K.label(f.X(m), f.Y(K.clamp(x.v[m], f.lo, f.hi)), z, '<b class="' + (x.win ? 'up' : 'dn') + '">' + ltr(pc(x.t.net, 2)) + '</b>', 'm3d-call m3d-nm on', 40, null, { side: x.win ? 't' : 'b' });
+  }
+  function pin(k) { if (!F) return; F.pin = k; look1(k); K.hideTip(); card(); K.V().uiAt = (K.V().uiAt || 0) + 1; K.V().dirty = true; }
+  /* to the candle of the entry on the flat chart */
+  function toChart(t) { var c = K.V().cell; K.close(); if (P.app && P.app.goDate) setTimeout(function () { try { P.app.goDate(c, Math.round((t.et + (t.xt || t.et)) / 2)); } catch (e) { } }, 60); }
   function floorOf(fl, zb) { var V = K.V(), THREE = K.THREE(), f = new THREE.Mesh(new THREE.PlaneGeometry(K.WX + 4, 4 - zb), K.basic({ color: V.pal.grid, transparent: true, opacity: V.pal.gridA * 0.35, depthWrite: false, side: THREE.DoubleSide })); f.rotation.x = -Math.PI / 2; f.position.set(0, fl - 0.13, (4 + zb) / 2); V.root.add(f); K.legend(); V.dirty = true; }
   function tradeHtml() {
-    var x = this.x, t = x.t; return '<div class="m3d-th">' + K.esc(T(t.side > 0 ? 'm3x_long' : 'm3x_short')) + ' · ' + K.esc(K.ffull(t.et)) + '</div>' + K.row(T('m3x_in'), ltr(K.fp(t.ep))) + K.row(T('m3x_res'), ltr(pc(t.net, 2)), t.net > 0 ? 'g' : 'r') + K.row(T('m3x_worst'), ltr(pc(x.bad, 2))) + K.row(T('m3x_best'), ltr(pc(x.best, 2))) + K.row(T('m3t_len'), ltr(String(x.n)));
+    var x = this.x, t = x.t; return '<div class="m3d-th">' + K.esc(T(t.side > 0 ? 'm3x_long' : 'm3x_short')) + ' · ' + K.esc(K.ffull(t.et)) + '</div>' + K.row(T('m3x_in'), ltr(K.fp(t.ep))) + K.row(T(t.legs.length > 1 ? 'm3t_xavg' : 'm3x_out'), ltr(K.fp(x.xp))) + K.row(T('m3x_res'), ltr(pc(t.net, 2)), t.net > 0 ? 'g' : 'r') + (F && F.pin == null ? '<div class="m3d-tn">' + K.esc(T('m3t_tap')) + '</div>' : '');
+  }
+  function oneHtml(x) {
+    var t = x.t, r = function (k, v, c) { return K.row(T(k), v, c); }; return '<div class="m3d-th">' + K.esc(T(t.side > 0 ? 'm3x_long' : 'm3x_short')) + ' · ' + K.esc(T(x.win ? 'm3t_win' : 'm3t_loss')) + '<button type="button" class="m3t-x" data-t="x" aria-label="' + K.esc(T('m3t_x')) + '">×</button></div>' +
+      r('m3x_in', K.esc(K.ffull(t.et))) + r('m3t_pin', ltr(K.fp(t.ep))) + r('m3x_out', K.esc(K.ffull(t.xt))) + r(t.legs.length > 1 ? 'm3t_xavg' : 'm3t_pout', ltr(K.fp(x.xp))) + r('m3x_res', ltr(pc(t.net, 2)), t.net > 0 ? 'up' : 'dn') + '<div class="m3t-2">' + r('m3x_worst', ltr(pc(x.bad, 2))) + r('m3t_len', ltr(String(x.n))) + '</div>' + '<button type="button" class="m3t-go" data-t="go">' + K.esc(T('m3t_go')) + '</button>';
   }
 
   /* ================================================================ the reader's own plan */
@@ -132,16 +182,21 @@
   function itHtml() { var q = this.q; return q.k === 'w' ? '<div class="m3d-th">' + K.esc(T('m3t_wall')) + '</div>' + K.row(K.fp(q.p), K.ltr(K.usd(q.u))) + '<div class="m3d-tn">' + K.esc(T('m3t_wNote')) + '</div>' : '<div class="m3d-th">' + K.esc(T('m3t_lev', { n: q.n })) + '</div>' + K.row(T('m3f_dist'), ltr(pc((q.p / L.p.avg - 1) * 100 * L.up, 2))) + K.row(T('m3x_in'), ltr(K.fp(q.p))); }
 
   /* ================================================================ what m3d.js asks of a view */
-  function clean() { var V = K.V(); clearTimeout(timer); S = L = null; K.clearRoot(); V.ext = null; V.dirty = true; if (V.padR) V.padR = 0; V.cam.clearViewOffset(); V.cam.updateProjectionMatrix(); card(); }
+  function clean() { var V = K.V(); clearTimeout(timer); S = L = F = null; V.lab.classList.remove('m3d-hush'); K.clearRoot(); V.ext = null; V.dirty = true; if (V.padR) V.padR = 0; V.cam.clearViewOffset(); V.cam.updateProjectionMatrix(); card(); }
   function show(f) { var V = K.V(); f(); card(); K.goCam(V.cam_ || 'turned'); K.paintUi(); }
   function card() {
-    var V = K.V(), q = V.ui.tcard, s = '', r; if (!S && !L) { if (q) q.hidden = true; return; } if (!q) { q = V.ui.tcard = K.h('<div class="m3d-card m3d-mcard"></div>'); V.el.appendChild(q); } q.hidden = false;
+    var V = K.V(), q = V.ui.tcard, s = '', r; if (!S && !L) { if (q) q.hidden = true; return; } if (!q) { q = V.ui.tcard = K.h('<div class="m3d-card m3d-mcard m3t-card"></div>'); V.el.appendChild(q); q.addEventListener('click', function (e) { var b = e.target.closest('[data-t]'), w = b && b.getAttribute('data-t'); if (!w) return; e.stopPropagation(); if (w === 'x') pin(null); if (w === 'go' && F && F.pin != null) toChart(F.A[F.pin].t); if (w === 'more') { K.V().tMore = !K.V().tMore; card(); K.V().uiAt = (K.V().uiAt || 0) + 1; K.V().dirty = true; } }); } q.hidden = false;
     if (S) {
-      r = S.W.length; s = '<div class="m3d-th">' + K.esc(T('m3t_title', { n: S.all.length })) + '</div><div class="m3d-ud"><b class="up">▲ ' + r + '</b><i><s style="width:' + r / S.all.length * 100 + '%"></s></i><b class="dn">▼ ' + S.L.length + '</b></div>';
-      if (r >= 5) s += K.row(T('m3t_r50'), ltr(pc(S.w50))) + K.row(T('m3t_r90'), ltr(pc(S.w90))); if (S.L.length >= 5) s += K.row(T('m3t_rl'), ltr(pc(S.l50))); s += '<div class="m3d-tn">' + K.esc(T('m3t_note')) + (S.left ? ' ' + K.esc(T('m3t_left', { n: S.left })) : '') + '</div>';
+      var c = V.cell, n = S.all.length, more = !!V.tMore; if (F && F.pin != null) s = '<div class="m3t-one">' + oneHtml(F.A[F.pin]) + '</div>'; else {
+        r = S.W.length; s = '<div class="m3d-th">' + K.esc(T('m3t_t1')) + ' <br><b class="ac">' + K.esc(T('m3t_name')) + '</b></div><div class="m3t-sub"><b>' + ltr((V.M && V.M.coin || c.cfg.sym) + ' · ' + c.cfg.tf) + '</b> · ' + K.esc(T(S.left ? 'm3t_lastN' : 'm3t_nAll', { n: n })) + '</div><div class="m3t-sub">' + K.esc(T('m3t_span', { a: day(S.all[0].t.et), b: day(S.all[n - 1].t.xt) })) + '</div>' +
+          '<div class="m3d-ud"><b class="up">' + r + '<small>' + K.esc(T('m3t_win')) + '</small></b><i><s style="width:' + r / n * 100 + '%"></s></i><b class="dn">' + S.L.length + '<small>' + K.esc(T('m3t_loss')) + '</small></b></div>';
+        if (n < 30) s += '<div class="m3d-tn ac">' + K.esc(T('m3t_fewN', { n: n })) + '</div>'; if (S.left) s += '<div class="m3d-tn">' + K.esc(T('m3t_left', { n: S.left })) + '</div>';
+        if (more) { if (r >= 5) s += K.row(T('m3t_r50'), ltr(pc(S.w50))) + K.row(T('m3t_r90'), ltr(pc(S.w90))); if (S.L.length >= 5) s += K.row(T('m3t_rl'), ltr(pc(S.l50))); s += '<div class="m3d-tn">' + (K.M ? K.esc(T('m3t_lBand')) + ' ' : '') + K.esc(T('m3t_note')) + '</div>'; }
+        else s += '<div class="m3d-tn">' + K.esc(T('m3t_past')) + '</div>'; s += '<button type="button" class="m3t-more" data-t="more" aria-expanded="' + more + '">' + K.esc(T(more ? 'm3t_less' : 'm3t_more')) + '</button>';
+      }
     } else {
-      s = '<div class="m3d-th">' + K.esc(T(L.p.long ? 'm3x_long' : 'm3x_short')) + ' · ODM</div>'; L.tp.forEach(function (q, i) { var w = q.it.filter(function (x) { return x.k === 'w'; }), l = q.it.length - w.length, su = w.reduce(function (a, x) { return a + x.u; }, 0); s += K.row(T('m3t_to', { n: i + 1 }), q.it.length ? (w.length ? '<span class="m3d-nw">' + K.esc(T('m3t_nw', { n: w.length })) + ' · ' + K.ltr(K.usd(su)) + '</span>' : '') + (w.length && l ? '<br>' : '') + (l ? K.esc(T('m3t_nl', { n: l })) : '') : K.esc(T('m3t_free'))); });
-      s += K.row(T('m3t_best'), ltr((L.p.best > 0 ? '+' : '') + (L.p.best / L.p.risk).toFixed(2) + 'R')) + '<div class="m3d-tn">' + K.esc(T(L.walls ? 'm3t_pnote' : 'm3t_pnoteN')) + '</div>';
+      s = '<div class="m3d-th">' + K.esc(T(L.p.long ? 'm3t_pL' : 'm3t_pS', { s: V.M && V.M.coin || V.cell.cfg.sym })) + '</div><div class="m3t-sub">' + K.esc(T('m3t_pSub')) + '</div>'; L.tp.forEach(function (q, i) { var w = q.it.filter(function (x) { return x.k === 'w'; }), l = q.it.length - w.length, su = w.reduce(function (a, x) { return a + x.u; }, 0); s += K.row(T('m3t_to', { n: i + 1 }), q.it.length ? (w.length ? '<span class="m3d-nw">' + K.esc(T('m3t_nw', { n: w.length })) + ' · ' + K.ltr(K.usd(su)) + '</span>' : '') + (w.length && l ? '<br>' : '') + (l ? K.esc(T('m3t_nl', { n: l })) : '') : K.esc(T('m3t_free'))); });
+      s += K.row(T('m3t_best'), ltr((L.p.best > 0 ? '+' : '') + (L.p.best / L.p.risk).toFixed(2)) + ' <small>' + K.esc(T('m3t_xR')) + '</small>') + '<div class="m3d-tn">' + K.esc(T(L.walls ? 'm3t_pnote' : 'm3t_pnoteN')) + '</div>';
     }
     q.innerHTML = s;
   }
@@ -156,11 +211,14 @@
     }
   }
   P.m3t = {
-    init: function (k) { K = k; }, enter: function (n) { if (n === 'fan') enterFan(); else enterPlan(); }, leave: function () { gen++; clearTimeout(timer); S = L = null; var V = K.V(); if (V && V.ui.tcard) V.ui.tcard.hidden = true; },
-    sub: function () { return '<span class="m3d-wt n">' + K.esc(T(K.V().mode === 'fan' ? 'm3t_howF' : 'm3t_howP')) + '</span>'; }, click: function () { }, preset: preset, card: card,
+    init: function (k) { K = k; }, enter: function (n) { if (n === 'fan') enterFan(); else enterPlan(); }, leave: function () { gen++; clearTimeout(timer); S = L = F = null; var V = K.V(); if (V && V.lab) V.lab.classList.remove('m3d-hush'); if (V && V.ui.tcard) V.ui.tcard.hidden = true; },
+    sub: function () { return '<span class="m3d-wt n">' + K.esc(T(K.V().mode === 'fan' ? 'm3t_howF' : 'm3t_howP')) + '</span>'; }, click: function () { }, preset: preset,
+    /* asked by m3d.js: what is under the pointer, and a click or a tap */
+    point: function (mx, my) { if (!F || !F.X) return null; if (F.pin != null) return true; var k = near2(mx, my); look1(k); return k == null ? null : tradeHtml.call({ x: F.A[k] }); }, out: function () { if (F && F.pin == null) look1(null); },
+    pick: function (mx, my) { if (!F || !F.X) return false; var k = near2(mx, my); if (k == null && F.pin == null) return false; pin(k === F.pin ? null : k); return true; }, key: function (e) { if (e.key === 'Escape' && F && F.pin != null) { pin(null); return true; } return false; }, card: card,
     legend: function (it, sw) { var p = K.V().pal, tx = function (k) { it.push('<span class="m3d-li m3d-lt">' + K.esc(T(k)) + '</span>'); }; if (S) { it.push(sw(p.up, T('m3t_lW')), sw(p.dn, T('m3t_lL'))); tx('m3t_lBand'); } if (L) { it.push(sw(p.up, T('m3t_lR')), sw(p.dn, T('m3t_lS')), sw(p.acc, T('m3t_lLev'))); tx('m3t_lD'); } },
     rects: function () { var V = K.V(), q = V.ui.tcard; if (!q || q.hidden) return []; var o = V.el.getBoundingClientRect(), b = q.getBoundingClientRect(); return [[b.left - o.left, b.top - o.top, b.right - o.left, b.bottom - o.top]]; },
     /* for the tests */
-    calc: { shape: shape }, state: function () { return { fan: S && { n: S.all.length, w: S.W.length, l: S.L.length, w50: S.w50, w90: S.w90, l50: S.l50, left: S.left, off: S.off, open: S.open, N: S.n }, plan: L && { avg: L.p.avg, stop: L.p.stop, tp: L.tp.map(function (q) { return [q.x.p, q.it.map(function (x) { return [x.k, x.p]; })]; }), walls: L.walls && L.walls.length, lev: L.lev && L.lev.length } }; }
+    calc: { shape: shape }, state: function () { return { fan: S && { n: S.all.length, w: S.W.length, l: S.L.length, w50: S.w50, w90: S.w90, l50: S.l50, left: S.left, pin: F && F.pin, one: F && F.one, off: S.off, open: S.open, N: S.n }, plan: L && { avg: L.p.avg, stop: L.p.stop, tp: L.tp.map(function (q) { return [q.x.p, q.it.map(function (x) { return [x.k, x.p]; })]; }), walls: L.walls && L.walls.length, lev: L.lev && L.lev.length } }; }
   };
 })();

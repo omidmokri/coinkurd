@@ -107,7 +107,7 @@
     S.far = S.far ? (far > S.far ? far : S.far * 0.98 + far * 0.02) : far; if (!S.c0 || Math.abs(mid / S.c0 - 1) > S.far * 0.35) S.c0 = mid; var lo = S.c0 * (1 - S.far), hi = S.c0 * (1 + S.far);
     var X = function (t) { return K.clamp((t - ta) / win, 0, 1) * WX - WX / 2; }, Y = function (p) { return ((p - lo) / (hi - lo) - 0.5) * HY; }, DZ = 26, zb = -6, fl = -HY / 2 - 1;
     V.X = X; V.Y = Y; V.ext = { x0: -WX / 2, x1: WX / 2 + 10, y0: -HY / 2, y1: HY / 2, z0: zb - 2, z1: DZ, floor: fl, ah: 0, lo: lo, hi: hi };
-    var pos = []; K.niceTicks(lo, hi, K.M ? 5 : 8).forEach(function (p) { pos.push(-WX / 2, Y(p), zb, WX / 2, Y(p), zb); K.label(-WX / 2 - 0.8, Y(p), zb, ltr(K.fp(p)), 'm3d-px', 2); });
+    var pos = []; K.niceTicks(lo, hi, K.M ? 5 : 8).forEach(function (p) { pos.push(-WX / 2, Y(p), zb, WX / 2, Y(p), zb, -WX / 2, Y(p), zb, -WX / 2, Y(p), DZ * 0.62); K.label(-WX / 2 - 0.8, Y(p), DZ * 0.62, ltr(K.fp(p)), 'm3d-px', 12); });
     var ds = [60, 120, 300, 600, 900, 1800].filter(function (s) { return win / s <= 7; })[0] || 1800; for (var t = Math.ceil(ta / ds) * ds; t <= tn; t += ds) { pos.push(X(t), fl, DZ * 0.7, X(t), fl, zb, X(t), fl, zb, X(t), HY / 2, zb); K.label(X(t), fl, DZ * 0.7 + 0.8, ltr(clock(t)), 'm3d-day', 3); }
     root.add(K.lines(pos, null, { color: pal.grid, opacity: pal.gridA * 1.5 }));
     var flr = new THREE.Mesh(new THREE.PlaneGeometry(WX + 4, DZ * 0.7 - zb), K.basic({ color: pal.grid, transparent: true, opacity: pal.gridA * 0.35, depthWrite: false, side: THREE.DoubleSide })); flr.rotation.x = -Math.PI / 2; flr.position.set(0, fl - 0.13, (DZ * 0.7 + zb) / 2); root.add(flr);
@@ -127,14 +127,16 @@
     /* the price itself: the room between best bid and best ask, as a bright road */
     if (path.length > 1) { var pp = []; for (var i = 1; i < path.length; i++) { var y0 = Y(K.clamp((path[i - 1][1] + path[i - 1][2]) / 2, lo, hi)), y1 = Y(K.clamp((path[i][1] + path[i][2]) / 2, lo, hi)); [0, 0.22, -0.22].forEach(function (o) { pp.push(X(path[i - 1][0]), y0 + o, 0.4, X(path[i][0]), y1 + o, 0.4); }); } var road = K.lines(pp, null, { color: pal.light ? '#111827' : '#f0efe8', opacity: 0.95 }); K.onTop([road]); root.add(road); }
     if (bk.t0 > ta + 5 && !S.since) { var xo = X(bk.t0); root.add(K.lines([xo, fl, zb, xo, HY / 2, zb, xo, fl, zb, xo, fl, DZ * 0.7], null, { color: pal.acc, opacity: 0.35 })); K.label(xo, HY / 2, zb, K.esc(T('m3v_since')), 'm3d-flr', 4); }
-    K.label(WX / 2 + 0.8, Y(mid), 0.4, '<b>' + K.esc(S.coin) + '</b> ' + ltr(K.fp(mid)), 'm3d-tag', 30);
-    solid.concat(gone).sort(function (a, b) { return b.u - a.u; }).slice(0, K.M ? 5 : 12).forEach(function (x, k) { if (x.now) K.label(WX / 2 + 0.8, Y(x.p), depth(x.u), '<b class="' + (x.s === 'b' ? 'up' : 'dn') + '">' + ltr(K.usd(x.u)) + '</b>', 'm3d-dy', 10 - k * 0.1); else K.label(X(x.e) + 0.5, Y(x.p), depth(x.u), '<b>' + ltr(K.usd(x.u)) + '</b> <small>' + K.esc(T('m3v_gone')) + '</small>', 'm3d-lvl', 12 - k * 0.1); });
+    K.label(WX / 2 + 0.8, Y(mid), 0.4, '<b>' + K.esc(S.coin) + '</b> ' + ltr(K.fp(mid)), 'm3d-tag', 30); if (path.length > 8) { var pq = path[Math.floor(path.length * 0.3)]; K.label(X(pq[0]), Y(K.clamp((pq[1] + pq[2]) / 2, lo, hi)), 0.4, K.esc(T('m3v_nP')), 'm3d-call m3d-nm', 9, null, { side: 't' }); }
+    var said = {}; solid.concat(gone).sort(function (a, b) { return b.u - a.u; }).slice(0, K.M ? 5 : 12).forEach(function (x, k) { if (x.now) { K.label(WX / 2 + 1, Y(x.p), 0, '<b class="' + (x.s === 'b' ? 'up' : 'dn') + '">' + ltr(K.usd(x.u)) + '</b>' + (said[x.s] ? '' : ' <small>' + K.esc(T(x.s === 'b' ? 'm3v_nB' : 'm3v_nS')) + '</small>'), 'm3d-dy', 10 - k * 0.1); said[x.s] = 1; } else K.label(X(x.e) + 0.5, Y(x.p), depth(x.u), '<b>' + ltr(K.usd(x.u)) + '</b> <small>' + K.esc(T('m3v_gone')) + '</small>', 'm3d-lvl', 12 - k * 0.1); });
     S.last = { solid: solid.length, met: met.length, gone: gone.length, path: path.length, win: win, lo: lo, hi: hi }; V.dirty = true; card();
   }
   /* a busy book leaves hundreds of frames in an hour: the biggest are drawn, those that only moved come last, and the card says how many */
   function big(A, n) { return A.length <= n ? A : A.slice().sort(function (a, b) { return (a.mv ? 1 : 0) - (b.mv ? 1 : 0) || b.u - a.u; }).slice(0, n); }
   function clock(t) { var z = P.app && P.app.st().tz; try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: z && z !== 'local' ? z : undefined }).format(new Date(t * 1000)); } catch (e) { return new Date(t * 1000).toISOString().slice(11, 16); } }
   function life(s) { s = Math.round(s); return s < 90 ? s + 's' : s < 5400 ? Math.round(s / 60) + 'm' : (s / 3600).toFixed(1) + 'h'; }
+  /* a length of time in words */
+  function long(s) { return s < 5400 ? T('m3v_min', { n: Math.max(1, Math.round(s / 60)) }) : T('m3v_hr', { n: Math.round(s / 3600) }); }
   function tip() {
     var x = this.x, s = '<div class="m3d-th">' + K.esc(T(x.s === 'b' ? 'm3v_bid' : 'm3v_ask')) + ' · ' + ltr(K.usd(x.u)) + '</div>' + K.row(T('m3_at'), ltr(K.fp(x.p))) + K.row(T('m3v_life'), ltr((x.from ? '> ' : '') + life(x.e - x.t)));
     if (x.now) return s + '<div class="m3d-tn">' + K.esc(T('m3v_stand')) + '</div>';
@@ -144,7 +146,7 @@
   function card() {
     var V = K.V(), q = V && V.ui.vcard; if (!V || V.mode !== 'walls' || !B || !B.on) { if (q) q.hidden = true; return; }
     if (!q) { q = V.ui.vcard = K.h('<div class="m3d-card m3d-mcard"></div>'); V.el.appendChild(q); }
-    var L = all(B), D = B.day, g = L.filter(function (x) { return !x.met; }), C = D ? B.book.done : L, cg = C.filter(function (x) { return !x.met; }), mv = cg.filter(function (x) { return x.mv; }).length + (D ? D.mv || 0 : 0), m = C.length - cg.length + (D ? D.met : 0), n = cg.length + (D ? D.gone : 0), st = B.book.stand().length, h0 = B.since || L.reduce(function (a, x) { return Math.min(a, x.t); }, B.book.t0), s = '<div class="m3d-th">' + K.esc(T('m3v_title', { d: life(now() - h0) })) + '</div>' +
+    var L = all(B), D = B.day, g = L.filter(function (x) { return !x.met; }), C = D ? B.book.done : L, cg = C.filter(function (x) { return !x.met; }), mv = cg.filter(function (x) { return x.mv; }).length + (D ? D.mv || 0 : 0), m = C.length - cg.length + (D ? D.met : 0), n = cg.length + (D ? D.gone : 0), st = B.book.stand().length, h0 = B.since || L.reduce(function (a, x) { return Math.min(a, x.t); }, B.book.t0), s = '<div class="m3d-th">' + K.esc(T('m3v_t', { s: B.coin })) + '</div><div class="m3t-sub">' + K.esc(T('m3v_t2', { d: long(now() - h0), v: long(B.win || 0) })) + '</div>' +
       '<div class="m3d-v3"><span><b class="ac">' + n + '</b>' + K.esc(T('m3v_cGone')) + '</span><span><b>' + m + '</b>' + K.esc(T('m3v_cMet')) + '</span><span><b>' + st + '</b>' + K.esc(T('m3v_cNow')) + '</span></div>';
     var last = g.slice().sort(function (a, b) { return b.e - a.e; }).slice(0, K.M ? 1 : 4);
     if (last.length) s += last.map(function (x) { return '<div class="m3d-trw"><span>' + ltr(clock(x.e)) + ' <i class="' + (x.s === 'b' ? 'up' : 'dn') + '">' + K.esc(T(x.s === 'b' ? 'm3v_buy' : 'm3v_sell')) + '</i></span><b>' + ltr(K.usd(x.u) + ' @ ' + K.fp(x.p)) + '</b></div>'; }).join('');
