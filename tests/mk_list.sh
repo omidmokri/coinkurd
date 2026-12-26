@@ -1,5 +1,6 @@
 # Author: Omid Dabbaghchi Mokri. What this round looks at: name|JSON
 cat <<'L'
-pg|{"file":"tests/mk_page/index.html","w":1366,"h":768,"dpr":1}
-pgs|{"file":"tests/mk_page/index.html","w":700,"h":900,"dpr":1}
+c1|{"w":1440,"h":860,"dpr":2.4,"do":["wait:3000","el:.mk-dock"]}
+c2|{"lang":"ckb","coin":"IR_GERAM18","tf":"1d","light":1,"w":1440,"h":860,"dpr":2.4,"do":["wait:3000","el:.mk-dock"]}
+c3|{"lang":"ckb","tf":"1d","w":1440,"h":860,"dpr":2.4,"do":["wait:3000","el:.mk-dock"]}
 L

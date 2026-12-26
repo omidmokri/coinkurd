@@ -21,6 +21,7 @@ try {
   for (const q of O.do) {
     const i = q.indexOf(':'), a = i < 0 ? q : q.slice(0, i), v = i < 0 ? '' : q.slice(i + 1);
     if (a === 'shot') { await p.screenshot({ path: path.join(OUT, NAME + (n ? '_' + n : '') + '.jpg'), type: 'jpeg', quality: 88 }); n++; }
+    else if (a === 'el') { await p.locator(v).first().screenshot({ path: path.join(OUT, NAME + '_el.png') }); }
     else if (a === 'set') { await p.evaluate(() => { const c = PRO.app.cells()[0], u = Object.keys(c.series).find(u => c.series[u] && c.series[u].pine), r = c.series[u]; PRO.Pine.settings(c, r.x, r); }); await p.waitForTimeout(700); }
     else if (a === 'click') { await p[ph ? 'tap' : 'click'](v, { timeout: 5000 }); await p.waitForTimeout(500); }
     else if (a === 'sel') { const [c, x] = v.split('|'); await p.selectOption(c, { label: x }, { timeout: 5000 }); await p.waitForTimeout(400); }
