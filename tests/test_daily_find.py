@@ -57,8 +57,12 @@ line = lambda a, b: [a] * 120 + [b]
 D["opportunity"] = {"updated_at": now.isoformat(), "days": days, "toman": {"USD": line(100, 150), "USDT": line(100, 150), "GOLD18": line(10, 12), "COIN": line(10, 11)},
                     "usd": {"BTC": line(1000, 600)}}
 f = tell("toman-all")
-ok([r[:4:3] for r in f["p2"]["rows"]] == [["دلار", "۱۵۰"], ["طلای ۱۸", "۱۲۰"], ["سکه", "۱۱۰"], ["بیت‌کوین", "۹۰"]], "100 million in the four places")
+ok([r[:4:3] for r in f["p2"]["rows"]] == [["تتر", "۱۵۰"], ["طلای ۱۸", "۱۲۰"], ["سکه", "۱۱۰"], ["بیت‌کوین", "۹۰"]], "100 million in the four places")
 ok("۴۰٪" in f["text"] and "فقط ۱۰٪" in f["text"], "Bitcoin in dollars and in toman are both told")
+ok(F.adds_up(-37.6, 44.6, -9.8) and not F.adds_up(-37.6, 41.4, -9.8) and not F.adds_up(-40, 50, -14), "the figures on the picture are multiplied by hand")
+D["opportunity"]["toman"]["USD"][-1] = 170
+ok(not tell("toman-all"), "tether and the free dollar far apart: nothing is told")
+D["opportunity"]["toman"]["USD"][-1] = 150
 D["opportunity"]["toman"]["COIN"][-1] = 1000
 ok(not tell("toman-all"), "an impossible figure stops it")
 

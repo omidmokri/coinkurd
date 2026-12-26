@@ -58,9 +58,21 @@ def signed(v):
     return ("+" if v > 0 else "") + ("−" if v < 0 else "") + whole(v)
 
 
+def shown(v):
+    """the figure as the picture shows it"""
+    return round(v) if abs(v) >= 9.95 else round(v, 1)
+
+
+def adds_up(usd_price, rate, toman_price):
+    """do the three percentages on the picture fit, multiplied by hand as they stand there? A rounding apart, no more"""
+    return abs(((1 + shown(usd_price) / 100) * (1 + shown(rate) / 100) - 1) * 100 - shown(toman_price)) <= 1.2
+
+
 # ------------------------------------------------------------------ the finders
 def toman(now, days):
-    """what 100 million toman of some days ago is worth now, in the dollar, gold, the coin and Bitcoin (tool: /opportunity/)"""
+    """what 100 million toman of some days ago is worth now, in tether, gold, the coin and Bitcoin (tool: /opportunity/).
+    Bitcoin in toman is its dollar price times the Iranian tether, as in the tool; so tether, not the banknote dollar, stands
+    beside it, and a reader who multiplies the figures on the picture gets the same answer (adds_up)"""
     d = load("opportunity", now, 14)
     D, T, U = d["days"], d["toman"], d["usd"]
     need(D[-1] >= (now - timedelta(days=1)).strftime("%Y-%m-%d"), "opportunity: last day")
@@ -68,25 +80,27 @@ def toman(now, days):
     need(start in D and (days or len(D) > 100), "opportunity: no such day")
     i = D.index(start)
     span = (date.fromisoformat(D[-1]) - date.fromisoformat(start)).days
-    r = {"دلار": T["USD"][-1] / T["USD"][i], "طلای ۱۸": T["GOLD18"][-1] / T["GOLD18"][i], "سکه": T["COIN"][-1] / T["COIN"][i],
+    r = {"تتر": T["USDT"][-1] / T["USDT"][i], "طلای ۱۸": T["GOLD18"][-1] / T["GOLD18"][i], "سکه": T["COIN"][-1] / T["COIN"][i],
          "بیت‌کوین": U["BTC"][-1] / U["BTC"][i] * T["USDT"][-1] / T["USDT"][i]}
     need(all(.2 < v < 8 for v in r.values()), "opportunity: impossible figure")
     q = sorted(r.items(), key=lambda a: -a[1])
     need(q[0][1] - q[-1][1] >= .08 and q[0][1] - q[1][1] >= .015, "opportunity: no winner")
     val = lambda v: n(round(v * 100))
     best, bv = q[0]
-    btc_usd, btc_t, usd = U["BTC"][-1] / U["BTC"][i] - 1, r["بیت‌کوین"] - 1, r["دلار"] - 1
+    btc_usd, btc_t, usd = U["BTC"][-1] / U["BTC"][i] - 1, r["بیت‌کوین"] - 1, r["تتر"] - 1
+    need(abs(T["USD"][-1] / T["USD"][i] / r["تتر"] - 1) < .08, "opportunity: tether and the free dollar tell two stories")
+    need(adds_up(btc_usd * 100, usd * 100, btc_t * 100), "opportunity: the figures shown do not fit each other")
     rows = [[k, round(v * 100, 1), "green" if k == best else "red" if v < 1 else "gold", val(v), signed((v - 1) * 100), K.tone(v - 1)] for k, v in q]
     note = f"همون بیت‌کوین به دلار {whole(btc_usd * 100)} {'رفته بالا' if btc_usd > 0 else 'اومده پایین'}." if abs(btc_usd - btc_t) >= .03 else ""
     say = []
     if btc_usd < 0 and btc_t > btc_usd + .05 and usd > .03:
-        say.append(f"بیت‌کوین به دلار {whole(btc_usd * 100)} ریخت، ولی به تومن {'فقط ' + whole(btc_t * 100) if btc_t < -.005 else 'نریخت'}؛ چون خود دلار هم {whole(usd * 100)} گرون شد.")
+        say.append(f"بیت‌کوین به دلار {whole(btc_usd * 100)} ریخت، ولی به تومن {'فقط ' + whole(btc_t * 100) if btc_t < -.005 else 'نریخت'}؛ چون خود تتر {whole(usd * 100)} گرون شد.")
     elif btc_t > 0 and usd > .03:
-        say.append(f"از سود تومنی بیت‌کوین یه تیکه‌ش مال گرون شدن دلاره: دلار تنها {whole(usd * 100)} بالا رفت.")
+        say.append(f"از سود تومنی بیت‌کوین یه تیکه‌ش مال گرون شدن تتره: تتر تنها {whole(usd * 100)} بالا رفت.")
     else:
-        say.append(f"توی این {ago(span)} دلار {went(usd * 100)} و بیت‌کوین به تومن {went(btc_t * 100)}.")
-    gap = (q[0][1] - q[-1][1]) * 100
-    say.append(f"فاصله‌ی بهترین و بدترین انتخاب: {n(round(gap))} میلیون تومن روی هر ۱۰۰ میلیون.")
+        say.append(f"توی این {ago(span)} تتر {went(usd * 100)} و بیت‌کوین به تومن {went(btc_t * 100)}.")
+    gap = round(q[0][1] * 100) - round(q[-1][1] * 100)
+    say.append(f"فاصله‌ی بهترین و بدترین انتخاب: {n(gap)} میلیون تومن روی هر ۱۰۰ میلیون.")
     say.append("برنده هر دوره عوض میشه. قبل از مقایسه، بازه‌ی خودت رو بذار، نه بازه‌ی بقیه رو.")
     return dict(
         id=f"toman-{days or 'all'}", tool="هزینه فرصت تومان", url="/opportunity/",
@@ -105,7 +119,7 @@ def toman(now, days):
 
 بازه و مبلغ خودت رو اینجا بزن: entekhab.net/opportunity
 
-{gday(start)} تا {gday(D[-1])}، قیمت بازار آزاد ایران، بدون کارمزد.""", tags="#بیت_کوین #دلار #طلا #سکه")
+{gday(start)} تا {gday(D[-1])}، قیمت بازار آزاد ایران، بدون کارمزد.""", tags="#بیت_کوین #تتر #طلا #سکه")
 
 
 def twins(now):
