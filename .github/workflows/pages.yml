@@ -146,6 +146,7 @@ jobs:
         timeout-minutes: 3
         run: |
           (cd scripts/squeeze && npm ci --ignore-scripts --no-audit --no-fund)
+          node scripts/market_words.mjs .
           node scripts/squeeze_assets.mjs .
           rm -rf scripts/squeeze/node_modules
       # the very light copy of every page for a weak connection, at /lite/… (owner, 2026-12-22); last, on the finished

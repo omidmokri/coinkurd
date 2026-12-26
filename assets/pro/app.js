@@ -4935,9 +4935,12 @@
       if (l === 'ar' || LANG === 'ar') return;      /* Arabic switches are handled by ar.js (it reloads) */
       if (['fa', 'ckb', 'en'].indexOf(l) < 0 || l === LANG) return;
       try { localStorage.setItem('ck_lang', l); } catch (er) { }
-      LANG = l; FMT = {}; FMTD = {}; if (P.fx) P.fx.init(l); root.setAttribute('lang', l); de.lang = l; de.dir = RTL() ? 'rtl' : 'ltr';
-      var keep = st; closeModal(); closeMenu(); cells.forEach(function (c) { c.destroy(); }); cells = []; build(); st = keep; buildGrid(); emit('lang');
-      pageText();
+      var turn = function () {
+        LANG = l; FMT = {}; FMTD = {}; if (P.fx) P.fx.init(l); root.setAttribute('lang', l); de.lang = l; de.dir = RTL() ? 'rtl' : 'ltr';
+        var keep = st; closeModal(); closeMenu(); cells.forEach(function (c) { c.destroy(); }); cells = []; build(); st = keep; buildGrid(); emit('lang');
+        pageText();
+      };
+      if (!(P.words && P.words(l, turn))) turn();      /* on the published site a language's words are a file of their own (scripts/market_words.mjs): first they, then the switch */
     });
     if (window.ResizeObserver) new ResizeObserver(debounce(fit, 60)).observe(d.body);
     addEventListener('storage', function (e) {
