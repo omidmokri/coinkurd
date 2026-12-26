@@ -3,7 +3,7 @@
    named currency; the sum of all exchanges in the site's own copy, or a price kept from an earlier visit, never stands in for it. */
 module.exports = async (S, L) => {
   for (const [lang, w] of [['fa', 1366], ['ckb', 390], ['ar', 1366], ['en', 390]]) {
-    const { page, ctx } = await S.open({ lang, w }); await page.waitForFunction(() => PRO.tickers.d.BTC && PRO.tickers.d.BTC.q > 0);
+    const { page, ctx } = await S.open({ lang, w }); await page.evaluate(() => PRO.want('test', ['BTC'])); await page.waitForFunction(() => PRO.tickers.d.BTC && PRO.tickers.d.BTC.q > 0);
     const R = await page.evaluate(() => {
       const put = (s, o) => PRO._tkPut(s, Object.assign({ c: 100, o: 90, h: 110, l: 80, q: 5e6 }, o)), v = s => { const x = PRO.volOf(s); return x && [x.v, x.from, x.unit]; }, D = PRO.tickers.d, out = {};
       out.bn = v('BTC'); out.q = D.BTC.q; const k = Object.assign({}, D.BTC);
