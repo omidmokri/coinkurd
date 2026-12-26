@@ -1,0 +1,38 @@
+name: header-check
+# The header stands still while its price takes turns through the markets (tests/test_header_still.mjs): both glass capsules, every button and
+# every menu word, measured on each frame of a full round, in five languages, from phone to wide screen. Publishes nothing. Omid Dabbaghchi Mokri
+on:
+  push:
+    branches: ["main", "header-*"]
+    paths: ["assets/nx.css", "assets/nx.js", "assets/ui2.css", "assets/ui2.js", "assets/chrome.css", "assets/chrome.js", "assets/deep.css", "assets/pro/pro.css", "scripts/chrome.py", "tests/test_header_still.mjs", ".github/workflows/header-check.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: header-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  still:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ["1/4", "2/4", "3/4", "4/4"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -q -r requirements.txt
+      - name: Today's header in the pages this check opens, and the site's languages (from the cache)
+        run: |
+          python scripts/chrome.py
+          python scripts/i18n_ar.py --no-translate & python scripts/i18n_site.py --no-translate & wait
+      - name: Install Playwright (uses the runner's own Chrome)
+        env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" }
+        run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
+      - name: Nothing in the header moves
+        env: { PW: /tmp/pw/node_modules/playwright, CHROME: /usr/bin/google-chrome, AT_ONCE: "3" }
+        run: node tests/test_header_still.mjs ${{ matrix.part }}
