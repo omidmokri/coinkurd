@@ -1,7 +1,9 @@
 # Author: Omid Dabbaghchi Mokri. What this round looks at: name|JSON
 cat <<'L'
-a|{"do":["shot","eval:(()=>{const a=[],t=Date.now();window.__w=a;const i=setInterval(()=>{const s=PRO.MDash.state(),b=document.querySelector('.mk-v strong');a.push([Date.now()-t,s&&s.open,PRO.app.cells()[0].box.clientWidth,!!document.querySelector('.mk-wait'),b&&getComputedStyle(b).visibility])},120);setTimeout(()=>clearInterval(i),7000);PRO.app.cells()[0].setTF('4h');return 1})()","wait:7000","eval:(()=>{let l='';return __w.filter(q=>{const k=q.slice(1).join();if(k===l)return false;l=k;return true})})()","shot"]}
-b|{"tf":"4h","do":["eval:(()=>{PRO.app.cells()[0].setSym('ETH');return 1})()","wait:6000","shot","eval:(()=>{const c=PRO.app.cells()[0];c.cfg.inds=c.cfg.inds.filter(x=>x.id!=='our_kurdistanimokristrategy');c.indsChanged();return 1})()","wait:900","shot","eval:JSON.stringify([PRO.MDash.state().open,PRO.MDash.state().bar])"]}
-c|{"w":390,"h":844,"lang":"ckb","light":1,"do":["shot","click:[data-ma=open]","wait:900","shot"]}
-d|{"lang":"ckb","tf":"4h","do":["click:#pm-3d","wait:8000","shot"]}
+a_fa|{"h":650,"do":["eval:JSON.stringify([...document.scripts].map(s=>s.src).filter(s=>/mokri|app\\.js|pine/.test(s)))","shot","click:[data-mt=en]","shot","click:[data-ma=fold]","wait:600","shot","reload","shot","click:[data-ma=open]","wait:600","shot","eval:JSON.stringify([PRO.app.cells()[0].box.getBoundingClientRect().right,document.querySelector('.mk-dock').getBoundingClientRect().left,PRO.M3D_V,document.querySelectorAll('.pm-ptbl:not([hidden]) td').length])"]}
+b_ckb|{"lang":"ckb","coin":"IR_GERAM18","tf":"1d","light":1,"w":1440,"h":900,"do":["shot","click:[data-ma=lang]","shot","eval:(()=>{[...document.querySelectorAll('.pm-mi')].find(b=>/فارسی/.test(b.textContent)).click();return 1})()","wait:1500","shot"]}
+c_ph|{"w":390,"h":844,"tf":"1d","do":["wait:4000","shot","click:[data-ma=open]","wait:900","shot","click:.mk-net","wait:300","shot"]}
+d_phckb|{"w":390,"h":844,"lang":"ckb","light":1,"coin":"IR_GERAM18","tf":"1d","do":["wait:4000","click:[data-ma=open]","wait:900","shot","click:[data-ma=fold]","wait:600","shot"]}
+e_3d|{"lang":"ckb","tf":"4h","do":["click:#pm-3d","wait:9000","shot"]}
+f_kmr|{"lang":"kmr","tf":"1d","w":1440,"h":900,"do":["shot"]}
 L
