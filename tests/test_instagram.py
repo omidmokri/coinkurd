@@ -273,6 +273,8 @@ fresh(day=False); tick(4); ok(not made("ch-ig") and len(on("ch-fb")) == 1, "the 
 fresh(day=edition()); tick(4); ok(not made("ch-ig"), "not even when its note lies in Instagram's place")
 fresh(ed=edition(key="2026-12-24:d")); tick(4); ok(len(on("ch-ig")) == 1 and not made("ch-fb"), "and Instagram's report never goes to Facebook")
 fresh(day=edition(key="2026-12-24:d", n=3)); tick(4); ok(len(on("ch-ig")[0]["assets"]) == 3 and len(on("ch-fb")[0]["assets"]) == 10, "a compact report of three pictures on Instagram, the ten on Facebook")
+fresh(ed=edition(n=8), day=False); tick(4); ok(len(on("ch-fb")[0]["assets"]) == 8, "the eight pages of the new report on Facebook")
+fresh(ed=edition(n=6), day=False); tick(4); ok(not made("ch-fb") and rec("facebook")["state"] == "failed", "a report with pages missing is not sent")
 fresh(day=edition(key="2026-12-24:d", n=1, age=-30)); tick(3); ok(not made("ch-ig") and len(on("ch-fb")) == 1, "before its hour the daily report waits")
 fresh(day=edition(key="2026-12-24:d", n=0)); tick(3); ok(not made("ch-ig") and rec()["state"] == "failed", "a report without pictures is not sent")
 fresh(on=False); tick(3); ok(not G["asked"], "switch off: Buffer is not even asked")
@@ -448,8 +450,8 @@ ok(B.hand_over("k", "s", PICS, cap) is False, "an error here never reaches the T
 
 print("the Telegram report comes first")
 import bot_album as AL  # noqa: E402
-order = []
-AL.make = lambda ed, t, st: ({"pics": PICS, "caption": cap, "f": {"btc": {"price": 1.0}}, "tx": {"headline": "h", "ai": []}}, [])
+order, deck = [], {"etf_day": None}
+AL.make = lambda ed, t, st: ({"pics": PICS, "caption": cap, "f": {"btc": {"price": 1.0}}, "tx": {"headline": "h", "ai": []}, "deck": dict(deck)}, [])
 AL.A.tickers = lambda: {"BTC": {"price": 1.0}}
 AL.A.snapshot = lambda *a: {}
 AL.report_ok = lambda *a: order.append("report")
@@ -462,6 +464,10 @@ t0 = datetime.now(timezone.utc)
 s = {}
 AL.run_slot(s, "2026-12-24:m", "m", t0)
 ok(order == ["telegram", "report", "site", "instagram 2026-12-24:m"], "Instagram gets the report only after Telegram has it")
+alb0 = AL.make
+AL.make = lambda ed, t, st: ({k: v for k, v in alb0(ed, t, st)[0].items() if k != "deck"}, [])
+order.clear(); AL.run_slot({}, "2026-12-24:m", "m", t0); AL.make = alb0
+ok("telegram" in order and not any("instagram" in o for o in order), "the old pictures (the new pages failed) stay on Telegram, Facebook gets nothing")
 order.clear(); AL.run_slot(s, "2026-12-24:xadmin", "m", t0, extra=True)
 ok(not any("instagram" in o for o in order), "an extra edition stays on Telegram")
 AL.report_fail = lambda *a, **k: None

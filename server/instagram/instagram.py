@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Posts the market report of @Coin_Kurd: one compact post a day on instagram.com/coin_kurd, and the ten pictures of the
+Posts the market report of @Coin_Kurd: one compact post a day on instagram.com/coin_kurd, and the pictures of the
 morning and the evening on Entekhab's Facebook Page, and the planned posts of x.com/omid_mokri, each at its hour —
 Author: Omid Dabbaghchi Mokri.
 
@@ -61,7 +61,7 @@ X_LOAD = float(os.environ.get("IG_X_LOAD", "900"))
 PAGES = {"instagram": "اینستاگرام", "facebook": "فیسبوک"}
 # page → the bot's note for it, the reports it takes (d: the one of the day, m/e: morning and evening), how many pictures
 FEEDS = {"instagram": ("daily.json", re.compile(r"^\d{4}-\d{2}-\d{2}:d$"), range(1, 11)),
-         "facebook": ("edition.json", re.compile(r"^\d{4}-\d{2}-\d{2}:[me]$"), range(10, 11))}
+         "facebook": ("edition.json", re.compile(r"^\d{4}-\d{2}-\d{2}:[me]$"), range(7, 11))}
 
 
 class Refused(Exception):
@@ -236,7 +236,7 @@ def fetch(url, limit=8_000_000):
         return r.read(limit + 1), r.headers.get_content_type()
 
 
-def verify(ed, count=range(10, 11)):
+def verify(ed, count=range(7, 11)):
     """→ the pictures, each one compared with the bot's checksum"""
     base = str(ed.get("base") or "")
     if not re.fullmatch(re.escape(RAW) + r"[0-9a-f]{40}/", base):
@@ -613,7 +613,7 @@ def check():
         ed = json.loads(fetch(RAW + ref + "/edition.json")[0])
         ed["base"] = RAW + ref + "/"
     pics = verify(ed)
-    print("[OK] the ten pictures of a real report are reachable and are the ones the bot made")
+    print(f"[OK] the {len(pics)} pictures of a real report are reachable and are the ones the bot made")
     for kind in PAGES:
         if kind not in pg:
             continue
@@ -625,9 +625,9 @@ def check():
             r = ask(M_DELETE, i={"id": pid})["deletePost"]
         if r.get("__typename") != "DeletePostSuccess":
             raise Refused(f"the test draft on {kind} could not be deleted; delete it in Buffer by hand ({r.get('message')})", final=True)
-        if p.get("status") != "draft" or len(p.get("assets") or []) != 10 or not same(p.get("text"), ed["caption"]):
+        if p.get("status") != "draft" or len(p.get("assets") or []) != len(pics) or not same(p.get("text"), ed["caption"]):
             raise Refused(f"Buffer kept the {kind} post differently: {p.get('status')}, {len(p.get('assets') or [])} pictures", final=True)
-        print(f"[OK] Buffer took all ten pictures and the text for {kind} as one draft (report {ed['key']}); the draft is deleted, nothing was published")
+        print(f"[OK] Buffer took all {len(pics)} pictures and the text for {kind} as one draft (report {ed['key']}); the draft is deleted, nothing was published")
     write(os.path.join(SHARED, "poster", "pages.json"), pg)
 
 

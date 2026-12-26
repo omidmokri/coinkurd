@@ -3,7 +3,7 @@
 Author: Omid Dabbaghchi Mokri.
 
 Two feeds, because Omid wants one compact report a day on Instagram (24 Dec 2026) and not the ten pictures twice:
-  report  after a morning/evening report is in the Telegram channel, and only then, bot_album.py hands the same ten
+  report  after a morning/evening report is in the Telegram channel, and only then, bot_album.py hands the same
           pictures and the same text to this module. For the Facebook Page.
   daily   once a day at DAILY_AT, the three pictures and the text of daily_report.py. For Instagram. DAILY_APPROVED
           (and PAGE_APPROVED for the Page) switches it off again: False, and nothing more goes there.
@@ -32,7 +32,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "omidmokri/coinkurd")
 BRANCH = "instagram-outbox"
 FEEDS = {"report": ("pending", "edition.json", BRANCH), "daily": ("pending-daily", "daily.json", "instagram-daily")}
 DAILY_AT = (5, 30)                            # UTC: nine in the morning in Tehran; the evening (17:30) is for the reels
-PAGE_APPROVED = False                         # held 26 Dec 2026 before 16:00 UTC: Omid wants the new design first. On again only after his typed yes
+PAGE_APPROVED = True                          # held 26 Dec 2026 for the new design; on again the same day after his typed yes («بذارشون», 12:15 UTC)
 DAILY_APPROVED = False                        # held 26 Dec 2026: Omid wants a finding from the site's tools, not the price. On again only after his typed yes
 MAX_AGE = timedelta(hours=2)                  # a report older than this is not handed over: its prices are stale
 CAP_MAX = 2200                                # Instagram's caption limit

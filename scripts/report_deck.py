@@ -248,7 +248,7 @@ def p_money(f, last=None):
         cells.append(cell("قراردادهای باز", big(dv["oi"]), INK, pct(dv["oi24"]) if dv.get("oi24") is not None else "", tone(dv.get("oi24") or 0)))
     fu = dv.get("btc_funding")
     if fu is not None:
-        cells.append(cell("نرخ تأمین مالی", n(fu, 3) + "٪", RED if fu < 0 else INK, "فروشنده‌ها غالب" if fu < 0 else "اهرمِ خرید سنگین" if fu >= 0.03 else "عادی"))
+        cells.append(cell("نرخ تأمین مالی", n(fu, 3) + "٪", RED if fu <= -0.0005 else INK, "فروشنده‌ها غالب" if fu <= -0.0005 else "اهرمِ خرید سنگین" if fu >= 0.03 else "عادی"))
     if share:
         cells.append(cell("حساب‌های خرید", n(share) + "٪", INK, "از حساب‌ها"))
     wb = wh["tot"].get("BTC") or {}
@@ -267,7 +267,7 @@ def p_money(f, last=None):
                 low=min(range(len(days)), key=lambda i: days[i][1]), cells=cells, liq=liq, etf_day=d)
 
 
-FIG = re.compile(r"([۰-۹][۰-۹٬,٫.]*)\s*(میلیون|میلیارد|هزار|تریلیون|درصد|٪)\s*(دلار|بیت‌کوین|یورو)?")
+FIG = re.compile(r"([۰-۹][۰-۹٬,٫.]*)\s*(?:(درصد|٪)|(میلیون|میلیارد|هزار|تریلیون)\s+(?!(?:از|در|به|و|را|که|با|تا|برای|تومان)\b)([آ-ی‌]{3,12}))")
 
 
 def p_news(f, tx):
@@ -276,8 +276,8 @@ def p_news(f, tx):
         t = fa((tx["news"].get(x["id"]) or {}).get("what") if any(k.startswith("news") for k in tx["ai"]) else "") or fa(x["fa_t"])
         m = FIG.search(t)
         num = m.group(1).rstrip("٬,٫.") if m else ""
-        rows.append({"num": (num + "٪" if m.group(2) in ("درصد", "٪") else num) if m and len(num) <= 6 else "",
-                     "unit": "" if not m or m.group(2) in ("درصد", "٪") else (m.group(2) + " " + (m.group(3) or "")).strip(),
+        rows.append({"num": (num + "٪" if m.group(2) else num) if m and len(num) <= 6 else "",
+                     "unit": m.group(3) + " " + m.group(4) if m and m.group(3) else "",
                      "col": col, "t": t if t.endswith((".", "؟", "!")) else t + ".", "src": x["src"]})
     if len(rows) < 2:
         raise DeckError("خبر کافی نبود")
