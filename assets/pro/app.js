@@ -3055,6 +3055,7 @@
       /* when a name or ticker matches outright, look-alikes found only by a typo (XAUUSD and XAIUSDT) are left out */
       if (raw && r.length && -r[0][0] >= 300) r = r.filter(function (a) { return -a[0] >= 40; });
       r = r.slice(0, 150).map(function (a) { return a[2]; }); sel = 0;
+      if (raw && P.exprHits) r = P.exprHits(raw).concat(r);      /* a typed formula, BTCUSDT/ETHUSDT: its chart first (ratio.js; Omid Dabbaghchi Mokri) */
       list.innerHTML = r.length ? r.map(function (x, i) {
         var f = symInfo(x);
         var on = P.watchHas && P.watchHas(x), nm = P.pair(x);

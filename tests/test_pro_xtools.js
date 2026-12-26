@@ -3,7 +3,7 @@
 'use strict';
 const path = require('path'), fs = require('fs');
 global.window = { PRO: {} }; global.document = {};
-new Function('window', 'document', fs.readFileSync(path.join(__dirname, '..', 'assets', 'pro', 'xtools.js'), 'utf8'))(global.window, global.document);
+['xtools.js', 'ratio.js', 'season.js'].forEach(f => new Function('window', 'document', fs.readFileSync(path.join(__dirname, '..', 'assets', 'pro', f), 'utf8'))(global.window, global.document));
 const X = global.window.PRO.xcalc; let n = 0, fails = 0;
 const ok = (c, m) => { n++; if (!c) { fails++; console.log('FAIL', m); } }, near = (a, b, e) => Math.abs(a - b) < (e || 1e-9);
 const D = (y, m, d) => Date.UTC(y, m - 1, d) / 1000;
@@ -39,6 +39,26 @@ wb.push({ t: D(2024, 3, 1), c: c * 3 });                                    /* a
 const W = X.weekdays(wb);
 ok(near(W[2].avg, 2, 1e-6) && W[2].win === 100 && W[2].n === 4 && near(W[5].avg, -1, 1e-6) && W[5].win === 0 && near(W[3].avg, 0), 'weekday stats');
 ok(W.reduce((s, x) => s + x.n, 0) === 27, 'the jump across the gap is left out');
+
+/* years, their lines on one axis, their average (Omid Dabbaghchi Mokri) */
+const yb = []; for (let t = D(2022, 6, 1), p = 100; t <= D(2025, 3, 10); t += 86400) { const y = new Date(t * 1000).getUTCFullYear(); p *= y === 2023 ? 1.001 : y === 2024 ? 0.999 : 1; yb.push({ t, o: p, c: p }); }
+const YR = X.years(yb, D(2025, 3, 10));
+ok(YR.map(q => q.y + ':' + q.part).join() === '2022:first,2023:null,2024:null,2025:run', 'first and running years are marked ' + YR.map(q => q.part));
+ok(near(YR[1].r, (Math.pow(1.001, 365) - 1) * 100, 1e-6) && near(YR[2].r, (Math.pow(0.999, 366) - 1) * 100, 1e-6), 'a year from the last close before it, a leap year with its 366 days');
+const YL = X.yearLines(yb, YR); ok(YL[2023][0][0] === 0 && YL[2023][0][1] === 0 && near(YL[2023][YL[2023].length - 1][0], 12) && near(YL[2023][YL[2023].length - 1][1], YR[1].r, 1e-9) && YL[2022][0][0] > 5, 'lines start at zero, the first year where its candles start');
+const AV = X.avgLine([YL[2023], YL[2024]]); ok(near(AV[AV.length - 1][1], (YR[1].r + YR[2].r) / 2, 1e-9) && AV[0][1] === 0 && X.avgLine([YL[2023]]).length === 0, 'the average line');
+ok(near(X.yx(D(2024, 2, 29)), 2) && near(X.yx(D(2023, 2, 28)), 2) && near(X.yx(D(2023, 7, 31)), 7), 'every month ends at the same place in every year');
+const RU = X.months(yb, D(2025, 3, 10)); ok(RU.run && RU.run.y === 2025 && RU.run.m === 2 && X.months(yb, D(2025, 3, 10), 2024, 2024).stats[0].n === 1, 'the running month stands apart; chosen years only');
+const hb = []; for (let i = 0; i < 24 * 30; i++) hb.push({ t: D(2024, 1, 1) + i * 3600, o: 100, c: i % 24 === 7 ? 101 : 100 }); const HH = X.hours(hb, () => 3600 * 3.5); ok(near(HH[10].avg, 1) && HH[7].avg === 0, 'hours in a zone half an hour off'); ok(X.clear({ n: 100, avg: 1, sd: 0 }) === false && X.clear({ n: 5, avg: 9, sd: 1 }) === false && X.clear({ n: 100, avg: 1, sd: 4 }) && !X.clear({ n: 100, avg: 0.5, sd: 4 }), 'what stands out from chance');
+
+/* formulas */
+const F = s => /^[A-Z]+$/i.test(s) && s.toUpperCase() !== 'NOPE' ? s.toUpperCase() : null, val = (s, V) => X.val(X.parse(s, F).ast, V), V = { A: 6, B: 3, C: 2 }, bad = s => { try { X.parse(s, F); return 'ok'; } catch (e) { return e.k; } };
+ok(val('A/B/C', V) === 1 && val('A/(B/C)', V) === 4 && val('A-B-C', V) === 1 && val('A-(B-C)', V) === 5 && val('-A+B*C', V) === 0 && val('2*(A+B)−1', V) === 17 && val('a×۲÷٣', V) === 4 && val('1/A', V) === 1 / 6, 'order of the signs, brackets, Persian digits');
+ok(['', 'A/', '(A', 'A)', 'A B/', 'NOPE/A', '3', 'A//B', 'A+B+C+D+E+F+G', '1.2.3*A'].map(bad).join() === 'empty,end,end,syn,sym,sym,one,syn,many,num', 'what is wrong is told apart: ' + ['', 'A/', '(A', 'A)', 'A B/', 'NOPE/A', '3', 'A//B', 'A+B+C+D+E+F+G', '1.2.3*A'].map(bad));
+ok(['A/(B/C)', '(A+B)/2', 'A-(B-C)', '-A*B', 'A*(B+C)-1'].every(s => { const a = X.parse(s, F).ast, t = X.flat(a).map(q => q.s || (q.n != null ? q.n : q.o === 'neg' ? '-' : q.o)).join(''); return t === s; }), 'written back with no bracket too many or too few');
+const m3 = X.mix(X.parse('A-2*B+C', F).ast, { A: [{ t: 1, o: 9, h: 10, l: 8, c: 9 }, { t: 3, o: 9, h: 12, l: 8, c: 10 }], B: [{ t: 2, o: 1, h: 1, l: 1, c: 1 }, { t: 3, o: 1, h: 2, l: 1, c: 2 }], C: [{ t: 3, o: 1, h: 1, l: 1, c: 1 }] }); ok(m3.length === 1 && m3[0].o === 8 && m3[0].c === 7 && m3[0].h === 9 && m3[0].l === 7, 'three markets, on the one time they share');
+const pb = Array.from({ length: 40 }, (_, i) => ({ t: i, c: i < 39 ? 10 + i % 2 : 13 })), pl = X.place(pb, 40); ok(pl.pc === 100 && pl.z > 3 && pl.n === 40 && X.place(pb.slice(0, 5), 40) === null && X.place(pb.map(b => ({ c: 5 })), 20).z === null, 'place among the last closes');
+ok(near(X.corr(pb.map((b, i) => ({ t: i, c: 10 + Math.sin(i) })), pb.map((b, i) => ({ t: i, c: 1 / (10 + Math.sin(i)) })), 30).r, -1, 1e-9), 'correlation');
 
 /* treemap: fills the box, areas in proportion, nothing outside or overlapping */
 const items = [50, 20, 10, 8, 6, 3, 2, 1].map(v => ({ v })), T = X.treemap(items, 400, 300);
