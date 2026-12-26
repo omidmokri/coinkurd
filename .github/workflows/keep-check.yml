@@ -46,7 +46,11 @@ jobs:
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "shots:shots-keep-${{ strategy.job-index }}"
   tools:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ["menu,bt", "screener,portfolio", "risk,deriv,ratio", "season,alert,mtf", "levels,keys,pad"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -56,7 +60,7 @@ jobs:
         env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" }
         run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
       - name: The Tools menu, every tool
-        env: { PW: /tmp/pw/node_modules/playwright }
+        env: { PW: /tmp/pw/node_modules/playwright, ONLY: "${{ matrix.part }}" }
         run: node tests/pro_tools.js /tmp/shots-tools
   layouts:                # the chart layouts and what is kept in step between charts (tests/pro_layouts.js)
     runs-on: ubuntu-latest
