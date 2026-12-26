@@ -17,7 +17,7 @@ async function cdp(d) {
   D.ws = new WebSocket(t.webSocketDebuggerUrl.replace('localhost', '127.0.0.1')); D.n = 0; D.w = {}; await new Promise((r, j) => { D.ws.onopen = r; D.ws.onerror = j; });
   D.ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && D.w[m.id]) { D.w[m.id](m); delete D.w[m.id]; } }; return D;
 }
-async function send(d, method, params = {}) { const D = await cdp(d), id = ++D.n; return new Promise((r, j) => { const t = setTimeout(() => j(new Error('cdp timeout ' + method)), 30000); D.w[id] = m => { clearTimeout(t); m.error ? j(new Error(JSON.stringify(m.error))) : r(m.result); }; D.ws.send(JSON.stringify({ id, method, params })); }); }
+async function send(d, method, params = {}) { const D = await cdp(d), id = ++D.n; return new Promise((r, j) => { const t = setTimeout(() => j(new Error('cdp timeout ' + method)), 90000); D.w[id] = m => { clearTimeout(t); m.error ? j(new Error(JSON.stringify(m.error))) : r(m.result); }; D.ws.send(JSON.stringify({ id, method, params })); }); }
 async function ev(d, js) { const r = await send(d, 'Runtime.evaluate', { expression: js, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(d + ' js: ' + JSON.stringify(r.exceptionDetails).slice(0, 300)); return r.result.value; }
 const find = (sel, txt, last) => `(()=>{const q=[...document.querySelectorAll(${JSON.stringify(sel)})].filter(e=>e.getClientRects().length&&(${JSON.stringify(txt || '')}===''||e.textContent.includes(${JSON.stringify(txt || '')})));return q[${last ? 'q.length-1' : 0}]})()`;
 const until = async (f, ms, what) => { const t = Date.now(); while (Date.now() - t < ms) { try { if (await f()) return true; } catch { } await sleep(700); } throw new Error('waited in vain: ' + what); };
@@ -38,7 +38,7 @@ const touch = (d, r) => sh(d, `input tap ${Math.round(r[0] + r[2] / 2)} ${Math.r
 /* a touch inside the page: a short one, because on a slow emulator 'input tap' turns into a long press */
 const tapIn = async (d, r) => { const o = origin(d), k = await ev(d, 'devicePixelRatio'); await send(d, 'Input.synthesizeTapGesture', { x: (r[0] + r[2] / 2 - o[0]) / k, y: (r[1] + r[3] / 2 - o[1]) / k, duration: 40, tapCount: 1, gestureSourceType: 'touch' }); };
 /* keep the screen with the place marked, then press it */
-async function press(d, name, e, o = {}) { const r = await rect(d, e, o.scroll); if (!r) { await shot(d, 'ERR-' + name); throw new Error('not found: ' + name); } if (name) await shot(d, name, { tap: r }); await tapIn(d, r); await sleep(o.wait || 1200); return r; }
+async function press(d, name, e, o = {}) { let r = await rect(d, e, o.scroll); if (r) { const w = origin(d); if (r[1] < w[1] + 170 && !/ch-side-btn|ch-x/.test(e) || r[1] + r[3] > w[1] + w[3] - 40 || r[1] < w[1]) r = await rect(d, e, 'center'); } if (!r) { await shot(d, 'ERR-' + name); throw new Error('not found: ' + name); } if (name) await shot(d, name, { tap: r }); await tapIn(d, r); await sleep(o.wait || 1200); return r; }
 async function type(d, e, t) { await ev(d, `(()=>{const e=${e};e.focus({preventScroll:true});})()`); await sleep(300); await send(d, 'Input.insertText', { text: t }); await sleep(700); if (/mInputShown=true/.test(sh(d, 'dumpsys input_method'))) { sh(d, 'input keyevent 4'); await sleep(900); } }
 const store = d => ev(d, `JSON.parse(localStorage.getItem('ek_cashu_v1')||'null')`);
 const bal = async d => { const s = await store(d); let n = 0; for (const u in s.mints) for (const p of s.mints[u].proofs) n += +p.amount; return n; };
