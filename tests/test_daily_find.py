@@ -29,7 +29,7 @@ REAL = {k: json.load(open(os.path.join(ROOT, "data", k + ".json"), encoding="utf
 now = max(A.parse_dt(REAL[k]["updated_at"]) for k in ("opportunity", "scanstats")) + timedelta(minutes=30)
 D = copy.deepcopy(REAL)
 A.site = lambda name, ttl=0: D.get(name)
-A.klines = lambda s, t, m: [{"c": 50000 + (i * 7919) % 3000} for i in range(m)]
+A.klines = lambda s, t, m: [{"t": (now.timestamp() - 3600 - 86400 * (m - 1 - i)) * 1000, "c": 50000 + (i * 7919) % 3000} for i in range(m)]
 
 
 def tell(key, at=None):
@@ -48,7 +48,6 @@ told = [k for k in F.FINDERS if tell(k)]
 ok(told, "today's files hold at least one finding")
 # old files: nobody tells anything
 late = now + timedelta(days=3)
-A.klines = lambda s, t, m: [{"c": 50000}] * m
 ok(not [k for k in F.FINDERS if tell(k, late)], "three days later the same files tell nothing")
 ok(F.make(late) is None, "and nothing is made")
 

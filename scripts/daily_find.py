@@ -118,7 +118,7 @@ def twins(now):
     need(len(L) == 10 and all(len(a["path"]) == 31 for a in L) and m.get("history_days", 0) > 2000, "lab: too few days")
     need(T.get("date", "") >= (now - timedelta(days=1)).strftime("%Y-%m-%d"), "lab: not today")
     k = A.klines("BTC", "1d", 31)
-    need(len(k) == 31, "no candles")
+    need(len(k) == 31 and timedelta(0) <= now - datetime.fromtimestamp(k[-1]["t"] / 1000, timezone.utc) < timedelta(hours=25), "no candles of today")
     past = [c["c"] / k[-1]["c"] * 100 for c in k]
     up = sum(a["f30"] > 0 for a in L)
     best, worst = max(a["f30"] for a in L), min(a["f30"] for a in L)
