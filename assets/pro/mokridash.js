@@ -143,7 +143,7 @@
       '<div class="mk-sw"' + tip(o.pw) + '>' + sun(st, o.pwn || 0) + '</div>' +
       '<div class="mk-vd"><div class="mk-v"' + tip(o.v) + '><strong>' + rich(o.vt) + '</strong>' + (o.vn ? '<bdi class="n mk-vn" dir="ltr">' + esc(o.vn) + '</bdi>' : '') + '</div>' +
       (seg.length ? '<div class="mk-why"' + tip(o.w) + '>' + seg.map(function (q) { return '<span>' + rich(q) + '</span>'; }).join('') + '</div>' : '') +
-      (o.pw ? '<div class="mk-pw"' + tip(o.pw) + '><span>' + esc(o.pwl) + '</span><b>' + esc(o.pwv) + '</b></div>' : '') + '</div></div>';
+      (o.pw ? '<div class="mk-pw"' + tip(o.pw) + '><span>' + esc(o.pwl) + '</span> <b>' + esc(o.pwv) + '</b></div>' : '') + '</div></div>';
   }
   function body(o, tall) {
     var s = hero(o), t = net(o), nx = o.tw.filter(function (c) { return c !== t; });
