@@ -93,9 +93,10 @@ jobs:
           done
       - name: Film
         timeout-minutes: 25
-        run: export PATH=$ANDROID_HOME/platform-tools:$PATH; node film/app.mjs /tmp/shots
+        run: export PATH=$ANDROID_HOME/platform-tools:$PATH; timeout 1200 node film/app.mjs /tmp/shots 2>&1 | tee /tmp/film.log; cp /tmp/film.log /tmp/shots/; exit ${PIPESTATUS[0]}
       - if: always()
-        run: export PATH=$ANDROID_HOME/platform-tools:$PATH; for d in emulator-5554 emulator-5556; do adb -s $d logcat -d | grep -iE "EkMesh|AndroidRuntime|chromium" | tail -60 > /tmp/shots/log-$d.txt; done || true
+        timeout-minutes: 3
+        run: export PATH=$ANDROID_HOME/platform-tools:$PATH; for d in emulator-5554 emulator-5556; do timeout 40 adb -s $d logcat -d -t 4000 | grep -iE "EkMesh|AndroidRuntime|chromium" | tail -60 > /tmp/shots/log-$d.txt; done || true
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: app-shots, path: /tmp/shots, retention-days: 5 }
