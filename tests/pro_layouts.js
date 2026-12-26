@@ -1,6 +1,6 @@
 /* Author: Omid Dabbaghchi Mokri
    /market/: the chart layouts and what is kept in step between charts, pressed with a real mouse.
-   Usage: node tests/pro_layouts.js [outdir]     ONLY=lay,keep,sym,tf,cross,time,range,ind,size,phone,big (all when empty)
+   Usage: node tests/pro_layouts.js [outdir]     ONLY=lay1..lay6,keep,sym,tf,cross,time,range,ind,size,phone,big (all when empty)
    Binance is played here in its own answer format, every other outside host is cut. PW: the playwright module. */
 const path = require('path'), fs = require('fs'), http = require('http');
 const { chromium } = require(process.env.PW || '/opt/npm-tools/node_modules/playwright');
@@ -77,9 +77,9 @@ const SHAPE = { '1': [1, 1], '2v': [2, 1], '2h': [1, 2], '3v': [3, 1], '3': [2, 
   const near = (a, b, e) => Math.abs(a - b) <= e;
 
   /* ---- the eleven layouts */
-  for (const lang of ['fa', 'en']) await part('lay', async () => {
+  for (const [n, lang, L] of [['lay1', 'fa', ['1', '3', '4', '6', '2v']], ['lay2', 'fa', ['8', '9', '2h', '3v']], ['lay3', 'fa', ['12', '16']], ['lay4', 'en', ['1', '3', '4', '2v', '2h', '3v']], ['lay5', 'en', ['6', '8', '9', '12']], ['lay6', 'en', ['16']]]) await part(n, async () => {
     const { page, ctx } = await open({ lang });
-    for (const l of Object.keys(N)) {
+    for (const l of L) {
       await lay(page, l); const s = await see(page), C = s.c, g = await page.evaluate(() => { const r = document.querySelector('#pm-grid').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
       const xs = new Set(C.map(c => Math.round(c.x))).size, ys = new Set(C.map(c => Math.round(c.y))).size;
       ok(lang + ' ' + l + ': ' + N[l] + ' charts in ' + SHAPE[l].join('×') + ', each with candles', s.lay === l && s.n === N[l] && xs === SHAPE[l][0] && ys === SHAPE[l][1] && C.every(c => c.bars > 100 && !c.msg), { n: s.n, xs, ys, bars: C.map(c => c.bars).join() });
