@@ -13,6 +13,24 @@ jobs:
       - uses: actions/checkout@v4
       - id: w
         run: echo "what=$(cat film/what.txt)" >> $GITHUB_OUTPUT; echo "ids=$(cat film/ids.txt 2>/dev/null)" >> $GITHUB_OUTPUT
+  probe:
+    needs: plan
+    if: contains(needs.plan.outputs.what, 'probe')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          pip install -q huggingface_hub
+          python - <<'PY'
+          from huggingface_hub import HfApi, hf_hub_download as g
+          for r in ["mehdi-hf/pocket-tts-farsi-v2", "mehdi-hf/Homo-GE2PE-Persian-HF"]:
+              fs = [f.rfilename for f in HfApi().model_info(r).siblings]; print(r, fs)
+              print(open(g(r, "README.md"), encoding="utf8").read()[:9000])
+              for f in fs:
+                  if f.endswith((".yaml", ".yml", "requirements.txt")) or f in ("example.py", "inference.py"): print("=====", f); print(open(g(r, f), encoding="utf8").read()[:5000])
+          PY
   voice:
     needs: plan
     if: contains(needs.plan.outputs.what, 'voice')
