@@ -432,6 +432,7 @@
   d.addEventListener('selectionchange', function () { clearTimeout(bubT); bubT = setTimeout(placeBub, 260); });
   d.addEventListener('keydown', function (e) {
     if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyR') {
+      if (e.defaultPrevented) return;                    /* on /market/ Alt+R is «reset chart view»: the page took it, so nothing is read aloud (Omid Dabbaghchi Mokri) */
       e.preventDefault(); var s = selRange(), k = s ? s.cloneRange() : null;
       reader().then(function (R) { if (k) R.range(k); else if (R.playing) R.toggle(); else R.page(); });
     } else if (e.key === 'Escape') {
