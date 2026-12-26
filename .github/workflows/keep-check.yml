@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [lay, "keep,sym", "tf,cross", "time,range", "ind,size", "phone,big"]
+        part: [lay, "keep,sym", "tf,cross", "time,range", "ind,size", phone, big]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

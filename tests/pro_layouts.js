@@ -154,16 +154,19 @@ const SHAPE = { '1': [1, 1], '2v': [2, 1], '2h': [1, 2], '3v': [3, 1], '3': [2, 
   /* ---- the crosshair */
   await part('cross', async () => {
     const { page, ctx } = await open({}); await lay(page, '3'); await sync(page, {}); await pick(page, 1); await symbol(page, 'BTC'); await pick(page, 0); await symbol(page, 'BTC'); await tf(page, '4h');
-    await page.evaluate(() => { window.__x = {}; PRO.app.cells().forEach(c => c.chart.subscribeCrosshairMove(p => { __x[c.i] = p && p.time != null && p.point ? { t: p.time, y: p.point.y, p: c.main.coordinateToPrice(p.point.y) } : null; })); });
-    const over = async (i, fx) => { await page.evaluate(() => { window.__x = {}; }); const s = await see(page); await page.mouse.move(...mid(s.c[i], fx)); await page.mouse.move(...mid(s.c[i], fx + 0.02, 0.33)); await page.waitForTimeout(250); return { x: await page.evaluate(() => __x), s }; };
-    const o = await over(0, 0.6); ok('off: the line shows in one chart only', o.x[0] && !o.x[1] && !o.x[2], o.x);
+    /* the library says nothing about a line it was handed, so each chart is asked to report the line it shows, and its row of numbers is read */
+    await page.evaluate(() => { window.__x = {}; PRO.app.cells().forEach(c => c.chart.subscribeCrosshairMove(p => { __x[c.i] = p && p.time != null && p.point ? { t: p.time, p: c.main.coordinateToPrice(p.point.y) } : null; })); });
+    const lines = async () => { await page.waitForTimeout(250); return page.evaluate(async () => { window.__x = {}; PRO.app.cells().forEach(c => { const D = c.main.data(); c.main.update(D[D.length - 1]); }); await new Promise(r => setTimeout(r, 250)); return { x: __x, o: PRO.app.cells().map(c => c.el.querySelector('.pm-ohlc').textContent) }; }); };
+    const over = async (i, fx) => { const s = await see(page); await page.mouse.move(...mid(s.c[i], fx)); await page.mouse.move(...mid(s.c[i], fx + 0.02, 0.33)); const l = await lines(); return { x: l.x, o: l.o, s }; };
+    const rest = await lines(); const o = await over(0, 0.6); ok('off: the line shows in one chart only', o.x[0] && !o.x[1] && !o.x[2], o.x);
     await sync(page, { cross: 1 });
     for (const i of [0, 1, 2]) {
-      const { x, s } = await over(i, 0.62), others = [0, 1, 2].filter(j => j !== i), day = 86400;
-      ok('on, from chart ' + (i + 1) + ': the same moment in the others', x[i] && others.every(j => x[j] && x[j].t <= x[i].t + s.c[i].sec && x[i].t < x[j].t + Math.max(s.c[j].sec, 1) + 1), { x, tf: s.c.map(c => c.tf) });
+      const { x, s, o } = await over(i, 0.62), others = [0, 1, 2].filter(j => j !== i);
+      ok('on, from chart ' + (i + 1) + ': the same moment in the others', x[i] && others.every(j => x[j] && x[j].t < x[i].t + s.c[i].sec && x[i].t < x[j].t + Math.max(s.c[j].sec, s.c[i].sec)), { x, tf: s.c.map(c => c.tf) });
+      ok('… and their rows of numbers tell that candle', others.every(j => o[j] && o[j] !== rest.o[j]), o);
       if (i < 2) ok('… and, for the same coin, the same price', x[i] && x[1 - i] && near(x[1 - i].p / x[i].p, 1, 0.004), [x[i] && x[i].p, x[1 - i] && x[1 - i].p]);
     }
-    await shot(page, 'cross'); await page.mouse.move(700, 20); await page.waitForTimeout(250); const x = await page.evaluate(() => __x); ok('the mouse leaves: no line stays behind', !x[0] && !x[1] && !x[2], x); await ctx.close();
+    await shot(page, 'cross'); await page.mouse.move(700, 20); const l = await lines(); ok('the mouse leaves: no line stays behind, the rows tell the newest candle again', !l.x[0] && !l.x[1] && !l.x[2] && l.o.join() === rest.o.join(), l); await ctx.close();
   });
 
   /* ---- scrolling in step */
@@ -250,7 +253,9 @@ const SHAPE = { '1': [1, 1], '2v': [2, 1], '2h': [1, 2], '3v': [3, 1], '3': [2, 
   /* ---- sixteen charts on a weak computer: the processor four times slower */
   await part('big', async () => {
     const { page, ctx } = await open({}); const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    const busy = async n => { const b = await page.evaluate(() => new Promise(r => { let l = performance.now(), t0 = l, w = 0, k = 0; const f = () => { const n = performance.now(); w += Math.max(0, n - l - 20); l = n; k++; if (n - t0 > 4000) r({ busy: Math.round(w / (n - t0) * 100), k }); else setTimeout(f, 0); }; f(); })); console.log('  load', n, JSON.stringify(b)); return b.busy; };
     const t0 = Date.now(); await lay(page, '16'); const t1 = Date.now() - t0; ok('sixteen charts are there within 15 s', (await see(page)).c.every(c => c.bars > 100) && t1 < 15000, t1 + ' ms');
+    const idle = await busy('sixteen charts at rest'); ok('at rest the page leaves the processor free', idle < 35, idle + ' %'); await shot(page, 'big_0');
     const lag = async () => { const s = await see(page); await page.evaluate(() => { window.__f = []; let l = performance.now(); const f = n => { __f.push(n - l); l = n; if (window.__f) requestAnimationFrame(f); }; requestAnimationFrame(f); }); await drag(page, mid(s.c[5], 0.2), mid(s.c[5], 0.8), 40); return page.evaluate(() => { const f = __f.sort((a, b) => a - b); window.__f = null; return { n: f.length, mid: Math.round(f[f.length >> 1]), p90: Math.round(f[Math.floor(f.length * 0.9)]), max: Math.round(f[f.length - 1]) }; }); };
     await sync(page, {}); const a = await lag(); await sync(page, { cross: 1, time: 1, range: 1 }); const b = await lag();
     ok('a drag stays smooth enough with everything in step', b.mid <= 120 && b.p90 <= 400, { off: a, on: b }); const s = await see(page); const e = Math.max(...s.c.map(c => c.sec)) * 1.1;
