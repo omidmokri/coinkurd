@@ -1,0 +1,46 @@
+# runs on the CI machine: three pictures at a time, before (neu 0) and after (neu 1)
+O=/tmp/o; S=tests/m3u_shots.mjs; L=/tmp/list; : > $L
+L7='"w":1366,"h":768'; PH='"w":390,"h":844'; LS='"w":844,"h":390'
+for n in 0 1; do
+a(){ echo "$1_$n|{$2,\"neu\":$n,\"do\":[$3]}" >> $L; }
+a lt_blocks "$L7,\"tf\":\"4h\"" '"shot","cam:above","shot","cam:profile","shot"'
+a lt_two "$L7,\"tf\":\"4h\",\"style\":\"two\"" '"shot","s:imb","shot","s:net","shot"'
+a lt_ours "$L7,\"tf\":\"1h\",\"style\":\"candles\",\"ours\":1,\"bg\":\"#04202c\"" '"shot","x:cut","shot"'
+a lt_life "$L7,\"tf\":\"1h\",\"style\":\"life\",\"np\":1,\"lang\":\"ckb\"" '"shot","s:weave","shot","s:candles","shot"'
+a lt_floors "$L7,\"tf\":\"4h\",\"style\":\"candles\"" '"cam:floors","shot","cam:days","shot"'
+a lt_whole "$L7,\"tf\":\"1h\",\"lang\":\"en\"" '"cam:walls","shot","cam:whole","shot"'
+a lt_light "$L7,\"tf\":\"1h\",\"light\":1,\"bg\":\"#ffffff\"" '"shot","cam:above","shot"'
+a ph_blocks "$PH,\"tf\":\"4h\"" '"shot","cam:above","shot","cam:profile","shot"'
+a ph_ours "$PH,\"tf\":\"1h\",\"style\":\"candles\",\"ours\":1,\"bg\":\"#04202c\"" '"shot"'
+a ph_life "$PH,\"tf\":\"1h\",\"style\":\"life\",\"np\":1,\"lang\":\"ckb\"" '"shot","cam:floors","shot","cam:walls","shot"'
+a ph_two "$PH,\"tf\":\"1h\",\"style\":\"two\",\"lang\":\"en\"" '"shot","cam:days","shot","cam:whole","shot"'
+a ls_blocks "$LS,\"tf\":\"4h\"" '"shot","cam:above","shot"'
+a ls_ours "$LS,\"tf\":\"1h\",\"style\":\"candles\",\"ours\":1,\"bg\":\"#04202c\"" '"shot"'
+a ls_floors "$LS,\"tf\":\"4h\",\"lang\":\"en\"" '"cam:floors","shot","cam:days","shot","cam:walls","shot"'
+done
+n=1; a lt_replay "$L7,\"tf\":\"1h\"" '"rp:1","shot"'
+a ph_replay "$PH,\"tf\":\"1h\"" '"rp:1","shot"'
+a ls_replay "$LS,\"tf\":\"1h\"" '"rp:1","shot"'
+a lt_light2 "$L7,\"tf\":\"4h\",\"light\":1,\"style\":\"two\"" '"shot","p:style","shot"'
+a ph_light "$PH,\"tf\":\"4h\",\"light\":1" '"shot","p:layers","shot"'
+a lt_tape "$L7,\"tf\":\"4h\"" '"cam:tape","shot","cam:front","shot"'
+a ph_tape "$PH,\"tf\":\"4h\"" '"cam:tape","shot","cam:front","shot","cam:whole","shot"'
+a lt_menu "$L7,\"tf\":\"4h\"" '"p:view","shot","p:style","shot","p:layers","shot"'
+a ph_menu "$PH,\"tf\":\"4h\"" '"p:view","shot","p:style","shot","p:layers","shot"'
+a ls_menu "$LS,\"tf\":\"4h\"" '"p:view","shot","p:layers","shot"'
+a lt_fan4 "$L7,\"tf\":\"4h\",\"style\":\"candles\",\"bg\":\"#04202c\"" '"cam:fan","shot","cam:front","shot"'
+a lt_fan1 "$L7,\"tf\":\"1h\",\"style\":\"candles\",\"lang\":\"en\"" '"cam:fan","shot","cam:above","shot"'
+a ph_fan "$PH,\"tf\":\"4h\",\"style\":\"candles\"" '"cam:fan","shot"'
+a lt_planL "$L7,\"tf\":\"1h\",\"style\":\"candles\",\"plan\":\"long\"" '"cam:plan","shot","cam:profile","shot"'
+a lt_planS "$L7,\"tf\":\"4h\",\"style\":\"candles\",\"plan\":\"short\",\"lang\":\"ckb\",\"light\":1" '"cam:plan","shot"'
+a lt_planD "$L7,\"tf\":\"4h\",\"style\":\"candles\",\"plan\":\"short\"" '"cam:plan","shot","cam:tape","shot"'
+a ls_fan "$LS,\"tf\":\"4h\",\"style\":\"candles\"" '"cam:fan","shot"'
+a ls_plan "$LS,\"tf\":\"1h\",\"style\":\"candles\",\"plan\":\"long\"" '"cam:plan","shot"'
+a lt_fanmenu "$L7,\"tf\":\"4h\",\"style\":\"candles\"" '"cam:fan","p:view","shot"'
+a ph_plan "$PH,\"tf\":\"1h\",\"style\":\"candles\",\"plan\":\"long\"" '"cam:plan","shot"'
+for G in fa ckb en; do for M in 0 1; do Z=""; [ $M = 1 ] && Z=',"light":1,"bg":"#ffffff"'
+a n46_lt_${G}_$M "$L7,\"tf\":\"4h\",\"style\":\"candles\",\"lang\":\"$G\",\"plan\":\"long\"$Z" '"cam:fan","shot","cam:plan","shot"'
+a n46_ph_${G}_$M "$PH,\"tf\":\"4h\",\"style\":\"candles\",\"lang\":\"$G\",\"plan\":\"short\"$Z" '"cam:fan","shot","cam:plan","shot"'
+done; done
+[ -n "$ONLY" ] && grep -E "$ONLY" $L > $L.2 && mv $L.2 $L
+xargs -d '\n' -P 3 -I{} sh -c 'x="$1"; timeout 150 node '$S' '$O' "${x%%|*}" "${x#*|}"' _ {} < $L 2>&1 | tee $O/log.txt

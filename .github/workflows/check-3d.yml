@@ -1,0 +1,39 @@
+name: check-3d
+# The 3D chart of the live /market/ with real prices, in headless Chrome; pictures and numbers go to the side branch shots-3d. Publishes nothing. (Omid Dabbaghchi Mokri)
+on:
+  push:
+    branches: ["check-3d2"]
+permissions:
+  contents: write
+concurrency:
+  group: check-3d2
+  cancel-in-progress: true
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      max-parallel: 8
+      matrix:
+        k: [a, b, c, d]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund playwright@1.63.0
+      - run: |
+          export PW=/tmp/pw/node_modules/playwright LOCAL=0; mkdir -p /tmp/o; L=/tmp/o/${{ matrix.k }}.txt; for i in $(seq 1 130); do v=$(curl -fsSL "https://entekhab.net/market/?x=$i" | grep -o 'pro/app.js?v=[0-9]*' | head -1 | grep -o '[0-9]*$'); [ "${v:-0}" -ge 209 ] && break; sleep 20; done; echo "app v$v"; date -u; sleep 15; L=/tmp/o/${{ matrix.k }}.txt
+          l(){ node tests/m3l_live.mjs /tmp/o "$@" 2>&1 | tee -a $L; }
+          t(){ node tests/m3c_clear.mjs /tmp/o "$@" 2>&1 | tee -a $L; }
+          s(){ node tests/m3u_shots.mjs /tmp/o "$@" 2>&1 | tee -a $L; }
+          V='"cams":["front","turned","above","profile"]'
+          case ${{ matrix.k }} in
+          a) l a1 '{"styles":["candles","life"],"cams":["front"]}' & s c1 '{"tf":"4h","coin":"ETH","style":"candles","do":["cam:level","shot","at:0.5,0.3","shot","cam:hours","shot"]}' & wait ;;
+          b) s c2 '{"tf":"1h","style":"candles","do":["s:flow","shot","p:layers","g:flow","shot"]}' & s c3 '{"tf":"1h","style":"candles","lang":"ckb","light":1,"ours":1,"do":["s:flow","shot","cam:level","shot"]}' & wait ;;
+          c) s d1 '{"w":390,"h":844,"tf":"1h","coin":"SOL","style":"candles","do":["s:flow","shot","cam:level","shot","cam:hours","shot"]}' & node tests/m3l_keep.mjs /tmp/o kl 2>&1 | tee -a $L & wait ;;
+          d) t fl '{"on":{"flow":true},"shots":0,"tfs":["1h","4h"],"styles":["candles","life"],"cams":["front","turned","above"]}' & node tests/m3l_tv.mjs /tmp/o 2>&1 | tee -a $L & wait ;;
+          esac
+      - run: |
+          cd /tmp/o && for i in 1 2 3 4 5 6 7 8; do rm -rf .git; git init -q; git checkout -q -b w; git add -A; git -c user.name="market-check" -c user.email="actions@users.noreply.github.com" commit -q -m "3D check ${{ matrix.k }}"; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/shots-3d2-${{ matrix.k }} && break; sleep 5; done
