@@ -268,7 +268,7 @@
   /* the strategy's tables, the flat chart's own, in the free part of the view */
   function tables() {
     /* while the cut is on, its card takes the tables' place: one thing to read at a time, and the scene stays where it is */
-    var w = X.tbl, cutOn = X.tool === 'cut' && !!X.cut && V.mode === 'one', on = !!(X.g && !cutOn && C.otab && V.mode === 'one' && X.sc.T && X.sc.T.length && !kit().hid(X.g).t);
+    var w = X.tbl, cutOn = X.tool === 'cut' && !!X.cut && V.mode === 'one', on = !!(X.g && !cutOn && C.otab && V.mode === 'one' && X.sc.T && X.sc.T.length && !kit().hid(X.g).t && !(P.MDash && P.MDash.state() && P.MDash.state().on));
     if (!on) { if (w) w.hidden = true; pad(cutOn && V.cv.clientWidth > 760 ? V.padR || 278 : 0); return; }
     if (!w) { w = X.tbl = d.createElement('div'); w.className = 'pm-ptbl m3d-ptbl'; V.el.insertBefore(w, K.$('.m3d-top', V.el)); }
     w.hidden = false;

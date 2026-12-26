@@ -2136,3 +2136,6 @@ is untouched.
   (tables, labels, their explanations, the settings window) in Sorani, Kurmanji and the strategy's own English, chosen in its first setting; Kurdish pages start in Kurdish. Only words: no number, line or
   trade changes and the engine is not asked again (`ours.js` `sceneOf` takes `in_0` out first). A new sentence of the script needs a line in `W`, numbers written as `#`; `P.Mokri.missed()` lists what has
   none. Test: `node tests/test_mokri.js`.
+- **The dashboard of Kurdistani Mokri Strategy** (owner, 2026-12-26: «داشبورد را با زیباترین UI UX فوق حرفه ای مزین کن»): `assets/pro/mokridash.js` + `mokridash.css` read the finished tables of the picture and show the
+  same words, figures and explanations in a column beside the chart (folded: one line under it; phone: half and half), so nothing lies on the candles. No figure is worked out there; an unknown row is shown as it
+  stands. `pine.js` `placeTables` and `m3x.js` `tables()` ask `P.MDash` first. Test: `node tests/test_mokridash.js`. Don't use the class `nx` inside it: `nx.css` gives it a full screen's height.

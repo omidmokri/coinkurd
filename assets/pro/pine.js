@@ -582,6 +582,8 @@
     var sc = g.sc, ds = hid(g), host = g.cell.box, pn = g.cell.chart.panes()[k], pe = pn && pn.getHTMLElement && pn.getHTMLElement();
     var wrap = g.tbl[k];
     if (!sc.T || ds.t || !pe || !host) { if (wrap) wrap.hidden = true; return; }
+    /* Mokri Strategy's panel stands beside the chart, never on the candles (mokridash.js, Omid Dabbaghchi Mokri) */
+    if (P.MDash && P.MDash.takes(g)) { if (wrap) wrap.hidden = true; return; }
     if (!wrap) {
       wrap = g.tbl[k] = document.createElement('div'); wrap.className = 'pm-ptbl'; host.appendChild(wrap);
       var sig0 = '';
