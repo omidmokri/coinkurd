@@ -1,0 +1,37 @@
+name: check-3d
+# The 3D chart of the live /market/ with real prices, in headless Chrome; pictures and numbers go to the side branch shots-3d. Publishes nothing. (Omid Dabbaghchi Mokri)
+on:
+  push:
+    branches: ["check-3d"]
+permissions:
+  contents: write
+concurrency:
+  group: check-3d
+  cancel-in-progress: true
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      max-parallel: 8
+      matrix:
+        k: [a, b]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund playwright@1.63.0
+      - run: |
+          export PW=/tmp/pw/node_modules/playwright LOCAL=1; mkdir -p /tmp/o; L=/tmp/o/${{ matrix.k }}.txt
+          l(){ node tests/m3l_live.mjs /tmp/o "$@" 2>&1 | tee -a $L; }
+          t(){ node tests/m3c_clear.mjs /tmp/o "$@" 2>&1 | tee -a $L; }
+          s(){ node tests/m3u_shots.mjs /tmp/o "$@" 2>&1 | tee -a $L; }
+          V='"cams":["front","turned","above","profile"]'
+          case ${{ matrix.k }} in
+          a) l a1 '{"cams":["front"]}' & l a2 '{"coin":"ETH","styles":["life"],"cams":["turned"]}' & wait ;;
+          b) l b1 '{"w":390,"h":844,"cams":["front"]}' & l b2 '{"do":["settings"],"cams":["front"]}' & wait ;;
+          esac
+      - run: |
+          cd /tmp/o && for i in 1 2 3 4 5 6 7 8; do rm -rf .git; git init -q; git checkout -q -b w; git add -A; git -c user.name="market-check" -c user.email="actions@users.noreply.github.com" commit -q -m "3D check ${{ matrix.k }}"; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/shots-3d-${{ matrix.k }} && break; sleep 5; done
