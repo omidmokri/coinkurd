@@ -2,7 +2,7 @@
    The alerts checked while the site is closed (server/alerts/alerts.mjs): a made-up market and a clock of our own, every case counted.
    Nothing leaves this computer.   node tests/test_alert_server.mjs */
 process.env.NO_START = '1'; const HERE = new URL('..', import.meta.url).pathname; process.env.SITE_FILES = HERE + 'assets/pro';
-const { checker, canCheck } = await import(HERE + 'server/alerts/alerts.mjs');
+const { checker, canCheck, PROBE } = await import(HERE + 'server/alerts/alerts.mjs');
 let n = 0, bad = 0; const ok = (c, what, x) => { n++; if (!c) { bad++; console.log('FAIL', what, x === undefined ? '' : JSON.stringify(x)); } };
 const T0 = Date.UTC(2026, 11, 21, 0, 0, 0) / 1000;            /* a Monday */
 /* the price of every minute; a test puts its own moves into MOVES: minute → [low, high, close] */
@@ -65,6 +65,7 @@ const M = 4000;      /* a minute with enough past before it for the indicators *
 { /* what it does not take, and a rule that is wrong */
   MOVES = {}; at(M); const X = mk(); ok(canCheck(X.R, { sym: 'BTC', k: 'price' }) && !canCheck(X.R, { sym: 'BTC', k: 'our', ind: {} }) && !canCheck(X.R, { sym: 'BTC', k: 'ind', ind: { id: 'gen', def: 'nope' } }) && !canCheck(X.R, { sym: 'BTC', k: 'multi', tf: '1h', expr: 'evil(' }) && !canCheck(X.R, { sym: 'BTC', k: 'ind', ind: { id: 'gen', def: '__proto__' } }), 'knows what it can check');
   const w = rule(M, { k: 'ind', c: 'up', tf: '5m', mode: 'close', ind: { id: 'gen', def: 'nope', k: 'v' } }), g = rule(M, { c: 'gt', v: 1 }); X.put(w); X.put(g); const q = await play(X, M + 1, M + 2); ok(q.length === 1 && q[0].r === g.r, 'a rule it cannot read stops nobody else', q); X.put({ r: g.r }); ok(!X.DB.rules[g.r] && !X.DB.st[g.r], 'dropped when the person deletes it');
+  ok(Object.entries(PROBE).every(([k, s]) => (X.R.P.inst(s) || {}).kind === k), 'every kind of market is tried on a symbol of that very kind', Object.entries(PROBE).map(([k, s]) => [k, (X.R.P.inst(s) || {}).kind]));
   /* cost: a thousand price alerts on 60 markets and 300 indicator alerts, on this computer */
   const Y = mk(), S = Array.from({ length: 60 }, (_, i) => 'C' + i); for (let i = 0; i < 1000; i++) Y.put(rule(M, { sym: S[i % 60], v: 1000 + i })); for (let i = 0; i < 300; i++) Y.put(rule(M, { sym: S[i % 60], k: 'ind', c: 'up', v: 99, tf: '5m', mode: 'close', ind: { id: 'rsi', len: 14 } })); await play(Y, M + 1, M + 1); calls = 0; const c = process.cpuUsage(); at(M + 2); const r = await Y.round(), u = process.cpuUsage(c); at(M + 5); const c2 = process.cpuUsage(), r2 = await Y.round(), u2 = process.cpuUsage(c2); console.log('cost', { calls, ordinary_minute: r, cpu_ms: Math.round((u.user + u.system) / 1000), candle_minute: r2, cpu2_ms: Math.round((u2.user + u2.system) / 1000), mb: Math.round(process.memoryUsage().rss / 1048576) }); ok(calls < 200, 'one question per market a minute', calls);
 }

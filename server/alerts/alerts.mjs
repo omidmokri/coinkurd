@@ -19,7 +19,7 @@ const START = process.env.NO_START !== '1', UA = 'entekhab-alerts/1 (+https://en
 const FILES = ['ind', 'ind2', 'script', 'data', 'fx', 'markets', 'perp', 'bits', 'alert'];
 const KEEP = 1000, PAIRS = 600, EVALMS = 1200;
 /* the kinds of market whose candles this service can read, each with one symbol to try them on */
-export const PROBE = { usdt: 'BTC', xq: 'ETH_BTC', perp: 'BTC_PERP', irt: 'BTC_IRT', fiat: 'BTC_EUR', fx2: 'EUR_USD', ir: 'IR_USD' };
+export const PROBE = { usdt: 'BTC', xq: 'ETH_BTC', perp: 'BTC_PERP', irt: 'BTC_IRT', fiat: 'BTC_EUR', fx2: 'FX_EURUSD', ir: 'IR_USD', fut: 'BTC_F1' };
 const SLOW = { fx2: 1, ir: 1 };                /* sources that change every minutes or hours by nature: asked every ten minutes */
 const log = (...a) => console.log(new Date().toISOString().slice(0, 19), ...a);
 
