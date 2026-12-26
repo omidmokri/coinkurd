@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var w = window, d = document, WL = w.WL = w.WL || {}, M = WL.M, I = WL.I18N;
-  var V = '4';
+  var V = '5';
   WL.V = V;
 
   /* ================================================================ language */
@@ -366,7 +366,7 @@
   function globe(cv) {
     if (!cv || !cv.getContext) return;
     var reduce = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var ctx = cv.getContext('2d'), LAND = [], SEA = [], pings = [], on = true;
+    var ctx = cv.getContext('2d'), LAND = [], DOT = [], SEA = [], pings = [], on = true;
     var yaw = -0.9, pitch = 0.32, vy = 0, drag = null, lastT = 0, t0 = 0;
     for (var i = 0, N = 1500; i < N; i++) { var yy = 1 - (i + 0.5) / N * 2, r = Math.sqrt(1 - yy * yy), th = i * 2.399963229728653; SEA.push([Math.cos(th) * r, yy, Math.sin(th) * r]); }
     function vec(lat, lon) { var a = lat * Math.PI / 180, o = lon * Math.PI / 180; return [Math.cos(a) * Math.sin(o), Math.sin(a), Math.cos(a) * Math.cos(o)]; }
@@ -374,6 +374,9 @@
       var b = atob(j.p), dv = new DataView(new ArrayBuffer(b.length));
       for (var k = 0; k < b.length; k++) dv.setUint8(k, b.charCodeAt(k));
       for (var k2 = 0; k2 + 3 < b.length; k2 += 4) LAND.push(vec(dv.getInt16(k2, true) / 100, dv.getInt16(k2 + 2, true) / 100));
+      /* a point's colour hangs on the sun alone: it is worked out once, and points of one colour are drawn one after the other */
+      DOT = LAND.map(function (p) { var u = Math.round(Math.max(0, p[0] * SUN[0] + p[1] * SUN[1] + p[2] * SUN[2]) * 40) / 40, m = 0.25 + 0.75 * u; return [p[0], p[1], p[2], 0.45 + m * 0.55, 'rgb(' + Math.round(170 + 85 * m) + ',' + Math.round(110 + 100 * m) + ',' + Math.round(40 + 80 * m) + ')', u]; })
+        .sort(function (a, b) { return a[5] - b[5]; });
     }, function () { });
     function size() { var dpr = Math.min(2, w.devicePixelRatio || 1), b = cv.getBoundingClientRect(); cv.width = Math.max(10, b.width * dpr); cv.height = Math.max(10, b.height * dpr); }
     size(); w.addEventListener('resize', size);
@@ -387,9 +390,11 @@
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     var bps = F.births ? M.perSec(F.births.per_year, new Date()) : 4.2, dps = F.deaths ? M.perSec(F.deaths.per_year, new Date()) : 2;
     var SUN = (function () { var v = [-0.55, 0.45, 0.7], l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; })();
+    var air = null, disc = null, airK = '';
     function frame(t) {
       w.requestAnimationFrame(frame);
       if (!on || d.hidden) { lastT = t; return; }
+      if (!drag && t - lastT < 30) return;      /* thirty pictures a second; every one the screen can show while the reader turns it */
       var dt = Math.min(0.1, (t - lastT) / 1000 || 0); lastT = t; t0 += dt;
       if (!drag) { yaw += reduce ? 0 : dt * 0.09 + vy; vy *= 0.94; }
       if (LAND.length) {
@@ -403,12 +408,14 @@
       function proj(q, s) { var f = CAM / (CAM - q[2] * (s || 1)); return [cx + q[0] * (s || 1) * R * f, cy - q[1] * (s || 1) * R * f, f]; }
       ctx.clearRect(0, 0, W, H);
       /* atmosphere and the dark disc */
-      var g = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.5);
-      g.addColorStop(0, 'rgba(247,147,26,0.30)'); g.addColorStop(0.35, 'rgba(120,140,255,0.10)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.5, 0, 6.2832); ctx.fill();
-      var gd = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.35, R * 0.1, cx, cy, R * 1.06);
-      gd.addColorStop(0, '#1d1a24'); gd.addColorStop(0.7, '#0c0b10'); gd.addColorStop(1, '#050507');
-      ctx.fillStyle = gd; ctx.beginPath(); ctx.arc(cx, cy, R * 1.06, 0, 6.2832); ctx.fill();
+      if (airK !== W + 'x' + H) {
+        airK = W + 'x' + H; air = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.5);
+        air.addColorStop(0, 'rgba(247,147,26,0.30)'); air.addColorStop(0.35, 'rgba(120,140,255,0.10)'); air.addColorStop(1, 'rgba(0,0,0,0)');
+        disc = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.35, R * 0.1, cx, cy, R * 1.06);
+        disc.addColorStop(0, '#1d1a24'); disc.addColorStop(0.7, '#0c0b10'); disc.addColorStop(1, '#050507');
+      }
+      ctx.fillStyle = air; ctx.beginPath(); ctx.arc(cx, cy, R * 1.5, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = disc; ctx.beginPath(); ctx.arc(cx, cy, R * 1.06, 0, 6.2832); ctx.fill();
       /* the satellite: drawn before the globe when it is behind it, after when in front */
       var oa = t0 * 0.55, op = [Math.cos(oa) * 1.55, Math.sin(oa) * 0.42, Math.sin(oa) * 1.55], tilt = 0.5;
       var oq = [op[0], op[1] * Math.cos(tilt) - op[2] * Math.sin(tilt), op[1] * Math.sin(tilt) + op[2] * Math.cos(tilt)];
@@ -426,18 +433,20 @@
       ctx.stroke();
       if (oq[2] < 0) sat();
       /* oceans: a faint grid of dots; land: lit gold dots (the side away from the sun is dim) */
-      var ds = Math.max(1, R * 0.009);
-      for (var i2 = 0; i2 < SEA.length; i2++) {
-        var q = rot(SEA[i2]); if (q[2] < 0.02) continue; var s2 = proj(q);
-        ctx.fillStyle = 'rgba(140,160,255,' + (0.05 + q[2] * 0.12).toFixed(3) + ')'; ctx.fillRect(s2[0], s2[1], ds * 0.8, ds * 0.8);
+      var ds = Math.max(1, R * 0.009), p, vz, z, f, sz, col = '', i2;
+      /* the same turn and view as rot() and proj(), written out: thousands of points in every picture, and nothing left behind to clear away */
+      ctx.fillStyle = 'rgb(140,160,255)';
+      for (i2 = 0; i2 < SEA.length; i2++) {
+        p = SEA[i2]; vz = p[2] * cyw - p[0] * syw; z = p[1] * sp + vz * cp; if (z < 0.02) continue;
+        f = R * CAM / (CAM - z); ctx.globalAlpha = 0.05 + z * 0.12; ctx.fillRect(cx + (p[0] * cyw + p[2] * syw) * f, cy - (p[1] * cp - vz * sp) * f, ds * 0.8, ds * 0.8);
       }
-      for (var j = 0; j < LAND.length; j++) {
-        var p = LAND[j], q1 = rot(p); if (q1[2] < 0) continue;
-        var li = Math.max(0, p[0] * SUN[0] + p[1] * SUN[1] + p[2] * SUN[2]), lum = 0.25 + 0.75 * li, s1 = proj(q1);
-        var al = (0.25 + q1[2] * 0.75) * (0.45 + lum * 0.55);
-        ctx.fillStyle = 'rgba(' + Math.round(170 + 85 * lum) + ',' + Math.round(110 + 100 * lum) + ',' + Math.round(40 + 80 * lum) + ',' + al.toFixed(3) + ')';
-        var sz = ds * (0.8 + q1[2] * 0.7); ctx.fillRect(s1[0] - sz / 2, s1[1] - sz / 2, sz, sz);
+      for (i2 = 0; i2 < DOT.length; i2++) {
+        p = DOT[i2]; vz = p[2] * cyw - p[0] * syw; z = p[1] * sp + vz * cp; if (z < 0) continue;
+        if (p[4] !== col) ctx.fillStyle = col = p[4];
+        f = R * CAM / (CAM - z); sz = ds * (0.8 + z * 0.7); ctx.globalAlpha = (0.25 + z * 0.75) * p[3];
+        ctx.fillRect(cx + (p[0] * cyw + p[2] * syw) * f - sz / 2, cy - (p[1] * cp - vz * sp) * f - sz / 2, sz, sz);
       }
+      ctx.globalAlpha = 1;
       /* the terminator: a soft night shade over the side away from the sun */
       var sv = rot(SUN), sh = ctx.createLinearGradient(cx + sv[0] * R, cy - sv[1] * R, cx - sv[0] * R, cy + sv[1] * R);
       sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(0.55, 'rgba(0,0,0,0.05)'); sh.addColorStop(1, 'rgba(0,0,0,0.55)');

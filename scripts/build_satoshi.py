@@ -334,8 +334,8 @@ html[lang=en] .sx h3.sx-h3{font-family:'Space Grotesk',Vazirmatn,VzF,sans-serif;
 /* ---- Bitcoin, right now */
 .bx{margin-top:46px}
 .bx-st{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:5px 12px;border-radius:99px;border:1px solid var(--ln);font-size:.76rem;color:rgba(255,255,255,.65)}
-.bx-st i{width:7px;height:7px;border-radius:50%;background:#77777d}.bx-st.live i{background:#34d399;animation:bx-ping 2.2s infinite}.bx-st.snap i{background:var(--gold)}
-@keyframes bx-ping{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%,100%{box-shadow:0 0 0 7px rgba(52,211,153,0)}}
+.bx-st i{position:relative;width:7px;height:7px;border-radius:50%;background:#77777d}.bx-st.live i{background:#34d399}.bx-st.live i::after,.mp-pill.live i::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(52,211,153,.55);animation:bx-ping 2.2s infinite}.bx-st.snap i{background:var(--gold)}
+@keyframes bx-ping{0%{transform:scale(1);opacity:1}70%,100%{transform:scale(3);opacity:0}}
 .bx-hud{position:relative;margin-top:18px;min-height:520px;border-radius:26px;border:1px solid var(--ln);overflow:hidden;
   background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/100% 25%,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/16.666% 100%,radial-gradient(46% 60% at 50% 46%,rgba(247,147,26,.2),transparent 70%),#020203}
 .bx-core{position:absolute;left:50%;top:50%;width:min(46%,430px);aspect-ratio:1.3;translate:-50% -50%}
@@ -449,7 +449,7 @@ html[lang=en] .sx h3.sx-h3{font-family:'Space Grotesk',Vazirmatn,VzF,sans-serif;
 .mp-x:hover{border-color:rgba(255,210,122,.6)}
 .mp-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:99px;border:1px solid var(--ln);font-size:.74rem;color:rgba(255,255,255,.75)}
 .mp-pill[hidden]{display:none}
-.mp-pill i{width:7px;height:7px;border-radius:50%;background:#77777d}.mp-pill.live i{background:#34d399;animation:bx-ping 2.2s infinite}.mp-pill.wait i,.mp-pill.rest i{background:var(--gold)}.mp-pill.fail i{background:#f87171}
+.mp-pill i{position:relative;width:7px;height:7px;border-radius:50%;background:#77777d}.mp-pill.live i{background:#34d399}.mp-pill.wait i,.mp-pill.rest i{background:var(--gold)}.mp-pill.fail i{background:#f87171}
 .bx-det .mp-hash{display:block;margin-top:6px}
 .mp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px;margin-top:14px;align-items:start}
 .mp-l .bx-dl{margin-top:0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
@@ -581,7 +581,7 @@ html[lang=en] .sx h3.sx-h3{font-family:'Space Grotesk',Vazirmatn,VzF,sans-serif;
   .mp-io{grid-template-columns:minmax(0,1fr)}.mp-arr::before,[dir=rtl] .mp-arr::before{content:"↓"}.mp-sx{padding:14px 12px 10px}
   .mp-fh,.mp-feed button{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.8fr)}.mp-fh span:nth-child(3),.mp-feed .z{display:none}
 }
-@media (prefers-reduced-motion:reduce){.sx-pic img,.sx-pic .sx-fx,.sx-g,.sx h1,.ex *,.bx-b.new,.bx-c,.bx-b.q .bx-c,.bx-rd::after,.mp-feed li.n button,.mp-pill.live i,.mp-ld::before,.bx-st.live i,.sx-js .sx-b,.sx-js .sx-b.on{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.sx-pic img,.sx-pic .sx-fx,.sx-g,.sx h1,.ex *,.bx-b.new,.bx-c,.bx-b.q .bx-c,.bx-rd::after,.mp-feed li.n button,.mp-pill.live i::after,.mp-ld::before,.bx-st.live i::after,.sx-js .sx-b,.sx-js .sx-b.on{animation:none!important;transition:none!important}}
 """
 
 

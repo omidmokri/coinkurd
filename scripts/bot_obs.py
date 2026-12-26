@@ -261,7 +261,9 @@ def summary(lang, load, now=None):
     f = lambda x: ltr(x, lang)                             # noqa: E731
     chain = []
     if _num(b.get("mvrv")) and _num(b.get("nupl")) and _num(b.get("rprice")):
-        chain.append(L("l_mvrv", lang, m=f(fine(b["mvrv"])), n=f(fine(b["nupl"])), r=f(f"${b['rprice']:,.0f}")))
+        own = b.get("val_date")                            # the realized value comes hours after the price: its own day is named
+        chain.append(L("l_mvrv", lang, m=f(fine(b["mvrv"])), n=f(fine(b["nupl"])), r=f(f"${b['rprice']:,.0f}"))
+                     + (f" ({f(own)})" if _is_date(own) and own != b.get("date") else ""))
     if _num(b.get("sex")) and _num(b.get("net7")):
         chain.append(L("l_flow", lang, s=f(_qty(b["sex"]) + " BTC"), n=f(_qty(b["net7"], True) + " BTC")))
     if _num(b.get("mayer")) and _num(b.get("puell")) and _num(b.get("dd")):

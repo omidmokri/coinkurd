@@ -134,6 +134,10 @@ CSP = ("default-src 'none'; script-src 'self' 'inline-speculation-rules'; style-
 SITE_SCRIPTS = ("ui2.js", "nx.js", "deep.js", "chrome.js")
 MAY_RUN = {"/assets/swap/swap.js", "/assets/ui2.js", "/assets/nx.js", "/assets/deep.js", "/assets/chrome.js",
            "/assets/ar.js", "/assets/i18n.js"}
+# turns the page to a Kurdish or English reader's language before it is painted (it used to be laid out from the right, in Persian, and then
+# thrown over to the left). The one file that runs before the engine: it is pinned by its hash as the engine is, and knows no wallet and no
+# network (tests/test_swap.py reads it for that)
+EARLY = "assets/early.js"
 ICONS_DIR = os.path.join(ROOT, "assets", "swap", "ic")
 ICON_ALIAS = {"usdc-e": "usdc", "usdce": "usdc", "usdt-e": "usdt", "usdt0": "usdt", "weth-e": "weth", "wbnb": "bnb", "xdai": "dai"}
 
@@ -604,7 +608,7 @@ def page(cfg, data):
 <meta property="og:image" content="https://entekhab.net/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7931a">{chrome.FONTS}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
-{styles}<link rel="stylesheet" href="/assets/swap/swap.css{ver('assets/swap/swap.css')}" integrity="{sri('assets/swap/swap.css')}">
+<script src="/{EARLY}{ver(EARLY)}" integrity="{sri(EARLY)}"></script>{styles}<link rel="stylesheet" href="/assets/swap/swap.css{ver('assets/swap/swap.css')}" integrity="{sri('assets/swap/swap.css')}">
 </head><body class="sw-body">
 {chrome.header("fa")}
 <main class="sw-wrap" id="sw-main">

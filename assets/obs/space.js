@@ -295,6 +295,22 @@
     g.globalAlpha = 1;
   }
 
+  /* the far sky: the two clouds, drifting against each other, the galaxy band and the galaxies, turning */
+  var sheet = null, shG = null, shK = '', shC = null, shY = 0, shPx = 0, shPy = 0, shT = 0;
+  function far(cf, t, mv, breath, ssy, ppx, ppy, lift) {
+    var T = TX, big = Math.max(W, H), ck = cf.clouds == null ? 1 : cf.clouds;
+    g.globalAlpha = (.62 + .3 * breath) * ck;
+    if (T.cliff && ck) tile(T.cliff, big * 1.05, t * 7 * mv + ppx * 10, t * 2.2 * mv + ssy * .04 + ppy * 10);
+    if (T.pillar && ck) { g.globalAlpha = (.4 + .3 * (1 - breath)) * ck; tile(T.pillar, big * .8, -t * 5 * mv + ppx * 16 + big * .3, -t * 3 * mv + ssy * .07 + ppy * 16); }
+    g.globalCompositeOperation = 'lighter';
+    if (band && cf.band !== false) { g.globalAlpha = .8 + .2 * breath; g.drawImage(band, -ppx * 10, -ppy * 10 - ssy * .05, W, H); }
+    var G = Lp.gal, G2 = Lp.gal2;
+    if (T.gal && cf.gal !== false) { g.save(); g.translate(G[0] - ppx * 8, G[1] - lift - ppy * 8); g.rotate(-.5); g.scale(1, .5); g.rotate(t * TAU / 120 * mv);
+      g.globalAlpha = .82 + .18 * breath; g.drawImage(T.gal, -G[2], -G[2], G[2] * 2, G[2] * 2); g.restore(); }
+    if (T.gal2 && cf.gal2 !== false) { g.save(); g.translate(G2[0] - ppx * 5, G2[1] - lift * .7 - ppy * 5); g.rotate(.7); g.scale(1, .62); g.rotate(-t * TAU / 90 * mv);
+      g.globalAlpha = .7; g.drawImage(T.gal2, -G2[2], -G2[2], G2[2] * 2, G2[2] * 2); g.restore(); }
+  }
+
   /* the page's own world (assets/obs/worlds.js): what to keep of deep space, and what to draw over it */
   var DEF = {}, C = {}, prev = 0;
   function still() { return de.classList.contains('ek-still'); }
@@ -311,31 +327,29 @@
     var ssy = sy * par, ppx = px * par, ppy = py * par;
     C.g = g; C.W = W; C.H = H; C.t = t; C.mv = mv; C.breath = breath; C.ppx = ppx; C.ppy = ppy; C.ssy = sy; C.lt = lt; C.small = W < 700;
     C.rtl = (de.dir || d.dir) === 'rtl'; C.once = !!once; C.RM = RM; C.dt = once ? 0 : dt; C.dpr = dpr; C.still = st;
-    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
-    if (WD && WD.sky) { try { WD.sky(C); } catch (e) { WD.sky = null; } }
-    else {
-      var bg = g.createLinearGradient(0, 0, W * .3, H);
-      bg.addColorStop(0, '#02030a'); bg.addColorStop(.55, '#050717'); bg.addColorStop(1, '#0a0620');
-      g.fillStyle = bg; g.fillRect(0, 0, W, H);
-    }
-
-    /* the two clouds, drifting against each other */
-    var big = Math.max(W, H);
-    var ck = cf.clouds == null ? 1 : cf.clouds;
-    g.globalAlpha = (.62 + .3 * breath) * ck;
-    if (T.cliff && ck) tile(T.cliff, big * 1.05, t * 7 * mv + ppx * 10, t * 2.2 * mv + ssy * .04 + ppy * 10);
-    if (T.pillar && ck) { g.globalAlpha = (.4 + .3 * (1 - breath)) * ck; tile(T.pillar, big * .8, -t * 5 * mv + ppx * 16 + big * .3, -t * 3 * mv + ssy * .07 + ppy * 16); }
-
-    g.globalCompositeOperation = 'lighter';
-    if (band && cf.band !== false) { g.globalAlpha = .8 + .2 * breath; g.drawImage(band, -ppx * 10, -ppy * 10 - ssy * .05, W, H); }
-
     var lift = Math.min(ssy * .08, H * .35);
-    /* the galaxies, turning */
-    var G = Lp.gal, G2 = Lp.gal2;
-    if (T.gal && cf.gal !== false) { g.save(); g.translate(G[0] - ppx * 8, G[1] - lift - ppy * 8); g.rotate(-.5); g.scale(1, .5); g.rotate(t * TAU / 120 * mv);
-    g.globalAlpha = .82 + .18 * breath; g.drawImage(T.gal, -G[2], -G[2], G[2] * 2, G[2] * 2); g.restore(); }
-    if (T.gal2 && cf.gal2 !== false) { g.save(); g.translate(G2[0] - ppx * 5, G2[1] - lift * .7 - ppy * 5); g.rotate(.7); g.scale(1, .62); g.rotate(-t * TAU / 90 * mv);
-    g.globalAlpha = .7; g.drawImage(T.gal2, -G2[2], -G2[2], G2[2] * 2, G2[2] * 2); g.restore(); }
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    if (WD && WD.sky) { try { WD.sky(C); } catch (e) { WD.sky = null; } far(cf, t, mv, breath, ssy, ppx, ppy, lift); }
+    else {
+      /* the far sky moves a few pixels a second and costs the most: it is painted on a sheet of its own, eight times a second at rest and
+         with every frame while the reader scrolls or points, and the sheet is laid under the rest (2026-12-26, Omid Dabbaghchi Mokri) */
+      var key = [W, H, dpr, !!T.cliff, !!T.pillar, !!T.gal, !!T.gal2, !!band].join();
+      if (once || !sheet || key !== shK || cf !== shC || ssy !== shY || Math.abs(ppx - shPx) + Math.abs(ppy - shPy) > .004 || now - shT > 120) {
+        if (!sheet) { sheet = d.createElement('canvas'); shG = sheet.getContext('2d'); }
+        if (sheet.width !== cv.width || sheet.height !== cv.height) { sheet.width = cv.width; sheet.height = cv.height; }
+        shK = key; shC = cf; shY = ssy; shPx = ppx; shPy = ppy; shT = now;
+        var top = g; g = shG;
+        try {
+          g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+          var bg = g.createLinearGradient(0, 0, W * .3, H);
+          bg.addColorStop(0, '#02030a'); bg.addColorStop(.55, '#050717'); bg.addColorStop(1, '#0a0620');
+          g.fillStyle = bg; g.fillRect(0, 0, W, H);
+          far(cf, t, mv, breath, ssy, ppx, ppy, lift);
+        } finally { g = top; }
+      }
+      g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(sheet, 0, 0); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    g.globalCompositeOperation = 'lighter';
 
     var WH = Lp.wh; if (T.throat && cf.wh !== false) wormhole(WH[0] - ppx * 9, WH[1] - lift - ppy * 9, WH[2], t, mv, breath);
     var BH = Lp.bh; if (T.disk && cf.bh !== false) blackHole(BH[0] - ppx * 12, BH[1] - lift - ppy * 12, BH[2], t, mv);

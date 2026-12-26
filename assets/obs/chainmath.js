@@ -97,15 +97,25 @@
   function summary(D) {
     var c = D.cols, n = D.n, price = c.price, mvrv = c.mvrv, sply = c.sply, s = {};
     var i = last(price); if (i < 0) return s;
-    var der = D._der || (D._der = derived(c, n)), p = price[i];
-    s.date = dayStr(D.t0, i); s.price = p;
-    if (mvrv && mvrv[i]) { s.mvrv = mvrv[i]; s.rprice = p / mvrv[i]; s.nupl = 1 - 1 / mvrv[i]; s.mvrv_pct = rank(mvrv, i); }
-    if (sply && sply[i] != null) { s.mcap = p * sply[i]; if (mvrv && mvrv[i]) s.rcap = s.mcap / mvrv[i]; }
-    ['mvrvz', 'puell', 'mayer', 'w200', 'pi', 'y2', 'dd'].forEach(function (k) { if (der[k][i] != null) { s[k] = der[k][i]; s[k + '_pct'] = rank(der[k], i); } });
+    var der = D._der || (D._der = derived(c, n)), v;
+    s.date = dayStr(D.t0, i); s.price = price[i];
+    /* the source gives a day's price hours before the rest of that day: what also needs the realized value, the supply, the new coins or
+       the fees is read on the last day that has them, at most a week back, and that day is named (val_date). It used to be simply gone:
+       dashes for hours every morning (2026-12-26, Omid Dabbaghchi Mokri) */
+    function near() {
+      for (var x = i; x >= 0 && x > i - 8; x--) {
+        var all = price[x] != null; for (var q = 0; all && q < arguments.length; q++) all = !!arguments[q] && arguments[q][x] != null;
+        if (all) return x;
+      }
+      return -1;
+    }
+    v = near(mvrv); if (v >= 0 && mvrv[v]) { s.val_date = dayStr(D.t0, v); s.mvrv = mvrv[v]; s.rprice = price[v] / mvrv[v]; s.nupl = 1 - 1 / mvrv[v]; s.mvrv_pct = rank(mvrv, v); }
+    v = near(sply); if (v >= 0) { s.mcap = price[v] * sply[v]; if (mvrv && mvrv[v]) s.rcap = s.mcap / mvrv[v]; }
+    ['mvrvz', 'puell', 'mayer', 'w200', 'pi', 'y2', 'dd'].forEach(function (k) { var x = k === 'mvrvz' || k === 'puell' ? near(der[k]) : i; if (x >= 0 && der[k][x] != null) { s[k] = der[k][x]; s[k + '_pct'] = rank(der[k], x); } });
     [[200, 'ma200'], [1400, 'ma1400'], [111, 'ma111'], [350, 'ma350'], [730, 'ma730']].forEach(function (x) { var m = mean(price, i, x[0]); if (m != null) s[x[1]] = m; });
     var iss = c.iss, fee = c.fee;
-    if (iss && fee && iss[i] != null && fee[i] != null && iss[i] + fee[i] > 0) { s.fee_share = fee[i] / (iss[i] + fee[i]) * 100; s.rev_usd = (iss[i] + fee[i]) * p; }
-    if (iss && sply && sply[i] != null) { var y = sum(iss, i, 365); if (y) s.s2f = sply[i] / y; }
+    v = near(iss, fee); if (v >= 0 && iss[v] + fee[v] > 0) { s.fee_share = fee[v] / (iss[v] + fee[v]) * 100; s.rev_usd = (iss[v] + fee[v]) * price[v]; }
+    v = near(iss, sply); if (v >= 0) { var y = sum(iss, v, 365); if (y) s.s2f = sply[v] / y; }
     var fin = c.fin, fout = c.fout, sex = c.sex;
     if (fin && fout && sex) {
       var j = Math.min(last(fin), last(fout), last(sex));

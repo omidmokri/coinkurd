@@ -424,7 +424,7 @@
     ['کریپتو، کالا، سهام، فارکس و اقتصاد کلان؛ از هر کدام یکی، با نمودار و منبع. خلاصه همین‌جاست؛ متن کامل با یک لمس باز می‌شود.',
       'کریپتۆ، کاڵا، پشک، فۆرێکس و ئابووریی گشتی؛ لە هەر یەکێک دانەیەک، بە هێڵکاری و سەرچاوەوە. پوختە هەر لێرەیە؛ دەقی تەواو بە یەک دەستلێدان دەکرێتەوە.',
       'Crypto, commodities, stocks, forex and macro: one of each, with its chart and sources. The summary is right here; one tap opens the full text.'],
-    '<div class="hx-as" aria-hidden="true"><div class="hx-as-t"><img src="/assets/home/astro.webp" srcset="/assets/home/astro-s.webp 322w, /assets/home/astro.webp 470w" sizes="(max-width:820px) 130px, 270px" alt="" width="470" height="760" decoding="async"><i class="hx-gl a"></i><i class="hx-gl b"></i></div></div>',
+    '<div class="hx-as" aria-hidden="true"><div class="hx-as-t"><img src="/assets/home/astro.webp" srcset="/assets/home/astro-xs.webp 234w, /assets/home/astro-s.webp 322w, /assets/home/astro.webp 470w" sizes="(max-width:820px) 130px, 270px" alt="" width="470" height="760" decoding="async"><i class="hx-gl a"></i><i class="hx-gl b"></i></div></div>',
     '<a class="hx-act" href="/learn/articles/">' + tri('همهٔ مقاله‌ها', 'هەموو وتارەکان', 'All articles') + HXA + '</a>') +
     '<div class="hx-wk"><div class="hx-fr hx-lead"><div class="hx-in" data-lead></div></div><div class="hx-fr hx-rank"><ol class="hx-in" data-rank></ol></div></div>';
   /* owner 2026-11-27: "set the background to something like this [a neon nebula over an alien plain], and the

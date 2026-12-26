@@ -239,7 +239,9 @@ def derived(cols, n):
 
 
 def summary(t0, n, cols):
-    """the latest day's figures; every key is absent when its inputs are"""
+    """the latest day's figures; every key is absent when its inputs are. The source gives a day's price hours before the rest of that
+    day, so what also needs the realized value, the supply, the new coins or the fees is read on the last day that has them, at most a
+    week back, and that day is named (val_date). Until 2026-12-26 it was simply gone: every morning /charts/mvrv/ showed dashes for hours"""
     price, mvrv, sply = cols.get("price"), cols.get("mvrv"), cols.get("sply")
     s = {}
     i = _last(price)
@@ -248,31 +250,43 @@ def summary(t0, n, cols):
     d0 = datetime.strptime(t0, "%Y-%m-%d").replace(tzinfo=timezone.utc)
     day = lambda k: (d0 + timedelta(days=k)).strftime("%Y-%m-%d")  # noqa: E731
     der = derived(cols, n)
-    p = price[i]
-    s["date"], s["price"] = day(i), p
-    if mvrv and mvrv[i]:
-        s["mvrv"], s["rprice"], s["nupl"] = mvrv[i], p / mvrv[i], 1 - 1 / mvrv[i]
-        s["mvrv_pct"] = _rank(mvrv, i)
-    if sply and sply[i] is not None:
-        s["mcap"] = p * sply[i]
-        if mvrv and mvrv[i]:
-            s["rcap"] = s["mcap"] / mvrv[i]
+    s["date"], s["price"] = day(i), price[i]
+
+    def near(*need):
+        """the last day, the price's own or at most seven before it, that has a price and all of these; -1 when there is none"""
+        for x in range(i, max(-1, i - 8), -1):
+            if price[x] is not None and all(a and a[x] is not None for a in need):
+                return x
+        return -1
+    v = near(mvrv)
+    if v >= 0 and mvrv[v]:
+        s["val_date"] = day(v)
+        s["mvrv"], s["rprice"], s["nupl"] = mvrv[v], price[v] / mvrv[v], 1 - 1 / mvrv[v]
+        s["mvrv_pct"] = _rank(mvrv, v)
+    v = near(sply)
+    if v >= 0:
+        s["mcap"] = price[v] * sply[v]
+        if mvrv and mvrv[v]:
+            s["rcap"] = s["mcap"] / mvrv[v]
     for k in ("mvrvz", "puell", "mayer", "w200", "pi", "y2", "dd"):
-        if der[k][i] is not None:
-            s[k] = der[k][i]
-            s[k + "_pct"] = _rank(der[k], i)
+        v = near(der[k]) if k in ("mvrvz", "puell") else i
+        if v >= 0 and der[k][v] is not None:
+            s[k] = der[k][v]
+            s[k + "_pct"] = _rank(der[k], v)
     for w, k in ((200, "ma200"), (1400, "ma1400"), (111, "ma111"), (350, "ma350"), (730, "ma730")):
         m = _mean(price, i, w)
         if m is not None:
             s[k] = m
     iss, fee = cols.get("iss"), cols.get("fee")
-    if iss and fee and iss[i] is not None and fee[i] is not None and iss[i] + fee[i] > 0:
-        s["fee_share"] = fee[i] / (iss[i] + fee[i]) * 100
-        s["rev_usd"] = (iss[i] + fee[i]) * p
-    if iss and sply and sply[i] is not None:
-        y = _sum(iss, i, 365)
+    v = near(iss, fee)
+    if v >= 0 and iss[v] + fee[v] > 0:
+        s["fee_share"] = fee[v] / (iss[v] + fee[v]) * 100
+        s["rev_usd"] = (iss[v] + fee[v]) * price[v]
+    v = near(iss, sply)
+    if v >= 0:
+        y = _sum(iss, v, 365)
         if y:
-            s["s2f"] = sply[i] / y
+            s["s2f"] = sply[v] / y
     fin, fout, sex = cols.get("fin"), cols.get("fout"), cols.get("sex")
     if fin and fout and sex:
         j = min(_last(fin), _last(fout), _last(sex))

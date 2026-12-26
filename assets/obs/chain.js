@@ -118,12 +118,12 @@
 
   /* ---------------------------------------------------------------- tiles and tables */
   function tiles(D, s) {
-    var c = coin(), h = '';
+    var c = coin(), h = '', own = s.val_date && s.val_date !== s.date ? ' · ' + esc(dateTxt(s.val_date)) : '';      /* the day of the realized value, when the price is already a day further */
     if (V.kind === 'mvrv') {
-      h += tile(T('cm_mvrv'), fine(s.mvrv), rankTxt(s.mvrv_pct));
+      h += tile(T('cm_mvrv'), fine(s.mvrv), rankTxt(s.mvrv_pct) + (s.mvrv == null ? '' : own));
       h += tile(T('s_rprice'), esc(usd(s.rprice)), s.rprice ? esc(T('t_vs', { p: OB.ltr(pctTxt((s.price / s.rprice - 1) * 100)) })) : '');
       h += tile(T('cm_nupl'), fine(s.nupl), s.nupl == null ? '' : esc(T('nz' + CM.nuplZone(s.nupl))));
-      h += tile(T('cm_z'), fine(s.mvrvz), rankTxt(s.mvrvz_pct));
+      h += tile(T('cm_z'), fine(s.mvrvz), rankTxt(s.mvrvz_pct) + (s.mvrvz == null ? '' : own));
     } else if (V.kind === 'flows') {
       h += tile(T('cm_reserve'), esc(qty(s.sex) + ' ' + c), s.sex == null ? '' : esc(T('t_res_s', { usd: OB.ltr(OB.fmtUsd(s.sex_usd)), p: OB.ltr(fx(s.sex_share, 1) + '%') })));
       h += tile(T('t_chg30'), esc(sgn(s.sex_chg30, qty) + ' ' + c), s.sex_chg30 == null || !s.sex ? '' : esc(OB.ltr(pctTxt(s.sex_chg30 / (s.sex - s.sex_chg30) * 100, 2))));

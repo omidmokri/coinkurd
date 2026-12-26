@@ -63,8 +63,15 @@ def _an_scenarios(it):
     return out[:3]
 
 
+def _t(fa, ckb, ar, en):
+    """a short text in the page's four languages; the page's own script shows the reader's (data-fl, scripts/build_pages.py)"""
+    return (f'<span data-fl="fa" lang="fa">{fa}</span><span data-fl="ckb" lang="ckb" hidden>{ckb}</span>'
+            f'<span data-fl="ar" lang="ar" hidden>{ar}</span><span data-fl="en" lang="en" hidden>{en}</span>')
+
+
 def analysis_block(load, e, fmt_date, wh_attr=lambda src: ""):
-    """the full block for the page; `load`, `e` and `fmt_date` come from build_pages"""
+    """the full block for the page; `load`, `e` and `fmt_date` come from build_pages. The analysis itself and its method are written in
+    Persian and say so to the browser; the headings around them speak the reader's language"""
     d = load("onchain_analysis.json", {})
     items = d.get("items", [])
     secs = "".join(f'<li><b>{e(a)}</b> — {e(b)}</li>' for a, b in METHOD_SECTIONS)
@@ -76,25 +83,27 @@ def analysis_block(load, e, fmt_date, wh_attr=lambda src: ""):
     if items and items[0].get("stamps"):
         stamps = ('<p class="note">زمان آخرین به‌روزرسانی هر منبع در لحظهٔ نگارش: '
                   + e("، ".join(f"{k} {str(v)[:16].replace('T', ' ')}" for k, v in items[0]["stamps"].items())) + "</p>")
-    how = ('<details class="faq" style="margin:16px 0"><summary>این تحلیل چگونه نوشته می‌شود؟</summary>'
-           '<p>هر گزارش در هشت بخش ثابت نوشته می‌شود:</p>'
+    how = ('<details class="faq" style="margin:16px 0"><summary>'
+           + _t("این تحلیل چگونه نوشته می‌شود؟", "ئەم شیکارییە چۆن دەنووسرێت؟", "كيف يُكتب هذا التحليل؟", "How is this analysis written? (in Persian)")
+           + '</summary><div lang="fa" dir="rtl"><p>هر گزارش در هشت بخش ثابت نوشته می‌شود:</p>'
            f'<ol style="padding-inline-start:20px">{secs}</ol>'
            '<p>و این قاعده‌ها بر آن حاکم‌اند:</p>'
            f'<ul style="padding-inline-start:20px">{rules}</ul>'
            + gone + stamps +
            '<p class="note">منبع عددها: بایننس برای قیمت و مشتقات، شاخص ترس و طمع، دادهٔ کلان بازارهای سنتی، '
-           'و شبکهٔ بیت‌کوین برای نرخ هش و کارمزد. همه در همین مخزن جمع و زمان‌دار می‌شوند.</p></details>')
+           'و شبکهٔ بیت‌کوین برای نرخ هش و کارمزد. همه در همین مخزن جمع و زمان‌دار می‌شوند.</p></div></details>')
     cards = ""
     for it in items[:12]:
         img = it.get("img") or ""
         txt = e(it.get("fa", "")).replace("\n", "<br>")
         cards += ('<article class="txt" style="border:1px solid var(--acc);border-radius:14px;padding:16px;margin:14px 0">'
                   + (f'<img class="img" src="{e(img)}" alt=""{wh_attr(img)} loading="lazy">' if img.startswith("/data/analysis/") and os.path.exists(ROOT + img) else "")
-                  + f'<small class="note">تحلیل بازار · {fmt_date(it.get("at", ""))}</small>'
+                  + f'<small class="note">{_t("تحلیل بازار", "شیکاریی بازاڕ", "تحليل السوق", "Market analysis")} · <bdi>{fmt_date(it.get("at", ""))}</bdi></small>'
                   f'<div lang="fa" dir="rtl">{txt}</div></article>')
     if not cards:
         return how
-    return f'<h2>تحلیل بازار انتخاب</h2>{how}{cards}<h2>خلاصهٔ تحلیل‌های آنچین</h2>'
+    return (f'<h2>{_t("تحلیل بازار انتخاب", "شیکاریی بازاڕی ئینتیخاب", "تحليل السوق من انتخاب", "Entekhab market analysis")}</h2>{how}{cards}'
+            f'<h2>{_t("خلاصهٔ تحلیل‌های آنچین", "پوختەی شیکارییە ئانچینەکان", "ملخصات تحليلات السلسلة", "On-chain analysis summaries")}</h2>')
 
 
 

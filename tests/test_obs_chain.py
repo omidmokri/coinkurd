@@ -122,11 +122,26 @@ s = O.summary("2015-01-01", 80, c3)
 check("flows a day behind: their own date", s["flow_date"] == day(78) and s["date"] == day(79) and s["net7"] == 21)
 check("short history: no long averages, no invented figures", "ma1400" not in s and "w200" not in s and "puell" not in s and "ma200" not in s)
 check("an empty file gives an empty summary", O.summary("2015-01-01", 3, {}) == {})
+# every morning the source has the new day's price, and the rest of that day hours later (2026-12-26: dashes on /charts/mvrv/ until then)
+cm = flat(1500)
+cm["price"][-1] = 200.0
+for k in ("mvrv", "sply", "iss", "fee", "fin", "fout", "sex", "hash", "adr", "tx"):
+    cm[k][-1] = None
+s = O.summary("2015-01-01", 1500, cm)
+check("the price is a day ahead: the rest stands on its own day, and the day is named", s["date"] == day(1499) and s["price"] == 200 and s["val_date"] == day(1498) and s["mvrv"] == 2 and s["rprice"] == 50
+      and s["nupl"] == 0.5 and s["mcap"] == 1e8 and s["rcap"] == 5e7 and s["puell"] == 1 and near(s["fee_share"], 500 / 55) and s["rev_usd"] == 5500 and near(s["s2f"], 1e6 / (50 * 365)), s)
+check("what hangs on the price alone keeps the newest day", s["mayer"] == 200 / 100.5 and s["dd"] == 0)
+for k in ("mvrv", "sply", "iss", "fee"):
+    cm[k][-9:] = [None] * 9
+s = O.summary("2015-01-01", 1500, cm)
+check("a measure that stopped more than a week ago is not shown as today's", not any(k in s for k in ("val_date", "mvrv", "rprice", "nupl", "mcap", "rcap", "puell", "fee_share", "s2f")) and "mayer" in s, sorted(s))
 
 # ---------------------------------------------------------------- Python summary == JavaScript summary
 tmp = tempfile.mkdtemp()
-for label, rs in (("btc", cm_rows(2000, missing={700})), ("btc-lag", cm_rows(1700, flash=2)), ("eth", cm_rows(900, asset="eth", start="2015-08-08"))):
+for label, rs in (("btc", cm_rows(2000, missing={700})), ("btc-lag", cm_rows(1700, flash=2)), ("eth", cm_rows(900, asset="eth", start="2015-08-08")), ("btc-morning", cm_rows(1700))):
     asset = label.split("-")[0]
+    if label == "btc-morning":
+        rs[-1] = {k: v for k, v in rs[-1].items() if k in ("asset", "time") or k.startswith("PriceUSD")}
     if label == "btc-lag":
         for k in ("FlowInExNtv", "FlowOutExNtv", "SplyExNtv"):
             rs[-1][k] = None
@@ -143,6 +158,7 @@ check("a history without a missing day has every long average", all(k in json.lo
 check("one missing day inside the 200-week window: that average is not shown (never patched over)", "w200" not in json.load(open(os.path.join(tmp, "btc.json")))["summary"]
       and "mayer" in json.load(open(os.path.join(tmp, "btc.json")))["summary"])
 check("eth: no hash figures", "hash" not in json.load(open(os.path.join(tmp, "eth.json")))["summary"])
+check("morning: every figure is there, the realized value dated a day before the price", (lambda s: s["val_date"] < s["date"] and all(k in s for k in ("mvrvz", "puell", "mcap", "rcap", "fee_share", "s2f")))(json.load(open(os.path.join(tmp, "btc-morning.json")))["summary"]))
 check("lag: flows dated a day before the price", (lambda s: s["flow_date"] < s["date"])(json.load(open(os.path.join(tmp, "btc-lag.json")))["summary"]))
 # a value against the definition, by hand: Puell on the last day of the first file
 d = json.load(open(os.path.join(tmp, "btc.json")))

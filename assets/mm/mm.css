@@ -66,10 +66,12 @@ img.mm-lg{object-fit:contain;background:none}
 .mm-brbar>i{display:block;height:100%;background:var(--up);border-radius:3px 0 0 3px}
 .mm-brbar.big{height:8px;margin:8px 0}
 .mm-live{display:flex;align-items:center;gap:7px;margin-inline-start:auto;padding:0 14px;background:none;border:0;cursor:pointer;color:#b9b9b3;font-size:.78rem;white-space:nowrap}
-.mm-live i{width:8px;height:8px;border-radius:50%;background:#facc15;box-shadow:0 0 0 3px rgba(250,204,21,.15)}
-.mm-live.live i{background:var(--up);box-shadow:0 0 0 3px rgba(52,211,153,.18);animation:mmPulse 2s infinite}
+.mm-live i{position:relative;width:8px;height:8px;border-radius:50%;background:#facc15;box-shadow:0 0 0 3px rgba(250,204,21,.15)}
+.mm-live.live i{background:var(--up);box-shadow:none}
+.mm-live.live i::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(52,211,153,.18);transform:scale(1.75);animation:mmPulse 2s infinite}
 .mm-live.saver i{background:#71717a;box-shadow:none}
-@keyframes mmPulse{50%{box-shadow:0 0 0 6px rgba(52,211,153,0)}}
+@keyframes mmPulse{50%{transform:scale(2.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mm-live.live i::after{animation:none}}
 
 /* ---- stage */
 .mm-stage{position:relative;flex:1 1 auto;min-height:0}
@@ -272,7 +274,7 @@ html.mm-p-open .ek-tabbar,html.mm-p-open #ekb{visibility:hidden}
 .mm-quad.nr .mm-qt{font-size:11px}
 .mm-slot{min-width:0}
 .mm-rvn:hover rect{fill-opacity:.4}
-.mm-rvp{fill:none;stroke:rgba(255,255,255,.55);stroke-dasharray:3 14;animation:mmFlow 1.6s linear infinite}
+.mm-rvp{fill:none;stroke:rgba(255,255,255,.55);stroke-dasharray:3 14;animation:mmFlow 1.6s steps(24) infinite}
 @keyframes mmFlow{to{stroke-dashoffset:-17}}
 @media (prefers-reduced-motion:reduce){.mm-rvp{animation:none}}
 .mm-tw{overflow-x:auto;scrollbar-width:thin}

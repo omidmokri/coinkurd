@@ -459,7 +459,7 @@
     var t0 = +ls.get('ek_app_dismiss') || 0;
     if (Date.now() - t0 > 14 * 864e5) setTimeout(function () {
       var a = d.createElement('div'); a.id = 'eka'; a.setAttribute('role', 'dialog'); a.setAttribute('aria-label', 'Entekhab Android app');
-      a.innerHTML = '<img src="/assets/icon-192.png" alt="" width="42" height="42"><p>' + tri('اپ اندروید انتخاب', 'ئەپی ئەندرۆیدی Entekhab', 'Entekhab for Android', 'b') +
+      a.innerHTML = '<img src="/assets/icon-126.webp" alt="" width="42" height="42"><p>' + tri('اپ اندروید انتخاب', 'ئەپی ئەندرۆیدی Entekhab', 'Entekhab for Android', 'b') +
         tri('سریع‌تر، تمام‌صفحه و بدون نوار مرورگر', 'خێراتر، پڕشاشە و بێ شریتی وێبگەڕ', 'Faster, full screen, no browser bar') + '</p><a href="/app/">' + tri('دانلود', 'داگرتن', 'Get it') +
         '</a><button type="button" aria-label="close">' + X('close') + '</button>';
       d.body.appendChild(a); label(chromeLang || cur());
@@ -507,7 +507,7 @@
     var t2 = +ls.get('ek_ios_dismiss') || 0;
     if (Date.now() - t2 > 14 * 864e5) setTimeout(function () {
       var a = d.createElement('div'); a.id = 'eka'; a.setAttribute('role', 'dialog'); a.setAttribute('aria-label', 'Entekhab for iPhone');
-      a.innerHTML = '<img src="/assets/apple-touch-icon.png" alt="" width="42" height="42"><p>' + tri('انتخاب روی آیفون', 'ئینتیخاب لەسەر ئایفۆن', 'Entekhab on your iPhone', 'b') +
+      a.innerHTML = '<img src="/assets/apple-touch-126.webp" alt="" width="42" height="42"><p>' + tri('انتخاب روی آیفون', 'ئینتیخاب لەسەر ئایفۆن', 'Entekhab on your iPhone', 'b') +
         tri('تمام‌صفحه و با آیکون خودش، با سه لمس', 'پڕشاشە و بە ئایکۆنی خۆی، بە سێ دەستلێدان', 'Full screen with its own icon, in three taps') + '</p><a href="/app/#iphone">' + tri('نصب', 'دامەزراندن', 'Install') +
         '</a><button type="button" aria-label="close">' + X('close') + '</button>';
       d.body.appendChild(a); label(chromeLang || cur());
@@ -528,7 +528,7 @@
          so those readers are told to remove this app first and are sent to the install guide, not straight to the file */
       var re = /^\d+(\.\d+)*$/.test(j.reinstall_below || '') && cmpV(j.reinstall_below, mv[1]) > 0;
       var a = d.createElement('div'); a.id = 'eka'; a.className = 'ek-upd'; a.setAttribute('role', 'dialog'); a.setAttribute('aria-label', 'Entekhab app update');
-      a.innerHTML = '<img src="/assets/icon-192.png" alt="" width="42" height="42"><p>' + tri('نسخهٔ تازهٔ اپ آماده است', 'وەشانی نوێی ئەپ ئامادەیە', 'App update available', 'b') +
+      a.innerHTML = '<img src="/assets/icon-126.webp" alt="" width="42" height="42"><p>' + tri('نسخهٔ تازهٔ اپ آماده است', 'وەشانی نوێی ئەپ ئامادەیە', 'App update available', 'b') +
         (re ? tri('نسخهٔ ' + j.version + ' — اول این اپ را حذف کنید، بعد نسخهٔ تازه را نصب کنید', 'وەشانی ' + j.version + ' — سەرەتا ئەم ئەپە بسڕەوە، پاشان وەشانە نوێیەکە دابمەزرێنە', 'Version ' + j.version + ' — remove this app first, then install the new one')
             : tri('نسخهٔ ' + j.version + ' — روی نسخهٔ فعلی نصب می‌شود', 'وەشانی ' + j.version + ' — لەسەر وەشانی ئێستا دادەمەزرێت', 'Version ' + j.version + ' installs over this one')) +
         '</p><a href="' + (re ? '/app/#android' : '/app/' + j.file) + '">' +
@@ -654,6 +654,43 @@
     if (d.body) watch(); else d.addEventListener('DOMContentLoaded', watch);
   }
   w.ekBreath = scan;
+})();
+/* a motion nobody sees rests (2026-12-26). A style sheet animation that never ends, and a drawing that moves by itself (<animate>,
+   <animateTransform>), have the browser style and paint the page sixty times a second even when they stand eleven screens below the
+   reader; far below, even a plain move or fade is no longer the graphics card's own work. They stand still while they are out of sight
+   and go on when they come back. Omid Dabbaghchi Mokri */
+(function () {
+  var w = window, d = document, Q = 0;
+  if (!('IntersectionObserver' in w) || !d.getAnimations || /^\/(?:tv|battle|station)\//.test(location.pathname)) return;
+  var of = new WeakMap(), seen = new Set(), met = {};      /* box looked at → what rests with it; boxes in sight; how often a motion's name asked for a look */
+  var st = d.createElement('style'); st.textContent = '[data-ek-rest],[data-ek-rest]::before,[data-ek-rest]::after{animation-play-state:paused!important}'; (d.head || d.documentElement).appendChild(st);
+  function rest(x) {
+    var on = x.boxes.some(function (b) { return seen.has(b); }); if (on === x.on) return; x.on = on;
+    if (x.svg) { try { if (on) x.el.unpauseAnimations(); else x.el.pauseAnimations(); } catch (e) { } }
+    else if (on) x.el.removeAttribute('data-ek-rest'); else x.el.setAttribute('data-ek-rest', '');
+  }
+  var io = new IntersectionObserver(function (es) {
+    var L = new Set(); es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); (of.get(e.target) || []).forEach(function (x) { L.add(x); }); });
+    L.forEach(rest);
+  }, { rootMargin: '150px' });
+  /* the element itself, and the nearest box around it: a line that slides in from outside is seen by its frame, not by itself */
+  function watch(el, svg) {
+    var x = el._ekRest = { el: el, svg: svg, boxes: [el], on: true }, p = el.parentElement, n = 0;
+    for (var q = el; q && q !== d.body; q = q.parentElement) { var f = w.getComputedStyle(q).position; if (f === 'fixed' || f === 'sticky') return; }
+    while (p && p !== d.body && n++ < 6) { var r = p.getBoundingClientRect(); if (r.width > 1 && r.height > 1) { x.boxes.push(p); break; } p = p.parentElement; }
+    x.boxes.forEach(function (b) { if (!of.has(b)) of.set(b, []); of.get(b).push(x); io.observe(b); });
+  }
+  function scan() {
+    Q = 0; try {
+      d.getAnimations().forEach(function (a) {
+        var f = a.effect, el = f && f.target; if (el && !el._ekRest && a.animationName && a.playState === 'running' && f.getComputedTiming().iterations === Infinity) watch(el);
+      });
+      [].forEach.call(d.querySelectorAll('svg animate,svg animateTransform,svg animateMotion'), function (m) { var s = m.ownerSVGElement; while (s && s.ownerSVGElement) s = s.ownerSVGElement; if (s && !s._ekRest && s.pauseAnimations) watch(s, true); });
+    } catch (e) { }
+  }
+  function soon() { if (!Q) Q = setTimeout(function () { if (w.requestIdleCallback) w.requestIdleCallback(scan, { timeout: 1500 }); else scan(); }, 700); }
+  if (d.readyState === 'complete') soon(); else w.addEventListener('load', soon);
+  d.addEventListener('animationstart', function (e) { var n = e.animationName; met[n] = (met[n] || 0) + 1; if (met[n] < 7) soon(); }, true);
 })();
 /* «نسخهٔ سبک»: the light copy of the page the reader is on (it was an inline handler; the strict pages refused it). Omid Dabbaghchi Mokri */
 (function () { var f = function () { var a = document.querySelector('a.ekf-lite'); if (a) a.href = '/lite' + location.pathname.replace(/^\/lite(?=\/)/, '') + '?lite=1'; }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();

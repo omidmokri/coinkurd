@@ -22,8 +22,9 @@
 .wl-hin{position:relative;z-index:2;max-width:720px;pointer-events:none}
 .wl-hin a,.wl-hin button{pointer-events:auto}
 .wl-kick{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(247,147,26,.12);color:var(--acc2);font-weight:700;font-size:.85rem;box-shadow:inset 0 0 0 1px rgba(247,147,26,.3)}
-.wl-dot{width:8px;height:8px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 0 rgba(255,59,48,.6);animation:wlp 1.6s infinite}
-@keyframes wlp{0%{box-shadow:0 0 0 0 rgba(255,59,48,.55)}70%{box-shadow:0 0 0 10px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
+.wl-dot{position:relative;width:8px;height:8px;border-radius:50%;background:#ff3b30}
+.wl-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(255,59,48,.55);animation:wlp 1.6s infinite}
+@keyframes wlp{0%{transform:scale(1);opacity:1}70%,100%{transform:scale(3.5);opacity:0}}
 .wl-pop{margin:14px 0 2px;line-height:1}
 #wl-pop{font-size:clamp(2.4rem,7.4vw,5.6rem);font-weight:900;letter-spacing:-.02em;background:linear-gradient(100deg,#fff1c9 0%,#ffd27a 26%,#f7931a 62%,#c76a08 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 6px 26px rgba(247,147,26,.25))}
@@ -122,7 +123,7 @@
   .wl-grid{grid-template-columns:1fr}
   .wl-card{min-height:0}
 }
-@media (prefers-reduced-motion:reduce){.wl-dot{animation:none}.wl-card,.wl-btn{transition:none}}
+@media (prefers-reduced-motion:reduce){.wl-dot::after{content:none}.wl-card,.wl-btn{transition:none}}
 html.nx-lite .wl-card:hover{transform:none}
 
 /* ---- readable text (search engines, no JavaScript) */

@@ -122,13 +122,13 @@ html[dir=rtl] .ac-msg.me{align-self:flex-start}.ac-msg small{display:block;color
 .cb.lock .t{fill:#1d1d22}.cb.lock .l{fill:#131317}.cb.lock .r{fill:#0e0e11}
 .cb.open .t{fill:#2a2116;stroke:#f7931a;stroke-width:1}.cb.open .l{fill:#1a140c}.cb.open .r{fill:#120e08}
 .cb.done .t{fill:#ffd27a}.cb.done .l{fill:#f7931a}.cb.done .r{fill:#a85a06}.cb.done{filter:drop-shadow(0 0 5px rgba(247,147,26,.55))}
-.cb.next .t{animation:cbpulse 1.6s ease-in-out infinite}
-@keyframes cbpulse{50%{fill:#5a3d12}}
+.cb.next .t{fill:#5a3d12;animation:cbpulse 1.6s ease-in-out infinite}
+@keyframes cbpulse{0%,100%{opacity:.6}50%{opacity:1}}
 a:hover>.cb polygon.t,a:focus-visible>.cb polygon.t{fill:#ffe0a3}
 a:focus-visible>.cb{outline:none;filter:drop-shadow(0 0 6px #f7931a)}
 .ac-tree-sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:.84rem;color:var(--mute,#9a9a94)}.ac-tree-sum b{color:#fff}.ac-tree-sum .pbar{flex:1 1 160px}
 @media(max-width:700px){.tr-row{grid-template-columns:1fr auto}.tr-c{grid-column:1/3;grid-row:2}.tr-wip{grid-column:1/3}}
-@media(prefers-reduced-motion:reduce){.cb.next .t{animation:none}.ac-seg-t{transition:none}}
+@media(prefers-reduced-motion:reduce){.cb.next .t{animation:none;fill:#2a2116}.ac-seg-t{transition:none}}
 /* ODM faculty: chapter film (still + play; player loads on press) and the fa/ckb language chip */
 .ac-video .ac-yt{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .ac-yt-b{all:unset;display:block;width:100%;height:100%;cursor:pointer;position:relative}

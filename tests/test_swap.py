@@ -221,12 +221,16 @@ def main():
         hosts_in_policy = set(re.findall(r"https://[^\s;]+", csp.group(1)))
         ok(hosts_in_policy == set(want_hosts), f"[{name}] the policy names no host beyond those: {sorted(hosts_in_policy)}")
 
+        early = open(os.path.join(ROOT, B.EARLY), encoding="utf-8").read()
+        early = early[early.index("*/"):]
+        ok(not re.search(r"fetch|XMLHttp|WebSocket|sendBeacon|EventSource|ethereum|solana|tron|import\s*\(|eval|Function\s*\(|innerHTML|outerHTML|insertAdjacent|document\.write|createElement|postMessage|setItem|\.src\s*=|\.href\s*=", early),
+           f"[{name}] what runs before the engine asks nobody for anything, writes no markup, stores nothing and knows no wallet")
         sc = scripts_of(doc)
         srcs = [re.search(r'src="([^"?]*)', x).group(1) if 'src="' in x else None for x in sc]
         ok(all(x is not None for x in srcs), f"[{name}] no inline script anywhere in the page")
-        ok(set(srcs) <= B.MAY_RUN and srcs[0] == "/assets/swap/swap.js",
-           f"[{name}] only the swap engine and the site's own interface scripts run, the engine first ({srcs})")
-        for rel in ("assets/swap/swap.js", "assets/swap/swap.css"):
+        ok(srcs[0] == "/" + B.EARLY and set(srcs[1:]) <= B.MAY_RUN and srcs[1] == "/assets/swap/swap.js",
+           f"[{name}] only the swap engine and the site's own interface scripts run, the engine first after the pinned file that turns the language ({srcs})")
+        for rel in ("assets/swap/swap.js", "assets/swap/swap.css", B.EARLY):
             h = "sha384-" + base64.b64encode(hashlib.sha384(open(os.path.join(ROOT, rel), "rb").read()).digest()).decode()
             ok(f'/{rel}{B.ver(rel)}" integrity="{h}"' in doc, f"[{name}] {rel} is pinned by its SHA-384")
             ok(B.ver(rel)[3:] in h.replace("+", "").replace("/", "").replace("=", ""),
@@ -346,7 +350,7 @@ def main():
             csp_at = doc.index('http-equiv="Content-Security-Policy"')
             after = scripts_of(doc[csp_at:])
             srcs = [re.search(r'src="([^"?]*)', x).group(1) if 'src="' in x else None for x in after]
-            ok(all(x in B.MAY_RUN for x in srcs), f"[{name}] after the deploy passes, every script under the policy is one of the site's own ({srcs})")
+            ok(srcs[:2] == ["/" + B.EARLY, "/assets/swap/swap.js"] and all(x in B.MAY_RUN for x in srcs[1:]), f"[{name}] after the deploy passes, every script under the policy is one of the site's own, in the same order ({srcs})")
             ok({"/assets/ar.js", "/assets/i18n.js"} <= set(srcs), f"[{name}] the two translation layers are added, so the page appears in every language of the site")
             ok(len(re.findall(r'http-equiv="Content-Security-Policy"', doc)) == 1 and "li.quest" in doc[csp_at:csp_at + 600],
                f"[{name}] the deploy passes leave this page's own policy in place")

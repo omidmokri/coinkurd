@@ -1833,14 +1833,22 @@
     };
     w.OBWORLD = W0;
   }
-  /* under the window the scene goes on in its own colours, darker, behind the panels */
-  var tiny = null, tg = null;
+  /* under the window the scene goes on in its own colours, darker, behind the panels. Reading the scene's own canvas makes the browser
+     finish everything drawn on it on the spot, and on a graphics card fetch it back: a third of a second of work in every second (2026-12-26).
+     Its colours change slowly, so they are read twice a second and melted into the last ones (Omid Dabbaghchi Mokri) */
+  var tiny = null, tg = null, tAt = -1, tKey = '';
   function below(C, vh) {
     var H = C.H; if (vh >= H - 1) return;
     var g = C.g, W = C.W, dpr = C.dpr || 1;
     if (!tiny) { tiny = d.createElement('canvas'); tiny.width = 24; tiny.height = 1; tg = tiny.getContext('2d'); }
     g.save(); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-    try { tg.clearRect(0, 0, 24, 1); tg.drawImage(g.canvas, 0, Math.max(0, Math.floor((vh - 6) * dpr)), Math.floor(W * dpr), Math.max(1, Math.floor(4 * dpr)), 0, 0, 24, 1);
+    try {
+      var now = performance.now(), key = W + 'x' + H + 'x' + vh, first = key !== tKey;
+      if (first || now - tAt > 500) {
+        if (first) tg.clearRect(0, 0, 24, 1);
+        tg.globalAlpha = first ? 1 : .5; tKey = key; tAt = now;
+        tg.drawImage(g.canvas, 0, Math.max(0, Math.floor((vh - 6) * dpr)), Math.floor(W * dpr), Math.max(1, Math.floor(4 * dpr)), 0, 0, 24, 1);
+      }
       g.imageSmoothingEnabled = true; g.drawImage(tiny, 0, 0, 24, 1, 0, vh - 1, W, H - vh + 1); } catch (e) { g.fillStyle = '#03040c'; g.fillRect(0, vh - 1, W, H - vh + 1); }
     var fd = g.createLinearGradient(0, vh, 0, H); fd.addColorStop(0, 'rgba(3,4,12,.5)'); fd.addColorStop(.25, 'rgba(3,4,12,.78)'); fd.addColorStop(1, 'rgba(3,4,12,.9)');
     g.fillStyle = fd; g.fillRect(0, vh - 1, W, H - vh + 1); g.restore();

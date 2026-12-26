@@ -65,6 +65,12 @@ footer{padding:40px 0;color:var(--mute);font-size:.8rem;text-align:center;border
 .honest{border:1px dashed rgba(247,147,26,.5);border-radius:14px;padding:16px;font-size:.88rem;color:#d6d6d0}
 /* places held until their content arrives by script, so nothing jumps under the reader (Omid Dabbaghchi Mokri, 2026-12-25) */
 .pulse:empty{min-height:81px}#hT:empty{min-height:77px}#hL:empty{min-height:54px}#pulseNote:empty{min-height:21px}.hero{min-height:542px}#unusual,#missions{min-height:440px}@media(max-width:640px){.pulse:empty{min-height:257px}#hT:empty{min-height:37px}#hL:empty{min-height:82px}.hero{min-height:706px}#unusual{min-height:761px}}
+/* the heartbeat is uncovered from the left by two frames sliding against each other: the graphics card's own work, where the drawn line had the page painted sixty times a second.
+   The way is given in the frame's width (cqw): in per cent of the moving box itself the browser would do it by hand */
+.hbb{container-type:inline-size;overflow:hidden}.hbw{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){.hbw{animation:hbo var(--hb,3s) linear infinite}.hbw>div{animation:hbi var(--hb,3s) linear infinite}}
+@keyframes hbo{from{transform:translateX(-100cqw)}to{transform:none}}
+@keyframes hbi{from{transform:translateX(100cqw)}to{transform:none}}
 </style>
 <link rel="stylesheet" href="/assets/chrome.css?v=55"><meta name="referrer" content="strict-origin-when-cross-origin"></head>
 <body>
@@ -223,11 +229,15 @@ async function j(u){try{const r=await fetch(u);return r.ok?r.json():null}catch(e
 async function kl(sym,start,end,limit=1000){let u=`${BN}/klines?symbol=${sym}&interval=1d&limit=${limit}`;if(start)u+=`&startTime=${start}`;if(end)u+=`&endTime=${end}`;const k=await j(u);return (k||[]).map(x=>({t:x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4]}))}
 async function px(sym='BTCUSDT'){const r=await j(`${BN}/ticker/price?symbol=${sym}`);return r?+r.price:null}
 
-function applyLang(){const D=lang!=='en'?'rtl':'ltr',H=document.documentElement;if(H.lang!==lang)H.lang=lang;if(H.dir!==D)H.dir=D;
- $('#hT').innerHTML=T('hT');$('#hL').textContent=T('hL');$('#honest').innerHTML=T('honest');
+/* the page's words need no data: they stand as soon as the script is read. They used to wait for nine files (331 KB), an empty page for three to
+   six seconds on a phone (2026-12-26, Omid Dabbaghchi Mokri). Only what differs is written, so the second time costs nothing */
+function put(e,h){if(e._put!==h){e._put=h;e.innerHTML=h}}
+function words(){const D=lang!=='en'?'rtl':'ltr',H=document.documentElement;if(H.lang!==lang)H.lang=lang;if(H.dir!==D)H.dir=D;
+ put($('#hT'),T('hT'));put($('#hL'),T('hL'));put($('#honest'),T('honest'));
  document.querySelectorAll('[data-t]').forEach(e=>{const v=T(e.dataset.t);if(e.textContent!==v)e.textContent=v});
- const ids=['flowS','arenaS','tmS','dnaS','memS','derS','devS'];$('#tabs').innerHTML=[['discS',T('dT')],['studioS',T('stT')],['histS',T('hiT')],['watchS',T('wT')],['radarS',T('rT')],['galS',T('galT')],['wrapS',T('wrT')]].map(([a,t])=>`<a href="#${a}">${t}</a>`).join('')+T('tabs').map((t,i)=>`<a href="${i<7?'#'+ids[i]:'/'}">${t}</a>`).join('');
- document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));renderAll()}
+ const ids=['flowS','arenaS','tmS','dnaS','memS','derS','devS'];put($('#tabs'),[['discS',T('dT')],['studioS',T('stT')],['histS',T('hiT')],['watchS',T('wT')],['radarS',T('rT')],['galS',T('galT')],['wrapS',T('wrT')]].map(([a,t])=>`<a href="#${a}">${t}</a>`).join('')+T('tabs').map((t,i)=>`<a href="${i<7?'#'+ids[i]:'/'}">${t}</a>`).join(''));
+ document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang))}
+function applyLang(){words();renderAll()}
 $('#langs').onclick=e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('ck_lang',lang)}catch(_){}applyLang()};
 
 /* ---------- 60s pulse ---------- */
@@ -504,7 +514,7 @@ function coinTexture(c,col){const cv=document.createElement('canvas');cv.width=c
 function heartbeat(){const v=(D.lab||{}).vol?.BTC,b=D.brain?.regime;if(!$('#hbeat')){const d=document.createElement('div');d.id='hbeat';d.className='card';d.style.marginTop='10px';$('#pulse').after(d)}
  const rv=v?.rv7||40,bpm=Math.round(Math.min(160,Math.max(50,40+rv*1.2))),col=b?.regime==='bull'?'#22c55e':b?.regime==='bear'?'#ef4444':b?.regime==='high_volatility'?'#f59e0b':'#f7931a',dur=(60/bpm*4).toFixed(2);
  const seg='l20 0 l6 -6 l6 6 l10 0 l5 10 l7 -48 l7 58 l6 -20 l14 0 l8 -8 l8 8 l20 0';
- $('#hbeat').innerHTML=`<div class="row" style="justify-content:space-between"><b>❤️ ${T('hb')}</b><span class="num" style="color:${col}">${bpm} ${T('bpm')} · RV7 ${rv}%</span></div><svg viewBox="0 0 800 80" style="width:100%;height:70px"><path d="M0 50 ${Array(7).fill(seg).join(' ')}" fill="none" stroke="${col}" stroke-width="2.5" stroke-dasharray="1200" stroke-dashoffset="1200"><animate attributeName="stroke-dashoffset" from="1200" to="0" dur="${dur}s" repeatCount="indefinite"/></path></svg><p class="disc">BTC realized vol (7d) → bpm · ${T('reg')[b?.regime]||''}</p>`}
+ $('#hbeat').innerHTML=`<div class="row" style="justify-content:space-between"><b>❤️ ${T('hb')}</b><span class="num" style="color:${col}">${bpm} ${T('bpm')} · RV7 ${rv}%</span></div><div class="hbb"><div class="hbw" style="--hb:${dur}s"><div><svg viewBox="0 0 800 80" style="width:100%;height:70px;display:block"><path d="M0 50 ${Array(7).fill(seg).join(' ')}" fill="none" stroke="${col}" stroke-width="2.5"/></svg></div></div></div><p class="disc">BTC realized vol (7d) → bpm · ${T('reg')[b?.regime]||''}</p>`}
 
 /* ---- unusual today ---- */
 function unusual(){const m=D.market||{},L=D.lab||{},out=[],U=T('un'),cut=Date.now()-864e5,news=D.news?.items||[];
@@ -683,6 +693,7 @@ async function renderHist(){const el=$('#hist');if(!el)return;if(!$('#hD')){cons
 
 
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+words();   /* last, when every part has brought its words */
 </script>
 <script src="/assets/chrome.js?v=55" defer></script><script src="/assets/i18n.js?v=8" defer></script></body>
 </html>

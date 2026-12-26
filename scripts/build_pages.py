@@ -1737,6 +1737,8 @@ def build_feeds():
     lim = max(6, (len(v[:60]) + 2) // 3)          # a third of them to begin with, the rest on request
     for n, it in enumerate(v[:60]):
         img = it.get("img") or ""
+        if not any(os.path.isfile(os.path.join(ROOT, img[:-4].lstrip("/") + x)) for x in (".jpg", ".webp")):
+            img = ""                                 # a card whose picture never reached the repository stands without one
         from fetch import drop_label                 # the subject opens the card, never the channel's label
         body = e(drop_label(it.get("fa", ""))).replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>").replace("\n", "<br>")
         # only the newest third is open; the rest are behind the button, and their pictures

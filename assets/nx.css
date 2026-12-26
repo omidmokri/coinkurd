@@ -119,8 +119,11 @@ html.ek-v3 #ekh .ek-menu{border-color:rgba(255,255,255,.16);background:rgba(255,
 .nx-tick:hover{background:rgba(247,147,26,.16)}
 .nx-vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .nx-tick i{width:7px;height:7px;border-radius:50%;background:#77777d;flex:0 0 auto}
-html.live-on .nx-tick i{background:var(--nx-up);animation:nx-ping 2.2s infinite}
-@keyframes nx-ping{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%,100%{box-shadow:0 0 0 7px rgba(52,211,153,0)}}
+html.live-on .nx-tick i{background:var(--nx-up)}
+/* the ring of a live dot is a disc that grows and fades: a move and a fade, the graphics chip's own work. As a growing shadow it had every page with a live price painted sixty times a second */
+.nx-tick i,.nx-st i,.nxm-st i{position:relative}
+html.live-on .nx-tick i::after,.nx-st.live i::after,.nxm-st.live i::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(52,211,153,.55);pointer-events:none;animation:nx-ping 2.2s infinite}
+@keyframes nx-ping{0%{transform:scale(1);opacity:1}70%,100%{transform:scale(3);opacity:0}}
 .nx-tick .nx-sym{color:var(--nx-or);font-weight:700}
 .nx-tick b{font-weight:700;min-width:5.4ch}
 .nx-tick .nx-chg{font-size:.74rem;color:rgba(255,255,255,.6)}
@@ -296,7 +299,7 @@ html[lang=en] .nx .ekd-t{font:700 .95rem/1.5 'Space Grotesk',var(--ek-font);lett
 .nx-mc .nxc-cv,.nx-bgc .nxc-cv{position:absolute;inset:0}
 .nx-st{display:flex;align-items:center;gap:6px;font-size:.68rem;color:rgba(255,255,255,.5)}
 .nx-st i{width:6px;height:6px;border-radius:50%;background:#77777d}
-.nx-st.live i{background:var(--nx-up);animation:nx-ping 2.2s infinite}.nx-st.snap i{background:var(--nx-gold)}
+.nx-st.live i{background:var(--nx-up)}.nx-st.snap i{background:var(--nx-gold)}
 .nx-fg{display:flex;align-items:flex-end;gap:12px}
 .nx-fg svg{flex:0 0 auto;width:88px;height:50px;overflow:visible}
 .nx-fg b{display:block;font:700 1.3rem/1 'Space Grotesk',var(--ek-font)}
@@ -423,8 +426,9 @@ html.nx-lite .hx-fr{-webkit-backdrop-filter:none;backdrop-filter:none;background
 [dir=rtl] .nxw-k b{text-align:right}
 /* a date is a number and words together; forcing it left-to-right throws the day to the far end */
 .nxw-k b.nxw-dt{direction:inherit;font-variant-numeric:normal;font-size:.92rem}
-.nxw-k .hx-dot{align-self:center;width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:hx-pulse 2.4s ease-out infinite}
-@keyframes hx-pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}80%,100%{box-shadow:0 0 0 9px rgba(52,211,153,0)}}
+.nxw-k .hx-dot{align-self:center;position:relative;width:7px;height:7px;border-radius:50%;background:#34d399}
+.nxw-k .hx-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(52,211,153,.55);animation:hx-pulse 2.4s ease-out infinite}
+@keyframes hx-pulse{0%{transform:scale(1);opacity:1}80%,100%{transform:scale(3.57);opacity:0}}
 .hx-tabs{display:none}
 .hx-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .hx-col{min-width:0;padding:20px 24px 10px}
@@ -464,7 +468,7 @@ html.nx-lite .hx-fr{-webkit-backdrop-filter:none;backdrop-filter:none;background
   .hx-no,.hx-cat{height:30px}.hx-no{width:30px}.hx-cat{padding:0 11px;font-size:.74rem}
   .hx-rank a{gap:12px;padding:13px 14px}.hx-po.sm{width:52px}.hx-rt b{font-size:.95rem}
   .hx-bar{padding:12px 16px}.nxw-k{gap:4px 18px}.hx-act.sm{width:100%;justify-content:center}}
-@media (prefers-reduced-motion:reduce){.hx-as{animation:none}.hx-po,.hx-ar,.hx-act,.hx-rank a,.hx-list a{transition:none}.hx-lb:hover>.hx-po,.hx-rank a:hover .hx-po{transform:none}.nxw-k .hx-dot{animation:none}}
+@media (prefers-reduced-motion:reduce){.hx-as{animation:none}.hx-po,.hx-ar,.hx-act,.hx-rank a,.hx-list a{transition:none}.hx-lb:hover>.hx-po,.hx-rank a:hover .hx-po{transform:none}.nxw-k .hx-dot::after{content:none}}
 /* the morning panel's rows: a dot of colour for each kind */
 .nx-td .nx-fl li::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;align-self:center;background:var(--nx-gold)}
 .nx-td .nx-fl li.ev::before{background:#7cc8ff}.nx-td .nx-fl li.wh::before{background:#5ef2d6}.nx-td .nx-fl li.nw::before{background:var(--nx-or)}
@@ -519,7 +523,7 @@ html[dir=rtl] .nxm-pro i{transform:scaleX(-1)}.nxm-pro:hover{border-color:#f7931
 .nxm-seg button[aria-pressed=true]{background:#fff;color:#000}
 .nxm-st{margin-inline-start:auto;display:flex;align-items:center;gap:7px;font-size:.74rem;color:rgba(255,255,255,.6)}
 .nxm-st i{width:7px;height:7px;border-radius:50%;background:#77777d;flex:0 0 auto}
-.nxm-st.live i{background:var(--nx-up);animation:nx-ping 2.2s infinite}.nxm-st.snap i,.nxm-st.poll i{background:var(--nx-gold)}.nxm-st.fail i{background:var(--nx-dn)}
+.nxm-st.live i{background:var(--nx-up)}.nxm-st.snap i,.nxm-st.poll i{background:var(--nx-gold)}.nxm-st.fail i{background:var(--nx-dn)}
 .nxm-leg{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin:12px 2px 6px;direction:ltr;font:500 .8rem 'Space Grotesk',var(--ek-font);font-variant-numeric:tabular-nums;color:rgba(255,255,255,.55)}
 .nxm-leg b{font-weight:700;color:#fff}
 .nxm-leg .px{font-size:1.5rem;color:#fff;font-weight:700}
@@ -611,7 +615,7 @@ html.nx-lite #ekb{background:#08080a}
 @media (prefers-reduced-motion:reduce){
   html.ek-v3 .ekm-bg,html.ek-v3 #ekp,html.ek-v3 #ekp.open,.nx-col,.nx-p,.nx-btn,.nx-coin canvas,.nx-c3{transition:none!important}
   .nx-coin,.nx-mid>*,.nx-p{animation:none!important}
-  .nx-links path.on,html.live-on .nx-tick i,.nx-st.live i,.nxm-st.live i,.nx-coin.css .nx-c3,.lv-up,.lv-dn{animation:none!important}
+  .nx-links path.on,html.live-on .nx-tick i::after,.nx-st.live i::after,.nxm-st.live i::after,.nx-coin.css .nx-c3,.lv-up,.lv-dn{animation:none!important}
   html.ek-v3 .ekm-bg{clip-path:none}html.ek-v3 #ekp{clip-path:none}
 }
 /* the stage is in the page's own markup; when the script has to rebuild it in place (another language, or a newer
