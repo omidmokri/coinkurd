@@ -2,26 +2,23 @@ name: post-lab
 on: { push: { branches: [post-lab] } }
 permissions: { contents: write }
 jobs:
-  facts:
+  deck:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main, fetch-depth: 1 }
+        with: { ref: post-lab-src, fetch-depth: 1 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: |
-          pip install -q requests pillow arabic-reshaper python-bidi 2>&1 | tail -1
-          mkdir -p /tmp/o && git show origin/main:requirements.txt >/dev/null 2>&1; pip install -q -r requirements.txt 2>&1 | tail -1 || true
-          cat > /tmp/facts.py <<'P'
-          # Author: Omid Dabbaghchi Mokri. Writes down the report's checked figures. Posts nothing.
-          import sys, json; sys.path.insert(0, 'scripts')
-          from datetime import datetime, timezone
-          import album as A
-          f = A.gather(datetime.now(timezone.utc), 'e'); tx = A.write(f, use_ai=False)
-          json.dump({'f': f, 'tx': tx}, open('/tmp/o/facts.json', 'w'), default=str, ensure_ascii=False)
-          P
-          python /tmp/facts.py > /tmp/o/log.txt 2>&1 || true; tail -20 /tmp/o/log.txt
-          python scripts/album.py --render /tmp/o/old --slot e --no-ai >> /tmp/o/log.txt 2>&1 || true
-          cd /tmp/o && git init -q && git checkout -q -b x && git add -A && git -c user.name="Omid Dabbaghchi Mokri" -c user.email=omidmokri@users.noreply.github.com commit -qm facts
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" x:post-shots-facts
+          pip install -q requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools playwright 2>&1 | tail -1
+          mkdir -p /tmp/o; date -u
+          (time python scripts/report_deck.py /tmp/o/e e --ai) > /tmp/o/log.txt 2>&1 || true; tail -30 /tmp/o/log.txt
+          (time python scripts/report_deck.py /tmp/o/m m) > /tmp/o/log2.txt 2>&1 || true; tail -8 /tmp/o/log2.txt
+          python -c "import sys;sys.path.insert(0,'scripts');import bot_album" >> /tmp/o/log2.txt 2>&1 || true
+          cd /tmp/o && git init -q && git checkout -q -b x && git add -A && git -c user.name="Omid Dabbaghchi Mokri" -c user.email=omidmokri@users.noreply.github.com commit -qm deck
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" x:post-shots-deck
+        env:
+          CHROME: /usr/bin/google-chrome
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          COIN_KURD_API_KEY: ${{ secrets.COIN_KURD_API_KEY }}
