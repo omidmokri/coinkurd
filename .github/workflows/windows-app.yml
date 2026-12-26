@@ -140,16 +140,21 @@ jobs:
           if (Test-Path ci\meshtest.json) { Get-Content ci\meshtest.json }
           if ($p.ExitCode -ne 0) { throw "the mesh bridge test failed (exit $($p.ExitCode))" }
 
-      - name: Security window test (as administrator)
+      - name: Defender and the firewall as on a person's own computer
         # Author: Omid Dabbaghchi Mokri. GitHub's machines switch Defender's real-time watch off and leave the whole disk out of its scans;
         # both are put right first, so that the EICAR test file is met by a Defender like a person's own.
-        if: matrix.part == 'security'
+        if: startsWith(matrix.part, 'security')
         shell: pwsh
         run: |
           $p = Get-MpPreference; foreach ($x in $p.ExclusionPath) { Remove-MpPreference -ExclusionPath $x }; foreach ($x in $p.ExclusionProcess) { Remove-MpPreference -ExclusionProcess $x }; foreach ($x in $p.ExclusionExtension) { Remove-MpPreference -ExclusionExtension $x }
           Set-MpPreference -DisableRealtimeMonitoring $false -DisableArchiveScanning $false -DisableBehaviorMonitoring $false -DisableBlockAtFirstSeen $true -MAPSReporting 0 -SubmitSamplesConsent NeverSend
           Start-Sleep 5; Get-MpComputerStatus | Format-List AMServiceEnabled, AMRunningMode, AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated, QuickScanEndTime
           Set-NetFirewallProfile -All -Enabled True
+
+      - name: Security window test (as administrator)
+        if: matrix.part == 'security'
+        shell: pwsh
+        run: |
           $p = Start-Process windows/bin/Release/net48/Entekhab.exe -ArgumentList '--sectest', "$PWD\ci\sectest.json" -PassThru
           $ended = $p.WaitForExit(780000); if (-not $ended) { $p.Kill() }
           $r = Get-Content ci\sectest.json -Raw | ConvertFrom-Json; $r.log | ForEach-Object { "$($_.at) $(if ($_.ok) {'ok  '} else {'FAIL'}) $($_.what)  [$($_.got)]" }
