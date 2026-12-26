@@ -38,9 +38,9 @@
   function bare(s) { return String(s || '').replace(/[\u200e\u200f\u2066-\u2069]/g, '').replace(/^\s+|\s+$/g, ''); }
   /* a line of the strategy: its signs as icons, its figures kept left to right inside a right-to-left line */
   function rich(s) {
-    return bare(s).split(new RegExp(SIGN.source, 'g')).map(function (q) {
+    return bare(s).split(new RegExp(SIGN.source, 'g')).map(function (q, i0) {
       if (IC[q]) return IC[q];
-      return q.split(/([+−-]?[\dA-Za-z٠-٩][\d٠-٩A-Za-z.,٫٬:/%×_-]*(?: (?=[\d+−])[+−-]?[\d.,]+[%R]?)*)/).map(function (z, i) { return i % 2 && /[\d٠-٩]/.test(z) ? '<bdi class="n" dir="ltr">' + esc(z) + '</bdi>' : esc(z); }).join('');
+      return (i0 ? q.replace(/^\s+/, '') : q).split(/([+−-]?[\dA-Za-z٠-٩][\d٠-٩A-Za-z.,٫٬:/%×_-]*(?: (?=[\d+−])[+−-]?[\d.,]+[%R]?)*)/).map(function (z, i) { return i % 2 && /[\d٠-٩]/.test(z) ? '<bdi class="n" dir="ltr">' + esc(z) + '</bdi>' : esc(z); }).join('');
     }).join('');
   }
   /* what a colour of the strategy means here: up, down, gold, quiet or plain; the shade is the page's own, dark or light */
@@ -144,7 +144,7 @@
   function body(o, tall) {
     var s = hero(o), t = net(o), nx = o.tw.filter(function (c) { return c !== t; });
     if (o.rg) s += '<div class="mk-rg"' + tip(o.rg) + '>' + IC['🧭'] + '<span>' + rich(o.rgl) + '</span><b class="' + tone(o.rg.tc) + '">' + rich(o.rgv) + '</b></div>';
-    if (o.ch.length) s += '<section class="mk-ch">' + o.ch.map(function (q, i) { var k = tone(q[1].tc); return '<div class="' + k + '"' + tip(q[1].tt ? q[1] : q[0]) + '><small>' + rich(q[0].tx) + '</small><b class="n" dir="ltr">' + rich(q[1].tx) + '</b>' + meter(q[1], i) + '</div>'; }).join('') + '</section>';
+    if (o.ch.length) s += '<section class="mk-ch">' + o.ch.map(function (q, i) { var k = tone(q[1].tc); return '<div class="' + k + '"' + tip(q[1].tt ? q[1] : q[0]) + '><small>' + rich(q[0].tx) + '</small><b class="n' + (bare(q[1].tx).length > 6 ? ' lo' : '') + '" dir="ltr">' + rich(q[1].tx) + '</b>' + meter(q[1], i) + '</div>'; }).join('') + '</section>';
     if (o.wa) s += '<div class="mk-wa"' + tip(o.wa) + '>' + rich(o.wa.tx) + '</div>';
     var res = '';
     if (t) { var p = pair(t.tx); res += '<div class="mk-net ' + tone(t.tc) + '"' + tip(t) + '><small>' + esc(p[0]) + '</small><b class="n" dir="ltr">' + esc(p[1]) + '</b></div>'; }
