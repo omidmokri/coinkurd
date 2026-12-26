@@ -1922,10 +1922,11 @@
   Cell.prototype.onCross = function (p) {
     this.plusMove(p);
     var prog = cells.length > 1 && (p && p.time != null && p.point ? crossSrc !== this : crossBy !== this);      /* the line was put here by another chart */
-    if (!p || p.time == null || !p.point) { this.legendLast(); if (this.legInds) this.legendInds(); emit('xbar', { cell: this, i: -1 }); this.tip(null); if (!prog) syncCross(this, null); return; }
+    if (!p || p.time == null || !p.point) { this.legendLast(); if (this.legInds) this.legendInds(); emit('xbar', { cell: this, i: -1 }); this.tip(null); (window.__tr = window.__tr || []).push(['null', this.i, crossBy && crossBy.i, prog, Math.round(performance.now())]); if (!prog) syncCross(this, null); return; }
     var D = this.disp, t = p.time, i = -1, lo = 0, hi = D.length - 1;
     while (lo <= hi) { var m = (lo + hi) >> 1; if (D[m].t === t) { i = m; break; } if (D[m].t < t) lo = m + 1; else hi = m - 1; }
     if (i >= 0) { this.legendLast(D[i], D[i - 1]); this.legendInds(i); emit('xbar', { cell: this, i: i }); }
+    (window.__tr = window.__tr || []).push(['x', this.i, crossSrc && crossSrc.i, crossBy && crossBy.i, prog, syncing, Math.round(performance.now())]);
     if (prog) return;
     syncCross(this, t, p);
     var hit = this.ovl.hitEvent(p.point.x, p.point.y), mk = p.hoveredObjectId && this.markInfo && this.markInfo[p.hoveredObjectId];
@@ -2366,7 +2367,7 @@
   });
   /* the crosshair is led by the chart under the pointer only: a new price in another chart also reports its line again */
   d.addEventListener('pointerover', function (e) {
-    var x = root && cells.length > 1 && e.target && e.target.closest && e.target.closest('.pm-cell'); crossSrc = null;
+    var x = root && cells.length > 1 && e.target && e.target.closest && e.target.closest('.pm-cell'); crossSrc = null; (window.__tr = window.__tr || []).push(['over', String(e.target && (e.target.className || e.target.tagName)).slice(0, 30), !!x, Math.round(performance.now())]);
     if (x) cells.forEach(function (q) { if (q.el === x) crossSrc = q; });
   }, { capture: true, passive: true });
   function syncCross(src, t, p) {

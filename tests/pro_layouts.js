@@ -97,7 +97,7 @@ const SHAPE = { '1': [1, 1], '2v': [2, 1], '2h': [1, 2], '3v': [3, 1], '3': [2, 
       for (let i = 0; i < N[l]; i++) {
         await pick(page, i); const a = await see(page); picked += a.c[i].on && a.c.filter(c => c.on).length === (1) ? 1 : 0;
         await page.mouse.move(...mid(a.c[i])); await page.mouse.wheel(0, -240); await page.waitForTimeout(160); const b = await see(page);
-        zoomed += Math.abs((b.c[i].to - b.c[i].from) - (a.c[i].to - a.c[i].from)) > 1 ? 1 : 0; alone += b.c.every((c, j) => j === i || near(c.from, a.c[j].from, 0.6)) ? 1 : 0;
+        zoomed += Math.abs((b.c[i].to - b.c[i].from) - (a.c[i].to - a.c[i].from)) > 1 ? 1 : 0; alone += b.c.every((c, j) => j === i || near(c.t0, a.c[j].t0, c.sec)) ? 1 : 0;
       }
       ok(lang + ' ' + l + ': every chart is picked by a click and zoomed by the wheel, alone', picked === N[l] && zoomed === N[l] && alone === N[l], { picked, zoomed, alone });
       if (lang === 'fa' || l === '3') await shot(page, 'lay_' + lang + '_' + l);
@@ -159,8 +159,9 @@ const SHAPE = { '1': [1, 1], '2v': [2, 1], '2h': [1, 2], '3v': [3, 1], '3': [2, 
     const o = await over(0, 0.6); ok('off: the line shows in one chart only', o.x[0] && !o.x[1] && !o.x[2], o.x);
     await sync(page, { cross: 1 });
     for (const i of [0, 1, 2]) {
-      const { x, s } = await over(i, 0.62), others = [0, 1, 2].filter(j => j !== i), day = 86400;
+      await page.evaluate(() => { window.__tr = []; }); const { x, s } = await over(i, 0.62), others = [0, 1, 2].filter(j => j !== i), day = 86400;
       ok('on, from chart ' + (i + 1) + ': the same moment in the others', x[i] && others.every(j => x[j] && x[j].t <= x[i].t + s.c[i].sec && x[i].t < x[j].t + Math.max(s.c[j].sec, 1) + 1), { x, tf: s.c.map(c => c.tf) });
+      console.log('FAIL-TRACE', JSON.stringify(await page.evaluate(() => __tr)).slice(0, 1500));
       if (i < 2) ok('… and, for the same coin, the same price', x[i] && x[1 - i] && near(x[1 - i].p / x[i].p, 1, 0.004), [x[i] && x[i].p, x[1 - i] && x[1 - i].p]);
     }
     await shot(page, 'cross'); await page.mouse.move(700, 20); await page.waitForTimeout(250); const x = await page.evaluate(() => __x); ok('the mouse leaves: no line stays behind', !x[0] && !x[1] && !x[2], x); await ctx.close();
@@ -201,7 +202,7 @@ const SHAPE = { '1': [1, 1], '2v': [2, 1], '2h': [1, 2], '3v': [3, 1], '3': [2, 
       ok('on, scrolled and zoomed in chart ' + (i + 1) + ': the same dates on all', m && same(z) && !near(z.c[i].t1 - z.c[i].t0, b.c[i].t1 - b.c[i].t0, 1), say(z));
     }
     await shot(page, 'range'); await pick(page, 1); await page.locator('.pm-rg, .pm-ranges button, [data-r]').first().count();
-    const tfs = (await see(page)).c.map(c => c.tf).join(); await page.getByRole('button', { name: '3M', exact: true }).click(); await days(page, [0, 1, 2], 85); b = await see(page);
+    const tfs = (await see(page)).c.map(c => c.tf).join(); await page.getByRole('button', { name: '3M', exact: true }).click(); await days(page, [0, 1, 2], 85); console.log('FAIL-TRACE', JSON.stringify(await page.evaluate(() => PRO.app.cells().map(c => { const F = c.feed.feed || c.feed; return [c.disp.length, c.pendingRange, F.src, F.busy, F.full, F.stored, F.base.length, c.bars.length, new Date(c.disp[0].t * 1000).toISOString()]; })))); b = await see(page);
     ok('on: a range button below the chart sets it on every chart', same(b) && b.c.every(c => near((c.t1 - c.t0) / 86400, 91, 8)), { tfs, d: b.c.map(c => (c.t1 - c.t0) / 86400), t: b.c.map(c => c.tf) });
     await sync(page, {}); await pick(page, 2); await page.getByRole('button', { name: '1M', exact: true }).click(); await days(page, [2], 27, 33); const z = await see(page);
     ok('off: a range button changes the chart in use only', near(z.c[0].t0, b.c[0].t0, b.c[0].sec * 2) && near(z.c[1].t0, b.c[1].t0, b.c[1].sec * 2) && near((z.c[2].t1 - z.c[2].t0) / 86400, 30, 4), z.c.map(c => (c.t1 - c.t0) / 86400)); await ctx.close();
