@@ -1,0 +1,15 @@
+# Author: Omid Dabbaghchi Mokri. One post, once: the correction of 26 Dec 2026, after his typed yes (20:21 UTC).
+name: correction-1226
+on: { push: { branches: [correction-1226] } }
+permissions: { contents: read }
+concurrency: { group: correction-1226, cancel-in-progress: false }
+jobs:
+  send:
+    if: github.run_attempt == 1 && github.run_number == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 lab/send.py
+        env:
+          REF_BOT_TOKEN: ${{ secrets.REF_BOT_TOKEN }}
