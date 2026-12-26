@@ -11,35 +11,27 @@ concurrency:
   group: keep-check-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  python:
+  layouts:                # the chart layouts and what is kept in step between charts (tests/pro_layouts.js)
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 tests/test_last_prices.py && python3 tests/test_fx_point.py && python3 tests/test_data_keep.py
-  browser:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
-        part: [ok, cut, empty, half, slow, "dead,wrong,old,bybit,alert,phone", lists, chart, files, bank]
+        part: [lay, "keep,sym", "tf,cross", "time,range", "ind,size", "phone,big"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
-      - name: The site's last prices
-        run: python3 scripts/last_prices.py
       - name: Install Playwright (uses the runner's own Chrome)
         env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" }
         run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
-      - name: Browser check
+      - name: Layouts and sync
         env: { PW: /tmp/pw/node_modules/playwright, ONLY: "${{ matrix.part }}" }
-        run: node tests/pro_keep.js /tmp/shots-keep
-      - name: Keep the screenshots on a side branch, shots-keep-… (never main)
+        run: node tests/pro_layouts.js /tmp/shots-lay
+      - name: Keep the screenshots on a side branch, shots-lay-… (never main)
         if: always()
         run: |
-          [ -d /tmp/shots-keep ] || exit 0
-          cd /tmp/shots-keep && git init -q && git checkout -q -b shots && git add -A
-          git -c user.name="keep-check" -c user.email="actions@users.noreply.github.com" commit -q -m "screenshots of ${GITHUB_SHA::7}" || exit 0
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "shots:shots-keep-${{ strategy.job-index }}"
+          [ -d /tmp/shots-lay ] || exit 0
+          cd /tmp/shots-lay && git init -q && git checkout -q -b shots && git add -A
+          git -c user.name="keep-check" -c user.email="actions@users.noreply.github.com" commit -q -m "layouts ${GITHUB_SHA::7}" || exit 0
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "shots:shots-lay-${{ strategy.job-index }}"
