@@ -21,19 +21,21 @@ namespace Entekhab
     static class SecTest
     {
         static readonly List<object> Log = new List<object>(); static bool all = true;
-        static void Ok(string what, bool ok, object got = null) { if (!ok) all = false; Log.Add(new { what, ok, got = got?.ToString() }); }
+        static string file; static bool asUser;
+        /// <summary>written after every line, so that a run that hangs still says how far it came</summary>
+        static void Ok(string what, bool ok, object got = null) { if (!ok) all = false; Log.Add(new { what, ok, got = got?.ToString(), at = DateTime.UtcNow.ToString("HH:mm:ss") }); Save(false); }
+        static void Save(bool end) { try { File.WriteAllText(file, new JavaScriptSerializer().Serialize(new { pass = all && end, end, user = asUser, log = Log }), new UTF8Encoding(false)); } catch { } }
 
         public static int Go(string report, bool user)
         {
-            var dir = Path.GetDirectoryName(Path.GetFullPath(report)); var data = Path.Combine(Path.GetTempPath(), "ek-sectest-" + Guid.NewGuid().ToString("N").Substring(0, 8)); Directory.CreateDirectory(data);
+            file = report; asUser = user; var dir = Path.GetDirectoryName(Path.GetFullPath(report)); var data = Path.Combine(Path.GetTempPath(), "ek-sectest-" + Guid.NewGuid().ToString("N").Substring(0, 8)); Directory.CreateDirectory(data);
             SecLog.File_ = Path.Combine(data, "security-log.json"); S.Lang = "fa"; Sec.NoAdmin = user;
             string link = null; var asked = new List<string>(); bool say = true;
             var f = new SecurityForm(data, u => link = u) { Answer = q => { asked.Add(q); return say; } };
             f.Shown += async (o, e) =>
             {
                 try { await Run(f, dir, data, user, asked, v => say = v, () => link); } catch (Exception x) { Ok("no exception", false, x); }
-                try { File.WriteAllText(report, new JavaScriptSerializer().Serialize(new { pass = all, user, log = Log }), new UTF8Encoding(false)); } catch { }
-                f.Close();
+                Save(true); f.Close();
             };
             Application.Run(f); try { Directory.Delete(data, true); } catch { }
             return all ? 0 : 1;
@@ -72,14 +74,23 @@ namespace Entekhab
             await go("fw"); Ok("three kinds of network", await until("document.querySelectorAll('[data-net]').length===3", 1000), await val("[...document.querySelectorAll('[data-net]')].map(x=>x.dataset.net+'='+x.dataset.on).join(' ')")); await pic("fw");
             var exe = Path.Combine(data, "ek تست & (1).exe"); File.Copy(Sec.Sys("curl.exe"), exe, true); f.TestExe = exe;       // a name with Persian letters, an ampersand and brackets
             Func<string> net = () => { var r = Sec.Run(exe, "-s -o NUL -w %{http_code} --max-time 12 https://example.com/", false, 25000); return r.Code == 0 ? (r.Output ?? "").Trim() : "fail(" + r.Code + ")"; };
-            var n0 = await Task.Run(net); answer(false); await f.Script("document.getElementById('b_cut').click()"); await Task.Delay(2500); Ok("a no changes nothing", !Sec.Exists(Sec.RuleName(exe)) && SecLog.All().Count == 0, asked.LastOrDefault()); answer(true);
+            var n0 = await Task.Run(net); answer(false); await f.Script("document.getElementById('b_cut').click()"); await Task.Delay(2500); Ok("a no changes nothing", Sec.Exists(Sec.RuleName(exe)) == false && SecLog.All().Count == 0, asked.LastOrDefault()); answer(true);
             await f.Script("document.getElementById('b_cut').click()"); await until("document.querySelectorAll('#cuts .b').length>0", user ? 5000 : 40000);
-            if (user) { Ok("without an administrator nothing is cut, and nothing is said to be", !Sec.Exists(Sec.RuleName(exe)) && SecLog.All().Count == 0 && await val("document.querySelectorAll('#cuts .b').length") == "0", await val("document.getElementById('toast').textContent")); await pic("fw-refused"); }
+            if (user) { Ok("without an administrator nothing is cut, and nothing is said to be", Sec.Exists(Sec.RuleName(exe)) == false && SecLog.All().Count == 0 && await val("document.querySelectorAll('#cuts .b').length") == "0", await val("document.getElementById('toast').textContent")); await pic("fw-refused"); }
             else
             {
-                Ok("the program is cut", Sec.Exists(Sec.RuleName(exe))); var n1 = await Task.Run(net); Ok("it had internet, and has none now", n0 == "200" && n1.StartsWith("fail"), n0 + " → " + n1); await pic("fw-cut");
-                await go("log"); await pic("log"); await f.Script("document.querySelector('#log .b').click()"); await until("!document.querySelector('#log .b')", 40000); var n2 = await Task.Run(net); Ok("undo gives it back", !Sec.Exists(Sec.RuleName(exe)) && n2 == "200", n2);
-                Sec.Profile(2, false, out _); await go("fw"); Ok("a firewall that is off is shown as off", await val("document.querySelector('[data-net=\"2\"]').dataset.on") == "false"); await f.Script("document.querySelector('[data-net=\"2\"] .b').click()"); await until("document.querySelector('[data-net=\"2\"]').dataset.on==='true'", 40000); Ok("and is turned on from here", Fw.ProfileOn(2) == true);
+                Ok("the program is cut", Sec.Exists(Sec.RuleName(exe)) == true); var n1 = await Task.Run(net); Ok("it had internet, and has none now", n0 == "200" && n1.StartsWith("fail"), n0 + " → " + n1); await pic("fw-cut");
+                await go("log"); await pic("log");
+                // a list another program has rewritten: what is on the screen no longer is what is in the file, and nothing is done
+                var keep = File.ReadAllText(SecLog.File_); File.WriteAllText(SecLog.File_, keep.Replace("\"cut\"", "\"allow\"")); var a0 = asked.Count; await f.Script("document.querySelector('#log .b').click()"); await Task.Delay(3000); Ok("a rewritten list of changes is refused, without a question", asked.Count == a0 && Sec.Exists(Sec.RuleName(exe)) == true); File.WriteAllText(SecLog.File_, keep);
+                await go("log"); await f.Script("document.querySelector('#log .b').click()"); await until("!document.querySelector('#log .b')", 40000); var n2 = await Task.Run(net); Ok("undo gives it back", Sec.Exists(Sec.RuleName(exe)) == false && n2 == "200", n2);
+                var odd = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Temp", "ek-odd.exe"); File.Copy(exe, odd, true); Ok("a strange file inside the Windows folder is not taken for Windows", !FileInfoOf.InWindows(odd)); try { File.Delete(odd); } catch { }
+                Ok("the question names the program of the live rule", asked.Last().Contains(exe), asked.Last());
+                try
+                {
+                Sec.Run(Sec.Sys("netsh.exe"), "advfirewall set publicprofile state off", false, 30000); await go("fw"); Ok("a firewall that is off is shown as off", await val("document.querySelector('[data-net=\"2\"]').dataset.on") == "false"); await f.Script("document.querySelector('[data-net=\"2\"] .b').click()"); await until("document.querySelector('[data-net=\"2\"]').dataset.on==='true'", 40000); Ok("and is turned on from here", Fw.ProfileOn(2) == true); await go("log"); Ok("which is not undone from here", await val("document.querySelectorAll('#log .row').length") == "2" && await val("document.querySelectorAll('#log .b').length") == "0", await val("document.querySelectorAll('#log .b').length"));
+                }
+                finally { Sec.Run(Sec.Sys("netsh.exe"), "advfirewall set publicprofile state on", false, 30000); }
             }
 
             // start-up programs: the same switch as Task Manager's, on an entry made for this test
@@ -99,7 +110,7 @@ namespace Entekhab
             }
 
             // connections: a door opened here must be seen, with the right side of it
-            var srv = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Any, 0); srv.Start(); var port = ((System.Net.IPEndPoint)srv.LocalEndpoint).Port; var seen = await Task.Run(() => Net.Read()); Ok("an open port of this program is seen", seen.Any(a => a.Open.Contains(port)), port + " in " + seen.Count + " programs"); await go("net"); await pic("net"); srv.Stop();
+            var srv = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Any, 0); srv.Start(); var port = ((System.Net.IPEndPoint)srv.LocalEndpoint).Port; var seen = await Task.Run(() => Net.Read()) ?? new List<Net.App>(); Ok("every program with a connection has a file", seen.All(a => !a.Hidden), string.Join(", ", seen.Where(a => a.Hidden).Select(a => a.Name))); Ok("an open port of this program is seen", seen.Any(a => a.Open.Contains(port)), port + " in " + seen.Count + " programs"); await go("net"); await pic("net"); srv.Stop();
 
             // files
             await go("files"); f.TestFile = exe; await f.Script("document.getElementById('b_file').click()"); await until("document.querySelector('#fileres [data-lv]')", 200000); Ok("a clean file is not called dangerous", new[] { "ok", "na" }.Contains(await val("(document.querySelector('#fileres [data-lv]')||{dataset:{}}).dataset.lv")), await val("(document.querySelector('#fileres')||{}).textContent"));
@@ -118,12 +129,16 @@ namespace Entekhab
             bool fr; Ok("Security Center: on and fresh", Av.Decode(397568, out fr) && fr); Ok("Security Center: off", !Av.Decode(393472, out fr)); Ok("Security Center: on, lists old", Av.Decode(397584, out fr) && !fr);
             foreach (var x in new[] { ("RsnaPsk", "Ccmp", "ok"), ("RsnaPsk", "Tkip", "warn"), ("WpaPsk", "Tkip", "warn"), ("Open80211", "None", "bad"), ("Open80211", "Wep104", "bad"), ("Wpa3Sae", "Ccmp", "ok"), ("Owe", "Ccmp", "ok"), ("Unknown", "Unknown", "") }) { var s = new Wifi.State(); Wifi.Judge(s, x.Item1, x.Item2); Ok("Wi-Fi " + x.Item1 + "/" + x.Item2, s.Level == x.Item3, s.Level); }
             var h = Health.HostsIn(new[] { "# 1.2.3.4 binance.com", "127.0.0.1 localhost", "0.0.0.0 telemetry.microsoft.com", "5.6.7.8\twww.binance.com binance.com # x", "5.6.7.8 notbinance.com", "::1 metamask.io" }); Ok("hosts: only real redirections of real names", string.Join(",", h) == "www.binance.com,binance.com", string.Join(",", h));
-            foreach (var p in new[] { "C:\\x\"&del.exe", "C:\\%TEMP%\\a.exe", "\\\\host\\share\\a.exe", "a.exe", "C:\\a\nb.exe", null }) Ok("path refused", !Sec.Usable(p), p); Ok("a rule that is not ours is never touched", !Sec.OwnRule("Core Networking") && !Sec.OwnRule("Entekhab block: a\" name=all"));
+            foreach (var p in new[] { "C:\\x\"&del.exe", "C:\\%TEMP%\\a.exe", "C:\\a!b!.exe", "\\\\host\\share\\a.exe", "a.exe", "C:\\a\nb.exe", null }) Ok("path refused", !Sec.Usable(p), p); Ok("a rule that is not ours is never touched", !Sec.OwnRule("Core Networking") && !Sec.OwnRule("Entekhab block: a\" name=all"));
             foreach (var n in new[] { "/f", "a\"b", "x%y", "back\\", "" }) Ok("start-up name refused: " + n, !Startup.Set(false, "Run", n, false, out _)); Ok("start-up list refused", !Startup.Set(true, "..\\Run", "x", false, out _));
             Ok("command: quoted", Startup.Exe("\"C:\\Program Files\\A b\\c.exe\" -x") == "C:\\Program Files\\A b\\c.exe"); Ok("command: bare name", (Startup.Exe("rundll32 a,b") ?? "").EndsWith("\\rundll32.exe", StringComparison.OrdinalIgnoreCase), Startup.Exe("rundll32 a,b"));
-            Ok("quotes survive a last backslash", Scanner.Quote("C:\\") == "\"C:\\\\\""); Ok("the tool's words", Scanner.Read(new Sec.Result { Code = 0, Output = "Scanning x found no threats." }).st == "clean" && Scanner.Read(new Sec.Result { Code = 2, Output = "found 3 threats" }).n == 3 && Scanner.Read(new Sec.Result { Code = 2, Output = "hr = 0x80508023" }).why == "0x80508023");
+            Ok("quotes survive a last backslash", Scanner.Quote("C:\\") == "\"C:\\\\\""); Ok("only the tool's own words mean clean", Scanner.Read(new Sec.Result { Code = 0, Output = "Scan finished." }).st == "done" && Scanner.Read(new Sec.Result { Code = 0, Output = "Scanning x was skipped." }).st == "skipped"); Ok("the tool's words", Scanner.Read(new Sec.Result { Code = 0, Output = "Scanning x found no threats." }).st == "clean" && Scanner.Read(new Sec.Result { Code = 2, Output = "found 3 threats" }).n == 3 && Scanner.Read(new Sec.Result { Code = 2, Output = "hr = 0x80508023" }).why == "0x80508023");
             foreach (var x in new[] { ("a.pdf.exe", true), ("photo.jpg   .scr", true), ("ek\u202Efdp.exe", true), ("setup.exe", false), ("v1.2.exe", false), ("a.zip", false) }) Ok("dressed up: " + x.Item1, Files_.Double("C:\\" + x.Item1) == x.Item2);
-            var good = new List<Health.Check> { new Health.Check { Id = "av", State = "bad", Weight = 25 }, new Health.Check { Id = "uac", State = "ok", Weight = 200 } }; Ok("one open door caps the score", Health.Score(good) == 59, Health.Score(good)); Ok("what is not known does not count", Health.Score(new List<Health.Check> { new Health.Check { Id = "a", State = "ok", Weight = 1 }, new Health.Check { Id = "b", State = "na", Weight = 9 } }) == 100);
+            var good = new List<Health.Check> { new Health.Check { Id = "av", State = "bad", Weight = 25 }, new Health.Check { Id = "uac", State = "ok", Weight = 200 } }; Ok("one open door caps the score", Health.Score(good) == 59, Health.Score(good)); Ok("no score without the firewall", Health.Score(new List<Health.Check> { new Health.Check { Id = "fw", State = "na", Weight = 9 }, new Health.Check { Id = "b", State = "ok", Weight = 9 } }) == null);
+            Ok("a proxy setting is local only when all of it is", Health.Local("http=127.0.0.1:80;https=localhost:81") && Health.Local("[::1]:1080") && !Health.Local("http=127.0.0.1:80;https=10.1.1.5:80") && !Health.Local("127.0.0.1:80@evil.example") && !Health.Local("127.0.0.1.evil.example:80") && !Health.Local(""));
+            Ok("Windows' own file is known as such", FileInfoOf.InWindows(Sec.Sys("cmd.exe")) && FileInfoOf.InWindows(Sec.Sys("netsh.exe"))); Ok("a path that walks out of Windows is not Windows", !FileInfoOf.InWindows(Sec.Sys("..\\..\\pagefile.sys")) && !FileInfoOf.InWindows(null));
+            Ok("Defender's own programs are not cut", Av.Tool() == null || Sec.Guard(Av.Tool())); Ok("threats: allowed or unknown is not settled", new[] { 1, 5, 0, 102, 104, 106 }.All(x => Av.Open(new Av.Threat { Status = x })) && new[] { 2, 3, 4, 6 }.All(x => !Av.Open(new Av.Threat { Status = x })));
+            Ok("no name signs as Microsoft but Microsoft", FileInfoOf.Microsoft("Microsoft Corporation") && !FileInfoOf.Microsoft("Microsoft Support Ltd") && !FileInfoOf.Microsoft("")); Ok("what is not known does not count", Health.Score(new List<Health.Check> { new Health.Check { Id = "a", State = "ok", Weight = 1 }, new Health.Check { Id = "b", State = "na", Weight = 9 } }) == 100);
         }
     }
 }

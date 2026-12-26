@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: windows-app
@@ -24,9 +24,11 @@ concurrency:
 jobs:
   build:
     runs-on: windows-2022
+    outputs: { version: "${{ steps.v.outputs.version }}", sha: "${{ steps.done.outputs.sha }}" }
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262          # v4; the programs built and run below find no key to the repository
+        with: { persist-credentials: false }
 
       - name: Version
         id: v
@@ -90,8 +92,9 @@ jobs:
           Start-Sleep 5; Get-MpComputerStatus | Format-List AMServiceEnabled, AMRunningMode, AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated, QuickScanEndTime
           Set-NetFirewallProfile -All -Enabled True
           $p = Start-Process windows/bin/Release/net48/Entekhab.exe -ArgumentList '--sectest', "$PWD\ci\sectest.json" -PassThru
-          if (-not $p.WaitForExit(900000)) { $p.Kill(); throw 'the security test hung' }
-          $r = Get-Content ci\sectest.json -Raw | ConvertFrom-Json; $r.log | ForEach-Object { "$(if ($_.ok) {'ok  '} else {'FAIL'}) $($_.what)  [$($_.got)]" }
+          $ended = $p.WaitForExit(780000); if (-not $ended) { $p.Kill() }
+          $r = Get-Content ci\sectest.json -Raw | ConvertFrom-Json; $r.log | ForEach-Object { "$($_.at) $(if ($_.ok) {'ok  '} else {'FAIL'}) $($_.what)  [$($_.got)]" }
+          if (-not $ended) { throw 'the security test hung after the last line above' }
           if ($p.ExitCode -ne 0) { throw "the security test failed (exit $($p.ExitCode))" }
 
       - name: Security window test (a person without administrator rights)
@@ -102,9 +105,10 @@ jobs:
           New-Item -ItemType Directory -Force C:\ekuser\out | Out-Null; Copy-Item windows/bin/Release/net48 C:\ekuser\app -Recurse; icacls C:\ekuser /grant 'ekuser:(OI)(CI)M' | Out-Null
           $cred = New-Object System.Management.Automation.PSCredential 'ekuser', $sec
           $p = Start-Process C:\ekuser\app\Entekhab.exe -ArgumentList '--sectest', 'C:\ekuser\out\sectest-user.json', 'user' -Credential $cred -LoadUserProfile -WorkingDirectory C:\ekuser\out -PassThru
-          if (-not $p.WaitForExit(900000)) { $p.Kill(); throw 'the security test hung' }
+          $ended = $p.WaitForExit(780000); if (-not $ended) { $p.Kill() }
           Copy-Item C:\ekuser\out\* ci -Force
-          $r = Get-Content ci\sectest-user.json -Raw | ConvertFrom-Json; $r.log | ForEach-Object { "$(if ($_.ok) {'ok  '} else {'FAIL'}) $($_.what)  [$($_.got)]" }
+          $r = Get-Content ci\sectest-user.json -Raw | ConvertFrom-Json; $r.log | ForEach-Object { "$($_.at) $(if ($_.ok) {'ok  '} else {'FAIL'}) $($_.what)  [$($_.got)]" }
+          if (-not $ended) { throw 'the security test hung after the last line above' }
           if (-not $r.pass) { throw 'the security test without administrator rights failed' }
 
       - name: Nearby chat tests (shared protocol, and the page bridge in the real window)
@@ -114,7 +118,7 @@ jobs:
         # answer is "no Bluetooth here", without a crash).
         shell: pwsh
         run: |
-          pip install -q cryptography
+          pip install -q cryptography==43.0.3
           dotnet run --project windows/meshtest -c Release -- tests/data
           if ($LASTEXITCODE -ne 0) { throw 'mesh protocol tests failed' }
           python tests/mesh-emu/mkbridge.py
@@ -127,7 +131,7 @@ jobs:
         shell: pwsh
         run: |
           $m = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
-          if (-not (Test-Path $m)) { choco install nsis -y --no-progress | Out-Null }
+          if (-not (Test-Path $m)) { choco install nsis --version 3.10 -y --no-progress | Out-Null }
           New-Item -ItemType Directory -Force out | Out-Null
           & $m /V2 "/DVERSION=${{ steps.v.outputs.version }}" "/DSRC=$PWD\windows\bin\Release\net48" "/DOUT=$PWD\out" windows\installer.nsi
           if ($LASTEXITCODE -ne 0) { throw 'makensis failed' }
@@ -171,22 +175,56 @@ jobs:
           if (Test-Path $u) { throw 'the uninstaller left its Apps & features entry' }
           'uninstalled cleanly'
 
-      - name: Pictures of this run (branch ci-windows)
-        if: always()
+      - name: The installer that passed every test
+        id: done
         shell: bash
         run: |
-          [ -d ci ] || exit 0
-          cp -f out/*.exe ci/ 2>/dev/null || true
-          cd ci && git init -q -b ci-windows && git config user.name ci && git config user.email ci@users.noreply.github.com
+          mkdir -p pass && cp out/EntekhabSetup-x64-${{ steps.v.outputs.version }}.exe pass/
+          echo "sha=$(sha256sum pass/*.exe | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: installer, path: pass/, if-no-files-found: error, retention-days: 7 }
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with: { name: pictures, path: ci/, if-no-files-found: ignore, retention-days: 7 }
+
+  # Only these two jobs may write to the repository, and neither runs anything that was built (Omid Dabbaghchi Mokri).
+  pictures:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with: { name: pictures, path: ci }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: needs.build.result == 'success'
+        with: { name: installer, path: ci }
+      - shell: bash
+        run: |
+          cd ci && git init -q -b p && git config user.name ci && git config user.email ci@users.noreply.github.com
           git add . && git commit -qm "Windows app CI run ${{ github.run_id }} (${{ github.sha }})"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:${{ github.ref == 'refs/heads/main' && 'ci-windows' || 'ci-windows-test' }}
 
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with: { name: installer, path: out }
       - name: Publish to /app/windows/
-        if: github.ref == 'refs/heads/main'
         shell: bash
         run: |
-          V=${{ steps.v.outputs.version }}; F=out/EntekhabSetup-x64-$V.exe
+          V=${{ needs.build.outputs.version }}; F=out/EntekhabSetup-x64-$V.exe
           SHA=$(sha256sum "$F" | cut -d' ' -f1); SIZE=$(stat -c %s "$F")
+          [ "$SHA" = "${{ needs.build.outputs.sha }}" ] || { echo "not the file that was tested"; exit 1; }
+          mv out /tmp/out; F=/tmp/$F
           git config user.name "Omid Dabbaghchi Mokri (via Coin_Kurd Autopilot)"; git config user.email "omidmokri@users.noreply.github.com"
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git checkout -q -B pub origin/main
@@ -197,5 +235,5 @@ jobs:
             git diff --cached --quiet && { echo "nothing new to publish"; break; }
             git commit -qm "Windows app $V: installer built and tested in CI run ${{ github.run_id }}"
             git push -q origin HEAD:main && { echo "published $F ($SIZE bytes, sha256 $SHA)"; break; }
-            sleep $((i*7))
+            [ $i = 5 ] && exit 1; sleep $((i*7))
           done

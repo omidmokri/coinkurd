@@ -42,10 +42,13 @@ namespace Entekhab
             try { using (var k = Open(h, wow, path)) return k?.GetValue(name, null, RegistryValueOptions.DoNotExpandEnvironmentNames); } catch { return null; }
         }
         public static int? Int(RegistryHive h, string path, string name) { var v = Get(h, path, name); return v is int i ? i : (int?)null; }
+        /// <summary>could this key be opened at all? a value that is missing from a key that opens is Windows' default; from one that does not, it is not known</summary>
+        public static bool Opens(RegistryHive h, string path) { try { using (var k = Open(h, false, path)) return k != null; } catch { return false; } }
+        /// <summary>every value of a key; empty when there is no such key, null when it could not be read</summary>
         public static Dictionary<string, object> All(RegistryHive h, string path, bool wow = false)
         {
             var r = new Dictionary<string, object>();
-            try { using (var k = Open(h, wow, path)) if (k != null) foreach (var n in k.GetValueNames()) if (n.Length > 0) r[n] = k.GetValue(n, null, RegistryValueOptions.DoNotExpandEnvironmentNames); } catch { }
+            try { using (var k = Open(h, wow, path)) if (k != null) foreach (var n in k.GetValueNames()) if (n.Length > 0) r[n] = k.GetValue(n, null, RegistryValueOptions.DoNotExpandEnvironmentNames); } catch { return null; }
             return r;
         }
     }
@@ -53,7 +56,7 @@ namespace Entekhab
     // ─────────────────────────────────────────────────────────────────────────── the Windows Firewall
     static class Fw
     {
-        public sealed class Rule { public string Name = "", App = "", Ports = "", Group = ""; public bool Inbound, Allow, Enabled; public int Profiles, Proto; }
+        public sealed class Rule { public string Name = "", App = "", Ports = "", Group = "", Owner = ""; public bool Inbound, Allow, Enabled; public int Profiles, Proto; }
 
         static object Policy() => Com.New("HNetCfg.FwPolicy2");
         static readonly int[] Bits = { 1, 2, 4 };                    // domain, private, public
@@ -64,16 +67,17 @@ namespace Entekhab
             try { return Convert.ToBoolean(Com.Get(Policy(), "FirewallEnabled", Bits[p])); } catch { return null; }
         }
 
-        /// <summary>which kinds of network this computer is on right now</summary>
-        public static int Current() { try { return Com.Int(Policy(), "CurrentProfileTypes"); } catch { return 0; } }
+        /// <summary>which kinds of network this computer is on right now; every kind when Windows does not say, so that a firewall that is off is never waved through</summary>
+        public static int Current() { try { return Convert.ToInt32(Com.Get(Policy(), "CurrentProfileTypes")); } catch { return 7; } }
 
+        /// <summary>all rules; null when the list could not be read to its end, which is not the same as "none"</summary>
         public static List<Rule> Rules()
         {
             var o = new List<Rule>();
             try
             {
                 var rules = Com.Get(Policy(), "Rules") as System.Collections.IEnumerable;
-                if (rules == null) return o;
+                if (rules == null) return null;
                 foreach (var r in rules)
                 {
                     try
@@ -81,30 +85,39 @@ namespace Entekhab
                         o.Add(new Rule
                         {
                             Name = Com.Str(r, "Name"), App = Com.Str(r, "ApplicationName"), Inbound = Com.Int(r, "Direction") == 1, Allow = Com.Int(r, "Action") == 1,
-                            Enabled = Com.Bool(r, "Enabled"), Profiles = Com.Int(r, "Profiles"), Group = Com.Str(r, "Grouping"), Proto = Com.Int(r, "Protocol"), Ports = Com.Str(r, "LocalPorts")
+                            Enabled = Com.Bool(r, "Enabled"), Profiles = Com.Int(r, "Profiles"), Group = Com.Str(r, "Grouping"), Proto = Com.Int(r, "Protocol"), Ports = Com.Str(r, "LocalPorts"),
+                            Owner = Com.Str(r, "serviceName") + Com.Str(r, "LocalAppPackageId")
                         });
                     }
                     finally { if (Marshal.IsComObject(r)) Marshal.ReleaseComObject(r); }
                 }
             }
-            catch { }
+            catch { return null; }
             return o;
         }
 
-        public sealed class App { public string Path, Name; public bool Public, Windows, Missing; public string Signer; }
+        public sealed class App { public string Path, Name; public bool Public, Windows, Missing, Any; public string Signer, Ports = ""; }
 
-        /// <summary>programs that other computers may reach (inbound, allowed, switched on), one line each</summary>
+        /// <summary>programs that other computers may reach (inbound, allowed, switched on), one line each. A rule that names no program,
+        /// no service and no store app lets any program in: it gets a line of its own, unless it is one of Windows' own rules
+        /// (their group is a text inside Windows, "@FirewallAPI.dll,…").</summary>
         public static List<App> Allowed(List<Rule> rules)
         {
             var d = new Dictionary<string, App>(StringComparer.OrdinalIgnoreCase);
             foreach (var r in rules)
             {
-                if (!r.Inbound || !r.Allow || !r.Enabled || r.App.Length < 4 || r.App.Equals("System", StringComparison.OrdinalIgnoreCase)) continue;
-                string p; try { p = Environment.ExpandEnvironmentVariables(r.App); } catch { continue; }
+                if (!r.Inbound || !r.Allow || !r.Enabled) continue;
+                if (r.App.Length < 4 || r.App.Equals("System", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (r.Owner.Length > 0 || r.Group.StartsWith("@", StringComparison.Ordinal)) continue;
+                    var k = "|" + r.Name; if (!d.TryGetValue(k, out var x)) d[k] = x = new App { Path = "", Name = r.Name, Any = true };
+                    if (r.Ports.Length > 0 && x.Ports.Length < 80) x.Ports += (x.Ports.Length > 0 ? ", " : "") + r.Ports; if ((r.Profiles & 4) != 0) x.Public = true; continue;
+                }
+                string p; try { p = Path.GetFullPath(Environment.ExpandEnvironmentVariables(r.App)); } catch { p = r.App; }
                 if (!d.TryGetValue(p, out var a)) d[p] = a = new App { Path = p, Name = FileInfoOf.Title(p), Windows = FileInfoOf.InWindows(p), Missing = !File.Exists(p) };
                 if ((r.Profiles & 4) != 0) a.Public = true;
             }
-            foreach (var a in d.Values) if (!a.Windows && !a.Missing) a.Signer = FileInfoOf.Signer(a.Path);
+            foreach (var a in d.Values) if (!a.Windows && !a.Missing && !a.Any) a.Signer = FileInfoOf.Signer(a.Path);
             return d.Values.OrderBy(a => a.Windows).ThenBy(a => a.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
         }
     }
@@ -113,7 +126,28 @@ namespace Entekhab
     static class FileInfoOf
     {
         static readonly string Win = Environment.GetFolderPath(Environment.SpecialFolder.Windows).TrimEnd('\\') + "\\";
-        public static bool InWindows(string p) => p != null && p.StartsWith(Win, StringComparison.OrdinalIgnoreCase);
+        static readonly Dictionary<string, bool> Parts = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+        static readonly System.Security.Principal.SecurityIdentifier Installer = new System.Security.Principal.SecurityIdentifier("S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464");
+
+        /// <summary>
+        /// Is this file a part of Windows? The folder alone does not say so: some folders inside C:\Windows can be written to by anybody
+        /// (Temp, Tasks, spool\drivers\color …). It has to be there, and to belong to TrustedInstaller, which no program of a person can
+        /// arrange, or to carry Microsoft's own valid signature.
+        /// </summary>
+        public static bool InWindows(string p)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(p)) return false; p = Path.GetFullPath(p); if (!p.StartsWith(Win, StringComparison.OrdinalIgnoreCase)) return false;
+                var f = new FileInfo(p); if (!f.Exists) return false; var key = p + "|" + f.Length + "|" + f.LastWriteTimeUtc.Ticks; lock (Parts) if (Parts.TryGetValue(key, out var c)) return c;
+                bool own = false; try { own = Installer.Equals(File.GetAccessControl(p, System.Security.AccessControl.AccessControlSections.Owner).GetOwner(typeof(System.Security.Principal.SecurityIdentifier))); } catch { }
+                own = own || Microsoft(Signer(p)); lock (Parts) Parts[key] = own; return own;
+            }
+            catch { return false; }
+        }
+
+        /// <summary>Microsoft itself, by the exact names it signs with; "Microsoft Something Ltd" is somebody else</summary>
+        public static bool Microsoft(string signer) => signer == "Microsoft Corporation" || signer == "Microsoft Windows" || signer == "Microsoft Windows Publisher";
 
         public static string Title(string p)
         {
@@ -173,8 +207,10 @@ namespace Entekhab
         public sealed class Threat { public string Name, Where; public int Status, Severity; public DateTime? At; }
         public sealed class State
         {
-            public bool Defender, RealTime, Service, Tamper; public string Mode = "", Version = ""; public DateTime? Updated, Quick, Full;
-            public List<Product> Products = new List<Product>(); public List<Threat> Threats; public string Other;     // Other: the antivirus that is on instead of Defender
+            public bool Defender, RealTime, Service, Tamper, Told; public int Open; public string Mode = "", Version = ""; public DateTime? Updated, Quick, Full;
+            public List<Product> Products = new List<Product>(); public List<Threat> Threats; public string Other;     // Told: Defender answered; Other: the antivirus that is on instead of Defender
+            /// <summary>is an antivirus watching? null when Windows did not say</summary>
+            public bool? On => Other != null ? true : Told ? RealTime : Products.Count > 0 ? Products.Any(p => p.On) : (bool?)null;
         }
 
         static IEnumerable<ManagementBaseObject> Query(string ns, string q)
@@ -196,7 +232,7 @@ namespace Entekhab
             {
                 foreach (var o in Query(@"root\Microsoft\Windows\Defender", "SELECT * FROM MSFT_MpComputerStatus"))
                 {
-                    s.Service = V<bool>(o, "AMServiceEnabled"); s.Defender = V<bool>(o, "AntivirusEnabled"); s.RealTime = V<bool>(o, "RealTimeProtectionEnabled"); s.Tamper = V<bool>(o, "IsTamperProtected");
+                    s.Told = true; s.Service = V<bool>(o, "AMServiceEnabled"); s.Defender = V<bool>(o, "AntivirusEnabled"); s.RealTime = V<bool>(o, "RealTimeProtectionEnabled"); s.Tamper = V<bool>(o, "IsTamperProtected");
                     s.Mode = V<string>(o, "AMRunningMode") ?? ""; s.Version = V<string>(o, "AntivirusSignatureVersion") ?? "";
                     s.Updated = D(o, "AntivirusSignatureLastUpdated"); s.Quick = D(o, "QuickScanEndTime"); s.Full = D(o, "FullScanEndTime");
                     if (s.Mode.IndexOf("Passive", StringComparison.OrdinalIgnoreCase) >= 0) s.RealTime = false;
@@ -215,7 +251,7 @@ namespace Entekhab
             catch { }                                                  // Windows Server has no Security Center
             var other = s.Products.FirstOrDefault(p => p.On && !IsDefender(p.Name));
             s.Other = other?.Name;
-            if (threats) s.Threats = Threats();
+            if (threats) { s.Threats = Threats(out var n); s.Open = n; }
             return s;
         }
 
@@ -225,8 +261,9 @@ namespace Entekhab
         public static bool Decode(uint st, out bool fresh) { fresh = (st & 0xF0) == 0; return ((st >> 12) & 0xF) == 1; }
 
         /// <summary>what Defender itself remembers of threats it met; null when Windows keeps that list from this user</summary>
-        public static List<Threat> Threats()
+        public static List<Threat> Threats(out int open)
         {
+            open = 0;
             try
             {
                 var names = new Dictionary<string, (string n, int sev)>();
@@ -238,13 +275,13 @@ namespace Entekhab
                     try { where = (o["Resources"] as string[] ?? new string[0]).FirstOrDefault() ?? ""; } catch { }
                     l.Add(new Threat { Name = string.IsNullOrEmpty(n.n) ? "#" + id : n.n, Severity = n.sev, Status = V<int>(o, "ThreatStatusID"), Where = Regex.Replace(where, "^[a-z]+:_?", ""), At = D(o, "InitialDetectionTime") });
                 }
-                return l.OrderByDescending(t => t.At ?? DateTime.MinValue).Take(60).ToList();
+                open = l.Count(Open); return l.OrderByDescending(Open).ThenByDescending(t => t.At ?? DateTime.MinValue).Take(60).ToList();
             }
             catch { return null; }
         }
 
-        /// <summary>still there: found, or Defender's own step failed</summary>
-        public static bool Open(Threat t) => t.Status == 1 || t.Status == 102 || t.Status == 103 || t.Status == 107;
+        /// <summary>settled is only what Defender says it cleaned, quarantined, removed or blocked; found, allowed, failed, given up and every number not known here stay open</summary>
+        public static bool Open(Threat t) => !(t.Status == 2 || t.Status == 3 || t.Status == 4 || t.Status == 6);
 
         /// <summary>Defender's own command-line tool, only from the two folders Windows protects; null when Defender is not there</summary>
         public static string Tool()
@@ -278,12 +315,15 @@ namespace Entekhab
             public string Title;
         }
 
+        /// <summary>false when some part of the last list could not be read</summary>
+        public static bool Whole = true;
+
         public static List<Item> Read()
         {
-            var l = new List<Item>(); const string run = @"Software\Microsoft\Windows\CurrentVersion\Run";
+            Whole = true; var l = new List<Item>(); const string run = @"Software\Microsoft\Windows\CurrentVersion\Run";
             Keys(l, RegistryHive.CurrentUser, run, false, "Run"); Keys(l, RegistryHive.LocalMachine, run, false, "Run"); Keys(l, RegistryHive.LocalMachine, run, true, "Run32");
             Folder(l, Environment.SpecialFolder.Startup, false); Folder(l, Environment.SpecialFolder.CommonStartup, true);
-            try { Tasks(l); } catch { }
+            try { Tasks(l); } catch { Whole = false; }
             foreach (var i in l)
             {
                 var gone = i.Path == null || !File.Exists(i.Path); var win = i.Path != null && FileInfoOf.InWindows(i.Path);
@@ -293,12 +333,14 @@ namespace Entekhab
             return l;
         }
 
+        static readonly string[] Hosts = { "powershell.exe", "pwsh.exe", "wscript.exe", "cscript.exe", "mshta.exe", "cmd.exe", "regsvr32.exe" };
+
         /// <summary>a reason to look twice, never a verdict: gone, script (started through a Windows script host), hidden (unsigned, from a temp or profile folder)</summary>
         static string Judge(Item i, bool gone, bool win)
         {
-            if (gone) return i.Path == null ? "" : "gone";
+            if (gone) return "gone";
             var n = Path.GetFileName(i.Path).ToLowerInvariant();
-            if (win && new[] { "powershell.exe", "pwsh.exe", "wscript.exe", "cscript.exe", "mshta.exe", "cmd.exe", "rundll32.exe", "regsvr32.exe", "bitsadmin.exe", "certutil.exe" }.Contains(n)) return "script";
+            if (Hosts.Contains(n) || new[] { "rundll32.exe", "bitsadmin.exe", "certutil.exe" }.Contains(n)) return "script";
             if (win || i.Signer.Length > 0) return "";
             foreach (var d in new[] { Path.GetTempPath(), Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) + "\\Downloads", Environment.GetEnvironmentVariable("PUBLIC") })
                 if (!string.IsNullOrEmpty(d) && i.Path.StartsWith(d.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase)) return "hidden";
@@ -307,45 +349,52 @@ namespace Entekhab
 
         static void Keys(List<Item> l, RegistryHive h, string path, bool wow, string list)
         {
-            foreach (var kv in Reg.All(h, path, wow))
+            var all = Reg.All(h, path, wow); if (all == null) { Whole = false; return; }
+            foreach (var kv in all)
                 if (kv.Value is string cmd && cmd.Trim().Length > 0)
                     l.Add(new Item { Name = kv.Key, Command = cmd, Path = Exe(cmd), Machine = h == RegistryHive.LocalMachine, List = list, Place = "reg", On = IsOn(h == RegistryHive.LocalMachine, list, kv.Key) });
         }
 
         static void Folder(List<Item> l, Environment.SpecialFolder f, bool machine)
         {
-            string dir; try { dir = Environment.GetFolderPath(f); if (dir.Length == 0 || !Directory.Exists(dir)) return; } catch { return; }
-            foreach (var p in Directory.GetFiles(dir))
+            string dir; string[] files; try { dir = Environment.GetFolderPath(f); if (dir.Length == 0 || !Directory.Exists(dir)) return; files = Directory.GetFiles(dir); } catch { Whole = false; return; }
+            foreach (var p in files)
             {
                 var n = Path.GetFileName(p); if (n.Equals("desktop.ini", StringComparison.OrdinalIgnoreCase)) continue;
-                var target = p; if (n.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase)) target = Link(p) ?? p;
-                l.Add(new Item { Name = n, Command = target, Path = target, Machine = machine, List = "StartupFolder", Place = "folder", On = IsOn(machine, "StartupFolder", n) });
+                var target = p; var args = ""; if (n.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase)) target = Link(p, out args) ?? p;
+                l.Add(new Item { Name = n, Command = (target + " " + args).Trim(), Path = target, Machine = machine, List = "StartupFolder", Place = "folder", On = IsOn(machine, "StartupFolder", n) });
             }
         }
 
-        static string Link(string p) { try { var t = Com.Str(Com.Call(Com.New("WScript.Shell"), "CreateShortcut", p), "TargetPath"); return t.Length > 0 ? t : null; } catch { return null; } }
+        static string Link(string p, out string args) { args = ""; try { var l = Com.Call(Com.New("WScript.Shell"), "CreateShortcut", p); var t = Com.Str(l, "TargetPath"); args = Com.Str(l, "Arguments"); return t.Length > 0 ? t : null; } catch { return null; } }
 
-        /// <summary>scheduled jobs that run at sign-in or at start-up, outside Microsoft's own folder: shown, not switched from here</summary>
+        /// <summary>scheduled jobs that run at sign-in or at start-up: shown, not switched from here. Of the jobs in Microsoft's own folder,
+        /// where a bad program likes to hide, those are shown that start something which is no part of Windows, or a script. Every step of a job gets its line.</summary>
         static void Tasks(List<Item> l)
         {
-            var svc = Com.New("Schedule.Service"); if (svc == null) return;
+            var svc = Com.New("Schedule.Service"); if (svc == null) { Whole = false; return; }
             Com.Call(svc, "Connect"); var todo = new Queue<object>(); todo.Enqueue(Com.Call(svc, "GetFolder", "\\")); int n = 0;
-            while (todo.Count > 0 && n++ < 200)
+            while (todo.Count > 0 && n++ < 1000)
             {
                 var f = todo.Dequeue();
-                try { foreach (var sub in (System.Collections.IEnumerable)Com.Call(f, "GetFolders", 0)) if (!Com.Str(sub, "Path").StartsWith(@"\Microsoft", StringComparison.OrdinalIgnoreCase)) todo.Enqueue(sub); } catch { }
-                System.Collections.IEnumerable tasks; try { tasks = (System.Collections.IEnumerable)Com.Call(f, "GetTasks", 1); } catch { continue; }
+                try { foreach (var sub in (System.Collections.IEnumerable)Com.Call(f, "GetFolders", 0)) todo.Enqueue(sub); } catch { Whole = false; }
+                System.Collections.IEnumerable tasks; try { tasks = (System.Collections.IEnumerable)Com.Call(f, "GetTasks", 1); } catch { Whole = false; continue; }
+                var ms = (Com.Str(f, "Path") + "\\").StartsWith(@"\Microsoft\", StringComparison.OrdinalIgnoreCase);
                 foreach (var t in tasks)
                     try
                     {
                         var def = Com.Get(t, "Definition"); bool at = false;
                         foreach (var tr in (System.Collections.IEnumerable)Com.Get(def, "Triggers")) { var ty = Com.Int(tr, "Type"); if (ty == 8 || ty == 9) at = true; }
-                        if (!at) continue; string exe = null;
-                        foreach (var a in (System.Collections.IEnumerable)Com.Get(def, "Actions")) if (Com.Int(a, "Type") == 0) { exe = Com.Str(a, "Path"); break; }
-                        if (exe == null) continue;
-                        l.Add(new Item { Name = Com.Str(t, "Name"), Command = exe, Path = Exe(exe), Machine = true, List = "", Place = "task", On = Com.Bool(t, "Enabled"), ReadOnly = true });
+                        if (!at) continue;
+                        foreach (var a in (System.Collections.IEnumerable)Com.Get(def, "Actions"))
+                        {
+                            if (Com.Int(a, "Type") != 0) { if (!ms) l.Add(new Item { Name = Com.Str(t, "Name"), Command = "COM " + Com.Str(a, "ClassId"), Machine = true, List = "", Place = "task", On = Com.Bool(t, "Enabled"), ReadOnly = true }); continue; }
+                            var exe = Com.Str(a, "Path").Trim(); if (exe.Length == 0) continue; var args = Com.Str(a, "Arguments"); var real = Exe(exe);
+                            if (ms && FileInfoOf.InWindows(real) && !Hosts.Contains(Path.GetFileName(real).ToLowerInvariant())) continue;
+                            l.Add(new Item { Name = Com.Str(t, "Name"), Command = (exe + " " + args).Trim(), Path = real, Machine = true, List = "", Place = "task", On = Com.Bool(t, "Enabled"), ReadOnly = true });
+                        }
                     }
-                    catch { }
+                    catch { Whole = false; }
             }
         }
 
@@ -391,7 +440,7 @@ namespace Entekhab
     // ─────────────────────────────────────────────────────────────────────────── open ports and connections
     static class Net
     {
-        public sealed class App { public string Name, Path; public int Pid; public SortedSet<int> Open = new SortedSet<int>(), Local = new SortedSet<int>(); public List<string> To = new List<string>(); public bool Windows; public string Signer = ""; }
+        public sealed class App { public string Name, Path; public int Pid; public SortedSet<int> Open = new SortedSet<int>(), Local = new SortedSet<int>(); public List<string> To = new List<string>(); public bool Windows, Hidden; public string Signer = ""; }     // Hidden: Windows does not tell this person which file it is
 
         [DllImport("iphlpapi.dll")] static extern int GetExtendedTcpTable(IntPtr t, ref int size, bool sort, int af, int cls, int res);
         [DllImport("kernel32.dll", SetLastError = true)] static extern IntPtr OpenProcess(int access, bool inherit, int pid);
@@ -400,25 +449,50 @@ namespace Entekhab
 
         public static string PathOf(int pid)
         {
-            var h = OpenProcess(0x1000, false, pid); if (h == IntPtr.Zero) return null;
-            try { var sb = new StringBuilder(1024); int n = sb.Capacity; return QueryFullProcessImageName(h, 0, sb, ref n) ? sb.ToString() : null; } finally { CloseHandle(h); }
+            var h = OpenProcess(0x1000, false, pid); if (h == IntPtr.Zero) return Named(pid);
+            try { var sb = new StringBuilder(1024); int n = sb.Capacity; return QueryFullProcessImageName(h, 0, sb, ref n) ? sb.ToString() : Named(pid); } finally { CloseHandle(h); }
+        }
+
+        [DllImport("ntdll.dll")] static extern int NtQuerySystemInformation(int cls, IntPtr info, int len, out int ret);
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern int QueryDosDevice(string name, StringBuilder target, int max);
+
+        /// <summary>a program of another account: Windows still says which file it is (class 88, what Process Explorer shows too), as \Device\HarddiskVolume3\…; null when it does not</summary>
+        static string Named(int pid)
+        {
+            IntPtr q = IntPtr.Zero, s = IntPtr.Zero;
+            try
+            {
+                const int max = 2048; s = Marshal.AllocHGlobal(max); q = Marshal.AllocHGlobal(24);
+                Marshal.WriteInt64(q, 0, pid); Marshal.WriteInt64(q, 8, 0); Marshal.WriteInt16(q, 10, max); Marshal.WriteIntPtr(q, 16, s);     // process, then a counted string: length, room, where
+                if (IntPtr.Size != 8 || NtQuerySystemInformation(88, q, 24, out _) != 0) return null;
+                var p = Marshal.PtrToStringUni(s, (ushort)Marshal.ReadInt16(q, 8) / 2);
+                foreach (var d in Environment.GetLogicalDrives())
+                {
+                    var sb = new StringBuilder(512); if (QueryDosDevice(d.TrimEnd('\\'), sb, sb.Capacity) == 0) continue; var dev = sb.ToString() + "\\";
+                    if (p.StartsWith(dev, StringComparison.OrdinalIgnoreCase)) return d + p.Substring(dev.Length);
+                }
+            }
+            catch { }
+            finally { if (q != IntPtr.Zero) Marshal.FreeHGlobal(q); if (s != IntPtr.Zero) Marshal.FreeHGlobal(s); }
+            return null;
         }
 
         static int Port(byte[] b, int i) => (b[i] << 8) | b[i + 1];
 
+        /// <summary>null when Windows did not give the list</summary>
         public static List<App> Read()
         {
             var d = new Dictionary<string, App>(StringComparer.OrdinalIgnoreCase);
-            Table(2, 24, d); Table(23, 56, d);
+            if (!Table(2, 24, d) || !Table(23, 56, d)) return null;
             foreach (var a in d.Values) if (a.Path != null && !a.Windows) a.Signer = FileInfoOf.Signer(a.Path);
             return d.Values.OrderBy(a => a.Windows).ThenByDescending(a => a.To.Count + a.Open.Count).ToList();
         }
 
-        static void Table(int af, int row, Dictionary<string, App> d)
+        static bool Table(int af, int row, Dictionary<string, App> d)
         {
-            int size = 0; GetExtendedTcpTable(IntPtr.Zero, ref size, false, af, 5, 0); if (size <= 0) return; size += 4096; var p = Marshal.AllocHGlobal(size);
+            int size = 0; GetExtendedTcpTable(IntPtr.Zero, ref size, false, af, 5, 0); if (size <= 0) return false; size += 16384; var p = Marshal.AllocHGlobal(size);
             byte[] b;
-            try { if (GetExtendedTcpTable(p, ref size, false, af, 5, 0) != 0) return; b = new byte[size]; Marshal.Copy(p, b, 0, size); } finally { Marshal.FreeHGlobal(p); }
+            try { if (GetExtendedTcpTable(p, ref size, false, af, 5, 0) != 0) return false; b = new byte[size]; Marshal.Copy(p, b, 0, size); } finally { Marshal.FreeHGlobal(p); }
             int n = BitConverter.ToInt32(b, 0);
             for (int i = 0, o = 4; i < n && o + row <= b.Length; i++, o += row)
             {
@@ -428,21 +502,22 @@ namespace Entekhab
                 if (state != 2 && state != 5) continue;                                                       // listening, or a live connection
                 if (state == 5 && (IPAddress.IsLoopback(ra) || pid == 0)) continue;
                 var path = pid > 4 ? PathOf(pid) : null; string name; try { name = pid <= 4 ? "Windows" : path != null ? FileInfoOf.Title(path) : Process.GetProcessById(pid).ProcessName; } catch { name = "PID " + pid; }
-                var key = path ?? name; if (!d.TryGetValue(key, out var a)) d[key] = a = new App { Name = name, Path = path, Pid = pid, Windows = pid <= 4 || path == null || FileInfoOf.InWindows(path) };
+                var key = path ?? name; if (!d.TryGetValue(key, out var a)) d[key] = a = new App { Name = name, Path = path, Pid = pid, Windows = pid <= 4 || FileInfoOf.InWindows(path), Hidden = pid > 4 && path == null };
                 if (state == 2) (IPAddress.IsLoopback(la) ? a.Local : a.Open).Add(lp);
                 else { var to = (ra.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6 ? "[" + ra + "]" : ra.ToString()) + ":" + rp; if (a.To.Count < 40 && !a.To.Contains(to)) a.To.Add(to); }
             }
+            return true;
         }
     }
 
     // ─────────────────────────────────────────────────────────────────────────── Wi-Fi
     static class Wifi
     {
-        public sealed class State { public bool Connected; public string Name = "", Auth = "", Level = ""; public int Kind; }       // Level: ok, warn, bad
+        public sealed class State { public bool Connected, Failed; public string Name = "", Auth = "", Level = ""; public int Kind; }       // Level: ok, warn, bad
         public static State Read()
         {
             var s = new State();
-            try { ReadInner(s); } catch { }
+            try { ReadInner(s); } catch { s.Failed = true; }
             return s;
         }
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
@@ -482,36 +557,36 @@ namespace Entekhab
         public static List<Check> Read(Av.State av)
         {
             var l = new List<Check>(); Action<string, int, string, string> add = (id, w, st, v) => l.Add(new Check { Id = id, Weight = w, State = st, Value = v ?? "" });
-            bool known = av.Service || av.Defender || av.Products.Count > 0;
-            var on = av.Other != null || av.RealTime;
-            add("av", 25, !known ? "na" : on ? "ok" : "bad", av.Other ?? (av.RealTime ? "Microsoft Defender" : ""));
+            add("av", 25, av.On == null ? "na" : av.On == true ? "ok" : "bad", av.Other ?? (av.On == true ? "Microsoft Defender" : ""));
             if (av.Other != null) add("fresh", 10, av.Products.First(p => p.Name == av.Other).Fresh ? "ok" : "warn", "");
             else if (av.Updated != null) { var days = (int)(DateTime.UtcNow - av.Updated.Value).TotalDays; add("fresh", 10, days <= 3 ? "ok" : days <= 10 ? "warn" : "bad", Math.Max(0, days).ToString()); }
             else add("fresh", 10, "na", "");
-            var open = av.Threats == null ? -1 : av.Threats.Count(Av.Open);
+            var open = av.Threats == null ? -1 : av.Open;
             add("threats", 10, open < 0 ? "na" : open == 0 ? "ok" : "bad", Math.Max(0, open).ToString());
 
             var cur = Fw.Current(); var fw = new[] { Fw.ProfileOn(0), Fw.ProfileOn(1), Fw.ProfileOn(2) };
             if (fw.All(x => x == null)) add("fw", 20, "na", "");
-            else { bool nowOff = false, off = false; for (int i = 0; i < 3; i++) if (fw[i] == false) { off = true; if ((cur & (1 << i)) != 0) nowOff = true; } add("fw", 20, nowOff ? "bad" : off ? "warn" : "ok", ""); }
+            else { bool nowOff = false, off = false; for (int i = 0; i < 3; i++) if (fw[i] == false) { off = true; if ((cur & (1 << i)) != 0) nowOff = true; } add("fw", 20, nowOff ? "bad" : off ? "warn" : fw.Any(x => x == null) ? "na" : "ok", ""); }
 
             const string pol = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"; var lua = Reg.Int(RegistryHive.LocalMachine, pol, "EnableLUA"); var cons = Reg.Int(RegistryHive.LocalMachine, pol, "ConsentPromptBehaviorAdmin");
             add("uac", 10, lua == null ? "na" : lua == 0 ? "bad" : cons == 0 ? "warn" : "ok", "");
             var ssp = Reg.Int(RegistryHive.LocalMachine, @"SOFTWARE\Policies\Microsoft\Windows\System", "EnableSmartScreen"); var ss = Reg.Get(RegistryHive.LocalMachine, @"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer", "SmartScreenEnabled") as string;
-            add("smart", 8, ssp == 0 || (ssp == null && string.Equals(ss, "Off", StringComparison.OrdinalIgnoreCase)) ? "bad" : "ok", "");
+            add("smart", 8, ssp == null && !Reg.Opens(RegistryHive.LocalMachine, @"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer") ? "na" : ssp == 0 || (ssp == null && string.Equals(ss, "Off", StringComparison.OrdinalIgnoreCase)) ? "bad" : "ok", "");
             var up = LastUpdate(); if (up == null) add("updates", 10, "na", ""); else { var days = (int)(DateTime.UtcNow - up.Value).TotalDays; add("updates", 10, days <= 45 ? "ok" : days <= 90 ? "warn" : "bad", Math.Max(0, days).ToString()); }
             var hosts = Hosts(); add("hosts", 8, hosts == null ? "na" : hosts.Count > 0 ? "bad" : "ok", hosts == null ? "" : string.Join(", ", hosts.Take(4)));
             add("proxy", 4, Proxy(out var px), px);
             var rdp = Reg.Int(RegistryHive.LocalMachine, @"SYSTEM\CurrentControlSet\Control\Terminal Server", "fDenyTSConnections"); add("rdp", 4, rdp == null ? "na" : rdp == 0 ? "warn" : "ok", "");
             var bl = BitLocker(); add("disk", 5, bl == 0 ? "na" : bl == 1 || bl == 3 ? "ok" : "warn", "");
             var sb = Reg.Int(RegistryHive.LocalMachine, @"SYSTEM\CurrentControlSet\Control\SecureBoot\State", "UEFISecureBootEnabled"); add("boot", 4, sb == null ? "na" : sb == 1 ? "ok" : "warn", "");
-            var w = Wifi.Read(); if (w.Connected) add("wifi", 6, w.Level.Length == 0 ? "na" : w.Level, w.Auth);
+            var w = Wifi.Read(); if (w.Failed) add("wifi", 6, "na", ""); else if (w.Connected) add("wifi", 6, w.Level.Length == 0 ? "na" : w.Level, w.Auth);
             return l;
         }
 
-        /// <summary>out of 100, from what could be read; half for a warning; what is not known counts neither way</summary>
-        public static int Score(List<Check> l)
+        /// <summary>out of 100, from what could be read; half for a warning; what is not known counts neither way. No score at all
+        /// when the antivirus or the firewall could not be read: a good number without them would say something nobody knows.</summary>
+        public static int? Score(List<Check> l)
         {
+            if (l.Any(c => c.State == "na" && (c.Id == "av" || c.Id == "fw"))) return null;
             double t = 0, g = 0; foreach (var c in l) { if (c.State == "na") continue; t += c.Weight; g += c.State == "ok" ? c.Weight : c.State == "warn" ? c.Weight * .5 : 0; }
             var s = t == 0 ? 0 : (int)Math.Round(100 * g / t);
             if (l.Any(c => c.State == "bad" && (c.Id == "av" || c.Id == "fw" || c.Id == "threats" || c.Id == "hosts"))) s = Math.Min(s, 59);   // one open door is not hidden by many shut ones
@@ -557,10 +632,17 @@ namespace Entekhab
         {
             v = ""; const string k = @"Software\Microsoft\Windows\CurrentVersion\Internet Settings";
             var pac = Reg.Get(RegistryHive.CurrentUser, k, "AutoConfigURL") as string; var on = Reg.Int(RegistryHive.CurrentUser, k, "ProxyEnable"); var srv = Reg.Get(RegistryHive.CurrentUser, k, "ProxyServer") as string;
+            if (!Reg.Opens(RegistryHive.CurrentUser, k)) return "na";
             var list = new List<string>(); if (!string.IsNullOrEmpty(pac)) list.Add(pac); if (on == 1 && !string.IsNullOrEmpty(srv)) list.Add(srv);
             if (list.Count == 0) return "ok";
             v = string.Join(" ", list); if (v.Length > 80) v = v.Substring(0, 80) + "…";
-            return list.All(x => Regex.IsMatch(x, @"^([a-z]+=)?([a-z]+://)?(127\.\d+\.\d+\.\d+|localhost|\[::1\])(:\d+)?([/;]|$)", RegexOptions.IgnoreCase)) ? "ok" : "warn";
+            return list.All(Local) ? "ok" : "warn";
+        }
+        /// <summary>every part of a proxy setting ("http=127.0.0.1:80;https=10.0.0.5:80") has to stay on this computer</summary>
+        public static bool Local(string setting)
+        {
+            var parts = (setting ?? "").Split(new[] { ';', ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+            return parts.Length > 0 && parts.All(x => Regex.IsMatch(x, @"^([a-z]+=)?([a-z]+://)?(127\.\d+\.\d+\.\d+|localhost|\[::1\])(:\d+)?(/|$)", RegexOptions.IgnoreCase));
         }
 
         /// <summary>what Explorer shows as the lock on the drive: 1 on, 2 off, 3 being encrypted, 5 suspended, 0 not known (Windows Home has none)</summary>

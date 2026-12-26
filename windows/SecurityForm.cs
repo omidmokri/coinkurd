@@ -44,6 +44,7 @@ namespace Entekhab
         // what this window has listed: only these can be acted on
         readonly HashSet<string> exes = new HashSet<string>(StringComparer.OrdinalIgnoreCase), rules = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         readonly Dictionary<string, Startup.Item> starts = new Dictionary<string, Startup.Item>();
+        readonly Dictionary<string, string> shown = new Dictionary<string, string>();          // the list of changes, as it stood on the screen
 
         public SecurityForm(string dataDir, Action<string> openSite)
         {
@@ -106,6 +107,7 @@ namespace Entekhab
 
         async Task FromPage(string m)
         {
+            await Task.Yield();                                                            // out of the browser's own event first: a question box must not stand inside it
             Dictionary<string, object> q; try { q = Json.Deserialize<Dictionary<string, object>>(m); } catch { return; }
             if (q == null || !(q.TryGetValue("id", out var id) && id is int) || !(q.TryGetValue("c", out var cv) && cv is string cmd)) return;
             object d = null; string err = null;
@@ -125,14 +127,13 @@ namespace Entekhab
         }
         void Must(string text) { if (!Ask(text)) throw new Refuse("no"); }
         /// <summary>what a file name may show in a question: no line breaks and no marks that turn the text around</summary>
-        static string Clean(string s) { s = Regex.Replace(s ?? "", @"[\p{Cc}\p{Cf}]", ""); return s.Length > 160 ? s.Substring(0, 160) + "…" : s; }
+        static string Clean(string s, int max = 160) { s = Regex.Replace(s ?? "", @"[\p{Cc}\p{Cf}]", ""); return s.Length > max ? s.Substring(0, max / 2) + " … " + s.Substring(s.Length - max / 2) : s; }
 
         async Task<object> Change(Func<(bool ok, string err)> run, SecLog.Entry log)
         {
             var (ok, err) = await Task.Run(run);
-            if (!ok) throw new Refuse(err == "cancelled" ? "cancelled" : "failed");
-            if (log != null) SecLog.Add(log);
-            return true;
+            if (!ok) throw new Refuse(new[] { "cancelled", "guard", "bent", "path" }.Contains(err) ? err : "failed");
+            return new { saved = log == null || SecLog.Add(log) };
         }
 
         // ───────────────────────────────────────────── what the page may ask for
@@ -151,6 +152,7 @@ namespace Entekhab
                         var a = Av.Read(true);
                         return new
                         {
+                            state = a.On,
                             defender = a.Defender, rt = a.RealTime, svc = a.Service, tamper = a.Tamper, mode = a.Mode, ver = a.Version, upd = Ms(a.Updated), quick = Ms(a.Quick), full = Ms(a.Full), other = Clean(a.Other), tool = Av.Tool() != null,
                             products = a.Products.Select(p => new { n = Clean(p.Name), on = p.On, fresh = p.Fresh }),
                             threats = a.Threats?.Select(t => new { n = Clean(t.Name), w = Clean(t.Where), st = t.Status, sev = t.Severity, at = Ms(t.At), open = Av.Open(t) })
@@ -164,7 +166,9 @@ namespace Entekhab
                         if (!Scanner.Start(kind, target)) throw new Refuse(Scanner.Busy ? "busy" : "notool");
                         return Scanner.View();
                     }
-                case "defs": return await Task.Run(() => Scanner.UpdateLists(b("admin"), out var e) ? (object)true : throw new Refuse(e));
+                case "defs":
+                    if (b("admin")) Must(S.Get("askDefs"));
+                    return await Task.Run(() => Scanner.UpdateLists(b("admin"), out var e) ? (object)true : throw new Refuse(e));
                 case "open":
                     {
                         var where = new Dictionary<string, string> { ["av"] = "windowsdefender://threat/", ["history"] = "windowsdefender://history/", ["avset"] = "windowsdefender://threatsettings/", ["fw"] = "windowsdefender://network/", ["home"] = "windowsdefender:",
@@ -178,60 +182,54 @@ namespace Entekhab
                 // firewall
                 case "fw":
                     {
-                        var r = await Task.Run(() => { var all = Fw.Rules(); return (on: new[] { Fw.ProfileOn(0), Fw.ProfileOn(1), Fw.ProfileOn(2) }, cur: Fw.Current(), apps: Fw.Allowed(all),
-                            cut: all.Where(x => Sec.OwnRule(x.Name) && !x.Allow && !x.Inbound && x.Enabled).GroupBy(x => x.Name).Select(g => g.First()).ToList()); });
-                        foreach (var a in r.apps) exes.Add(a.Path); foreach (var x in r.cut) rules.Add(x.Name);
+                        var r = await Task.Run(() => { var all = Fw.Rules(); return (on: new[] { Fw.ProfileOn(0), Fw.ProfileOn(1), Fw.ProfileOn(2) }, cur: Fw.Current(), unread: all == null, apps: Fw.Allowed(all ?? new List<Fw.Rule>()),
+                            cut: (all ?? new List<Fw.Rule>()).Where(x => Sec.OwnRule(x.Name) && !x.Allow && !x.Inbound && x.Enabled).GroupBy(x => x.Name).Select(g => g.First()).ToList()); });
+                        foreach (var a in r.apps) if (!a.Any) exes.Add(a.Path); foreach (var x in r.cut) rules.Add(x.Name);
                         return new
                         {
-                            on = r.on, cur = r.cur,
-                            cut = r.cut.Select(x => new { rule = x.Name, n = Clean(FileInfoOf.Title(x.App)), p = Clean(x.App) }),
-                            apps = r.apps.Select(a => new { p = a.Path, n = Clean(a.Name), pub = a.Public, win = a.Windows, gone = a.Missing, by = Clean(a.Signer), cut = r.cut.Any(x => x.App.Equals(a.Path, StringComparison.OrdinalIgnoreCase)), ok = Sec.Usable(a.Path) })
+                            r.on, r.cur, r.unread,
+                            cut = r.cut.Select(x => new { rule = x.Name, n = Clean(FileInfoOf.Title(x.App)), p = Clean(x.App, 400) }),
+                            apps = r.apps.Select(a => new { p = a.Path, n = Clean(a.Name), pub = a.Public, win = a.Windows, gone = a.Missing, any = a.Any, ports = Clean(a.Ports), by = Clean(a.Signer), cut = r.cut.Any(x => x.App.Equals(a.Path, StringComparison.OrdinalIgnoreCase)), ok = !a.Any && Sec.Usable(a.Path) && !Sec.Guard(a.Path) })
                         };
                     }
                 case "fwon":
                     {
                         if (!int.TryParse(s("n"), out var n) || n < 0 || n > 2) throw new Refuse("bad");
                         Must(string.Format(S.Get("askFwOn"), S.Get("net" + n)));
-                        return await Change(() => (Sec.Profile(n, true, out var e), e), new SecLog.Entry { Kind = "fwon", Net = n, Name = "" });
+                        return await Change(() => (Sec.ProfileOn(n, out var e), e), new SecLog.Entry { Kind = "fwon", Net = n, Name = "" });
                     }
                 case "cut":
                     {
                         var exe = s("p");
                         if (b("pick")) { exe = PickExe(); if (exe == null) throw new Refuse("no"); } else if (!exes.Contains(exe)) throw new Refuse("bad");
-                        if (!Sec.Usable(exe)) throw new Refuse("path");
-                        if (string.Equals(exe, Application.ExecutablePath, StringComparison.OrdinalIgnoreCase)) throw new Refuse("self");
-                        var win = FileInfoOf.InWindows(exe); Must(string.Format(S.Get(win ? "askCutWin" : "askCut"), Clean(FileInfoOf.Title(exe)), Clean(exe)));
-                        return await Change(() => (Sec.Block(exe, out var e), e), new SecLog.Entry { Kind = "cut", Name = FileInfoOf.Title(exe), Exe = exe, Rule = Sec.RuleName(exe) });
+                        return await Cut(exe, new SecLog.Entry { Kind = "cut" });
                     }
                 case "allow":
                     {
                         var rule = s("r"); if (!rules.Contains(rule) || !Sec.OwnRule(rule)) throw new Refuse("bad");
-                        var exe = await Task.Run(() => Fw.Rules().FirstOrDefault(x => x.Name.Equals(rule, StringComparison.OrdinalIgnoreCase))?.App ?? "");
-                        Must(string.Format(S.Get("askAllow"), Clean(FileInfoOf.Title(exe))));
-                        return await Change(() => (Sec.Allow(rule, out var e), e), new SecLog.Entry { Kind = "allow", Name = FileInfoOf.Title(exe), Exe = exe, Rule = rule });
+                        return await GiveBack(rule, new SecLog.Entry { Kind = "allow" });
                     }
 
                 // programs that start with Windows
                 case "start":
                     {
-                        var l = await Task.Run(() => Startup.Read()); starts.Clear(); int i = 0; var o = new List<object>();
-                        foreach (var x in l) { var k = "s" + i++; starts[k] = x; o.Add(new { k, n = Clean(x.Title), e = Clean(x.Name), p = Clean(x.Path ?? x.Command), by = Clean(x.Signer), on = x.On, all = x.Machine, ro = x.ReadOnly, note = x.Note, win = FileInfoOf.InWindows(x.Path), task = x.Place == "task" }); }
-                        return o;
+                        var (l, whole) = await Task.Run(() => { var x = Startup.Read(); return (x, Startup.Whole); }); starts.Clear(); int i = 0; var o = new List<object>();
+                        foreach (var x in l) { var k = "s" + i++; starts[k] = x; o.Add(new { k, n = Clean(x.Title), e = Clean(x.Name), p = Clean(x.Command, 500), by = Clean(x.Signer), on = x.On, all = x.Machine, ro = x.ReadOnly, note = x.Note, win = FileInfoOf.InWindows(x.Path), task = x.Place == "task" }); }
+                        return new { list = o, whole };
                     }
                 case "startset":
                     {
                         if (!starts.TryGetValue(s("k"), out var x) || x.ReadOnly) throw new Refuse("bad");
-                        var on = b("on"); Must(string.Format(S.Get(on ? "askStartOn" : "askStartOff"), Clean(x.Title)));
-                        return await Change(() => (Startup.Set(x.Machine, x.List, x.Name, on, out var e), e), new SecLog.Entry { Kind = "start", Name = x.Name, List = x.List, Machine = x.Machine, On = on, Exe = x.Path ?? "" });
+                        return await Switch(x, b("on"), new SecLog.Entry { Kind = "start" });
                     }
 
                 // connections and Wi-Fi
                 case "net":
                     {
-                        var l = await Task.Run(() => Net.Read()); foreach (var a in l) if (a.Path != null) exes.Add(a.Path);
-                        return l.Select(a => new { n = Clean(a.Name), p = a.Path ?? "", open = a.Open, local = a.Local, to = a.To, win = a.Windows, by = Clean(a.Signer), ok = a.Path != null && !a.Windows && Sec.Usable(a.Path) });
+                        var l = await Task.Run(() => Net.Read()); if (l == null) throw new Refuse("read"); foreach (var a in l) if (a.Path != null) exes.Add(a.Path);
+                        return l.Select(a => new { n = Clean(a.Name), p = a.Path ?? "", open = a.Open, local = a.Local, to = a.To, win = a.Windows, hid = a.Hidden, by = Clean(a.Signer), ok = a.Path != null && !a.Windows && Sec.Usable(a.Path) && !Sec.Guard(a.Path) });
                     }
-                case "wifi": return await Task.Run(() => { var w = Wifi.Read(); return new { on = w.Connected, n = Clean(w.Name), auth = w.Auth, lv = w.Level, kind = w.Kind }; });
+                case "wifi": return await Task.Run(() => { var w = Wifi.Read(); return new { bad = w.Failed, on = w.Connected, n = Clean(w.Name), auth = w.Auth, lv = w.Level, kind = w.Kind }; });
 
                 // files: fingerprints to the checker, and Defender's own look at one file
                 case "file": { var f = PickFile(); if (f == null) throw new Refuse("no"); return await Files_.One(f); }
@@ -243,15 +241,60 @@ namespace Entekhab
                     }
 
                 // what was changed, and back again
-                case "log": return SecLog.All().Select(e => new { id = e.Id, at = e.At * 1000, k = e.Kind, n = Clean(e.Name), net = e.Net, on = e.On, u = e.Undone });
-                case "undo":
+                case "log":
                     {
-                        var e = SecLog.Find(s("i")); if (e == null || e.Undone) throw new Refuse("bad");
-                        Must(e.Kind == "fwon" ? string.Format(S.Get("askFwOff"), S.Get("net" + Math.Max(0, Math.Min(2, e.Net)))) : S.Get("askUndo"));
-                        return await Change(() => (SecLog.Undo(e, out var x), x), null);
+                        var l = SecLog.All(); var whole = SecLog.Whole; shown.Clear(); foreach (var e in l) shown[e.Id] = SecLog.Print(e);
+                        return new { whole, list = l.Select(e => new { id = e.Id, at = e.At * 1000, k = e.Kind, n = Clean(e.Name), p = Clean(e.Exe, 400), net = e.Net, on = e.On, u = e.Undone, back = e.Kind != "fwon" }) };
                     }
+                case "undo": return await Undo(s("i"));
                 default: throw new Refuse("bad");
             }
+        }
+
+        // ───────────────────────────────────────────── the four changes. An undo comes through here too: same questions, same refusals.
+        async Task<object> Cut(string exe, SecLog.Entry log)
+        {
+            if (!Sec.Usable(exe)) throw new Refuse("path"); if (Sec.Guard(exe)) throw new Refuse("guard");
+            if (string.Equals(Path.GetFullPath(exe), Path.GetFullPath(Application.ExecutablePath), StringComparison.OrdinalIgnoreCase)) throw new Refuse("self");
+            Must(string.Format(S.Get(FileInfoOf.InWindows(exe) ? "askCutWin" : "askCut"), Clean(FileInfoOf.Title(exe)), Clean(exe, 400)));
+            if (log != null) { log.Name = FileInfoOf.Title(exe); log.Exe = exe; log.Rule = Sec.RuleName(exe); }
+            return await Change(() => (Sec.Block(exe, out var e), e), log);
+        }
+
+        /// <summary>the question names the program that stands in the live rule, not one from a list or a file</summary>
+        async Task<object> GiveBack(string rule, SecLog.Entry log)
+        {
+            if (!Sec.OwnRule(rule)) throw new Refuse("bad");
+            var all = await Task.Run(() => Fw.Rules()); if (all == null) throw new Refuse("read");
+            var apps = all.Where(x => x.Name.Equals(rule, StringComparison.OrdinalIgnoreCase)).Select(x => x.App).Distinct(StringComparer.OrdinalIgnoreCase).ToList(); if (apps.Count == 0) throw new Refuse("gone");
+            Must(string.Format(S.Get("askAllow"), Clean(FileInfoOf.Title(apps[0]))) + "\n\n" + string.Join("\n", apps.Take(4).Select(x => Clean(x, 400))));
+            if (log != null) { log.Name = FileInfoOf.Title(apps[0]); log.Exe = apps[0]; log.Rule = rule; }
+            return await Change(() => (Sec.Allow(rule, out var e), e), log);
+        }
+
+        async Task<object> Switch(Startup.Item x, bool on, SecLog.Entry log)
+        {
+            Must(string.Format(S.Get(on ? "askStartOn" : "askStartOff"), Clean(x.Title)) + "\n\n" + Clean(x.Name) + "\n" + Clean(x.Command, 400));
+            if (log != null) { log.Name = x.Name; log.List = x.List; log.Machine = x.Machine; log.On = on; log.Exe = x.Path ?? ""; }
+            return await Change(() => (Startup.Set(x.Machine, x.List, x.Name, on, out var e), e), log);
+        }
+
+        /// <summary>what was listed on the screen has to be, word for word, what is still in the file; and what it speaks of has to exist in Windows now.
+        /// Turning the firewall on is not undone from here: Windows' own settings do that.</summary>
+        async Task<object> Undo(string id)
+        {
+            var e = SecLog.Find(id); if (e == null || e.Undone || !shown.TryGetValue(id, out var p) || p != SecLog.Print(e)) throw new Refuse("bad");
+            object r;
+            switch (e.Kind)
+            {
+                case "cut": r = await GiveBack(e.Rule, null); break;
+                case "allow": r = await Cut(e.Exe, null); break;
+                case "start":
+                    var x = (await Task.Run(() => Startup.Read())).FirstOrDefault(i => !i.ReadOnly && i.Machine == e.Machine && i.List == e.List && i.Name == e.Name); if (x == null) throw new Refuse("gone");
+                    r = await Switch(x, !e.On, null); break;
+                default: throw new Refuse("bad");
+            }
+            return SecLog.Mark(e.Id) ? r : new { saved = false };
         }
 
         static long Ms(DateTime? d) => d == null ? 0 : new DateTimeOffset(DateTime.SpecifyKind(d.Value, DateTimeKind.Utc)).ToUnixTimeMilliseconds();
@@ -285,28 +328,29 @@ namespace Entekhab
             Task.Run(() =>
             {
                 var (st, n, why) = Read(Sec.Run(tool, args, false, k == "full" ? 24 * 3600 * 1000 : 3 * 3600 * 1000));
-                if (st != "failed") try { var t = Av.Threats(); if (t != null) n = Math.Max(n, t.Count(x => x.At > began.AddSeconds(-5))); if (n > 0) st = "found"; } catch { }
+                if (st != "failed") try { var t = Av.Threats(out _); if (t != null) n = Math.Max(n, t.Count(x => x.At > began.AddSeconds(-5))); if (n > 0) st = "found"; } catch { }
                 lock (Gate) { state = st; found = n; detail = why; ended = DateTime.UtcNow; }
                 Changed?.Invoke();
             });
             return true;
         }
 
-        /// <summary>the tool's own words: "found no threats", "found 1 threats", or a failure with its code</summary>
+        /// <summary>the tool's own words: "found no threats", "found 1 threats", "was skipped", or a failure with its code. "clean" only when it says so;
+        /// "done" when it only says, by its exit code 0, that nothing is left that needs the person.</summary>
         public static (string st, int n, string why) Read(Sec.Result r)
         {
             var o = r.Output ?? ""; var m = Regex.Match(o, @"found (\d+) threat", RegexOptions.IgnoreCase);
             if (m.Success) return ("found", int.Parse(m.Groups[1].Value), "");
+            if (Regex.IsMatch(o, "(was|were|been) skipped|skipping", RegexOptions.IgnoreCase)) return ("skipped", 0, "");
             if (Regex.IsMatch(o, "found no threats", RegexOptions.IgnoreCase)) return ("clean", 0, "");
-            if (r.Code == 0) return ("clean", 0, "");
+            if (r.Code == 0) return ("done", 0, "");
             var hr = Regex.Match(o, "0x[0-9a-fA-F]{8}"); return ("failed", 0, hr.Success ? hr.Value : "exit " + r.Code);
         }
 
         public static bool UpdateLists(bool admin, out string err)
         {
             err = "failed"; var tool = Av.Tool(); if (tool == null) { err = "notool"; return false; }
-            var before = Av.Read(false).Updated;
-            if (admin) { if (!Sec.Admin(tool, "-SignatureUpdate", 300000, out err)) return false; var now = Av.Read(false).Updated; err = "failed"; return now != null && (now > before || now > DateTime.UtcNow.AddDays(-1)); }
+            if (admin) return Sec.AdminOk(tool, "-SignatureUpdate", 300000, out err);
             var r = Sec.Run(tool, "-SignatureUpdate", false, 300000); if (r.Code == 0) return true;
             err = "needadmin"; return false;
         }
@@ -336,20 +380,21 @@ namespace Entekhab
         }
 
         /// <summary>programs running now, programs that start with Windows, and risky kinds of files in Downloads and on the desktop; Windows' own files and Microsoft's signed ones are left out</summary>
-        public static List<string> Gather()
+        public static List<string> Gather(out bool all)
         {
-            var l = new HashSet<string>(StringComparer.OrdinalIgnoreCase); Action<string> add = p => { if (p != null && l.Count < 300 && File.Exists(p) && !FileInfoOf.InWindows(p)) l.Add(p); };
-            foreach (var p in Process.GetProcesses()) { try { add(Net.PathOf(p.Id)); } catch { } finally { p.Dispose(); } }
-            foreach (var i in Startup.Read()) add(i.Path);
+            bool full = false, whole = true;
+            var l = new HashSet<string>(StringComparer.OrdinalIgnoreCase); Action<string> add = p => { if (p == null || !File.Exists(p) || FileInfoOf.InWindows(p) || FileInfoOf.Microsoft(FileInfoOf.Signer(p))) return; if (l.Count < 300) l.Add(p); else if (!l.Contains(p)) full = true; };
+            foreach (var p in Process.GetProcesses()) { try { var f = p.Id > 4 ? Net.PathOf(p.Id) : null; if (f == null && p.Id > 4 && p.ProcessName != "Registry" && p.ProcessName != "Memory Compression" && p.ProcessName != "Secure System") whole = false; add(f); } catch { } finally { p.Dispose(); } }
+            foreach (var i in Startup.Read()) add(i.Path); whole &= Startup.Whole;
             foreach (var d in new[] { Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads"), Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory) })
-                try { foreach (var f in new DirectoryInfo(d).EnumerateFiles().Where(f => Risky.Contains(f.Extension.TrimStart('.').ToLowerInvariant()) && f.Length > 0 && f.Length < Max).OrderByDescending(f => f.LastWriteTimeUtc).Take(150)) add(f.FullName); } catch { }
-            return l.Where(p => !FileInfoOf.Signer(p).StartsWith("Microsoft ", StringComparison.Ordinal)).ToList();
+                try { foreach (var f in new DirectoryInfo(d).EnumerateFiles().Where(f => Risky.Contains(f.Extension.TrimStart('.').ToLowerInvariant()) && f.Length > 0).OrderByDescending(f => f.LastWriteTimeUtc).Take(200)) add(f.FullName); } catch (DirectoryNotFoundException) { } catch { whole = false; }
+            all = whole && !full; return l.ToList();
         }
 
         public static async Task<object> Many(Action<int[]> progress)
         {
-            var files = await Task.Run(() => Gather()); var by = new Dictionary<string, string>(); int done = 0;
-            await Task.Run(() => { foreach (var f in files) { try { if (new FileInfo(f).Length < Max) by[Sec.Sha256(f)] = f; } catch { } if (++done % 5 == 0) progress(new[] { done, files.Count }); } });
+            var (files, whole) = await Task.Run(() => { var l = Gather(out var a); return (l, a); }); var by = new Dictionary<string, string>(); int done = 0, left = 0;
+            await Task.Run(() => { foreach (var f in files) { try { if (new FileInfo(f).Length < Max) by[Sec.Sha256(f)] = f; else left++; } catch { left++; } if (++done % 5 == 0) progress(new[] { done, files.Count }); } });
             var ans = new Dictionary<string, Sec.Verdict>(); bool net = true;
             for (int round = 0; round < 3 && net; round++)
             {
@@ -358,7 +403,7 @@ namespace Entekhab
             }
             return new
             {
-                total = by.Count, net, wait = by.Keys.Count(k => ans.TryGetValue(k, out var v) && v.V == "pending"),
+                total = by.Count, net, whole, left, wait = net ? by.Keys.Count(k => !ans.TryGetValue(k, out var v) || v.V == "pending" || v.V == "nocheck") : 0, unk = by.Keys.Count(k => ans.TryGetValue(k, out var v) && v.V == "unknown"),
                 hits = by.Where(kv => ans.TryGetValue(kv.Key, out var v) && (v.V == "bad" || v.V == "sus")).Select(kv => new { n = Path.GetFileName(kv.Value), p = kv.Value, st = ans[kv.Key].V, c = ans[kv.Key].N, src = ans[kv.Key].Src })
             };
         }

@@ -32,6 +32,7 @@ namespace Entekhab
         {
             string selftest = null, start = null;
             // --fwtest report.json: the firewall and file-check test, run in CI on a real Windows machine (Omid Dabbaghchi Mokri)
+            // (it changes the firewall, so it only runs where somebody is administrator already: no other program can use it to raise a consent window)
             if (args.Length == 2 && args[0] == "--fwtest")
             {
                 ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12 | (SecurityProtocolType)12288;
@@ -41,6 +42,7 @@ namespace Entekhab
             if (args.Length == 3 && args[0] == "--meshtest")
             {
                 Application.EnableVisualStyles();
+                MainForm.TestData = Path.Combine(Path.GetTempPath(), "ek-meshtest-" + Guid.NewGuid().ToString("N").Substring(0, 8));
                 var mf = new MainForm(args[2], null) { MeshTestRoot = args[1] };
                 Application.Run(mf);
                 return mf.ExitCode;
@@ -50,7 +52,8 @@ namespace Entekhab
             {
                 ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12 | (SecurityProtocolType)12288;
                 Application.EnableVisualStyles();
-                return SecTest.Go(args[1], args.Length > 2 && args[2] == "user");
+                var user = args.Length > 2 && args[2] == "user"; if (!user && !Sec.Elevated()) return 5;      // it says yes to its own questions: never outside a test machine
+                return SecTest.Go(args[1], user);
             }
             // --release-blocks: the uninstaller offers to give cut programs their internet back before the app goes
             if (args.Length == 1 && args[0] == "--release-blocks") return Release();
@@ -77,7 +80,7 @@ namespace Entekhab
 
         static int Release()
         {
-            var l = Sec.Blocked(); if (l.Count == 0) return 0;
+            var l = Sec.Blocked(); if (l == null || l.Count == 0) return 0;
             S.Lang = S.FromWindows();
             if (MessageBox.Show(string.Format(S.Get("leftCut"), l.Count), "Entekhab", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1,
                     S.Rtl ? MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign : 0) == DialogResult.Yes) Sec.AllowAll(l, out _);

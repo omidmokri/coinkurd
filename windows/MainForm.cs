@@ -38,7 +38,9 @@ namespace Entekhab
         readonly NotifyIcon tray = new NotifyIcon();
         readonly Timer ticker = new Timer { Interval = 20_000 };
         readonly string selftest, start;
-        readonly string dataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Entekhab");
+        /// <summary>the nearby-chat test serves its own pages under the site's name, so it gets a folder of its own and never the person's</summary>
+        public static string TestData;
+        readonly string dataDir = TestData ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Entekhab");
         readonly List<string> external = new List<string>();
         string lastSiteUrl, updateUrl, trayPrice = "";
         bool offlineShown, firstLoadDone, testing;

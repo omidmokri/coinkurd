@@ -26,7 +26,7 @@ ManifestDPIAware true
 Name "Entekhab"
 OutFile "${OUT}\EntekhabSetup-x64-${VERSION}.exe"
 InstallDir "$LOCALAPPDATA\Programs\Entekhab"
-InstallDirRegKey HKCU "Software\Entekhab" "InstallDir"
+; always this folder: a value in the registry could name any other (Omid Dabbaghchi Mokri)
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 BrandingText "entekhab.net"
@@ -89,6 +89,7 @@ Function .onInit
     MessageBox MB_ICONSTOP "$(NOT64)" /SD IDOK
     Abort
   ${EndIf}
+  StrCpy $INSTDIR "$LOCALAPPDATA\Programs\Entekhab"
   !insertmacro MUI_LANGDLL_DISPLAY
 FunctionEnd
 
@@ -139,7 +140,19 @@ Section "Uninstall"
   Delete "$DESKTOP\Entekhab - انتخاب.lnk"
   Delete "$SMPROGRAMS\Entekhab - Ø§Ù†ØªØ®Ø§Ø¨.lnk"
   Delete "$DESKTOP\Entekhab - Ø§Ù†ØªØ®Ø§Ø¨.lnk"
-  RMDir /r "$INSTDIR"
+  ; the whole folder goes only when it is the app's own; anywhere else, only what the app put there
+  ${If} $INSTDIR == "$LOCALAPPDATA\Programs\Entekhab"
+    RMDir /r "$INSTDIR"
+  ${Else}
+    Delete "$INSTDIR\Entekhab.exe"
+    Delete "$INSTDIR\Entekhab.exe.config"
+    Delete "$INSTDIR\Entekhab.pdb"
+    Delete "$INSTDIR\app.ico"
+    Delete "$INSTDIR\Microsoft.Web.WebView2.*"
+    Delete "$INSTDIR\WebView2Loader.dll"
+    Delete "$INSTDIR\Uninstall.exe"
+    RMDir "$INSTDIR"
+  ${EndIf}
   DeleteRegKey HKCU "${UNINST}"
   DeleteRegKey HKCU "Software\Entekhab"
   MessageBox MB_YESNO|MB_ICONQUESTION "$(KEEP)" /SD IDNO IDNO +2
