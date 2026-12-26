@@ -1,0 +1,2319 @@
+{
+ "slug": "2026-12-26-fomc-voter-rotation-and-term-structure-how-committee-turnover-mi",
+ "date": "2026-12-26",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-26T15:00:03+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY",
+  "EURUSD",
+  "USDJPY",
+  "SPX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-24",
+   "close": 7430.93,
+   "chg_1d": 0.71,
+   "chg_1w": 3.26,
+   "chg_1m": 3.19,
+   "chg_1y": 7.54,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-24",
+   "close": 106.06,
+   "chg_1d": -0.29,
+   "chg_1w": 0.01,
+   "chg_1m": 2.17,
+   "chg_1y": 8.29,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-24",
+   "close": 1.0695,
+   "chg_1d": 0.16,
+   "chg_1w": -0.15,
+   "chg_1m": -2.19,
+   "chg_1y": -8.98,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-24",
+   "close": 161.954,
+   "chg_1d": 0.12,
+   "chg_1w": 0.47,
+   "chg_1m": 1.65,
+   "chg_1y": 3.37,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-24",
+   "close": 5.028,
+   "chg_1d": 0.0,
+   "chg_1w": 1.15,
+   "chg_1m": 2.53,
+   "chg_1y": 20.6,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-22",
+   "close": 5.02,
+   "chg_1m": 0.1,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     2,
+     1,
+     3,
+     4
+    ],
+    [
+     5,
+     6,
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     1,
+     10
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     14,
+     15
+    ]
+   ],
+   [
+    [],
+    [
+     8,
+     1
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     8
+    ],
+    [
+     8
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     1
+    ],
+    [
+     4
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    1
+   ],
+   [
+    8
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    3,
+    4
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    14,
+    15
+   ]
+  ],
+  "terms": [
+   [
+    9
+   ],
+   [
+    1
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "100000 × 1.5 ÷ 100",
+      "result": "1500.0",
+      "given": {
+       "account equity (USD)": 100000.0,
+       "risk limit (%)": 1.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "0.25 × 87.2 ÷ 100",
+      "result": "0.218",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.25 + 0.218",
+      "result": "4.468",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "5.028 - 4.468",
+      "result": "0.56",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "FOMC Voter Rotation and Term Structure: How Committee Turnover Misprices Rates",
+   "dek": "Learn how annual FOMC voting rotations shift Federal Reserve policy bias and how macro traders analyze rate expectations across yields and currency pairs.",
+   "sections": [
+    {
+     "h": "Context: The 2027 FOMC Voter Rotation and Current Yield Curve Pressure",
+     "t": [
+      "Financial markets face a structural shift as four hawkish Federal Reserve regional presidents exit the Federal Open Market Committee voting panel in 2027. Lorie Logan of the Dallas Fed, Neel Kashkari of the Minneapolis Fed, Beth Hammack of the Cleveland Fed, and Anna Paulson of the Philadelphia Fed will lose their voting rights during the annual reconfiguration. These outgoing voters have consistently advocated higher interest rates to control persistent inflation, with Beth Hammack warning against an inflationary mindset in the economy.",
+      "The rotation introduces incoming voting members, including Mary Daly of the San Francisco Fed and Thomas Barkin of the Richmond Fed, tilting the voting dynamic toward a more dovish orientation. This turnover occurs while macro indicators reflect elevated borrowing costs, with the US 10-year yield holding at 5.028% and domestic mortgage rates remaining above 7%. Meanwhile, energy inputs provide minor relief as diesel prices dropped below $5 a gallon.",
+      "Despite the impending dovish turnover, short-term pricing reflects immediate policy tightness. Prediction markets price an 87.2% probability that the Federal Reserve will raise interest rates by 25 basis points at the January 27, 2027 meeting, from the current target federal funds rate range of 4.0–4.25%. Equity markets remain elevated with the S&P 500 at 7430.93, while the US dollar index trades at 106.06 and EUR/USD trades at 1.0695."
+     ]
+    },
+    {
+     "h": "Theoretical Foundations: Voting Disruption and Monetary Policy Bias",
+     "t": [
+      "The federal funds rate serves as an important benchmark for US monetary policy. It represents the interest rate at which depository institutions lend reserve balances to other depository institutions overnight without collateral.",
+      "Committee composition changes every year because regional Federal Reserve bank presidents rotate in and out of active voting status. When hawkish voters exit and dovish voters enter, the decision-making body can pivot toward a dovish orientation."
+     ]
+    },
+    {
+     "h": "What the Research Says: Empirical Evidence on Committee Turnover and Market Rates",
+     "t": [
+      "Empirical research highlights structural differences among committee members. A study analyzed dissenting votes to show that policy preferences differ between regional bank presidents and political appointees on the Board of Governors. The paper cites Rogoff (1985) regarding concerns that regional presidents prefer policy that produces lower inflation relative to members of the Board.",
+      "Monetary policy disagreement varies significantly based on underlying macroeconomic conditions. A study found that policy dissent is less frequent when demand shocks dominate inflation dynamics, whereas supply shocks increase policy disagreement and elevate private sector forecasting uncertainty regarding future interest rate paths.",
+      "Central bank transparency and communication exert a measurable influence on financial markets. Research demonstrates that central bank communication enhances market predictability and directly moves financial markets. Furthermore, textual analysis shows that quantitative measures of central bank sentiment derived from minutes help predict future policy rate decisions.",
+      "Institutional rules regarding transparency also alter individual voting behavior. A study found that increased deliberation transparency generates a discipline effect but also induces committee conformity. Additional research confirmed that public transcript releases lower variance in content disagreement at the member level."
+     ]
+    },
+    {
+     "h": "Application Strategy: Mapping Voter Rotations to Rate Futures and FX Regimes",
+     "t": [
+      "Traders can evaluate market mispricings by comparing meeting-by-meeting probability distributions against incoming voter hawkishness scores. When active voting slots transition to dovish members, long-dated rate futures tend to price earlier policy easing than what is reflected in immediate committee statements.",
+      "For example, Kalshi pricing indicates an 87.2% chance of a 25 basis point hike in January 2027, followed by a 60.6% chance of another 25 basis point hike in March 2027 alongside a 34.0% probability of a rate hold. Macro traders evaluate whether incoming voters like Mary Daly and Thomas Barkin will sustain this aggressive trajectory or push for policy stabilization during the second quarter.",
+      "Always calculate position size based on explicit yield movement boundaries rather than broad market sentiment. Quantify maximum risk per trade relative to total portfolio capital prior to executing rate curve trades."
+     ]
+    },
+    {
+     "h": "Worked Example: Pricing US10Y and DXY Adjustments Using Today's Macro Data",
+     "t": [
+      "Consider a hypothetical macro account equity of 100,000 USD with a strict risk parameter limit of 1.5% per trade. Multiplying total equity by the risk percentage yields an absolute dollar risk allocation of 1,500.0 USD.",
+      "Next, evaluate short-term rate expectations for the January 27, 2027 meeting.",
+      "Adding this expected 0.218 percentage point increase to the upper bound of the current target federal funds range (4.25%) results in an expected benchmark rate of 4.468%.",
+      "Finally, calculate the yield spread between long-term government debt and short-term monetary policy expectations. Traders use this spread metric to determine whether long-term yields fully reflect committee rotation dynamics."
+     ]
+    },
+    {
+     "h": "Risk Management and Execution Pitfalls in Central Bank Rotation Regimes",
+     "t": [
+      "Structural economic shocks impact voting dynamics. As highlighted in research, structural supply shocks create fundamental policy trade-offs between inflation and output stabilization that increase disagreement over interest rate paths.",
+      "Until rotation dates take formal effect, non-voting regional Fed presidents do not hold active voting status on policy decisions.",
+      "Metrics such as mortgage rates remaining above 7% offer no help for home buyers."
+     ]
+    }
+   ],
+   "checklist": [
+    "Map out annual FOMC voting rotation dates and identify incoming versus outgoing regional Fed presidents.",
+    "Track market-implied meeting probabilities on rate prediction markets for upcoming decision dates.",
+    "Calculate the term spread between benchmark 10-year government bond yields and expected policy rates.",
+    "Monitor changes in energy price indicators and mortgage market figures.",
+    "Enforce strict position sizing limits based on precise portfolio risk allocation percentages."
+   ],
+   "mistakes": [
+    "Ignoring empirical evidence showing how committee transparency creates meeting consensus conformity."
+   ],
+   "terms": [
+    [
+     "Federal Funds Rate",
+     "The interest rate at which depository institutions lend reserve balances to other depository institutions overnight on an uncollateralized basis."
+    ],
+    [
+     "FOMC Voter Rotation",
+     "The annual institutional reallocation of voting rights among regional Federal Reserve bank presidents on the monetary policy committee."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "گردش رای‌دهندگان FOMC و ساختار زمانی سررسیدها: چگونه تغییرات اعضای کمیته باعث قیمت‌گذاری نادرست نرخ‌ها می‌شود",
+   "dek": "بیاموزید که چگونه چرخش سالانه رای‌دهندگان FOMC سوگیری سیاست‌های فدرال رزرو را تغییر می‌دهد و معامله‌گران کلان چگونه انتظارات نرخ بهره را در سراسر بازدهی‌ها و جفت‌ارزها تحلیل می‌کنند.",
+   "sections": [
+    {
+     "h": "زمینه: چرخش رای‌دهندگان FOMC در سال 2027 و فشار فعلی منحنی بازدهی",
+     "t": [
+      "بازارهای مالی با یک تغییر ساختاری مواجه هستند زیرا چهار رئیس منطقه‌ای هاوکیش (شاهینی/انقباضی) فدرال رزرو در سال 2027 از پنل رای‌گیری کمیته بازار باز فدرال (FOMC) خارج می‌شوند. Lorie Logan از فدرال رزرو دالاس، Neel Kashkari از فدرال رزرو مینیاپولیس، Beth Hammack از فدرال رزرو کلیولند و Anna Paulson از فدرال رزرو فیلادلفیا حق رای خود را طی بازپیکربندی سالانه از دست خواهند داد. این رای‌دهندگان خروجی پیوسته از نرخ‌های بهره بالاتر برای کنترل تورم پایدار دفاع کرده‌اند، به‌طوری که Beth Hammack نسبت به ذهنیت تورمی در اقتصاد هشدار داده است.",
+      "این چرخش اعضای رای‌دهنده جدیدی از جمله Mary Daly از فدرال رزرو سانفرانسیسکو و Thomas Barkin از فدرال رزرو ریچموند را وارد می‌کند و پویایی رای‌گیری را به سمت تمایلات دوویش (کبوترانه/انبساطی) سوق می‌دهد. این تغییرات در حالی رخ می‌دهد که شاخص‌های کلان نشان‌دهنده هزینه‌های بالای استقراض هستند؛ به‌طوری که بازدهی 10 ساله اوراق قرضه آمریکا در سطح 5.028% باقی مانده و نرخ‌های وام مسکن داخلی بالای 7% است. در همین حال، نهاده‌های انرژی آرامش کوتاهی ایجاد کرده‌اند زیرا قیمت گازوئیل به زیر $5 به ازای هر گالن کاهش یافته است.",
+      "به‌رغم تغییرات دوویش پیش رو، قیمت‌گذاری کوتاه‌مدت نشان‌دهنده انقباض فوری سیاست‌هاست. بازارهای پیش‌بینی احتمال 87.2% را قیمت‌گذاری می‌کنند که فدرال رزرو نرخ‌های بهره را در جلسه 27 ژانویه 2027 به میزان 25 نقطه پایه افزایش دهد، یعنی بالاتر از محدوده هدف فعلی نرخ فدرال رزرو که 4.0–4.25% است. بازارهای سهام با S&P 500 در سطح 7430.93 همچنان بالا هستند، در حالی که شاخص دلار آمریکا در 106.06 و EUR/USD در 1.0695 معامله می‌شود."
+     ]
+    },
+    {
+     "h": "مبانی نظری: اختلال در رای‌گیری و سوگیری سیاست پولی",
+     "t": [
+      "نرخ وجوه فدرال به عنوان یک معیار مهم برای سیاست پولی ایالات متحده عمل می‌کند. این نرخ نشان‌دهنده نرخ بهره‌ای است که موسسات سپرده‌پذیری بر اساس آن، ذخایر خود را بدون وثیقه به صورت شبانه به سایر موسسات سپرده‌پذیری قرض می‌دهند.",
+      "ترکیب کمیته هر سال تغییر می‌کند زیرا روسای منطقه‌ای بانک‌های فدرال رزرو بین وضعیت رای‌دهی فعال و غیرفعال چرخش می‌کنند. هنگامی که رای‌دهندگان هاوکیش خارج و رای‌دهندگان دوویش وارد می‌شوند، بدنه تصمیم‌گیرنده می‌تواند به سمت تمایلات دوویش تغییر جهت دهد."
+     ]
+    },
+    {
+     "h": "تحقیقات چه می‌گویند: شواهد تجربی در مورد تغییر اعضای کمیته و نرخ‌های بازار",
+     "t": [
+      "تحقیقات تجربی بر تفاوت‌های ساختاری میان اعضای کمیته تاکید می‌کنند. یک مطالعه با بررسی آرا مخالف نشان داد که ترجیحات سایستی میان روسای بانک‌های منطقه‌ای و انتصابات سیاسی در هیئت فرمانداران متفاوت است. این مقاله به Rogoff (1985) در رابطه با نگرانی‌هایی اشاره می‌کند که روسای منطقه‌ای سیاستی را ترجیح می‌دهند که در مقایسه با اعضای هیئت فرمانداران، تورم کمتری ایجاد کند.",
+      "اختلاف نظر در سیاست پولی بر اساس شرایط کلان اقتصادی زیربنایی به‌طور قابل‌توجهی متفاوت است. یک مطالعه نشان داد که عدم توافق بر سر سیاست‌ها زمانی که شوک‌های تقاضا بر پویایی تورم غلبه دارند کمتر است، در حالی که شوک‌های عرضه باعث افزایش اختلاف نظر در سیاست‌ها شده و عدم قطعیت پیش‌بینی بخش خصوصی را در مورد مسیرهای آینده نرخ بهره افزایش می‌دهد.",
+      "شفافیت و ارتباطات بانک مرکزی تاثیر قابل‌اندازه‌گیری بر بازارهای مالی دارد. تحقیقات نشان می‌دهد که ارتباطات بانک مرکزی قابلیت پیش‌بینی بازار را تقویت کرده و مستقیماً بازارهای مالی را تحرک می‌بخشد. علاوه بر این، تحلیل متنی نشان می‌دهد که معیارهای کمی تمایلات بانک مرکزی که از صورت‌جلسه‌ها استخراج می‌شوند، به پیش‌بینی تصمیمات آتی نرخ سیاست‌گذاری کمک می‌کنند.",
+      "قوانین نهادی در مورد شفافیت نیز رفتار رای‌دهی فردی را تغییر می‌دهد. یک مطالعه نشان داد که افزایش شفافیت در تصمیم‌گیری‌ها اثر انضباطی ایجاد می‌کند اما باعث هم‌نوایی در کمیته نیز می‌شود. تحقیقات تکمیلی تایید کرد که انتشار عمومی متن مذاکرات، واریانس اختلاف نظر در سطح اعضا را کاهش می‌دهد."
+     ]
+    },
+    {
+     "h": "استراتژی کاربردی: تطبیق چرخش رای‌دهندگان با معاملات آتی نرخ و رژیم‌های ارز",
+     "t": [
+      "معامله‌گران می‌توانند با مقایسه توزیع احتمالات جلسه به جلسه در برابر امتیازات هاوکیش بودن رای‌دهندگان جدید، قیمت‌گذاری‌های نادرست بازار را ارزیابی کنند. زمانی که کرسی‌های فعال رای‌گیری به اعضای دوویش منتقل می‌شوند، معاملات آتی نرخ با سررسید طولانی تمایل دارند تسهیل سیاست‌ها را زودتر از آنچه در بیانیه‌های فوری کمیته منعکس شده است قیمت‌گذاری کنند.",
+      "به عنوان مثال، قیمت‌گذاری Kalshi نشان‌دهنده احتمال 87.2% برای افزایش 25 نقطه پایه‌ای نرخ در ژانویه 2027 است، و پس از آن احتمال 60.6% برای یک افزایش 25 نقطه پایه‌ای دیگر در مارس 2027 به همراه احتمال 34.0% برای حفظ نرخ وجود دارد. معامله‌گران کلان ارزیابی می‌کنند که آیا رای‌دهندگان جدید مانند Mary Daly و Thomas Barkin این مسیر تهاجمی را ادامه خواهند داد یا در طول سه ماهه دوم برای تثبیت سیاست‌ها فشار خواهند آورد.",
+      "همیشه حجم پوزیشن را بر اساس مرزهای صریح حرکت بازدهی محاسبه کنید نه بر اساس تمایلات عمومی بازار. ریسک حداکثری در هر معامله را نسبت به کل سرمایه سبد دارایی پیش از اجرای معاملات منحنی نرخ تعیین کنید."
+     ]
+    },
+    {
+     "h": "نمونه عملی: قیمت‌گذاری تعدیلات US10Y و DXY با استفاده از داده‌های کلان امروز",
+     "t": [
+      "یک حساب کلان فرض با سرمایه 100,000 USD و حد ریسک سخت‌گیرانه 1.5% در هر معامله را در نظر بگیرید. ضرب کردن کل سرمایه در درصد ریسک، تخصیص ریسک دلاری مطلق 1,500.0 USD را به دست می‌دهد.",
+      "سپس، انتظارات نرخ کوتاه‌مدت را برای جلسه 27 ژانویه 2027 ارزیابی کنید.",
+      "افزودن این افزایش متوقع 0.218 نقطه درصدی به حد بالای محدوده هدف فعلی نرخ فدرال (4.25%) منجر به نرخ شاخص متوقع 4.468% می‌شود.",
+      "در نهایت، اسپرد بازدهی بین اوراق قرضه دولتی بلندمدت و انتظارات سیاست پولی کوتاه‌مدت را محاسبه کنید. معامله‌گران از این معیار اسپرد استفاده می‌کنند تا تعیین کنند آیا بازدهی‌های بلندمدت پویایی چرخش کمیته را به طور کامل منعکس می‌کنند یا خیر."
+     ]
+    },
+    {
+     "h": "مدیریت ریسک و چالش‌های اجرایی در رژیم‌های چرخش بانک مرکزی",
+     "t": [
+      "شوک‌های ساختاری اقتصادی بر پویایی رای‌گیری تاثیر می‌گذارند. همان‌طور که در تحقیقات برجسته شده است، شوک‌های ساختاری عرضه موازنه بنیادی در سیاست‌گذاری میان تورم و تثبیت تولید ایجاد می‌کنند که اختلاف نظر در مورد مسیرهای نرخ بهره را افزایش می‌دهد.",
+      "تا زمانی که تاریخ‌های چرخش به طور رسمی اعمال نشوند، روسای منطقه‌ای غیررای‌دهنده فدرال رزرو هیچ حق رای فعالی در تصمیم‌گیری‌های سیاستی ندارند.",
+      "معیارهایی مانند باقی ماندن نرخ‌های وام مسکن بالای 7% هیچ کمکی به خریداران مسکن نمی‌کند."
+     ]
+    }
+   ],
+   "checklist": [
+    "تاریخ‌های چرخش سالانه رای‌دهندگان FOMC را مشخص کرده و روسای منطقه‌ای جدید و خروجی فدرال رزرو را شناسایی کنید.",
+    "احتمالات جلسه که توسط بازار استخراج می‌شود را در بازارهای پیش‌بینی نرخ برای تاریخ‌های تصمیم‌گیری آتی پیگیری کنید.",
+    "اسپرد زمانی بین بازدهی اوراق قرضه 10 ساله شاخص دولتی و نرخ‌های سیاستی متوقع را محاسبه کنید.",
+    "تغییرات شاخص‌های قیمت انرژی و آمار بازار وام مسکن را زیر نظر داشته باشید.",
+    "محدودیت‌های سخت‌گیرانه حجم پوزیشن را بر اساس درصدهای دقیق تخصیص ریسک سبد دارایی اعمال کنید."
+   ],
+   "mistakes": [
+    "ندیده گرفتن شواهد تجربی که نشان می‌دهد چگونه شفافیت کمیته باعث ایجاد هم‌نوایی و اجماع در جلسات می‌شود."
+   ],
+   "terms": [
+    [
+     "Federal Funds Rate",
+     "نرخ بهره‌ای که موسسات سپرده‌پذیری بر اساس آن، ذخایر خود را بدون وثیقه به صورت شبانه به سایر موسسات سپرده‌پذیری قرض می‌دهند."
+    ],
+    [
+     "FOMC Voter Rotation",
+     "بازتخصیص نهادی و سالانه حق رای میان روسای منطقه‌ای بانک‌های فدرال رزرو در کمیته سیاست پولی."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سووڕانەوەی دەنگدەرانی FOMC و پێکهاتەی ماوە: چۆن ئاڵوگۆڕی ئەندامانی کۆمیتە نرخی سوود بە هەڵە دەنرخێنێت",
+   "dek": "فێر ببە چۆن سووڕانەوەی ساڵانەی دەنگدانی FOMC تای تەرازووی سیاسەتی فیدراڵ ڕیزەرڤ دەگۆڕێت و چۆن مامەڵەکارانی ماکرۆ چاوەڕوانییەکانی نرخی سوود لە سەرانسەری قازانجەکان و جووتە دراوەکاندا شیکار دەکەن.",
+   "sections": [
+    {
+     "h": "زەمینە: سووڕانەوەی دەنگدەرانی FOMCی 2027 و گوشاری ئێستای هێڵی قازانج",
+     "t": [
+      "بازاڕە داراییەکان بەروڕووی گۆڕانکارییەکی پێکهاتەیی دەبنەوە بەهۆی چوونەدەرەوەی چوار سەرۆکی ناوچەیی هەڵۆیی فیدراڵ ڕیزەرڤ لە پانێڵی دەنگدانی کۆمیتەی بازاڕی کراوەی فیدراڵی (FOMC) لە ساڵی 2027دا. Lorie Logan لە فیدراڵ ڕیزەرڤی دالاس، Neel Kashkari لە فیدراڵ ڕیزەرڤی مینیاپۆلیس، Beth Hammack لە فیدراڵ ڕیزەرڤی کلیڤلاند، و Anna Paulson لە فیدراڵ ڕیزەرڤی فیلادیلفیا مافی دەنگدانیان لەدەست دەدەن لە کاتی ڕێکخستنەوەی ساڵانەدا. ئەم دەنگدەرە دەربچووانە بەبەردەوامی داوای نرخی سوودی بەرزتریان کردووە بۆ کۆنتڕۆڵکردنی هەڵاوسانی بەردەوام، کە Beth Hammack وەک هۆشیارییەک دژی عەقڵیەتی هەڵاوسانی لە ئابووریدا دەنگی هەڵبڕیبوو.",
+      "سووڕانەوەکە ئەندامانی نوێی دەنگدان دەهێنێتە پێشەوە، لەوانە Mary Daly لە فیدراڵ ڕیزەرڤی سان فرانسیسکۆ و Thomas Barkin لە فیدراڵ ڕیزەرڤی ڕیچمۆند، کە ئاڕاستەی دەنگدانەکە بەرەو ئاڕاستەیەکی کۆترییانەتر دەبەن. ئەم ئاڵوگۆڕە لە کاتێکدا ڕوودەدات کە نیشاندەرەکانی ماکرۆ تێچووی بەرزی قەرزکردن پێشان دەدەن، بە شێوەیەک قازانجی 10 ساڵەی ئەمریکا لە %5.028 دەمێنێتەوە و نرخەکانی ڕەهنی ناوخۆیی لە سەرووی %7 دەمێننەوە. لە هەمان کاتدا، تێچووەکانی وزە ئارامییەکی کەم دەبەخشن چونکە نرخەکانی دیزل بۆ ژێر 5 دۆلار بۆ هەر گالۆنێک دابەزین.",
+      "سەرەڕای ئاڵوگۆڕی کۆترییانەی نزیک، نرخاندنی کورتخایەن توندیی ڕاستەوخۆی سیاسەتەکە نیشان دەدات. بازاڕەکانی پێشبینی ئەگەری %87.2 دەنرخێنن کە فیدراڵ ڕیزەرڤ لە کۆبوونەوەی 27ی کانوونی دووەمی 2027دا نرخەکانی سوود بە بڕی 25 خاڵی بنەڕەتی بەرز بکاتەوە، لە مەودای ئامانجی ئێستای نرخی سندوقەکانی فیدراڵی کە %4.0–4.25ه. بازاڕەکانی پشک بە بەرزی دەمێننەوە بە جۆرێک S&P 500 لە 7430.93دایە، لە کاتێکدا پێوەری دۆلاری ئەمریکی لە 106.06 و EUR/USD لە 1.0695دا مامەڵەیان پێوە دەکرێت."
+     ]
+    },
+    {
+     "h": "بنەما تیۆرییەکان: تێکچوونی دەنگدان و تای تەرازووی سیاسەتی نەقدی",
+     "t": [
+      "نرخی سندوقەکانی فیدراڵی وەک پێوەرێکی گرنگ بۆ سیاسەتی نەقدی ئەمریکا خزمەت دەکات. ئەم نرخە دەربڕی ئەو نرخی سوودەیە کە دامەزراوەکانی ئەمانەتداڕشتن بە شەوانە و بێ دەستەبەر بەشە یەدەگەکان بە دامەزراوەکانی دیکە قەرز دەدەن.",
+      "پێکهاتەی کۆمیتەکە ساڵانە دەگۆڕێت چونکە سەرۆکی بانکە ناوچەیییەکانی فیدراڵ ڕیزەرڤ بە شێوەی خولیی دەبنە ئەندامی دەنگدەر و لێی دەردەچن. کاتێک دەنگدەرە هەڵۆییەکان دەردەچن و دەنگدەرە کۆترییەکان دێنە ژوورەوە، دەستەی بڕیارداڕێژەر دەتوانێت بەرەو ئاڕاستەیەکی کۆترییانە وەرچەرخێت."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەڵێن: بەڵگەی بەکارهاتووی ئاڵوگۆڕی کۆمیتە و نرخەکانی بازاڕ",
+     "t": [
+      "توێژینەوە بەکارهاتووەکان تیشک دەخەنە سەر جیاوازییە پێکهاتەیییەکانی نێوان ئەندامانی کۆمیتە. توێژینەوەیەک شیکاری بۆ دەنگە دژەکان کردووە بۆ ئەوەی پێشان بدات کە حەزەکانی سیاسەت لە نێوان سەرۆکی بانکە ناوچەیییەکان و دەستنیشانکراوە سیاسییەکانی ئەنجومەنی پارێزگاراندا جیاوازن. توێژینەوەکە ئاماژە بە Rogoff (1985) دەکات سەبارەت بە نیگەرانییەکان لەوەی سەرۆکە ناوچەیییەکان پتر پێیان باشە سیاسەتێک پەیڕەو بکرێت کە هەڵاوسانی نزمتر بەراورد بە ئەندامانی ئەنجومەن بەرهەم دەهێنێت.",
+      "نارەزایەتیی سیاسەتی نەقدی بە شێوەیەکی بەرچاو بەپێی بارودۆخە ماکرۆئابوورییە بنەڕەتییەکان دەگۆڕێت. توێژینەوەیەک دەرخەری ئەوە بوو کە ناڕەزایەتی سیاسەت کەمتر دووبارە دەبێتەوە کاتێک شۆکەکانی داواکاری زاڵ دەبن بەسەر هەڵبەزودابەزی هەڵاوساندا، لە کاتێکدا شۆکەکانی خستنەڕوو ناڕەزایەتیی سیاسەت زیاد دەکەن و ناڕوونیی پێشبینییەکانی کەرتی تایبەت سەبارەت بە ڕێڕەوەکانی داهاتووی نرخی سوود بەرز دەکەنەوە.",
+      "ڕوونی و پەیوەندییەکانی بانکی ناوەندی کاریگەرییەکی پێوراو دەخەنە سەر بازاڕە داراییەکان. توێژینەوەکان دەریانخستووە کە پەیوەندیی بانکی ناوەندی پێشبینیکردنی بازاڕ باشتر دەکات و بە شێوەیەکی ڕاستەوخۆ بازاڕە داراییەکان دەجوولێنێت. سەرەڕای ئەمەش، شیکاریی دەق پێشان دەدات کە پێوەرە چەندایەتییەکانی هەستی بانکی ناوەندی کە لە کۆنووسەکانەوە وەردەگیرێن یارمەتیدەرن بۆ پێشبینیکردنی بڕیارەکانی داهاتووی نرخی سیاسەت.",
+      "یاسا دامەزراوەییەکانی پەیوەندیدار بە ڕوونییەوە ڕەفتاری دەنگدانی تاکەکانیش دەگۆڕن. توێژینەوەیەک دەریخستووە کە زیاتربوونی ڕوونیی ڕاوێژکاری کاریگەریی ڕێکخستن دروست دەکات بەڵام دەبێتە هۆی هاوشێوەبوونی ڕای ئەندامانی کۆمیتەش. توێژینەوەی زیاتر پشتڕاستی کردەوە کە بڵاوکردنەوەی تۆمارە گشتییەکان گۆڕاوێتی لە جیاوازیی ناوەڕۆکدا لە ئاستی ئەنداماندا کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "ستراتیژیی جێبەجێکردن: نەخشەکردنی سووڕانەوەی دەنگدەران بۆ داهاتووەکانی نرخ و ڕژێمەکانی FX",
+     "t": [
+      "مامەڵەکاران دەتوانن هەڵەی نرخاندنەکانی بازاڕ هەڵسەنگێنن بە بەراوردکردنی دابەشکارییەکانی ئەگەری کۆبوونەوە بە کۆبوونەوە بەپێی نمرەی هەڵۆییبوونی دەنگدەرە نوێیەکان. کاتێک شوێنە چالاکەکانی دەنگدان دەگوازرێنەوە بۆ ئەندامە کۆترییەکان، داهاتووەکانی نرخ بۆ ماوەی درێژ مەیلیان هەیە ئاسانکاریی پێشوەختەی سیاسەت بنرخێنن بەراورد بەوەی لە ڕاگەیەندراوە ڕاستەوخۆکانی کۆمیتەکەدا ڕەنگ دەداتەوە.",
+      "بۆ نموونە، نرخاندنی Kalshi ئەگەری %87.2 بۆ بەرزکردنەوەی 25 خاڵی بنەڕەتی لە کانوونی دووەمی 2027 پێشان دەدات، کە دوای ئەوە ئەگەری %60.6 بۆ بەرزکردنەوەیەکی دیکەی 25 خاڵی بنەڕەتی لە ئاداری 2027 بەپێی ئەگەری %34.0 بۆ هێشتنەوەی نرخەکە دێت. مامەڵەکارانی ماکرۆ هەڵسەنگاندن دەکەن ئایا دەنگدەرە نوێیەکان وەک Mary Daly و Thomas Barkin بەردەوام دەبن لەم ڕێڕەوە شەڕەنگێزە یان گوشار دەکەن بۆ جێگیرکردنی سیاسەت لە چوارەکی دووەمدا.",
+      "هەمیشە قەبارەی پۆزسیۆن لەسەر بنەمای سنوورە دیارەکانی جوولەی قازانج بەراورد بە هەستی گشتیی بازاڕ ئەژمار بکە. بەرزترین مەترسی بۆ هەر مامەڵەیەک بەراورد بە سەرمایەی گشتیی پۆرتفۆلیۆ پێش جێبەجێکردنی مامەڵەکانی هێڵی نرخ دیاری بکە."
+     ]
+    },
+    {
+     "h": "نموونەی ئەنجامدراو: نرخاندنی ڕێکخستنەکانی US10Y و DXY بە بەکارهێنانی داتای ماکرۆی ئەمڕۆ",
+     "t": [
+      "سەرمایەی ئەژمارێکی گریمانەییی ماکرۆ بە 100,000 USD لەگەڵ سنووری پارامەتری مەترسیی توند کە %1.5ە بۆ هەر مامەڵەیەک لەبەرچاو بگرە. لێکدانی سەرمایەی گشتی لە ڕێژەی سەدیی مەترسی، تەرخانکردنی مەترسیی دۆلاری ڕەها بە بڕی 1,500.0 USD بەدەستەوە دەدات.",
+      "دواتر، چاوەڕوانییەکانی نرخی کورتخایەن بۆ کۆبوونەوەی 27ی کانوونی دووەمی 2027 هەڵسەنگێنە.",
+      "زیادکردنی ئەم زیادبوونە چاوەڕوانکراوەی 0.218 خاڵی سەدی بۆ سنووری سەرەوەی مەودای ئامانجی ئێستای سندوقەکانی فیدراڵی (%4.25) دەبێتە هۆی بەدەستهێنانی نرخی پێوەری چاوەڕوانکراوی %4.468.",
+      "لە کۆتاییدا، جیاوازیی قازانجی نێوان قەرزی حکومیی درێژخایەن و چاوەڕوانییەکانی سیاسەتی نەقدیی کورتخایەن ئەژمار بکە. مامەڵەکاران ئەم پێوەرەی جیاوازی بەکار دەهێنن بۆ دیاریکردنی ئایا قازانجە درێژخایەنەکان بە تەواوی ڕەنگدانەوەی دیینامیکی سووڕانەوەی کۆمیتەن یان نا."
+     ]
+    },
+    {
+     "h": "بەڕێوەبردنی مەترسی و هەڵەکانی جێبەجێکردن لە ڕژێمەکانی سووڕانەوەی بانکی ناوەندیدا",
+     "t": [
+      "شۆکە ئابوورییە پێکهاتەیییەکان کاریگەری دەخەنە سەر دینامیکی دەنگدان. وەک لە توێژینەوەدا تیشکی خراوەتە سەر، شۆکەکانی خستنەڕووی پێکهاتەیی هاوسەنگییەکی بنەڕەتی لە سیاسەتدا لە نێوان هەڵاوسان و جێگیرکردنی بەرهەم دروست دەکەن کە ناڕەزایەتییەکان لەسەر ڕێڕەوەکانی نرخی سوود زیاد دەکات.",
+      "تا ئەو کاتەی بەروارەکانی سووڕانەوە بە فەرمی دەکەونە کار، سەرۆکە ناوچەیییەکانی فیدراڵ ڕیزەرڤ کە دەنگدەر نین مافی دەنگدانی چالاکیان لەسەر بڕیارەکانی سیاسەت نییە.",
+      "پێوەرەکانی وەک مانەوەی نرخەکانی ڕەهن لە سەرووی %7 هیچ یارمەتییەک پێشکەش بە کڕیارانی ماڵ ناکەن."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەروارەکانی سووڕانەوەی ساڵانەی دەنگدانی FOMC دیاری بکە و سەرۆکە ناوچەیییەکانی فیدراڵ ڕیزەرڤی نوێ و دەربچوو دەستنیشان بکە.",
+    "چودێریی ئەگەری کۆبوونەوە شاراوەکانی بازاڕ لە بازاڕەکانی پێشبینیی نرخ بکە بۆ بەرواری بڕیارەکانی داهاتوو.",
+    "جیاوازیی ماوە لە نێوان قازانجی بەندوبەستی حکومیی پێوەری 10 ساڵە و نرخەکانی سیاسەتی چاوەڕوانکراو ئەژمار بکە.",
+    "چاوەدێریی گۆڕانکارییەکانی نیشاندەرانی نرخی وزە و ژمارەکانی بازاڕی ڕەهن بکە.",
+    "سنوورەکانی قەبارەی پۆزسیۆنی توند لەسەر بنەمای ڕێژەی سەدیی دروستی تەرخانکردنی مەترسیی پۆرتفۆلیۆ جێبەجێ بکە."
+   ],
+   "mistakes": [
+    "پشتگوێخستنی بەڵگە بەکارهاتووەکان کە پێشان دەدەن چۆن ڕوونیی کۆمیتە هاوشێوەبوونی کۆدەنگی لە کۆبوونەوەکاندا دروست دەکات."
+   ],
+   "terms": [
+    [
+     "Federal Funds Rate",
+     "ئەو نرخی سوودەی کە دامەزراوەکانی ئەمانەتداڕشتن بە شەوانە و بێ دەستەبەر بەشە یەدەگەکان بە دامەزراوەکانی دیکە قەرز دەدەن."
+    ],
+    [
+     "FOMC Voter Rotation",
+     "دابەشکردنەوەی ساڵانەی دامەزراوەیی مافەکانی دەنگدان لە نێوان سەرۆکی بانکە ناوچەیییەکانی فیدراڵ ڕیزەرڤ لە کۆمیتەی سیاسەتی نەقدیدا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Four Hawkish Fed Chiefs Lose Votes in 2027 FOMC Shakeup",
+   "url": "https://news.bitcoin.com/finance/four-hawkish-fed-chiefs-lose-votes-in-2027-fomc-shakeup/",
+   "publisher": "Bitcoin.com News",
+   "date": "2026-12-26",
+   "excerpt": "Headline published by Bitcoin.com News on 2026-12-26T01:00: Four Hawkish Fed Chiefs Lose Votes in 2027 FOMC Shakeup. The article's own text: Four Fed hawks lose FOMC votes in 2027, hinting at a dovish shift despite January hike odds. Key Takeaways Four hawkish FOMC voters exit in 2027 as Daly, Barkin, Goolsbee, and a wildcard could tilt policy dovish. Markets price 85% odds of a Jan. hike; two in 2027 would favor bonds and burden stocks and crypto. Trump blasted Fed hikes and urged lower rates to cut debt, but Chair Warsh vowed to reach 2% inflation. Federal Reserve Reconfiguration Might Give Doves An Edge Analysts are studying how the Federal Reserve faces its yearly reconfiguration, with four of its most hawkish members losing their voting status. The Federal Open Market Committee (FOMC), the Fed's monetary policy body that determines interest rate changes, receives 4 new voting members who can pivot the institution's policy toward a dovish 2027. Dallas Fed President Lorie Logan, Minneapolis Fed President Neel Kashkari, and Cleveland Fed President Beth Hammack, who will lose voting rights next year, all favor hiking interest rates to fight inflation. Philadelphia Fed President Anna Paulson also favors them but supports gradual movements. Hammack recently warned against an inflationary mindset in America, arguing that several rate cuts would be needed to rein in inflation in 2027. Of the four members rotating into the voting roster, San Francisco Fed President Mary Daly and Richmond Fed President Thomas Barkin…",
+   "checked": {
+    "at": "2026-12-26T14:55:57+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.028 on 2026-12-24; change over 1 day: 0.0%; change over 1 week: 1.15%; change over 1 month: 2.53%; change over 1 year: 20.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-26T14:55:36+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Diesel drops below $5 a gallon for the first time since the summer, easing inflation fears",
+   "url": "https://www.marketwatch.com/story/diesel-drops-below-5-a-gallon-for-the-first-time-since-the-summer-easing-inflation-fears-f2ba2f20?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-24",
+   "excerpt": "Headline published by MarketWatch on 2026-12-24T17:59: Diesel drops below $5 a gallon for the first time since the summer, easing inflation fears",
+   "checked": {
+    "at": "2026-12-26T14:55:58+00:00",
+    "status": 401
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Mortgage rates inch higher above 7%, offering no help for home buyers limping into 2027",
+   "url": "https://www.marketwatch.com/story/mortgage-rates-inch-higher-offering-no-help-for-home-buyers-limping-into-2027-736a25ec?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-24",
+   "excerpt": "Headline published by MarketWatch on 2026-12-24T17:53: Mortgage rates inch higher above 7%, offering no help for home buyers limping into 2027",
+   "checked": {
+    "at": "2026-12-26T14:55:58+00:00",
+    "status": 401
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7430.93 on 2026-12-24; change over 1 day: 0.71%; change over 1 week: 3.26%; change over 1 month: 3.19%; change over 1 year: 7.54%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-26T14:55:34+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.06 on 2026-12-24; change over 1 day: -0.29%; change over 1 week: 0.01%; change over 1 month: 2.17%; change over 1 year: 8.29%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-26T14:55:35+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-24",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0695 on 2026-12-24; change over 1 day: 0.16%; change over 1 week: -0.15%; change over 1 month: -2.19%; change over 1 year: -8.98%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-26T14:55:35+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-26",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 87.2, \"hold\": 10.3, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 60.6, \"hold\": 34.0, \"cut 25bp\": 3.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-26T14:55:56+00:00",
+    "status": 429
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Federal funds rate",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Federal_funds_rate",
+   "date": "2026-12-09",
+   "excerpt": "The federal funds rate is the interest rate at which depository institutions lend reserve balances to other depository institutions overnight on an uncollateralized basis. Reserve balances are amounts held at the Federal Reserve. Institutions with surplus balances in their accounts lend those balances to institutions in need of larger balances. The federal funds rate is an important benchmark in financial markets and central to the conduct of monetary policy in the United States as it influences a wide range of market interest rates.",
+   "checked": {
+    "at": "2026-12-26T14:55:58+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Policy Preferences of FOMC Members as Revealed by Dissenting Votes",
+   "url": "https://doi.org/10.2307/1992351",
+   "publisher": "Journal of money, credit and banking",
+   "authors": [
+    "Susan Belden"
+   ],
+   "date": "1989",
+   "cited_by": 112,
+   "excerpt": "THE COMPOSITION OF THE FEDERAL OPEN MARKET COMMITTEE, the ability to predict the effect of policy decisions on economic and f1nancialvariables, and political influence from the White House and the Congress are all potentially significant determinants of monetary policy decisions. This study uses the record of dissenting votes from Federal Open Market Committee meetings to consider the relevance of these influences. Tests for differences between voting patterns of bank presidents versus members of the Board of Governors, and differences during various historical periods provide insight into four questions: (1) Are the policy preferences of bank presidents different from those of the members of the Board? (2) Does uncertainty about the economic and financial results of policy actions influence the level of dissent? (3) Is there a difference in the pattern of dissent under different chairmen? and (4) Is there effective political influence on monetary policymakers? The legitimacy of district bank presidents serving on the FOMC has been challenged in the courts and the legislature. Challengers fear that district bank presidents, who serve without executive or legislative approval, prefer policy that produces lower inflation and higher unemployment, relative to the policy preferred by members of the Board who are appointed by the President and confirmed by the Senate. Rogoff (1985)…",
+   "checked": {
+    "at": "2026-12-26T14:55:58+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Origins of Monetary Policy Disagreement: The Role of Supply and Demand Shocks",
+   "url": "https://doi.org/10.1162/rest_a_01383",
+   "publisher": "The Review of Economics and Statistics",
+   "authors": [
+    "Carlos Madeira",
+    "João Madeira",
+    "Paulo Santos Monteiro"
+   ],
+   "date": "2026",
+   "cited_by": 19,
+   "excerpt": "We investigate how dissent in the Federal Open Market Committee (FOMC) is affected by structural macroeconomic shocks obtained using a medium-scale dynamic stochastic general equilibrium model. We find that dissent is less (more) frequent when demand (supply) shocks are the predominant source of inflation fluctuations. In addition, supply shocks are found to raise private sector forecasting uncertainty about the path of interest rates. Since supply shocks impose a tradeoff between inflation and output stabilization while demand shocks do not, our findings are consistent with heterogeneous preferences over the dual mandate among FOMC members as a driver of policy disagreement.",
+   "checked": {
+    "at": "2026-12-26T14:55:58+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Central Bank Communication and Monetary Policy: A Survey of Theory and Evidence",
+   "url": "https://doi.org/10.1257/jel.46.4.910",
+   "publisher": "Journal of Economic Literature",
+   "authors": [
+    "Alan S. Blinder",
+    "Michael Ehrmann",
+    "Marcel Fratzscher"
+   ],
+   "date": "2008",
+   "cited_by": 1765,
+   "excerpt": "Over the last two decades, communication has become an increasingly important aspect of monetary policy. These real-world developments have spawned a huge new scholarly literature on central bank communication—mostly empirical, and almost all of it written in this decade. We survey this ever-growing literature. The evidence suggests that communication can be an important and powerful part of the central bank's toolkit since it has the ability to move financial markets, to enhance the predictability of monetary policy decisions, and potentially to help achieve central banks' macroeconomic objectives. However, the large variation in communication strategies across central banks suggests that a consensus has yet to emerge on what constitutes an optimal communication strategy.",
+   "checked": {
+    "at": "2026-12-26T14:55:58+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "How Informative Are Central Bank Minutes?",
+   "url": "https://doi.org/10.1515/roe-2014-0104",
+   "publisher": "Review of Economics",
+   "authors": [
+    "Mikael Apel",
+    "Marianna Blix Grimaldi"
+   ],
+   "date": "2014",
+   "cited_by": 188,
+   "excerpt": "One characteristic feature of central banks today is that policy decisions are almost exclusively made by a committee rather than by a single policy maker. Another is that central banks endeavour to be transparent. Together, this has brought to the fore an important but so far unresolved issue: how much information about the committee’s deliberations should the central bank reveal? Does this kind of information make monetary policy easier to understand and predict, or does it make it harder? We address this issue by employing a novel method. We measure the sentiment and tone of the minutes of the Swedish central bank using an automated content analysis that converts the qualitative information in the minutes to a quantitative measure. We find that this measure is helpful in predicting future policy rate decisions.",
+   "checked": {
+    "at": "2026-12-26T14:55:59+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Transparency and Deliberation Within the FOMC: A Computational Linguistics Approach",
+   "url": "https://doi.org/10.1093/qje/qjx045",
+   "publisher": "The Quarterly Journal of Economics",
+   "authors": [
+    "Stephen E. Hansen",
+    "Michael F. McMahon",
+    "Andrea Prat"
+   ],
+   "date": "2017",
+   "cited_by": 824,
+   "excerpt": "How does transparency, a key feature of central bank design, affect monetary policy makers’ deliberations? Theory predicts a positive discipline effect and negative conformity effect. We empirically explore these effects using a natural experiment in the Federal Open Market Committee in 1993 and computational linguistics algorithms. We first find large changes in communication patterns after transparency. We then propose a difference-in-differences approach inspired by the career concerns literature, and find evidence for both effects. Finally, we construct an influence measure that suggests the discipline effect dominates.",
+   "checked": {
+    "at": "2026-12-26T14:55:59+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "FOMC Responses to Calls for Transparency",
+   "url": "https://doi.org/10.17016/feds.2015.060",
+   "publisher": "Finance and Economics Discussion Series",
+   "authors": [
+    "Miguel Acosta"
+   ],
+   "date": "2015",
+   "cited_by": 31,
+   "excerpt": "I apply latent semantic analysis to Federal Open Market Committee (FOMC) transcripts and minutes from 1976 to 2008 in order to analyze the FOMC’s responses to calls for transparency. Using a newly constructed measure of the transparency of deliberations, I study two events that define markedly different periods of transparency over this 32-year period. First, the 1978 Humphrey-Hawkins Act increased the degree to which the FOMC used meeting minutes to convey the content of its meetings. Historical evidence suggests that this increased transparency reflected a response to the Act’s requirement that the Fed provide greater detail in reporting with respect to its goals and objectives. Second, the 1993 decision to publish nearly verbatim transcripts also increased transparency. However, the cost was an increasing degree of conformity at each meeting, as evidenced by lower variance in content disagreement at the member level.",
+   "checked": {
+    "at": "2026-12-26T14:55:59+00:00",
+    "status": 302
+   },
+   "n": 15
+  }
+ ],
+ "words": 885,
+ "read_min": 4,
+ "check": {
+  "supported": 16,
+  "partial": 11,
+  "unsupported": 6,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ],
+     [
+      "2026-12-22",
+      5.011
+     ],
+     [
+      "2026-12-23",
+      5.028
+     ],
+     [
+      "2026-12-24",
+      5.028
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ],
+     [
+      "2026-12-22",
+      106.11
+     ],
+     [
+      "2026-12-23",
+      106.37
+     ],
+     [
+      "2026-12-24",
+      106.06
+     ]
+    ]
+   },
+   {
+    "id": "EURUSD",
+    "name": "EUR/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-07-02",
+      1.1399
+     ],
+     [
+      "2026-07-03",
+      1.1448
+     ],
+     [
+      "2026-07-06",
+      1.1415
+     ],
+     [
+      "2026-07-07",
+      1.1433
+     ],
+     [
+      "2026-07-08",
+      1.1404
+     ],
+     [
+      "2026-07-09",
+      1.1435
+     ],
+     [
+      "2026-07-10",
+      1.143
+     ],
+     [
+      "2026-07-13",
+      1.1424
+     ],
+     [
+      "2026-07-14",
+      1.1405
+     ],
+     [
+      "2026-07-15",
+      1.1406
+     ],
+     [
+      "2026-07-16",
+      1.1467
+     ],
+     [
+      "2026-07-17",
+      1.1435
+     ],
+     [
+      "2026-07-20",
+      1.1426
+     ],
+     [
+      "2026-07-21",
+      1.1418
+     ],
+     [
+      "2026-07-22",
+      1.1408
+     ],
+     [
+      "2026-07-23",
+      1.1392
+     ],
+     [
+      "2026-07-24",
+      1.1377
+     ],
+     [
+      "2026-07-27",
+      1.1389
+     ],
+     [
+      "2026-07-28",
+      1.1367
+     ],
+     [
+      "2026-07-29",
+      1.138
+     ],
+     [
+      "2026-07-30",
+      1.1476
+     ],
+     [
+      "2026-07-31",
+      1.1485
+     ],
+     [
+      "2026-08-03",
+      1.1535
+     ],
+     [
+      "2026-08-04",
+      1.1515
+     ],
+     [
+      "2026-08-05",
+      1.1554
+     ],
+     [
+      "2026-08-06",
+      1.1542
+     ],
+     [
+      "2026-08-07",
+      1.1535
+     ],
+     [
+      "2026-08-10",
+      1.1555
+     ],
+     [
+      "2026-08-11",
+      1.154
+     ],
+     [
+      "2026-08-12",
+      1.1545
+     ],
+     [
+      "2026-08-13",
+      1.1534
+     ],
+     [
+      "2026-08-14",
+      1.1567
+     ],
+     [
+      "2026-08-17",
+      1.1593
+     ],
+     [
+      "2026-08-18",
+      1.1576
+     ],
+     [
+      "2026-08-19",
+      1.1605
+     ],
+     [
+      "2026-08-20",
+      1.1681
+     ],
+     [
+      "2026-08-21",
+      1.1699
+     ],
+     [
+      "2026-08-24",
+      1.1664
+     ],
+     [
+      "2026-08-25",
+      1.1662
+     ],
+     [
+      "2026-08-26",
+      1.1669
+     ],
+     [
+      "2026-08-27",
+      1.1645
+     ],
+     [
+      "2026-08-28",
+      1.1643
+     ],
+     [
+      "2026-08-31",
+      1.1596
+     ],
+     [
+      "2026-09-01",
+      1.159
+     ],
+     [
+      "2026-09-02",
+      1.1578
+     ],
+     [
+      "2026-09-03",
+      1.1615
+     ],
+     [
+      "2026-09-04",
+      1.1622
+     ],
+     [
+      "2026-09-07",
+      1.1622
+     ],
+     [
+      "2026-09-08",
+      1.1614
+     ],
+     [
+      "2026-09-09",
+      1.1652
+     ],
+     [
+      "2026-09-10",
+      1.1616
+     ],
+     [
+      "2026-09-11",
+      1.1592
+     ],
+     [
+      "2026-09-14",
+      1.1551
+     ],
+     [
+      "2026-09-15",
+      1.1539
+     ],
+     [
+      "2026-09-16",
+      1.1537
+     ],
+     [
+      "2026-09-17",
+      1.1481
+     ],
+     [
+      "2026-09-18",
+      1.146
+     ],
+     [
+      "2026-09-21",
+      1.149
+     ],
+     [
+      "2026-09-22",
+      1.1463
+     ],
+     [
+      "2026-09-23",
+      1.1411
+     ],
+     [
+      "2026-09-24",
+      1.1367
+     ],
+     [
+      "2026-09-25",
+      1.1403
+     ],
+     [
+      "2026-09-28",
+      1.1378
+     ],
+     [
+      "2026-09-29",
+      1.1355
+     ],
+     [
+      "2026-09-30",
+      1.1355
+     ],
+     [
+      "2026-10-01",
+      1.1298
+     ],
+     [
+      "2026-10-02",
+      1.1225
+     ],
+     [
+      "2026-10-05",
+      1.1204
+     ],
+     [
+      "2026-10-06",
+      1.1269
+     ],
+     [
+      "2026-10-07",
+      1.1177
+     ],
+     [
+      "2026-10-08",
+      1.1186
+     ],
+     [
+      "2026-10-09",
+      1.1206
+     ],
+     [
+      "2026-10-12",
+      1.1181
+     ],
+     [
+      "2026-10-13",
+      1.1188
+     ],
+     [
+      "2026-10-14",
+      1.1195
+     ],
+     [
+      "2026-10-15",
+      1.1208
+     ],
+     [
+      "2026-10-16",
+      1.1253
+     ],
+     [
+      "2026-10-19",
+      1.1225
+     ],
+     [
+      "2026-10-20",
+      1.1215
+     ],
+     [
+      "2026-10-21",
+      1.1234
+     ],
+     [
+      "2026-10-22",
+      1.1205
+     ],
+     [
+      "2026-10-23",
+      1.1193
+     ],
+     [
+      "2026-10-26",
+      1.1188
+     ],
+     [
+      "2026-10-27",
+      1.115
+     ],
+     [
+      "2026-10-28",
+      1.1133
+     ],
+     [
+      "2026-10-29",
+      1.113
+     ],
+     [
+      "2026-10-30",
+      1.1172
+     ],
+     [
+      "2026-11-02",
+      1.1216
+     ],
+     [
+      "2026-11-03",
+      1.1179
+     ],
+     [
+      "2026-11-04",
+      1.1267
+     ],
+     [
+      "2026-11-05",
+      1.1224
+     ],
+     [
+      "2026-11-06",
+      1.1165
+     ],
+     [
+      "2026-11-09",
+      1.1193
+     ],
+     [
+      "2026-11-10",
+      1.1214
+     ],
+     [
+      "2026-11-11",
+      1.1127
+     ],
+     [
+      "2026-11-12",
+      1.1081
+     ],
+     [
+      "2026-11-13",
+      1.1052
+     ],
+     [
+      "2026-11-16",
+      1.1014
+     ],
+     [
+      "2026-11-17",
+      1.0989
+     ],
+     [
+      "2026-11-18",
+      1.0968
+     ],
+     [
+      "2026-11-19",
+      1.0992
+     ],
+     [
+      "2026-11-20",
+      1.099
+     ],
+     [
+      "2026-11-23",
+      1.0939
+     ],
+     [
+      "2026-11-24",
+      1.0963
+     ],
+     [
+      "2026-11-25",
+      1.0935
+     ],
+     [
+      "2026-11-26",
+      1.0975
+     ],
+     [
+      "2026-11-27",
+      1.0957
+     ],
+     [
+      "2026-11-30",
+      1.0894
+     ],
+     [
+      "2026-12-01",
+      1.0907
+     ],
+     [
+      "2026-12-02",
+      1.0856
+     ],
+     [
+      "2026-12-03",
+      1.0827
+     ],
+     [
+      "2026-12-04",
+      1.0801
+     ],
+     [
+      "2026-12-07",
+      1.0865
+     ],
+     [
+      "2026-12-08",
+      1.0846
+     ],
+     [
+      "2026-12-09",
+      1.088
+     ],
+     [
+      "2026-12-10",
+      1.0855
+     ],
+     [
+      "2026-12-11",
+      1.082
+     ],
+     [
+      "2026-12-14",
+      1.0754
+     ],
+     [
+      "2026-12-15",
+      1.0733
+     ],
+     [
+      "2026-12-16",
+      1.0704
+     ],
+     [
+      "2026-12-17",
+      1.0711
+     ],
+     [
+      "2026-12-18",
+      1.0704
+     ],
+     [
+      "2026-12-21",
+      1.0707
+     ],
+     [
+      "2026-12-22",
+      1.069
+     ],
+     [
+      "2026-12-23",
+      1.0678
+     ],
+     [
+      "2026-12-24",
+      1.0695
+     ]
+    ]
+   }
+  ]
+ }
+}
