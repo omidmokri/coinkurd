@@ -14,6 +14,11 @@
   var ST = 'ek_sync', BK = 'ek_sync_backup';
   var busy = false, again = false, timer = 0, lastErr = null;
 
+  /* keys whose two copies are joined, never replaced (merge.js: chart drawings, the portfolio). A merge.js still in the
+     browser's cache may know the drawings only (Omid Dabbaghchi Mokri) */
+  function joins(k) { return M.isJoin ? M.isJoin(k) : !!(M.isDraw && M.isDraw(k)); }
+  function joined(k, a, b) { return M.mergeJoin ? M.mergeJoin(k, a, b) : M.mergeDraw(a, b); }
+
   function getState() { try { var s = JSON.parse(ls.getItem(ST) || 'null'); return s && s.on ? s : null; } catch (e) { return null; } }
   function putState(s) { try { rawSet.call(ls, ST, JSON.stringify(s)); } catch (e) { /* storage full: keep going */ } }
   function emit(name, detail) { try { window.dispatchEvent(new CustomEvent(name, { detail: detail || {} })); } catch (e) { } }
@@ -100,8 +105,8 @@
           r.applied.forEach(function (k) { mark(s, k, by[k].v, by[k].t); });
           (r.quota || []).forEach(function (k) { mark(s, k, by[k].v, by[k].t); s.full = 1; });
           (r.stale || []).forEach(function (x) {
-            if (M.isDraw && M.isDraw(x.k)) {                    // a newer copy is in the account: join the two and send the result
-              var mine = ls.getItem(x.k), mv = M.mergeDraw(mine, x.v);
+            if (joins(x.k)) {                    // a newer copy is in the account: join the two and send the result
+              var mine = ls.getItem(x.k), mv = joined(x.k, mine, x.v);
               if (mv !== mine && !setLocal(x.k, mv)) return;
               if (mv !== mine) stale.push(x.k);
               if (mv === x.v) mark(s, x.k, x.v, x.t); else { s.fp[x.k] = M.fp(x.v); s.t[x.k] = x.t; delete s.lt[x.k]; delete s.lf[x.k]; again = true; }
@@ -121,8 +126,8 @@
       r.items.forEach(function (x) {
         if (!M.syncable(x.k)) return;
         var cur = ls.getItem(x.k), local = s.fp[x.k] !== M.fp(cur) && s.lt[x.k];
-        if (M.isDraw && M.isDraw(x.k) && (cur != null || x.v != null)) {   // chart drawings: both copies join, nothing is lost
-          var mv = M.mergeDraw(cur, x.v);
+        if (joins(x.k) && (cur != null || x.v != null)) {   // chart drawings and the portfolio: both copies join, nothing is lost
+          var mv = joined(x.k, cur, x.v);
           if (mv !== cur) { if (!setLocal(x.k, mv)) { failRev = Math.min(failRev, x.rev); s.err = 'storage_full'; return; } changed.push(x.k); }
           if (mv === x.v) mark(s, x.k, x.v, x.t);
           else { s.fp[x.k] = M.fp(x.v); s.t[x.k] = x.t; delete s.lt[x.k]; delete s.lf[x.k]; }   // the joined copy goes up next
@@ -153,7 +158,7 @@
       r.items.forEach(function (x) { if (M.syncable(x.k)) server[x.k] = x; });
       Object.keys(before).forEach(function (k) {
         var sv = server[k], lv = { v: before[k], t: 0 };       // an untimed local value: the account's plain values win, lists and objects are united
-        var j = M.isDraw && M.isDraw(k) && sv ? { v: M.mergeDraw(before[k], sv.v) } : M.joinKey(lv, sv ? { v: sv.v, t: sv.t } : null);
+        var j = joins(k) && sv ? { v: joined(k, before[k], sv.v) } : M.joinKey(lv, sv ? { v: sv.v, t: sv.t } : null);
         if (!sv || j.v !== sv.v) ups.push({ k: k, v: j.v, t: now });
         if (j.v !== before[k]) {
           if (!setLocal(k, j.v)) { failed = true; s.fp[k] = M.fp(before[k]); s.t[k] = sv ? sv.t : 0; return; }   // stays as it was; fetched again later
