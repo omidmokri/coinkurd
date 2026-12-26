@@ -1,7 +1,7 @@
 name: Windows app
 
 # Entekhab for Windows (64-bit): built, tested and published on a real Windows machine.
-#   build → the app's own self-test (loads entekhab.net, checks the link rules, saves a picture) → the firewall and
+#   build and installer, then four machines at once: the app's own self-test (loads entekhab.net, checks the link rules, saves a picture) → the firewall and
 #   file-check test (Omid Dabbaghchi Mokri)
 #   → the security window (Omid Dabbaghchi Mokri): its real buttons on Microsoft Defender, the Windows Firewall and the start-up list,
 #   as administrator and again as a person without administrator rights
@@ -46,6 +46,44 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'build failed' }
           Get-ChildItem -Recurse windows/bin/Release/net48 | Select-Object FullName, Length | Format-Table -AutoSize
 
+      - name: Installer
+        shell: pwsh
+        run: |
+          $m = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (-not (Test-Path $m)) { choco install nsis --version 3.10 -y --no-progress | Out-Null }
+          New-Item -ItemType Directory -Force out | Out-Null
+          & $m /V2 "/DVERSION=${{ steps.v.outputs.version }}" "/DSRC=$PWD\windows\bin\Release\net48" "/DOUT=$PWD\out" windows\installer.nsi
+          if ($LASTEXITCODE -ne 0) { throw 'makensis failed' }
+          Get-ChildItem out | Select-Object Name, Length
+
+      - name: The installer, as every test and the site get it
+        id: done
+        shell: bash
+        run: |
+          mkdir -p pass && cp out/EntekhabSetup-x64-${{ steps.v.outputs.version }}.exe pass/
+          echo "sha=$(sha256sum pass/*.exe | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: installer, path: pass/, if-no-files-found: error, retention-days: 7 }
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: app, path: windows/bin/Release/net48/, if-no-files-found: error, retention-days: 2 }
+
+  # four machines at the same time, each with its own part; all four have to pass before anything is published
+  test:
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 30
+    strategy: { fail-fast: false, matrix: { part: [app, security, security-user, install] } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262          # v4; the programs built and run below find no key to the repository
+        with: { persist-credentials: false }
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with: { name: app, path: windows/bin/Release/net48 }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with: { name: installer, path: out }
+
       - name: WebView2 runtime
         shell: pwsh
         run: |
@@ -56,8 +94,10 @@ jobs:
             Start-Process .\wv2.exe -ArgumentList '/silent','/install' -Wait
             "WebView2 runtime installed"
           }
+          New-Item -ItemType Directory -Force ci | Out-Null
 
       - name: Self-test (the built app)
+        if: matrix.part == 'app'
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force ci | Out-Null
@@ -69,6 +109,7 @@ jobs:
       - name: Firewall and file-check test (the built app)
         # Author: Omid Dabbaghchi Mokri. Cuts the internet of a copy of curl.exe with the app's own firewall code, checks that
         # it fails while cut and works again once allowed, and checks the EICAR test fingerprint is found as harmful.
+        if: matrix.part == 'app'
         shell: pwsh
         run: |
           $before = Get-NetFirewallProfile | Select-Object Name, Enabled
@@ -82,9 +123,27 @@ jobs:
             if ($p.ExitCode -ne 0) { throw "the firewall test failed (exit $($p.ExitCode))" }
           } finally { foreach ($b in $before) { Set-NetFirewallProfile -Name $b.Name -Enabled $b.Enabled } }
 
+      - name: Nearby chat tests (shared protocol, and the page bridge in the real window)
+        # Author: Omid Dabbaghchi Mokri. The mesh protocol that the Windows app shares with Android (same frames, byte for
+        # byte), then the real window: this checkout is served as https://entekhab.net inside it, the test page turns the
+        # nearby chat on through the chat's own bridge, and the app must answer (this runner has no Bluetooth, so the
+        # answer is "no Bluetooth here", without a crash).
+        if: matrix.part == 'app'
+        shell: pwsh
+        run: |
+          pip install -q cryptography==43.0.3
+          dotnet run --project windows/meshtest -c Release -- tests/data
+          if ($LASTEXITCODE -ne 0) { throw 'mesh protocol tests failed' }
+          python tests/mesh-emu/mkbridge.py
+          $p = Start-Process windows/bin/Release/net48/Entekhab.exe -ArgumentList '--meshtest', "$PWD", "$PWD\ci\meshtest.json" -PassThru
+          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw 'the mesh bridge test hung' }
+          if (Test-Path ci\meshtest.json) { Get-Content ci\meshtest.json }
+          if ($p.ExitCode -ne 0) { throw "the mesh bridge test failed (exit $($p.ExitCode))" }
+
       - name: Security window test (as administrator)
         # Author: Omid Dabbaghchi Mokri. GitHub's machines switch Defender's real-time watch off and leave the whole disk out of its scans;
         # both are put right first, so that the EICAR test file is met by a Defender like a person's own.
+        if: matrix.part == 'security'
         shell: pwsh
         run: |
           $p = Get-MpPreference; foreach ($x in $p.ExclusionPath) { Remove-MpPreference -ExclusionPath $x }; foreach ($x in $p.ExclusionProcess) { Remove-MpPreference -ExclusionProcess $x }; foreach ($x in $p.ExclusionExtension) { Remove-MpPreference -ExclusionExtension $x }
@@ -98,6 +157,7 @@ jobs:
           if ($p.ExitCode -ne 0) { throw "the security test failed (exit $($p.ExitCode))" }
 
       - name: Security window test (a person without administrator rights)
+        if: matrix.part == 'security-user'
         shell: pwsh
         run: |
           $pw = -join ((48..57) + (65..90) + (97..122) | Get-Random -Count 24 | ForEach-Object { [char]$_ }); $sec = ConvertTo-SecureString "$pw!aA1" -AsPlainText -Force
@@ -111,33 +171,8 @@ jobs:
           if (-not $ended) { throw 'the security test hung after the last line above' }
           if (-not $r.pass) { throw 'the security test without administrator rights failed' }
 
-      - name: Nearby chat tests (shared protocol, and the page bridge in the real window)
-        # Author: Omid Dabbaghchi Mokri. The mesh protocol that the Windows app shares with Android (same frames, byte for
-        # byte), then the real window: this checkout is served as https://entekhab.net inside it, the test page turns the
-        # nearby chat on through the chat's own bridge, and the app must answer (this runner has no Bluetooth, so the
-        # answer is "no Bluetooth here", without a crash).
-        shell: pwsh
-        run: |
-          pip install -q cryptography==43.0.3
-          dotnet run --project windows/meshtest -c Release -- tests/data
-          if ($LASTEXITCODE -ne 0) { throw 'mesh protocol tests failed' }
-          python tests/mesh-emu/mkbridge.py
-          $p = Start-Process windows/bin/Release/net48/Entekhab.exe -ArgumentList '--meshtest', "$PWD", "$PWD\ci\meshtest.json" -PassThru
-          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw 'the mesh bridge test hung' }
-          if (Test-Path ci\meshtest.json) { Get-Content ci\meshtest.json }
-          if ($p.ExitCode -ne 0) { throw "the mesh bridge test failed (exit $($p.ExitCode))" }
-
-      - name: Installer
-        shell: pwsh
-        run: |
-          $m = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
-          if (-not (Test-Path $m)) { choco install nsis --version 3.10 -y --no-progress | Out-Null }
-          New-Item -ItemType Directory -Force out | Out-Null
-          & $m /V2 "/DVERSION=${{ steps.v.outputs.version }}" "/DSRC=$PWD\windows\bin\Release\net48" "/DOUT=$PWD\out" windows\installer.nsi
-          if ($LASTEXITCODE -ne 0) { throw 'makensis failed' }
-          Get-ChildItem out | Select-Object Name, Length
-
       - name: Install, run, uninstall
+        if: matrix.part == 'install'
         shell: pwsh
         run: |
           $setup = (Get-ChildItem out\EntekhabSetup-x64-*.exe | Select-Object -First 1).FullName
@@ -175,41 +210,31 @@ jobs:
           if (Test-Path $u) { throw 'the uninstaller left its Apps & features entry' }
           'uninstalled cleanly'
 
-      - name: The installer that passed every test
-        id: done
-        shell: bash
-        run: |
-          mkdir -p pass && cp out/EntekhabSetup-x64-${{ steps.v.outputs.version }}.exe pass/
-          echo "sha=$(sha256sum pass/*.exe | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with: { name: installer, path: pass/, if-no-files-found: error, retention-days: 7 }
-
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
-        with: { name: pictures, path: ci/, if-no-files-found: ignore, retention-days: 7 }
+        with: { name: "pictures-${{ matrix.part }}", path: ci/, if-no-files-found: ignore, retention-days: 7 }
 
   # Only these two jobs may write to the repository, and neither runs anything that was built (Omid Dabbaghchi Mokri).
   pictures:
-    needs: build
+    needs: test
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: { contents: write }
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with: { name: pictures, path: ci }
+        with: { pattern: "pictures-*", merge-multiple: true, path: ci }
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        if: needs.build.result == 'success'
+        if: needs.test.result == 'success'
         with: { name: installer, path: ci }
       - shell: bash
         run: |
-          cd ci && git init -q -b p && git config user.name ci && git config user.email ci@users.noreply.github.com
+          [ -d ci ] || exit 0; cd ci && git init -q -b p && git config user.name ci && git config user.email ci@users.noreply.github.com
           git add . && git commit -qm "Windows app CI run ${{ github.run_id }} (${{ github.sha }})"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:${{ github.ref == 'refs/heads/main' && 'ci-windows' || 'ci-windows-test' }}
 
   publish:
-    needs: build
+    needs: [build, test]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
