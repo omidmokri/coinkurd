@@ -34,6 +34,7 @@
 6. **ایمیل (اختیاری):**
    - یک حساب رایگان Resend بساز و رکوردهای SPF/DKIM آن را در DNS بگذار.
    - `RESEND_KEY` را بگذار و `EMAIL_FROM` را مثلاً `entekhab.net <login@entekhab.net>` بنویس.
+   - از ۲۰۲۶-۱۲-۲۶ دامنه رکورد `v=spf1 -all` و DMARC با `p=reject` دارد، چون فعلاً هیچ ایمیلی از آن فرستاده نمی‌شود. تا رکورد DKIM سرویس ایمیل در DNS ننشیند، نامه‌های سایت هم رد می‌شوند: اول رکوردها، بعد `EMAIL_FROM`.
 7. **روشن کردن:** در `assets/account/config.js`:
    ```
    api: 'https://api.entekhab.net'

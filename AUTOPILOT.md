@@ -379,6 +379,13 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-26 · Cloudflare: pages kept near the reader, its counter off, no mail in our name (set in the owner's account, with his word)
+- **One Cache Rule** (Cloudflare, Caching, Cache Rules): addresses of entekhab.net that end in `/` or `.html` are kept at Cloudflare for as long as GitHub allows, ten minutes, and then asked for again. Answers from 400 up are never kept, and neither are data files, sitemaps and feeds. `/chat/`, `/dex/`, `/swap/` and `/time/` are left out in every language: they name their files by fingerprint, and a kept page beside newer files would open broken. **A new page built that way (`integrity="sha384-…"` on our own files) has to be added to the rule.**
+- **In that rule the browser's time stays on "respect origin".** The zone's own Browser Cache TTL is four hours (it is what the scripts and styles get); without that line every page would carry it too, and a reader would sit on an old page for four hours.
+- **A release is seen up to ten minutes later than before, also after Ctrl+F5.** To look at a page right after a release, ask for it with a question mark of your own (`/market/?x=123`): that address has its own copy.
+- Cloudflare's Web Analytics is off. It put a script into every page, which our script policy refused: one error in the console of every page, nothing counted.
+- DNS: `TXT entekhab.net "v=spf1 -all"` and `TXT _dmarc.entekhab.net "v=DMARC1; p=reject;"`. No mail is sent from the domain, so nobody else can send in its name either. Before sign-in by mail is switched on, the mail service's DKIM record has to be there (`cloudflare/account/README.fa.md`).
+- Live before and after, from a machine in the US: 16 of 16 pages kept on the second visit, asked for again after eleven minutes, `max-age=600` for the browser as before; the counter's script in 12 of 12 visits, now in none. Look again with `[edge]` on the `check-audit` branch (`[edge:11]` waits for the ten minutes to pass).
 ### 2026-12-26 · «تار و پود» forecasts again (twelfth part of the owner's whole-site check)
 - The chance of the running four hours stood still from 08:00 UTC on: `scripts/market.py` imports `scripts/fresh.py` since this morning, and the job of `weave-dir.yml` takes only the files on its own list. The file is on the list now. `tests/test_sparse_checkout.py` follows the imports of every job that takes only some files and names what is missing: **run it after adding an import to a script.**
 - Live after the last release: 212 kinds of page on phone and laptop without a jump over 0.1; 14,302 addresses inside the site, none broken.
