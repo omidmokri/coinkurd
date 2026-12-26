@@ -21,7 +21,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 32   # 14 to 22 minutes by the runner; a build at 22:08 was cut off just before its upload (2026-12-26)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
