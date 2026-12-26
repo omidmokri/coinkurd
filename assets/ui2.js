@@ -5,7 +5,7 @@
    No library; plain CSS transitions. With "reduce motion" everything simply appears. */
 (function () {
   'use strict';
-  var d = document, de = d.documentElement, w = window;
+  var d = document, de = d.documentElement, w = window, OWN = ((d.currentScript && d.currentScript.src || '').match(/[?&]v=(\d+)/) || [])[1];   /* this file's own number, read while it runs */
   if (!de.classList.contains('ek-v2')) return;
   var RM = !!(w.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var FINE = !!(w.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches);
@@ -88,6 +88,8 @@
        5 «security» and «games» go · 6 «data» and «reality check» go (ten groups since 2026-12-24; whatever goes is one tap
        away in the full menu. Omid Dabbaghchi Mokri) */
     var FIT = ['ekh-c1', 'ekh-c2', 'ekh-c3', 'ekh-c4', 'ekh-c5', 'ekh-c6'], fitting = false, fq = 0, had = -1;
+    /* the steps kept from the last page stand already (scripts/chrome.py, ek_fit) */
+    if (de.classList.contains('ekh-s')) had = FIT.filter(function (c) { return de.classList.contains(c); }).length;
     function clash(room) {
       var nav = H.querySelector('.ek-nav'); if (!nav || !nav.offsetParent) return false;
       var t = tools.getBoundingClientRect(), lo = 1e9, hi = -1e9;
@@ -108,7 +110,12 @@
       var was = had < 0 ? guess() : had, i = 0;
       if (!de.classList.contains('ekh-f')) de.classList.add('ekh-f');   /* measured: the style sheet's own guess for the first paint (ui2.css, html:not(.ekh-f)) steps back */
       FIT.forEach(function (c) { if (de.classList.contains(c)) de.classList.remove(c); });
-      if (!NARROW.matches) { for (; i < FIT.length && clash(i < was ? 30 : 6); i++) de.classList.add(FIT[i]); had = i; }
+      de.classList.remove('ekh-s');
+      if (!NARROW.matches) {
+        for (; i < FIT.length && clash(i < was ? 30 : 6); i++) de.classList.add(FIT[i]);
+        had = i;
+        if (OWN) try { var m = /^\/market(\/|$)/.test(location.pathname) ? 'm' : '', k = de.lang + w.innerWidth + 'v' + OWN + '|' + i; if (localStorage.getItem('ek_fit' + m) !== k) localStorage.setItem('ek_fit' + m, k); } catch (e) { }   /* the market's own steps apart: its app button is smaller */
+      }
       fitting = false;
     }
     /* until the letters are in and the language row has its globe (assets/i18n.js; two of its four names go then), the style sheet's own guess

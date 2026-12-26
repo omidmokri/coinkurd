@@ -562,7 +562,7 @@ def footer(lang="fa"):
 # before it, so placed lower the interface's own stylesheet would start a second later.
 # The page-transition opt-in (@view-transition) is written inline too: Chrome reads it reliably only when it is
 # already known while <head> is parsed, not when it arrives with the stylesheet.
-UI2_VER = "23"
+UI2_VER = "24"
 NX_VER = "45"
 EARTH_VER = "1"   # assets/space/nx-earth.{js,css}: the homepage's real Earth in the place of the coin. Off since 2026-11-27 11:30: the owner asked for the old home back while he picks a new home concept; the files stay, unused
 # "Deep" — the depth layer of every page except the homepage (owner's request, 2026-11-13): a sky behind the page, surfaces
@@ -584,6 +584,10 @@ UI2_TAG = ('<script id="ek-ui">(function(){var v=\'3\',g=\'\',m=/[?&]ui=([123])(
            # «نوار رنگی روی گوشی میپره ... منو همچنان سنگینه»)
            "if(/EntekhabApp\\//.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches||navigator.deviceMemory<=4)c.add('ek-lite');"
            "c.add('ek-v2');if(n){c.add('ek-v3');if(/^sw:/.test(g))c.add('nx-lite')}"
+           # the steps the header's menu took on the last page at this width and in this language (assets/ui2.js, fit()) stand from the first
+           # paint: the letters of English and most world languages are the system's own, so no style sheet can know their width
+           # (Omid Dabbaghchi Mokri, 2026-12-26)
+           f"try{{var q=(localStorage.getItem('ek_fit'+(/^\\/market(\\/|$)/.test(location.pathname)?'m':''))||'').split('|');if(innerWidth>1180&&q[0]===document.documentElement.lang+innerWidth+'v{UI2_VER}'){{c.add('ekh-f','ekh-s');for(var i=1;i<=+q[1];i++)c.add('ekh-c'+i)}}}}catch(e){{}}"
            # a tap on «همه» before assets/ui2.js has started is kept (no jump to the footer) and opens the menu as soon
            # as it is ready (Omid Dabbaghchi Mokri, 2026-12-22: «منو هم خیلی بد لود میشه»)
            "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#ekb .ek-all');"

@@ -343,7 +343,11 @@ function coneChart(f){const W=520,H=200,c=f.cone,lo=Math.min(...c['5'],f.price),
 function renderCouncil(){const c=D.council,el=$('#council');if(!c?.council){el.innerHTML=`<p class="disc">${T('noData')}</p>`;return}const r=c.council,L=r[lang]||r.en,cl={bullish:'#22c55e',bearish:'#ef4444',neutral:'#9ca3af'};
  el.innerHTML=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${r.agents.map(a=>`<div style="border:1px solid var(--line);border-radius:12px;padding:12px;border-top:3px solid ${cl[a.stance]||'#888'}"><b>${T('ag')[a.id]||esc(a.id)}</b> <span class="chip" style="color:${cl[a.stance]}">${esc(a.stance)} · ${'●'.repeat(a.confidence||0)}</span><ul style="margin:8px 18px 0;font-size:.85rem">${((a[lang]||a.en||{}).evidence||[]).map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>`).join('')}</div>
  ${L.disagreements?.length?`<h3 style="margin-top:14px">⚔</h3><ul style="margin:0 18px;font-size:.9rem">${L.disagreements.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:''}<p style="margin-top:12px"><b>${esc(L.summary)}</b></p><p class="disc">${esc(c.engine)} · ${c.at.slice(0,16).replace('T',' ')} UTC</p>`}
-function renderAll(){renderDisc();renderStudio();if(!$('#hD'))renderHist();renderCouncil();renderWatch();renderRadar();renderGraph();renderWrap();renderPulse();renderFlow();renderArena();drawGuess();renderDNA();renderLab()}
+/* a canvas becomes a picture file only when somebody reaches for its link: packing two of them on every visit held a phone for 0.3 seconds (Omid Dabbaghchi Mokri, 2026-12-26) */
+function png(a,cv){const f=()=>{if(!a.dataset.ok){a.href=cv.toDataURL('image/png');a.dataset.ok=1}};['pointerenter','focus','click'].forEach(k=>a.addEventListener(k,f))}
+/* one section after the other, from the top, with a breath in between: all of them at once held a phone for a whole second */
+let RQ=0;function renderAll(){const n=++RQ,L=[renderPulse,heartbeat,unusual,weather,missions,()=>{if(!$('#bA'))battle()},renderStudio,()=>{if(!$('#hD'))renderHist()},renderFlow,renderArena,drawGuess,renderDNA,renderWatch,renderRadar,renderGraph,poster,renderWrap,renderCouncil,renderLab];
+ (function step(){if(n!==RQ)return;const t=performance.now();do{const f=L.shift();try{f()}catch(e){console.error(e)}}while(L.length&&performance.now()-t<20);if(L.length)setTimeout(step,0)})()}
 (async()=>{const v='?v='+Math.floor(Date.now()/12e4);[D.lab,D.narr,D.market,D.brain,D.council,D.news,D.score,D.wrapped,D.logos]=await Promise.all(['lab','narratives','market','brain','council','news','score','wrapped','logos/index'].map(n=>j(`/data/${n}.json${v}`)));LOGO=new Set(D.logos||[]);
  $('#tmCoin').innerHTML=TM_COINS.map(c=>`<option>${c}</option>`).join('');const t=new Date();$('#tmB').value=t.toISOString().slice(0,10);t.setFullYear(t.getFullYear()-1);$('#tmA').value=t.toISOString().slice(0,10);$('#tmGo').onclick=timeMachine;
  applyLang();newGuess();galaxySoon();setTimeout(battleLink,1500)})();
@@ -471,7 +475,7 @@ function renderWrap(){const w=D.wrapped?.[WP];document.querySelectorAll('[data-w
  col('TOP GAINERS',w.top_gainers,r=>[`+${r.chg}%`,'#22c55e'],285,500);col('TOP LOSERS',w.top_losers,r=>[`${r.chg}%`,'#ef4444'],795,500);
  col('MOST TRADED',w.most_traded,r=>[`$${fm(r.qvol/1e9,1)}B`,'#ddd'],285,900);col('WILDEST',w.wildest,r=>[`${r.avg_range}%/d`,'#38bdf8'],795,900);
  x.textAlign='center';x.fillStyle='#f7931a';x.font='700 44px "Space Grotesk"';x.fillText('entekhab.net/lab',540,1300);
- const u=cv.toDataURL('image/png');cv.className='card-out';$('#wrapImg').innerHTML='';$('#wrapImg').append(cv);const r=document.createElement('div');r.className='row';r.style.marginTop='10px';r.innerHTML=`<a class="btn p" download="entekhab-wrapped-${WP}.png" href="${u}">⬇ ${T('dl')}</a><button class="btn" id="wrSh">📤 ${T('share')}</button>`;$('#wrapImg').append(r);
+ cv.className='card-out';$('#wrapImg').innerHTML='';$('#wrapImg').append(cv);const r=document.createElement('div');r.className='row';r.style.marginTop='10px';r.innerHTML=`<a class="btn p" download="entekhab-wrapped-${WP}.png" href="#wrapS">⬇ ${T('dl')}</a><button class="btn" id="wrSh">📤 ${T('share')}</button>`;png(r.firstChild,cv);$('#wrapImg').append(r);
  $('#wrSh').onclick=()=>share(`Crypto Wrapped (${w.from} → ${w.to}) — BTC ${w.btc?w.btc.chg+'%':''}`,'https://entekhab.net/lab/#wrapS')}
 
 /* ================= stage 3: logos + Discovery Engine ================= */
@@ -611,9 +615,8 @@ function poster(){const m=D.market,b=D.brain;if(!m?.coins){$('#poster').innerHTM
  l.forEach((r,i)=>{x.fillStyle='#fff';x.font='700 40px "Space Grotesk"';x.textAlign='left';x.fillText(r.coin,620,1310+i*70);x.textAlign='right';x.fillStyle='#ef4444';x.fillText(r.chg24+'%',1010,1310+i*70)});
  x.textAlign='center';const h=(b?.report?.en?.headline||'').slice(0,90);if(h){x.fillStyle='#ddd';x.font='500 34px "Space Grotesk"';wrap(x,h,540,1660,940,46)}
  x.fillStyle='#f7931a';x.font='700 50px "Space Grotesk"';x.fillText('entekhab.net',540,1850);
- const u=cv.toDataURL('image/png');cv.className='card-out';cv.style.maxWidth='320px';$('#poster').innerHTML=`<h3>🖼 ${T('poT')}</h3>`;$('#poster').append(cv);const r=document.createElement('div');r.className='row';r.style.marginTop='8px';r.innerHTML=`<a class="btn p" download="entekhab-daily-${new Date().toISOString().slice(0,10)}.png" href="${u}">⬇ ${T('dl')}</a><span class="disc">1080×1920 · story</span>`;$('#poster').append(r)}
+ cv.className='card-out';cv.style.maxWidth='320px';$('#poster').innerHTML=`<h3>🖼 ${T('poT')}</h3>`;$('#poster').append(cv);const r=document.createElement('div');r.className='row';r.style.marginTop='8px';r.innerHTML=`<a class="btn p" download="entekhab-daily-${new Date().toISOString().slice(0,10)}.png" href="#poster">⬇ ${T('dl')}</a><span class="disc">1080×1920 · story</span>`;png(r.firstChild,cv);$('#poster').append(r)}
 
-function renderDisc(){heartbeat();unusual();weather();missions();if(!$('#bA'))battle();poster()}
 
 /* ================= stage 4: studio, prediction card, history calendar, battle links ================= */
 const I4={

@@ -263,8 +263,8 @@ html.ekh-c4 #ekh .ek-appb{width:38px!important;padding:0!important;justify-conte
 /* the same steps for the first paint, before fit() has measured (html.ekh-f): widths read from fit() itself for Persian, Kurdish and English, the longest
    labels standing in for every other language, so the header is drawn once instead of folding in front of the reader. Omid Dabbaghchi Mokri, 2026-12-25 */
 /* …and the language row as it will stand: two of its four names live inside the globe, which comes with the list of languages (assets/i18n.js); its place is kept */
-html.ek-v2:not(.ekh-f) #ekh .ek-lang>[data-l=fa],html.ek-v2:not(.ekh-f) #ekh .ek-lang>[data-l=ar]{display:none}
-html.ek-v2:not(.ekh-f):not(.ekh-g) #ekh .ek-lang::before{content:"";flex:none;width:50px}
+html.ek-v2:is(:not(.ekh-f),.ekh-s) #ekh .ek-lang>[data-l=fa],html.ek-v2:is(:not(.ekh-f),.ekh-s) #ekh .ek-lang>[data-l=ar]{display:none}
+html.ek-v2:is(:not(.ekh-f),.ekh-s):not(.ekh-g) #ekh .ek-lang::before{content:"";flex:none;width:50px}
 @media (min-width:1181px) and (max-width:1504px){html[lang=fa]:not(.ekh-f) #ekh .ek-lang{display:none!important}html[lang=fa]:not(.ekh-f) #ekh .ek-lg1{display:grid!important}}
 @media (min-width:1181px) and (max-width:1204px),(min-width:1241px) and (max-width:1264px),(min-width:1337px) and (max-width:1348px){html[lang=fa]:not(.ekh-f) #ekh .ek-meb{display:none!important}}
 @media (min-width:1181px) and (max-width:1204px),(min-width:1241px) and (max-width:1264px),(min-width:1337px) and (max-width:1348px){html[lang=fa]:not(.ekh-f) #ekh .ek-mi[data-k=more]{display:none!important}}
