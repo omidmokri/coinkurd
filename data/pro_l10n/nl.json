@@ -6082,8 +6082,8 @@
 "Verkocht {r} keer wat er gekocht is"
 ],
 "m3_keys": [
-"05d2f0f2e0",
-"Sleep om te draaien · wiel of knijpen om te zoomen · rechts-slepen, Shift-slepen of twee vingers om te bewegen · dubbelklik om dichterbij te kijken · toetsen 1–7 veranderen weergave · Spatie speelt af · R reset · Esc sluit"
+"df18991f3d",
+"Sleep om te draaien · muiswiel of knijpen om te zoomen waar je wijst · rechts-slepen, Shift-slepen of twee vingers om te verplaatsen · trek aan de prijzen of data om te rekken · dubbelklik om van dichtbij te bekijken · + en − zoomen · F alles · Z kader · Backspace laatste weergave · 1–7 weergaven · Spatie speelt af · Esc sluit"
 ],
 "m3_like": [
 "dde523003f",
@@ -6313,6 +6313,14 @@
 "7d65da962b",
 "Nummer {n} in gelijkenis van de {a} dagen"
 ],
+"m3d_t": [
+"982a4a97ec",
+"{n} dagen zoals de laatste 24 uur van {s}"
+],
+"m3d_t2": [
+"a88196261b",
+"Wat gebeurde er in de 24 uur daarna?"
+],
 "m3d_title": [
 "794b6eaccb",
 "{n} meest vergelijkbare dagen: wat hierna kwam"
@@ -6329,9 +6337,25 @@
 "bf14b6329a",
 "Vanaf de huidige prijs"
 ],
+"m3f_dn": [
+"39c3d20694",
+"Volgend gedeeld niveau omlaag"
+],
 "m3f_h": [
 "cd771e8432",
 "Timeframe verdiepingen: 15m, 1h, 4h en 1D staan achter elkaar op één prijsas. Een niveau is een prijs waar dat timeframe ten minste tweemaal draaide (de hoogste of laagste van elf candles). Wanneer niveaus van meerdere timeframes samenkomen, loopt er een straal door hun ruiten; hoe meer timeframes, hoe helderder."
+],
+"m3f_kN": [
+"942784b5e5",
+"De prijs nu"
+],
+"m3f_kO": [
+"d4e6323fc4",
+"Hier eerder omgedraaid, op één timeframe"
+],
+"m3f_kS": [
+"4bda9d6caa",
+"Een niveau dat door meerdere timeframes wordt gedeeld"
 ],
 "m3f_lHow": [
 "4e15c6f8c4",
@@ -6353,6 +6377,10 @@
 "1a4b9e3b75",
 "{n} van {a} timeframes"
 ],
+"m3f_none": [
+"65e916d934",
+"Geen gedeeld niveau in dit prijsbereik."
+],
 "m3f_note": [
 "8625fe3a69",
 "Waar de prijs eerder draaide; geen garantie dat deze daar opnieuw draait"
@@ -6361,9 +6389,21 @@
 "48c75d4b26",
 "Alleen gedeelde niveaus"
 ],
+"m3f_t": [
+"841387ad55",
+"{s}: één prijsschaal, {n} timeframes"
+],
+"m3f_t2": [
+"512c0348af",
+"Elke verdieping is een timeframe, de kleinste vooraan."
+],
 "m3f_turns": [
 "a3be37c4cd",
 "{n} keer gedraaid"
+],
+"m3f_up": [
+"c78f8c7b48",
+"Volgend gedeeld niveau omhoog"
 ],
 "m3f_wide": [
 "1cd99f36d5",
@@ -6392,6 +6432,10 @@
 "m3j_top": [
 "9eeddd3852",
 "laatste high"
+],
+"m3j_what": [
+"37db9b0dc1",
+"kans om de topprijs als eerste te bereiken"
 ],
 "m3k_busiest": [
 "6e33ee5fb6",
@@ -6597,9 +6641,17 @@
 "f48376fd8b",
 "Te weinig afgesloten trades op deze chart om te vergelijken."
 ],
+"m3t_fewN": [
+"ef584845f2",
+"Slechts {n} trades: te weinig om veel conclusies uit te trekken."
+],
 "m3t_free": [
 "72ecc1a0ce",
 "niets te zien"
+],
+"m3t_go": [
+"27f46a2199",
+"Toon deze trade op de hoofdkaart"
 ],
 "m3t_hF": [
 "7e1d1343ed",
@@ -6610,12 +6662,12 @@
 "Je tradeplan: bouw een plan in ODM en dat staat voor de prijs als een lichaam, rood van de entry tot de stop, groen tot de doelen, en zo diep als het deel van de positie dat daar nog openstaat. De vaste blokken zijn grote orders die nu in het order book wachten (BTC, ETH en SOL), de oranje balken zijn levels die door meerdere timeframes worden gedeeld."
 ],
 "m3t_howF": [
-"61a3b3af83",
-"Procent in de eigen richting van de trade; de nieuwste trades vooraan"
+"a91123b7ef",
+"Omhoog is winst, omlaag is verlies. Wijs een lijn aan om die ene trade te zien."
 ],
 "m3t_howP": [
-"49e2f147d1",
-"Diepte = hoeveel van de positie daar nog openstaat"
+"10b2734130",
+"Diepte = hoeveel van je positie daar nog open staat"
 ],
 "m3t_lBand": [
 "c683761ad5",
@@ -6645,13 +6697,21 @@
 "e9cfe7a6f4",
 "Gesloten met winst"
 ],
+"m3t_lastN": [
+"cdb96c88b3",
+"de laatste {n} trades"
+],
 "m3t_left": [
-"1a22ad8f29",
-"{n} ouder trades worden niet meegeteld."
+"41bf3b6383",
+"{n} oudere trades worden hier niet getoond."
 ],
 "m3t_len": [
 "fad29404d2",
 "Candles"
+],
+"m3t_less": [
+"ba54319982",
+"Minder cijfers"
 ],
 "m3t_lev": [
 "d526d60837",
@@ -6665,9 +6725,53 @@
 "f31041bd5b",
 "Bezig met inlezen van je plan, de muren en de levels…"
 ],
+"m3t_loss": [
+"b3e8eac511",
+"met verlies"
+],
+"m3t_more": [
+"c15c52ab1a",
+"Meer cijfers"
+],
+"m3t_n50": [
+"159bcdc574",
+"de helft van de winnaars ging eerst zo ver tegen"
+],
+"m3t_n90": [
+"7323478b48",
+"9 van de 10 winnaars gingen nooit verder tegen"
+],
+"m3t_nAll": [
+"cef2b5dd0d",
+"{n} trades"
+],
+"m3t_nBand": [
+"8c9d688404",
+"de helft daarvan ligt in de band eromheen"
+],
+"m3t_nDot": [
+"41093105b7",
+"Elke dunne lijn is één trade, het stipje is waar deze sloot"
+],
+"m3t_nL": [
+"5d1e1e97fd",
+"Middelste verliezer"
+],
+"m3t_nW": [
+"4ddc67ec08",
+"Middelste winnaar"
+],
+"m3t_name": [
+"1b9b567190",
+"Kurdistani Mokri Strategie"
+],
 "m3t_netf": [
 "bfca6965f7",
 "Netto-cijfers"
+],
+"m3t_new": [
+"d044282472",
+"Nieuwste"
 ],
 "m3t_nl": [
 "5d8d2399cc",
@@ -6689,9 +6793,33 @@
 "32ac5e364a",
 "muren: {n}"
 ],
+"m3t_old": [
+"c47bb88fdb",
+"Oudste"
+],
 "m3t_other": [
 "c64d6398b4",
 "Je ODM plan is voor {s}. Open die markt, of bouw een plan voor deze."
+],
+"m3t_pL": [
+"ab672604dd",
+"Je plan: koop {s}"
+],
+"m3t_pS": [
+"afdd934069",
+"Je plan: verkoop {s}"
+],
+"m3t_pSub": [
+"2044169a95",
+"Van ODM, vóór de entry"
+],
+"m3t_past": [
+"a41663b3b8",
+"Dit zijn trades uit het verleden, geen voorspelling."
+],
+"m3t_pin": [
+"b30218aca8",
+"Entry-prijs"
 ],
 "m3t_pnote": [
 "5f01c5d9a8",
@@ -6700,6 +6828,10 @@
 "m3t_pnoteN": [
 "02a360511f",
 "Muren zijn bekend voor BTC, ETH en SOL. Geen voorspelling."
+],
+"m3t_pout": [
+"6a55015140",
+"Exit-prijs"
 ],
 "m3t_prof": [
 "66c6caadfe",
@@ -6733,6 +6865,18 @@
 "89677cad37",
 "SL"
 ],
+"m3t_span": [
+"15a6106a98",
+"{a} tot {b}"
+],
+"m3t_t1": [
+"dffde99696",
+"Gesloten trades van"
+],
+"m3t_tap": [
+"ef84f9d4a4",
+"Klik om deze trade vast te houden"
+],
 "m3t_tf": [
 "4f74f56e80",
 "De strategie werkt op 15m, 1h, 4h en 1D. Kies er één."
@@ -6764,6 +6908,26 @@
 "m3t_wall": [
 "a3f8958b1e",
 "Order muur"
+],
+"m3t_win": [
+"ec47dfb43d",
+"in winst"
+],
+"m3t_x": [
+"bbfa773e5a",
+"Sluiten"
+],
+"m3t_xR": [
+"87b105229a",
+"× je risico"
+],
+"m3t_xavg": [
+"f64480e47d",
+"Gemiddelde exit-prijs"
+],
+"m3t_zero": [
+"b30218aca8",
+"Entry-prijs"
 ],
 "m3v_ask": [
 "eb1535fa95",
@@ -6813,6 +6977,10 @@
 "da033a3e29",
 "Orders van {u} en meer"
 ],
+"m3v_hr": [
+"bc7107f4a7",
+"{n} uur"
+],
 "m3v_lAsk": [
 "6bbb960b31",
 "Verkooporder staand"
@@ -6841,6 +7009,10 @@
 "c03ad1635c",
 "De prijs heeft het bereikt. Het werd verhandeld of weggehaald daar; het openbare boek kan niet tonen welke."
 ],
+"m3v_min": [
+"5bac86d4ed",
+"{n} minuten"
+],
 "m3v_moved": [
 "11066bbae5",
 "Weggehaald voordat de prijs het bereikte; dezelfde grootte verscheen onmiddellijk op"
@@ -6848,6 +7020,18 @@
 "m3v_mvN": [
 "574ce01e6a",
 "{n} van de verdwenen orders zijn slechts verplaatst naar een andere prijs."
+],
+"m3v_nB": [
+"ad6458f163",
+"wachtend om te kopen"
+],
+"m3v_nP": [
+"d0451ba3e2",
+"Deze lijn is de prijs"
+],
+"m3v_nS": [
+"082eefcb51",
+"wachtend om te verkopen"
 ],
 "m3v_no": [
 "7e3e90314d",
@@ -6884,6 +7068,14 @@
 "m3v_stand": [
 "5873c5abdd",
 "Staat nog in het orderboek."
+],
+"m3v_t": [
+"2f32f0cc1a",
+"{s}: grote orders wachtend op Binance"
+],
+"m3v_t2": [
+"c8bfe00dca",
+"Geteld over de laatste {d}; getekend: de laatste {v}"
 ],
 "m3v_title": [
 "5ea6e5f031",
@@ -6922,8 +7114,8 @@
 "Rijen: gekocht naar rechts en naar je toe, verkocht naar links en weg"
 ],
 "m3w_lThread": [
-"6b9ff01ba3",
-"Draad: de echte weg van de prijs; dikker = meer volume"
+"4e8ec6d0f8",
+"Thread: het echte pad van de prijs, groen omhoog en rood omlaag; dikker = meer volume"
 ],
 "m3w_lZoom": [
 "5b2e828c2d",
@@ -7088,6 +7280,234 @@
 "m3x_worst": [
 "a6ac300b85",
 "Slechtste moment"
+],
+"m3y_a": [
+"6ea4a03474",
+"Gekocht"
+],
+"m3y_a_ahead": [
+"a16c5bbe4b",
+"Bereik"
+],
+"m3y_a_candles": [
+"2038bdec92",
+"Omhoog"
+],
+"m3y_a_liq": [
+"3316c8ddab",
+"Longs"
+],
+"m3y_a_relief": [
+"d11a885651",
+"Pieken"
+],
+"m3y_all": [
+"6a72085653",
+"Alles"
+],
+"m3y_b": [
+"e6560d9c29",
+"Verkocht"
+],
+"m3y_b_candles": [
+"bf93e5ce8b",
+"Omlaag"
+],
+"m3y_b_liq": [
+"2acf35cdb9",
+"Shorts"
+],
+"m3y_col": [
+"f28563a477",
+"Kleur"
+],
+"m3y_dr0": [
+"f9ca82522c",
+"Je hebt nog niets getekend op deze coin."
+],
+"m3y_drOut": [
+"e2d0d1311a",
+"Al je {n} tekeningen vallen buiten dit prijsbereik."
+],
+"m3y_h": [
+"56cb254c2d",
+"Lagen: elke laag heeft zijn eigen schakelaar, en de schuifregelaars ernaast openen de grootte, doorzichtigheid, minimumhoeveelheid, plaats en kleuren. Ze worden bewaard in deze browser. Een laag die hier niets te tonen heeft, legt uit waarom. Geen enkele laag bedekt ooit de prijs."
+],
+"m3y_liq": [
+"30d1693268",
+"Liquidaties"
+],
+"m3y_liq0": [
+"35295d9ae0",
+"Hier tot nu toe geen gezien. De eerste schakelt dit in."
+],
+"m3y_liqMin": [
+"44f224d824",
+"{n} gezien, geen enkele zo groot. Verlaag de minimumhoeveelheid."
+],
+"m3y_liqR": [
+"ff02781ebe",
+"Geen geregistreerd voor dit stuk van de replay."
+],
+"m3y_liqW": [
+"e3dae5312f",
+"De liquidaties van de laatste dag worden gelezen…"
+],
+"m3y_liqX": [
+"a6d8c03c9b",
+"Liquidaties zijn alleen bekend voor coins op Binance en Bybit futures."
+],
+"m3y_min": [
+"2233bfd2f5",
+"Ten minste"
+],
+"m3y_min_ahead": [
+"cded093321",
+"Orders"
+],
+"m3y_n": [
+"503ce86651",
+"Hoeveel"
+],
+"m3y_noVol": [
+"6655b345db",
+"Deze markt heeft geen volume."
+],
+"m3y_op": [
+"f0fa69f38b",
+"Doorzichtigheid"
+],
+"m3y_p_draws_on": [
+"ea96760037",
+"Lijn"
+],
+"m3y_p_draws_sheet": [
+"ed76f892d5",
+"Blad met diepte"
+],
+"m3y_p_liq_by": [
+"9ce5ab2dfc",
+"Bij de candle"
+],
+"m3y_p_liq_floor": [
+"ac7360035d",
+"Op de vloer"
+],
+"m3y_p_liq_top": [
+"d836635cfa",
+"Rij bovenaan"
+],
+"m3y_p_prof_day": [
+"a91e799c66",
+"Elke periode"
+],
+"m3y_p_prof_right": [
+"9ed6462dde",
+"Eén, aan de rechterkant"
+],
+"m3y_p_relief_far": [
+"ec6ee4aa1b",
+"Bij de achterwand"
+],
+"m3y_p_relief_near": [
+"460a8285ba",
+"Nabij de candles"
+],
+"m3y_pos": [
+"c32a0147f2",
+"Plaats"
+],
+"m3y_reset": [
+"3b082022c9",
+"Terug naar de eerste instellingen"
+],
+"m3y_resetAll": [
+"d993b99155",
+"Alle lagen terug naar de eerste instellingen"
+],
+"m3y_set": [
+"242cdb04ca",
+"Instellingen: {l}"
+],
+"m3y_setS": [
+"2f1883ffb2",
+"Instellingen van deze stijl: {l}"
+],
+"m3y_strip": [
+"e4591a6cf1",
+"Volume op de vloer"
+],
+"m3y_stripL": [
+"d7c3a70538",
+"In Trend Life toont de vloer de timeframes."
+],
+"m3y_sz": [
+"b7152342a2",
+"Grootte"
+],
+"m3y_sz_candles": [
+"a58ddf50c5",
+"Breedte"
+],
+"m3y_sz_draws": [
+"ad48f34186",
+"Dikte"
+],
+"m3y_sz_form": [
+"df0e298e35",
+"Diepte"
+],
+"m3y_sz_prof": [
+"a58ddf50c5",
+"Breedte"
+],
+"m3y_sz_relief": [
+"3f608b4935",
+"Hoogte"
+],
+"m3y_sz_strip": [
+"df0e298e35",
+"Diepte"
+],
+"m3z_axP": [
+"ccc8a8e68e",
+"Trek omhoog of omlaag om de prijzen te rekken; dubbelklik om ongedaan te maken"
+],
+"m3z_axT": [
+"91b3b47d18",
+"Trek opzij om de tijd te rekken; dubbelklik om ongedaan te maken"
+],
+"m3z_back": [
+"8d760c17ba",
+"Terug naar de laatste weergave (Backspace)"
+],
+"m3z_bar": [
+"9b3cbed5c4",
+"Zoomen"
+],
+"m3z_box": [
+"19fe24c12c",
+"Inzoomen op een kader (Z)"
+],
+"m3z_boxH": [
+"1316713b9e",
+"Teken een kader om het gedeelte dat je wilt zien"
+],
+"m3z_fit": [
+"5025f97487",
+"Alles in beeld (F)"
+],
+"m3z_h": [
+"94e513fd99",
+"Zoomen: het wiel of knijpen gaat naar waar je wijst. Twee vingers opzij, of Shift met het wiel, bewegen door de tijd. Trek aan de prijzen aan de zijkant of de data hieronder om ze te rekken, net als op de platte kaart; een dubbele klik zet ze terug. De knoppen onderaan gaan dichterbij, verder weg, tonen alles, zoomen op een kader en gaan een stap terug."
+],
+"m3z_in": [
+"d9ab107345",
+"Dichterbij (+)"
+],
+"m3z_out": [
+"ca156d7ca8",
+"Verder weg (−)"
 ],
 "mMode": [
 "659eba1219",
@@ -7441,6 +7861,10 @@
 "bdbf1deddd",
 "De lijnen die je op de grafiek hebt getekend"
 ],
+"mu_l_liq": [
+"53a56992b7",
+"Longs geforceerd gesloten onder de candle, shorts erboven"
+],
 "mu_l_netf": [
 "a2100905f6",
 "Gekocht minus verkocht, onder de candles"
@@ -7464,6 +7888,10 @@
 "mu_l_rule": [
 "566221cf03",
 "Van het ene punt naar het andere: prijs, procent, candles"
+],
+"mu_l_strip": [
+"2afca79cf7",
+"Gekocht en verkocht van elke kolom"
 ],
 "mu_layers": [
 "f055f18aea",
