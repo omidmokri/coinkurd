@@ -146,9 +146,10 @@ U = lambda host, path="/": f"http://{host}:{PORT}{path}"  # noqa: E731
 
 # geckodriver may neither open nor read a page of an extension, so the Firefox copy carries out a few named steps itself
 BRIDGE = """
-(async () => { const B = 'http://127.0.0.1:PORT/', nap = ms => new Promise(r => setTimeout(r, ms));
+(async () => { let toldN = 0; const mk = chrome.notifications.create; chrome.notifications.create = (...a) => { if (String(a[0]).startsWith('ek-page-')) toldN++; return mk.apply(chrome.notifications, a); };   // a machine without a screen shows no notice: the asking is counted
+  const B = 'http://127.0.0.1:PORT/', nap = ms => new Promise(r => setTimeout(r, ms));
   const OPS = { set: o => chrome.storage.local.set(o).then(() => true), get: () => chrome.storage.local.get(null).then(s => { for (const k of ['market', 'posts', 'live', 'gPre']) delete s[k]; return s; }), apply: () => applyNow().then(() => true), check: q => check(q),
-    tabs: () => chrome.tabs.query({}).then(a => a.map(t => ({ u: t.url, on: t.active, id: t.id }))), told: () => chrome.notifications.getAll().then(a => Object.keys(a).filter(k => k.startsWith('ek-page-')).length), chk: () => mem.get('chk').then(s => s.chk || {}), allow: h => mem.set({ gAllow: [h] }).then(() => true), clip: t => navigator.clipboard.writeText(t).then(() => true), shut: id => chrome.tabs.remove(id).then(() => true),
+    tabs: () => chrome.tabs.query({}).then(a => a.map(t => ({ u: t.url, on: t.active, id: t.id }))), told: async () => toldN, chk: () => mem.get('chk').then(s => s.chk || {}), allow: h => mem.set({ gAllow: [h] }).then(() => true), clip: t => navigator.clipboard.writeText(t).then(() => true), shut: id => chrome.tabs.remove(id).then(() => true),
     dl: () => chrome.downloads.search({ orderBy: ['-startTime'], limit: 1 }).then(a => a[0] ? { state: a[0].state, paused: a[0].paused, id: a[0].id } : {}), stop: id => chrome.downloads.cancel(id).then(() => true) };
   for (;;) { try { const r = await fetch(B + 'cmd'); if (r.status === 200) { const c = await r.json(); let v; try { v = await OPS[c.op](c.a); } catch (e) { v = { err: String(e) }; } await fetch(B + 'res', { method: 'POST', body: JSON.stringify({ id: c.id, v: v === undefined ? null : v }) }); } else await nap(120); } catch (e) { await nap(400); } } })();
 """
@@ -268,10 +269,12 @@ def steps(B):
     B.wait(B.notice)
     ok(B.notice(), "a page that puts its own address on the clipboard at a click is caught")
     B.go(U("unknown.example", "/hider"))
-    c1 = cnt()
+    time.sleep(3.2)                                          # one tab counts once in three seconds
+    B.hush()
+    c1, t1 = cnt(), B.told()
     B.focus("#t")
-    B.wait(lambda: B.told() > 0)
-    ok(cnt() > c1 and B.told() > 0, "a page that removes the notice: the browser says it", (cnt(), B.told()))
+    B.wait(lambda: B.told() > t1)
+    ok(cnt() > c1 and B.told() > t1, "a page that removes the notice: the browser says it", (cnt(), B.told()))
     B.paste("#t", SEED)
     time.sleep(1.5)
     B.paste("#t", SEED)
@@ -281,6 +284,7 @@ def steps(B):
     B.paste("#t", SEED)
     ok(B.val("#t") == "", "a page that writes itself anew does not shake the guard off", B.val("#t"))
     B.go(U("unknown.example", "/framer"))
+    time.sleep(3.2)
     c2 = cnt()
     B.frame_focus()
     B.wait(lambda: cnt() > c2)
@@ -405,6 +409,7 @@ class Chrome:
         self.p.keyboard.press("Control+v")
         time.sleep(.7)
 
+    def hush(self): self.ui.evaluate("() => new Promise(r => chrome.notifications.getAll(a => { Object.keys(a).forEach(k => chrome.notifications.clear(k)); setTimeout(r, 300); }))")
     def told(self): return self.ui.evaluate("() => new Promise(r => chrome.notifications.getAll(a => r(Object.keys(a).filter(k => k.startsWith('ek-page-')).length)))")
     def frame_focus(self): self.p.frame_locator("#f").locator("#t").click()
     def focus(self, s): self.p.click(s)
@@ -531,6 +536,7 @@ class Firefox(Chrome):
         time.sleep(.8)
 
     def told(self): return self.op("told")
+    def hush(self): pass
 
     def frame_focus(self):
         self.d.switch_to.frame(self.el("#f"))
