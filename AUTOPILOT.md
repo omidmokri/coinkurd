@@ -2115,6 +2115,9 @@ is untouched.
   Since Dec 25, 2026: every line of a caption is laid out from the right (`rtl`: U+200F at each line's start and around every Latin run; check with `unicode-bidi: plaintext`). Kurdistan Roj and
   Kurdistani Mokri Strategy go out always, its added steps too (once across timeframes); the hourly cap holds back only Roj RSI. Kurdistan Eagle v2: 1d and 1w, fifteen coins (`FIFTEEN`), its
   marks on closed candles only, no stop and no exit because it gives none; nothing older than the day it was switched on (`eagle` in the ledger).
+  Since Dec 26, 2026: `MORE` = gold (FX_XAUUSD), UNI, HBAR, ZEC, NEAR, HYPE, ORDI, INJ, each from the moment it was switched on (`on` in the ledger). On 15m and 1h only while the runner has them on its
+  list (`more` in server/indicators/deep.json, seen in /v1/state). `OFF` = what is not followed on gold because its trades are not TradingView's. The reader sends no origin: read as the site, every
+  look at a chart would ask the runner for a new long run.
   The meaning of the codes (from the strategy's own published trades): L/S trend line entry, MKL/MKS pattern entry, x the exit, a/b/c its three parts (4 h), h/r its two halves (1 h).
   `cloudflare/tv-webhook/worker.js` v2 waits for the owner's Deploy: until then the old plain line still comes beside each post. v2 sends the plain line only when the bot has not asked
   for 15 minutes, and keeps alerts that arrive in the same second (the old one could overwrite one with the other).
