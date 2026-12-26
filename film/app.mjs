@@ -35,15 +35,18 @@ async function shot(d, name, rects = {}) {
   meta[name] = { d, i: ++seq, rects }; fs.writeFileSync(OUT + '/meta.json', JSON.stringify(meta, null, 1)); log('shot', name, JSON.stringify(rects));
 }
 const touch = (d, r) => sh(d, `input tap ${Math.round(r[0] + r[2] / 2)} ${Math.round(r[1] + r[3] / 2)}`);
+/* a touch inside the page: a short one, because on a slow emulator 'input tap' turns into a long press */
+const tapIn = async (d, r) => { const o = origin(d), k = await ev(d, 'devicePixelRatio'); await send(d, 'Input.synthesizeTapGesture', { x: (r[0] + r[2] / 2 - o[0]) / k, y: (r[1] + r[3] / 2 - o[1]) / k, duration: 40, tapCount: 1, gestureSourceType: 'touch' }); };
 /* keep the screen with the place marked, then press it */
-async function press(d, name, e, o = {}) { const r = await rect(d, e, o.scroll); if (!r) { await shot(d, 'ERR-' + name); throw new Error('not found: ' + name); } if (name) await shot(d, name, { tap: r }); touch(d, r); await sleep(o.wait || 1200); return r; }
-async function type(d, e, t) { await ev(d, `(()=>{const e=${e};e.focus({preventScroll:true});})()`); await sleep(300); await send(d, 'Input.insertText', { text: t }); await sleep(500); }
+async function press(d, name, e, o = {}) { const r = await rect(d, e, o.scroll); if (!r) { await shot(d, 'ERR-' + name); throw new Error('not found: ' + name); } if (name) await shot(d, name, { tap: r }); await tapIn(d, r); await sleep(o.wait || 1200); return r; }
+async function type(d, e, t) { await ev(d, `(()=>{const e=${e};e.focus({preventScroll:true});})()`); await sleep(300); await send(d, 'Input.insertText', { text: t }); await sleep(700); }
 const store = d => ev(d, `JSON.parse(localStorage.getItem('ek_cashu_v1')||'null')`);
 const bal = async d => { const s = await store(d); let n = 0; for (const u in s.mints) for (const p of s.mints[u].proofs) n += +p.amount; return n; };
 const net = async (d, on) => { sh(d, `svc wifi ${on ? 'enable' : 'disable'}; svc data ${on ? 'enable' : 'disable'}`); await until(() => ev(d, `navigator.onLine===${on}`), 60000, d + ' net ' + on); await sleep(on ? 3000 : 2500); };
 async function native(d, name, re, ms = 15000) { let n; await until(() => { n = dump(d).split('<node').find(x => re.test(x)); return !!n; }, ms, 'dialog ' + name); const r = nb(n); await sleep(500); await shot(d, name, { tap: r }); touch(d, r); await sleep(1500); }
 const W = '#ch-wallet ', wbtn = (t, last) => find(W + 'button', t, last);
 const side = async (d, name) => { if (!await ev(d, `document.getElementById('ch-app').classList.contains('side-open')`)) await press(d, name, find('#ch-side-btn')); };
+const closeSide = async d => { await ev(d, `(()=>{const a=document.getElementById('ch-app');if(!a.classList.contains('side-open'))return;const b=[...document.querySelectorAll('.ch-side .ch-x,#ch-side .ch-x,#ch-side-close')].find(e=>e.getClientRects().length);if(b)b.click();else a.classList.remove('side-open')})()`); await sleep(900); };
 const closeW = d => ev(d, `(()=>{const b=document.querySelector('#ch-wallet .ch-x');if(b&&b.getClientRects().length)b.click()})()`);
 
 async function open(d) {
@@ -54,7 +57,7 @@ async function open(d) {
   await until(() => ev(d, `!!document.getElementById('ch-app')&&document.readyState==='complete'&&!document.getElementById('ch-app').hidden`), 90000, 'chat page again');
   log(d, await ev(d, `navigator.userAgent+' '+innerWidth+'x'+innerHeight+' '+devicePixelRatio+' '+document.documentElement.lang`)); await sleep(5000);
 }
-async function name(d, n, shots) { await side(d, null); await rect(d, find('#ch-nick'), 'center'); await ev(d, `document.getElementById('ch-nick').value=''`); await type(d, find('#ch-nick'), n); if (shots) await shot(d, d + '-nick', { box: await rect(d, find('#ch-nick')) }); await ev(d, `document.getElementById('ch-nick-f').requestSubmit()`); await sleep(800); }
+async function name(d, n, shots) { await side(d, null); await rect(d, find('#ch-nick'), 'center'); await ev(d, `document.getElementById('ch-nick').value=''`); await type(d, find('#ch-nick'), n); if (shots) await shot(d, d + '-nick', { box: await rect(d, find('#ch-nick')) }); await ev(d, `document.getElementById('ch-nick-f').requestSubmit()`); await sleep(800); await ev(d, `document.activeElement&&document.activeElement.blur()`); await closeSide(d); }
 async function walletOn(d) {
   if (d === 'A') { await shot(d, d + '-chat', { tap: await rect(d, find('#ch-side-btn')) }); }
   await side(d, null); await press(d, d + '-side-wallet', find('#ch-wallet-btn'), { scroll: 'center', wait: 2500 });
