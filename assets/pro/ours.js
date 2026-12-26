@@ -252,7 +252,14 @@
     }).catch(function (e) { sceneSet(k, { at: Date.now(), st: 'err', why: e && e.error || 'net' }); });
   }
   /* { st: 'ok', sc } · 'wait' · 'none' (no picture for this market yet: the old lines are drawn) · 'err' · 'same' */
+  /* the language of the Mokri strategy (mokri.js): the server's picture is one, its words are said in the visitor's choice
+     here, so changing the language asks nothing of the server (Omid Dabbaghchi Mokri) */
   function sceneOf(id, s, tf, ov) {
+    var M = P.Mokri; if (!M || id !== M.pid) return scene0(id, s, tf, ov);
+    var r = scene0(id, s, tf, M.rest(ov)), v = r && r.sc ? M.view(r.sc, ov) : null;
+    if (!v || v === r.sc) return r; var o = {}, k; for (k in r) o[k] = r[k]; o.sc = v; return o;
+  }
+  function scene0(id, s, tf, ov) {
     if (!META[id]) return { st: 'none' };
     if (!avail(id, s, tf)) return st.srv === 'wait' && SYMOK.test(src(s)) && META[id].tfs.indexOf(tf) >= 0 ? { st: 'wait' } : { st: 'none' };
     /* the run with other settings reads a short history, so its trades would not be TradingView's: said plainly, not drawn */
@@ -260,7 +267,7 @@
     var ok = ovKey(ov), k = id + '|' + s + '|' + tf + '|' + ok, r = SC[k];
     if (!r || (!r.busy && Date.now() - r.at > (r.st === 'err' ? 60e3 : ok ? 36e5 : r.st === 'none' ? 15e3 : Math.min(SCT, ttl(tf))))) sceneFetch(id, s, tf, ok ? ov : null, k);
     r = SC[k];
-    if (ok && r.st === 'same') return sceneOf(id, s, tf, null);
+    if (ok && r.st === 'same') return scene0(id, s, tf, null);
     /* Omid's server runs a market and timeframe as soon as someone opens it: say so for the first minutes */
     if (r.st === 'none' && IND === SRV && Date.now() - (r.since || 0) < 8 * 60e3) return { st: 'calc', at: r.at };
     return r;

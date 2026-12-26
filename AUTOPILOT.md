@@ -2122,3 +2122,7 @@ is untouched.
   every upload; what it put back is in `data/keep.json`, and `scripts/health.py` reports it with the age of each market group.
   Forex, gold and silver have their own hourly job, `forex.yml`, asked for by `update.yml`. Tests: `python3 tests/test_data_keep.py`,
   `python3 tests/test_last_prices.py`, and `tests/pro_keep.js` (sources cut, slow, empty, half, old) in CI on a `keep-*` branch.
+- **Kurdistani Mokri Strategy speaks Kurdish** (owner, 2026-12-26: «در انتخاب اندیکاتور مکری استراتژی باید به زبان کوردی هم داشته باشند»): `assets/pro/mokri.js` says the finished picture's words
+  (tables, labels, their explanations, the settings window) in Sorani, Kurmanji and the strategy's own English, chosen in its first setting; Kurdish pages start in Kurdish. Only words: no number, line or
+  trade changes and the engine is not asked again (`ours.js` `sceneOf` takes `in_0` out first). A new sentence of the script needs a line in `W`, numbers written as `#`; `P.Mokri.missed()` lists what has
+  none. Test: `node tests/test_mokri.js`.

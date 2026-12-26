@@ -30,6 +30,8 @@
   function can() { if (past()) return false; var O = ours(); return !!(O && kit() && V && V.cell && O.avail(SID, V.cell.cfg.sym, V.cell.cfg.tf)); }
   function tfOk() { return ['15m', '1h', '4h', '1d'].indexOf(V.cell.cfg.tf) >= 0; }
   /* the reader's own Style choices for the strategy on the flat chart count here too */
+  /* the strategy's Language choice on the flat chart is the 3D view's too (mokri.js) */
+  function langOf() { var x = (V.cell.cfg.inds || []).filter(function (q) { return q.id === SID; })[0], v = x && x.pn && x.pn.ov && x.pn.ov.in_0; return v ? { in_0: v } : null; }
   function styleOf() { var x = (V.cell.cfg.inds || []).filter(function (q) { return q.id === SID; })[0]; return x && x.pn && x.pn.ps || {}; }
   function read() {
     if (!sync() || !X || V.mode !== 'one') return;
@@ -37,7 +39,7 @@
     if (!on) { X.st = 'off'; X.sc = null; X.g = null; }
     else if (!can()) { var O = ours(); X.st = past() ? 'no' : O && O.state() === 'wait' && tfOk() ? 'wait' : 'no'; X.sc = null; X.g = null; }
     else {
-      var r = ours().sceneOf(SID, V.cell.cfg.sym, V.cell.cfg.tf, null);
+      var r = ours().sceneOf(SID, V.cell.cfg.sym, V.cell.cfg.tf, langOf());
       X.st = r.st === 'ok' && r.sc ? 'ok' : r.sc ? 'ok' : r.st;
       X.sc = X.st === 'ok' ? r.sc : null;
     }
@@ -270,7 +272,7 @@
     if (!on) { if (w) w.hidden = true; pad(cutOn && V.cv.clientWidth > 760 ? V.padR || 278 : 0); return; }
     if (!w) { w = X.tbl = d.createElement('div'); w.className = 'pm-ptbl m3d-ptbl'; V.el.insertBefore(w, K.$('.m3d-top', V.el)); }
     w.hidden = false;
-    if (w._sc !== X.sc) { w._sc = X.sc; w.textContent = ''; X.sc.T.forEach(function (t) { var e = kit().tableEl(t, V.cell.cfg.sym); e._pos = String(t.pos || 'top_right'); w.appendChild(e); }); }
+    if (w._sc !== X.sc) { w._sc = X.sc; w.textContent = ''; X.sc.T.forEach(function (t) { var e = kit().tableEl(t, V.cell.cfg.sym, X.sc.lang); e._pos = String(t.pos || 'top_right'); w.appendChild(e); }); }
     var o = V.el.getBoundingClientRect(), top = 8, bot = 8;
     K.$$('.m3d-top, .m3d-tr', V.el).forEach(function (e) { if (e.offsetWidth) top = Math.max(top, e.getBoundingClientRect().bottom - o.top + 4); }); var lg = K.$('.m3d-leg', V.el); if (lg && lg.offsetHeight) bot = o.bottom - lg.getBoundingClientRect().top + 4;
     w.style.top = top + 'px'; w.style.bottom = bot + 'px'; w.style.left = '0'; w.style.right = '0';
@@ -458,7 +460,7 @@
     close: function () { if (X) { clearInterval(X.timer); X = null; } },
     /* for the tests */
     state: function () {
-      if (!sync() || !X) return null; return { st: X.st, same: !!(X.sc && X.sc === ours().sceneOf(SID, V.cell.cfg.sym, V.cell.cfg.tf, null).sc), trades: X.tr.map(function (t) { return { et: t.et, ep: t.ep, xt: t.xt, net: t.net, side: t.side, legs: t.legs.length }; }), cor: X.corN || 0, tool: X.tool,
+      if (!sync() || !X) return null; return { st: X.st, same: !!(X.sc && X.sc === ours().sceneOf(SID, V.cell.cfg.sym, V.cell.cfg.tf, langOf()).sc), trades: X.tr.map(function (t) { return { et: t.et, ep: t.ep, xt: t.xt, net: t.net, side: t.side, legs: t.legs.length }; }), cor: X.corN || 0, tool: X.tool,
         cut: X.cut && { t: X.cut.c.t, p: X.cut.p, on: X.cut.on }, open: X.open, rule: X.rule && X.rule.b ? between(X.rule.a, X.rule.b) : null, tbl: X.tbl && !X.tbl.hidden ? X.tbl.children.length : 0, hits: X.hits.length, foc: C.foc, face: X.face, clip: V.renderer ? V.renderer.clippingPlanes.length : 0, lad: X.lad ? X.lad.m.count : 0 };
     },
     at: at, trades: trades, under: function (x, y) { return sync() ? under(x, y) : null; }, screen: function (t, p) { if (!sync()) return null; prep(); return pr(XT(t), V.Y(p)); }

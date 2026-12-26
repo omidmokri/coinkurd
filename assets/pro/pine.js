@@ -23,9 +23,13 @@
   function onScale(d) { return !d || d === 'all' || /price_scale/.test(d); }
   var FONT = { tiny: 9, small: 11, normal: 13, large: 17, huge: 23, auto: 13 };
   var SHP = { tiny: 7, small: 11, normal: 15, large: 22, huge: 30 };
+  /* a picture said in Sorani (mokri.js) uses the site's own Kurdish face, so its letters are whole on every computer; every
+     other picture keeps TradingView's (Omid Dabbaghchi Mokri) */
+  var FACE = '';
+  function faceOf(sc) { return sc && sc.lang === 'ckb' ? 'Vazirmatn,' : ''; }
   function fontOf(sz, ff, fm) {
     var px = fpx(sz), f = String(fm || '');
-    return (/italic/.test(f) ? 'italic ' : '') + (/bold/.test(f) ? 'bold ' : '') + px + 'px ' + (/mono/.test(ff || '') ? 'monospace' : '-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif');
+    return (/italic/.test(f) ? 'italic ' : '') + (/bold/.test(f) ? 'bold ' : '') + px + 'px ' + (/mono/.test(ff || '') ? 'monospace' : FACE + '-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif');
   }
   /* a size given as a number (Pine v6: text_size = 14) is that many pixels, as TradingView draws it (measured there: a table
      cell of 14 is 14 px Trebuchet MS); it was drawn at 13 whatever the number (Omid Dabbaghchi Mokri) */
@@ -197,7 +201,7 @@
   /* its letters are drawn with the font of an English page, as on TradingView (see tableEl) (Omid Dabbaghchi Mokri) */
   function Prim(g, k) {
     var self = this; this.req = function () { };
-    function view(z) { return { zOrder: function () { return z; }, renderer: function () { return { draw: function (tg) { tg.useMediaCoordinateSpace(function (s) { if (g.dead || !g.bars) return; var cx = s.context, l0 = cx.lang; if (l0 != null) cx.lang = 'en'; try { paint(g, k, z, cx, s.mediaSize.width, s.mediaSize.height); } catch (e) { } if (l0 != null) cx.lang = l0; }); } }; } }; }
+    function view(z) { return { zOrder: function () { return z; }, renderer: function () { return { draw: function (tg) { tg.useMediaCoordinateSpace(function (s) { if (g.dead || !g.bars) return; var cx = s.context, l0 = cx.lang; if (l0 != null) cx.lang = g.sc.lang || 'en'; FACE = faceOf(g.sc); try { paint(g, k, z, cx, s.mediaSize.width, s.mediaSize.height); } catch (e) { } FACE = ''; if (l0 != null) cx.lang = l0; }); } }; } }; }
     var V = [view('bottom'), view('normal'), view('top')];
     this.attached = function (prm) { self.req = prm.requestUpdate || function () { }; };
     this.detached = function () { };
@@ -581,7 +585,7 @@
     if (!wrap) {
       wrap = g.tbl[k] = document.createElement('div'); wrap.className = 'pm-ptbl'; host.appendChild(wrap);
       var sig0 = '';
-      sc.T.forEach(function (t) { wrap.appendChild(tableEl(t, g.cell.cfg && g.cell.cfg.sym)); });
+      sc.T.forEach(function (t) { wrap.appendChild(tableEl(t, g.cell.cfg && g.cell.cfg.sym, sc.lang)); });
       wrap._sig = sig0;
       brandSync(g.cell);
     }
@@ -621,12 +625,15 @@
     var m = /^([A-Z0-9]{1,12})_BS$/.exec(sym), t = m ? m[1] + 'USD' : /^(GM|IR)_./.test(sym) ? sym.slice(3) : '';
     return t ? tx.replace(/^(\s*)[A-Za-z0-9_.:!]+(?=\s*\|\s*Coin_Kurd)/, function (x, sp) { return sp + t; }) : tx;
   }
-  function tableEl(t, sym) {
+  function tableEl(t, sym, lg) {
+    FACE = faceOf({ lang: lg }); try { return tableEl0(t, sym, lg); } finally { FACE = ''; }
+  }
+  function tableEl0(t, sym, lg) {
     var p = POS[String(t.pos || 'top_right').replace(/^position_/, '')] || POS.top_right;
     var el = document.createElement('table'); el.className = 'pm-ptb'; el.setAttribute('dir', 'ltr');
     /* TradingView's page is English, so its Persian and Kurdish letters come from the browser's font for English pages; on our
        Persian page the browser took another, wider font (339 px against 328 there) (Omid Dabbaghchi Mokri) */
-    el.setAttribute('lang', 'en');
+    el.setAttribute('lang', lg || 'en');
     el.style.cssText = 'position:absolute;border-collapse:separate;border-spacing:' + (t.bw ? t.bw : 0) + 'px;' + (t.bg ? 'background:' + rgba(t.bg) + ';' : '') + (t.fw ? 'outline:' + t.fw + 'px solid ' + (rgba(t.fc || '#00000000') || 'transparent') + ';outline-offset:-' + t.fw + 'px;' : '') +
       (t.bw ? 'background-color:' + (rgba(t.bc || '#00000000') || 'transparent') + ';' : '') +
       (p[0] === 0 ? 'left:10px;' : p[0] === 2 ? 'right:10px;' : 'left:50%;') + (p[1] === 0 ? 'top:10px;' : p[1] === 2 ? 'bottom:10px;' : 'top:50%;') + (p[0] === 1 || p[1] === 1 ? 'transform:translate(' + (p[0] === 1 ? '-50%' : '0') + ',' + (p[1] === 1 ? '-50%' : '0') + ');' : '');
@@ -649,7 +656,8 @@
           if (z.mc != null && z.mc > c) td.colSpan = z.mc - c + 1;
           if (z.mr != null && z.mr > r) td.rowSpan = z.mr - r + 1;
           var bg = z.bg ? rgba(z.bg) : t.bg ? rgba(t.bg) : 'transparent';
-          td.setAttribute('dir', dirOf(z.tx));
+          /* Sorani is read from the right whatever the first sign is: an emoji or RSI before it does not turn the line round */
+          td.setAttribute('dir', lg === 'ckb' && /[\u0621-\u06D5]/.test(z.tx || '') ? 'rtl' : dirOf(z.tx));
           /* a size given as a number: TradingView's cell is the text's own height with a third of it (2 px at least) around it
              (measured there: 1 → 5 px, 12 → 20, 14 → 24, 20 → 34 high) (Omid Dabbaghchi Mokri) */
           var nts = /^\d{1,3}(\.\d+)?$/.test(String(z.ts)) && +z.ts > 0 ? fpx(z.ts) : 0, pd = nts ? Math.max(2, Math.round(nts / 3)) : 0;
@@ -748,26 +756,30 @@
       '<div class="pm-itp" data-pane="in"></div><div class="pm-itp" data-pane="st"></div><div class="pm-row pm-pfoot"><button class="pm-btn" type="button" data-df></button><span class="pm-sp"></span><button class="pm-btn" type="button" data-x></button><button class="pm-btn pri" type="button" data-ok></button></div></div>');
     $('[data-tab=in]', wrap).textContent = T('is_inputs'); $('[data-tab=st]', wrap).textContent = T('is_style');
     $('[data-df]', wrap).textContent = T('pn_defaults'); $('[data-x]', wrap).textContent = T('cancel'); $('[data-ok]', wrap).textContent = T('ok');
-    /* Inputs */
+    /* Inputs. The Mokri strategy's names, choices and explanations follow its own Language choice, at once (mokri.js); the
+       values stay the script's own (Omid Dabbaghchi Mokri) */
+    var MK = P.Mokri && x.id === P.Mokri.pid ? P.Mokri : null, ML = MK ? MK.lang(W.ov) : '', INS = (sc.in || []).map(function (q) { return MK ? MK.input(q, ML) : q; }), SAY = [];
     var fin = $('[data-pane=in]', wrap), IV = {}, rows = {}, secs = {};
-    (sc.in || []).forEach(function (q) {
+    INS.forEach(function (q, qi) {
       var cur = W.ov[q.id] != null ? W.ov[q.id] : q.v != null ? q.v : q.df;
       IV[q.id] = cur;
       var host = fin;
       if (q.g) {
         host = secs[q.g];
-        if (!host) { host = secs[q.g] = h('<div class="pm-pgs"></div>'); var gh = h('<h4 class="pm-h4 pm-pgrp"></h4>'); gh.textContent = q.g; host.appendChild(gh); fin.appendChild(host); }
+        if (!host) { host = secs[q.g] = h('<div class="pm-pgs"></div>'); var gh = h('<h4 class="pm-h4 pm-pgrp" dir="auto"></h4>'); gh.textContent = q.g; SAY.push(function (Q) { gh.textContent = Q[qi].g; }); host.appendChild(gh); fin.appendChild(host); }
       }
       var row = q.il && rows[(q.g || '') + '|' + q.il];
       if (!row) { row = h('<div class="pm-prow"></div>'); host.appendChild(row); if (q.il) rows[(q.g || '') + '|' + q.il] = row; }
-      var cellEl = h('<label class="pm-pin"></label>'), ttl = h('<span class="pm-pt"></span>'), el;
-      ttl.textContent = q.t || q.id;
+      var cellEl = h('<label class="pm-pin"></label>'), ttl = h('<span class="pm-pt" dir="auto"></span>'), el;
+      /* the second input of one row has no name of its own: nothing is written there, as on TradingView */
+      ttl.textContent = q.t || (q.il ? '' : q.id); if (!ttl.textContent) ttl.hidden = true;
+      if (MK) SAY.push(function (Q) { if (!ttl.hidden) ttl.textContent = Q[qi].t || q.id; if (Q[qi].on && el && el.options) Q[qi].on.forEach(function (s, i) { if (el.options[i]) el.options[i].text = s || String(q.o[i]); }); else if (el && el.options && q.id !== 'in_0' && Array.isArray(q.o)) q.o.forEach(function (o, i) { if (el.options[i]) el.options[i].text = String(o); }); });
       function set(v) { IV[q.id] = v; }
       if (q.ty === 'bool') { el = h('<input type="checkbox">'); el.checked = !!cur; el.onchange = function () { set(el.checked); }; cellEl.appendChild(el); cellEl.appendChild(ttl); }
       else {
         cellEl.appendChild(ttl);
         if (q.ty === 'color') { el = colorCtl(cur, set); }
-        else if (Array.isArray(q.o) && q.o.length) { el = h('<select class="pm-in"></select>'); q.o.forEach(function (o) { var op = new Option(String(o), typeof o === 'number' ? 'n:' + o : 's:' + o); if (o === cur) op.selected = true; el.appendChild(op); }); el.onchange = function () { var v = el.value; set(v.slice(0, 2) === 'n:' ? +v.slice(2) : v.slice(2)); }; }
+        else if (Array.isArray(q.o) && q.o.length) { el = h('<select class="pm-in"></select>'); q.o.forEach(function (o, oi) { var op = new Option(q.on && q.on[oi] || String(o), typeof o === 'number' ? 'n:' + o : 's:' + o); if (o === cur) op.selected = true; el.appendChild(op); }); el.onchange = function () { var v = el.value; set(v.slice(0, 2) === 'n:' ? +v.slice(2) : v.slice(2)); if (MK && q.id === 'in_0') { var Q = (sc.in || []).map(function (z) { return MK.input(z, MK.lang({ in_0: IV.in_0 })); }); SAY.forEach(function (f) { f(Q); }); } }; }
         else if (q.ty === 'source') { el = h('<select class="pm-in"></select>'); SRC.forEach(function (o) { var op = new Option(o, o); if (o === cur) op.selected = true; el.appendChild(op); }); if (SRC.indexOf(cur) < 0) { var o2 = new Option(String(cur), String(cur)); o2.selected = true; el.appendChild(o2); el.disabled = true; } el.onchange = function () { set(el.value); }; }
         else if (q.ty === 'timeframe') { el = h('<select class="pm-in"></select>'); TFV.forEach(function (o) { var op = new Option(o || T('pn_chart_tf'), o); if (o === (cur || '')) op.selected = true; el.appendChild(op); }); el.onchange = function () { set(el.value); }; }
         else if (q.ty === 'int' || q.ty === 'float' || q.ty === 'price' || q.ty === 'time') {
@@ -779,7 +791,7 @@
         else { el = h('<input class="pm-in" type="text" dir="auto">'); el.value = cur == null ? '' : cur; el.oninput = function () { set(el.value); }; if (q.ty === 'symbol') { el.disabled = true; el.title = T('pn_sym_fixed'); } }
         cellEl.appendChild(el);
       }
-      if (q.tt) { var ti = h('<span class="pm-ptip-i" tabindex="0">i</span>'); ti.title = q.tt; ti.setAttribute('aria-label', q.tt); cellEl.appendChild(ti); }
+      if (q.tt) { var ti = h('<span class="pm-ptip-i" tabindex="0">i</span>'); ti.title = q.tt; ti.setAttribute('aria-label', q.tt); cellEl.appendChild(ti); SAY.push(function (Q) { ti.title = Q[qi].tt; ti.setAttribute('aria-label', Q[qi].tt); }); }
       row.appendChild(cellEl);
     });
     if (!(sc.in || []).length) { var e0 = h('<p class="pm-note"></p>'); e0.textContent = T('is_noin'); fin.appendChild(e0); }
@@ -842,13 +854,13 @@
     $$('[data-tab]', wrap).forEach(function (b) { b.onclick = function () { show(b.getAttribute('data-tab')); }; });
     show('in');
     function inputsOv() {
-      var ov = {}; (sc.in || []).forEach(function (q) { var v = IV[q.id], df = q.df; if (v == null || v === df || (typeof v === 'string' && typeof df === 'string' && v.toLowerCase() === df.toLowerCase() && q.ty === 'color')) return; ov[q.id] = v; });
+      var ov = {}; INS.forEach(function (q) { var v = IV[q.id], df = q.df; if (v == null || v === df || (typeof v === 'string' && typeof df === 'string' && v.toLowerCase() === df.toLowerCase() && q.ty === 'color')) return; ov[q.id] = v; });
       return ov;
     }
     $('[data-ok]', wrap).onclick = function () { done = true; W.ov = inputsOv(); if (!Object.keys(W.ov).length) delete W.ov; var s2 = sane(W); if (s2) x.pn = s2; else delete x.pn; app.closeModal(); cell.indsChanged(); };
     $('[data-x]', wrap).onclick = function () { app.closeModal(); };
     $('[data-df]', wrap).onclick = function () { done = true; delete x.pn; app.closeModal(); cell.indsChanged(); };
-    var m = app.modal(title(g) ? (sc.d.st || sc.d.t) : '', wrap, { wide: 1, onclose: function () { clearTimeout(tmr); if (!done) { if (orig) x.pn = orig; else delete x.pn; cell.indsChanged(); } } });
+    var m = app.modal(sc.d.st || sc.d.t || (app.indName ? app.indName(x) : ''), wrap, { wide: 1, onclose: function () { clearTimeout(tmr); if (!done) { if (orig) x.pn = orig; else delete x.pn; cell.indsChanged(); } } });
     if (m) { m.classList.add('pm-mside'); if (app.floatBox) app.floatBox(m); }
   }
 
