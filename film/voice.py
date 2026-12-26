@@ -23,6 +23,14 @@ def trim(a, sr):
     if not len(i): return a
     return a[max(0, i[0] - int(.03 * sr)):min(len(a), i[-1] + int(.09 * sr))]
 model = state = None; rep = []
+def hear(a, sr, ref):
+    """what Whisper makes of it; the silence after the voice keeps the last word, but too much of it makes Whisper repeat itself"""
+    out = []
+    for pad in (1.2, 4):
+        h = asr.transcribe(np.concatenate([np.zeros(int(.25 * sr), np.float32), a, np.zeros(int(pad * sr), np.float32)]), sr, "fa").replace("21", "بیست و یک").replace("۲۱", "بیست و یک").replace("200", "دویست").replace("100", "صد")
+        h = re.sub(r"(\S+(?:\s+\S+){0,3}?)(?:\s+\1){2,}.*$", r"\1", h); out.append((asr.cer(ref, h, "fa"), h))
+        if out[-1][0] < .05: break
+    c, h = min(out); return h, c
 def load():
     import subprocess; from pocket_tts import TTSModel
     m = TTSModel.load_model(config="hf://" + tts.POCKET_REPO + "/model.yaml"); cut = "/tmp/prompt5.wav"
@@ -50,7 +58,7 @@ for l in jobs:
             for i, p in enumerate(ps):
                 a = model.generate_audio(state, p).numpy().astype(np.float32).reshape(-1)
                 chunk.append(trim(a, sr)); chunk.append(np.zeros(int(.06 * sr), np.float32))
-            a = np.concatenate(chunk[:-1]); hyp = asr.transcribe(np.concatenate([a, np.zeros(int(6 * sr), np.float32)]), sr, "fa").replace("21", "بیست و یک").replace("۲۱", "بیست و یک").replace("200", "دویست").replace("100", "صد"); c = asr.cer(ref, hyp, "fa"); rate = len(a) / sr / max(1, len(ph))
+            a = np.concatenate(chunk[:-1]); hyp, c = hear(a, sr, ref); rate = len(a) / sr / max(1, len(ph))
             sc = c + (0.5 if rate > .14 or rate < .045 else 0)
             if best is None or sc < best[0]: best = (sc, a, hyp, round(rate, 3))
             if sc < .035 or (k >= 3 and sc < .09): break
