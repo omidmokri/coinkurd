@@ -135,35 +135,35 @@
 
   function hero(o) {
     var st = o.side, seg = o.w ? bare(o.w.tx).split(/\s+·\s+/) : [];
-    return '<section class="mk-hero ' + (st || 'no') + (o.open ? ' open' : '') + '">' +
+    return '<div class="mk-hero ' + (st || 'no') + (o.open ? ' open' : '') + '">' +
       '<div class="mk-sw"' + tip(o.pw) + '>' + sun(st, o.pwn || 0) + '</div>' +
       '<div class="mk-vd"><div class="mk-v"' + tip(o.v) + '><strong>' + rich(o.vt) + '</strong>' + (o.vn ? '<bdi class="n mk-vn" dir="ltr">' + esc(o.vn) + '</bdi>' : '') + '</div>' +
       (seg.length ? '<div class="mk-why"' + tip(o.w) + '>' + seg.map(function (q) { return '<span>' + rich(q) + '</span>'; }).join('') + '</div>' : '') +
-      (o.pw ? '<div class="mk-pw"' + tip(o.pw) + '><span>' + esc(o.pwl) + '</span><b>' + esc(o.pwv) + '</b></div>' : '') + '</div></section>';
+      (o.pw ? '<div class="mk-pw"' + tip(o.pw) + '><span>' + esc(o.pwl) + '</span><b>' + esc(o.pwv) + '</b></div>' : '') + '</div></div>';
   }
   function body(o, tall) {
     var s = hero(o), t = net(o), nx = o.tw.filter(function (c) { return c !== t; });
     if (o.rg) s += '<div class="mk-rg"' + tip(o.rg) + '>' + IC['🧭'] + '<span>' + rich(o.rgl) + '</span><b class="' + tone(o.rg.tc) + '">' + rich(o.rgv) + '</b></div>';
-    if (o.ch.length) s += '<section class="mk-ch">' + o.ch.map(function (q, i) { var k = tone(q[1].tc); return '<div class="' + k + '"' + tip(q[1].tt ? q[1] : q[0]) + '><small>' + rich(q[0].tx) + '</small><b class="n' + (bare(q[1].tx).length > 6 ? ' lo' : '') + '" dir="ltr">' + rich(q[1].tx) + '</b>' + meter(q[1], i) + '</div>'; }).join('') + '</section>';
+    if (o.ch.length) s += '<div class="mk-ch">' + o.ch.map(function (q, i) { var k = tone(q[1].tc); return '<div class="' + k + '"' + tip(q[1].tt ? q[1] : q[0]) + '><small>' + rich(q[0].tx) + '</small><b class="n' + (bare(q[1].tx).length > 6 ? ' lo' : '') + '" dir="ltr">' + rich(q[1].tx) + '</b>' + meter(q[1], i) + '</div>'; }).join('') + '</div>';
     if (o.wa) s += '<div class="mk-wa"' + tip(o.wa) + '>' + rich(o.wa.tx) + '</div>';
     var res = '';
     if (t) { var p = pair(t.tx); res += '<div class="mk-net ' + tone(t.tc) + '"' + tip(t) + '><small>' + esc(p[0]) + '</small><b class="n" dir="ltr">' + esc(p[1]) + '</b></div>'; }
     if (o.la) res += '<div class="mk-la"' + tip(o.la) + '><small>' + esc(bare(o.la.tx).replace(/[🟢🔴🟡⚪]/gu, '').trim()) + '</small>' + bars(o.la.tx) + '</div>';
     if (res) res = '<div class="mk-r1">' + res + '</div>';
     if (o.st.length || nx.length) res += '<dl class="mk-st">' + o.st.map(function (q) { return '<div' + tip(q[1].tt ? q[1] : q[0]) + '><dt>' + rich(q[0].tx) + '</dt><dd class="' + tone(q[1].tc) + '">' + rich(q[1].tx) + '</dd></div>'; }).join('') + nx.map(function (c) { var p2 = pair(c.tx); return '<div class="nx"' + tip(c) + '><dt>' + esc(p2[0]) + '</dt><dd class="' + tone(c.tc) + '">' + rich(p2[1]) + '</dd></div>'; }).join('') + '</dl>';
-    if (res) s += '<section class="mk-res">' + res + '</section>';
+    if (res) s += '<div class="mk-res">' + res + '</div>';
     var L = [];
     if (o.lv.length) L.push(['lv', bare((o.lh[0] || {}).tx), levels(o)]);
     if (o.en.length) L.push(['en', bare((o.eh[0] || {}).tx), engines(o)]);
     if (o.al.length) L.push(['al', bare(o.al[0].h[0].tx).replace(/^🔔\s*/, ''), events(o), o.al[0].h[0]]);
     if (L.length) {
-      if (tall) s += L.map(function (q) { return '<section class="mk-sec ' + q[0] + '">' + (q[0] === 'al' ? '<h4' + tip(q[3]) + '>' + esc(q[1]) + '</h4>' : '') + q[2] + '</section>'; }).join('');
+      if (tall) s += L.map(function (q) { return '<div class="mk-sec ' + q[0] + '">' + (q[0] === 'al' ? '<h4' + tip(q[3]) + '>' + esc(q[1]) + '</h4>' : '') + q[2] + '</div>'; }).join('');
       else {
         var on = L.filter(function (q) { return q[0] === S.tab; })[0] || L[0];
-        s += '<section class="mk-tabs"><div class="mk-tb" role="tablist">' + L.map(function (q) { return '<button type="button" role="tab" data-mt="' + q[0] + '" aria-selected="' + (q === on) + '"' + (q[3] ? tip(q[3]).replace(/ tabindex="0"/, '') : '') + '>' + esc(q[1]) + '</button>'; }).join('') + '</div><div class="mk-sec ' + on[0] + '" role="tabpanel">' + on[2] + '</div></section>';
+        s += '<div class="mk-tabs"><div class="mk-tb" role="tablist">' + L.map(function (q) { return '<button type="button" role="tab" data-mt="' + q[0] + '" aria-selected="' + (q === on) + '"' + (q[3] ? tip(q[3]).replace(/ tabindex="0"/, '') : '') + '>' + esc(q[1]) + '</button>'; }).join('') + '</div><div class="mk-sec ' + on[0] + '" role="tabpanel">' + on[2] + '</div></div>';
       }
     }
-    if (o.more.length) s += '<section class="mk-sec">' + plain(o.more) + '</section>';
+    if (o.more.length) s += '<div class="mk-sec">' + plain(o.more) + '</div>';
     return s;
   }
   function chev(up) { return sv('<path d="' + (up ? 'M3.5 10L8 5.5l4.5 4.5' : 'M3.5 6L8 10.5 12.5 6') + '"/>'); }
