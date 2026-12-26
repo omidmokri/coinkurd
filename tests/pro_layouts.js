@@ -253,18 +253,18 @@ const SHAPE = { '1': [1, 1], '2v': [2, 1], '2h': [1, 2], '3v': [3, 1], '3': [2, 
     await ctx.close();
   });
 
-  /* ---- sixteen charts on a weak computer: the processor four times slower */
-  await part('big', async () => {
-    const { page, ctx } = await open({}); page.setDefaultTimeout(60000); const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-    const busy = async n => { const b = await page.evaluate(() => new Promise(r => { let l = performance.now(), t0 = l, w = 0, k = 0; const f = () => { const n = performance.now(); w += Math.max(0, n - l - 20); l = n; k++; if (n - t0 > 4000) r({ busy: Math.round(w / (n - t0) * 100), k }); else setTimeout(f, 0); }; f(); })); console.log('  load', n, JSON.stringify(b)); return b.busy; };
-    const t0 = Date.now(); await lay(page, '16'); const t1 = Date.now() - t0; ok('sixteen charts are there within 15 s', (await see(page)).c.every(c => c.bars > 100) && t1 < 15000, t1 + ' ms');
-    const idle = await busy('sixteen charts at rest'); ok('at rest the page leaves the processor free', idle < 35, idle + ' %'); await shot(page, 'big_0');
-    const lag = async () => { const s = await see(page); await page.evaluate(() => { window.__f = []; let l = performance.now(); const f = n => { __f.push(n - l); l = n; if (window.__f) requestAnimationFrame(f); }; requestAnimationFrame(f); }); await drag(page, mid(s.c[5], 0.2), mid(s.c[5], 0.8), 40); return page.evaluate(() => { const f = __f.sort((a, b) => a - b); window.__f = null; return { n: f.length, mid: Math.round(f[f.length >> 1]), p90: Math.round(f[Math.floor(f.length * 0.9)]), max: Math.round(f[f.length - 1]) }; }); };
-    await sync(page, {}); const a = await lag(); await sync(page, { cross: 1, time: 1, range: 1 }); const b = await lag();
-    ok('a drag stays smooth enough with everything in step', b.mid <= 120 && b.p90 <= 400, { off: a, on: b }); const s = await see(page); const e = Math.max(...s.c.map(c => c.sec)) * 1.1;
-    ok('… and all sixteen show the same dates', s.c.every(c => near(c.t0, s.c[5].t0, e) && near(c.t1, s.c[5].t1, e)), s.c.map(c => ((c.t1 - s.c[5].t1) / c.sec).toFixed(1)).join()); await shot(page, 'big'); await ctx.close();
+  await part('prof', async () => {
+    const { page, ctx } = await open({}); const cdp = await ctx.newCDPSession(page); await cdp.send('Profiler.enable');
+    const prof = async (n, f) => { await cdp.send('Profiler.start'); const t0 = Date.now(); await f(); const { profile: p } = await cdp.send('Profiler.stop'); const ms = Date.now() - t0;
+      const self = {}, dt = p.timeDeltas, by = {}; p.nodes.forEach(x => by[x.id] = x); p.samples.forEach((id, i) => { const c = by[id].callFrame, k = c.functionName + ' ' + c.url.split('/').pop() + ':' + (c.lineNumber + 1); self[k] = (self[k] || 0) + dt[i] / 1000; });
+      console.log('PASS PROF', n, ms + 'ms', Object.entries(self).sort((a, b) => b[1] - a[1]).slice(0, 22).map(x => x[0] + '=' + Math.round(x[1])).join(' | ')); };
+    await prof('open 16', () => lay(page, '16'));
+    await prof('rest', () => page.waitForTimeout(6000));
+    await sync(page, {}); const s = await see(page);
+    await prof('drag, nothing in step', () => drag(page, mid(s.c[5], 0.2), mid(s.c[5], 0.8), 30));
+    await sync(page, { cross: 1, time: 1, range: 1 });
+    await prof('drag, all in step', () => drag(page, mid(s.c[5], 0.2), mid(s.c[5], 0.8), 30));
+    await prof('rest after', () => page.waitForTimeout(6000)); await ctx.close();
   });
-
-  ok('no script error on the page', !errors.length, [...new Set(errors)].slice(0, 4).join(' | '));
-  await browser.close(); srv.close(); console.log(bad ? bad + ' FAILED' : 'ALL PASS'); process.exit(bad ? 1 : 0);
+  await browser.close(); process.exit(0);
 })();

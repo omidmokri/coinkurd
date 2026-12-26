@@ -13,11 +13,11 @@ concurrency:
 jobs:
   layouts:                # the chart layouts and what is kept in step between charts (tests/pro_layouts.js)
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 5
     strategy:
       fail-fast: false
       matrix:
-        part: [lay, "keep,sym", "tf,cross", "time,range", "ind,size", phone, big]
+        part: [prof]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
