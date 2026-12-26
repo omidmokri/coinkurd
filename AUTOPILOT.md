@@ -2165,3 +2165,7 @@ is untouched.
 - **The dashboard of Kurdistani Mokri Strategy** (owner, 2026-12-26: «داشبورد را با زیباترین UI UX فوق حرفه ای مزین کن»): `assets/pro/mokridash.js` + `mokridash.css` read the finished tables of the picture and show the
   same words, figures and explanations in a column beside the chart (folded: one line under it; phone: half and half), so nothing lies on the candles. No figure is worked out there; an unknown row is shown as it
   stands. `pine.js` `placeTables` and `m3x.js` `tables()` ask `P.MDash` first. Test: `node tests/test_mokridash.js`. Don't use the class `nx` inside it: `nx.css` gives it a full screen's height.
+- **«ارزش بازار» (Market cap)** in the Tools menu of /market/ (owner, 2026-12-26: «اسمش رو به این تغییر بده ارزش بازار … اسامی کوین ها رو وقتی ماوس روشن هست نشان بده»): the window that was called Market heatmap,
+  `heat()` in `assets/pro/xtools.js`; the page /heatmap/ keeps its own name. The coin under the pointer is framed and a box beside the pointer names it (symbol, name, change, price, market value, 24h volume); on a
+  touch screen the first tap names the coin and the second opens its chart; Tab does the same from the keyboard. The box and the line under the map are made once and only their words change, and the window has no blur behind
+  it, so it stays smooth on a slow laptop (four times slower processor: 83 ms a frame before, 17 after). A number with its unit is always one left-to-right piece (`num()`), never plain text inside a Persian sentence.
