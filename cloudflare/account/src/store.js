@@ -1,6 +1,7 @@
 /* D1 access: users, identities, sessions, short-lived flows, rate limits and the encrypted saved data. */
 import { randId, sha256hex, b64u, unb64u, enc, dec } from './util.js';
 import Merge from '../../../assets/account/merge.js';
+import { forget, join } from './alerts.js';
 
 export const SESSION_DAYS = 90;
 export const MAX_KEYS = 600;          // rows, deletion records included
@@ -99,6 +100,7 @@ export async function identities(env, uid) {
 }
 
 export async function deleteUser(env, uid) {
+  await forget(env, uid);
   await env.DB.batch([
     env.DB.prepare('DELETE FROM data WHERE user_id=?1').bind(uid),
     env.DB.prepare('DELETE FROM passkeys WHERE user_id=?1').bind(uid),
@@ -174,6 +176,7 @@ export async function joinUsers(env, into, from) {
     env.DB.prepare('DELETE FROM sessions WHERE user_id=?1').bind(from),
   ]);
   for (let i = 0; i < changes.length; i += 50) await writeData(env, into, changes.slice(i, i + 50));
+  await join(env, into, from);
   await deleteUser(env, from);
 }
 

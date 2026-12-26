@@ -105,3 +105,30 @@ jobs:
       - name: The script editor
         env: { PW: /tmp/pw/node_modules/playwright, ONLY: "${{ matrix.part }}" }
         run: node tests/pro_pine.js /tmp/shots-pine
+  # Alerts to «فضای من» and e-mail: the account's part, the service that checks with the site closed, and both pages in a browser
+  # against the real account code (tests/pro_notify.js). No mail leaves. Omid Dabbaghchi Mokri
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [out, lang, way]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: node --test cloudflare/account/test/alerts.test.mjs && node tests/test_alert_server.mjs
+      - name: Install Playwright (uses the runner's own Chrome)
+        env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" }
+        run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
+      - name: From the tick to the inbox and the mail
+        env: { PW: /tmp/pw/node_modules/playwright, ONLY: "${{ matrix.part }}" }
+        run: node tests/pro_notify.js /tmp/shots-notify
+      - name: Keep the screenshots on a side branch, shots-notify-… (never main)
+        if: always()
+        run: |
+          [ -d /tmp/shots-notify ] || exit 0
+          cd /tmp/shots-notify && git init -q && git checkout -q -b shots && git add -A
+          git -c user.name="keep-check" -c user.email="actions@users.noreply.github.com" commit -q -m "notify ${GITHUB_SHA::7}" || exit 0
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "shots:shots-notify-${{ matrix.part }}"

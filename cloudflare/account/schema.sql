@@ -14,3 +14,12 @@ CREATE TABLE IF NOT EXISTS data       (user_id TEXT NOT NULL, k TEXT NOT NULL, v
 CREATE INDEX IF NOT EXISTS data_rev ON data(user_id, rev);
 CREATE TABLE IF NOT EXISTS flows      (id TEXT PRIMARY KEY, kind TEXT NOT NULL, data TEXT NOT NULL, expires INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS rate       (k TEXT PRIMARY KEY, n INTEGER NOT NULL, reset INTEGER NOT NULL);
+-- the chart's alerts to «فضای من» and e-mail (src/alerts.js). box: sealed with DATA_KEY. ref: the random name the checking service knows a rule by.
+CREATE TABLE IF NOT EXISTS al_rules   (user_id TEXT NOT NULL, aid TEXT NOT NULL, ref TEXT NOT NULL UNIQUE, h TEXT, gen INTEGER NOT NULL, dest INTEGER NOT NULL,
+                                       exp INTEGER NOT NULL DEFAULT 0, box TEXT, upd INTEGER NOT NULL, t INTEGER NOT NULL, no INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (user_id, aid));
+CREATE INDEX IF NOT EXISTS al_rules_upd ON al_rules(upd);
+CREATE TABLE IF NOT EXISTS al_events  (user_id TEXT NOT NULL, ek TEXT NOT NULL, aid TEXT NOT NULL, t INTEGER NOT NULL, box TEXT, seen INTEGER NOT NULL DEFAULT 0,
+                                       hid INTEGER NOT NULL DEFAULT 0, late INTEGER NOT NULL DEFAULT 0, mail INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (user_id, ek));
+CREATE INDEX IF NOT EXISTS al_events_t ON al_events(user_id, t);
+CREATE TABLE IF NOT EXISTS al_mail    (user_id TEXT PRIMARY KEY, eh TEXT NOT NULL, sh TEXT NOT NULL UNIQUE, box TEXT NOT NULL, created INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS al_meta    (k TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0, v TEXT);

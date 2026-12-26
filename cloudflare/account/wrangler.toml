@@ -17,6 +17,8 @@ EXTRA_ORIGINS = "https://www.entekhab.net,android:apk-key-hash:ekI3rmKYEl7q6U-So
 TG_BOT_NAME = ""
 EMAIL_FROM = ""
 EMAIL_DAILY = "90"
+ALERT_FROM = ""             # sender of the chart's alert mails; empty (or no RESEND_KEY) = e-mail for alerts is off (src/alerts.js)
+ALERT_DAILY = "80"          # alert mails a day, all people together
 NEW_DAILY = "2000"          # new accounts a day, all together (each network: 10)
 
 [[d1_databases]]
@@ -29,4 +31,4 @@ database_id = "3a965847-6a60-4c2d-bf3a-fad7c491bd49"
 #   GITHUB_CLIENT_ID      GITHUB_CLIENT_SECRET
 #   GOOGLE_CLIENT_ID      GOOGLE_CLIENT_SECRET
 #   TG_BOT_TOKEN          a bot used only for sign-in, its domain set to entekhab.net in @BotFather (whoever holds this token can sign in as anyone with Telegram)
-#   RESEND_KEY            (email links; optional)
+#   RESEND_KEY            (email links with EMAIL_FROM, alert mails with ALERT_FROM; optional)

@@ -391,8 +391,10 @@
   /* ---- switching alerts on and off, deleting them, and the reset: each writes the very store its page reads
      (/market reads ek_pro_alerts, ek_pro_plans and ek_pro_evalerts; every page's ui.js reads ek_alerts), so a
      change here stops the alert wherever it runs, in this tab, in another tab and, when signed in, on other devices */
+  /* switched on again: it counts from this moment, as on /market, so what it rang for before is over (Omid Dabbaghchi Mokri) */
+  function fromNow(a, on) { if (on && !a.on) { a.from = Date.now(); delete a.bar; delete a.ms; } a.on = on; }
   function setOn(src, ref, on) {
-    if (src === 'market') { ls.set('ek_pro_alerts', arr('ek_pro_alerts').map(function (a) { if (a && String(a.id) === ref) a.on = !!on; return a; })); }
+    if (src === 'market') { ls.set('ek_pro_alerts', arr('ek_pro_alerts').map(function (a) { if (a && String(a.id) === ref) fromNow(a, !!on); return a; })); }
     else if (src === 'plan') { ls.set('ek_pro_plans', arr('ek_pro_plans').map(function (p) { if (p && String(p.id) === ref) { if (on) delete p.mute; else p.mute = true; } return p; })); }
     else if (src === 'me') { ls.set('ek_alerts', arr('ek_alerts').map(function (r) { if (r && String(r.id) === ref) { if (on) delete r.off; else r.off = true; } return r; })); }
     else if (src === 'cal') { var EV = ls.get('ek_pro_evalerts', null); if (EV && typeof EV === 'object') { if (on) delete EV.off; else EV.off = true; ls.set('ek_pro_evalerts', EV); } }
@@ -407,7 +409,7 @@
   function keepUndo(msg) { undoBk = snap(); aMsg = msg; clearTimeout(undoT); undoT = setTimeout(function () { undoBk = null; aMsg = ''; renderAlertC(); }, 15000); }
   function allOnOff(on) {
     keepUndo(on ? t().aOnDone : t().aOffDone);
-    ls.set('ek_pro_alerts', arr('ek_pro_alerts').map(function (a) { if (a) a.on = !!on; return a; }));
+    ls.set('ek_pro_alerts', arr('ek_pro_alerts').map(function (a) { if (a) fromNow(a, !!on); return a; }));
     ls.set('ek_alerts', arr('ek_alerts').map(function (r) { if (r) { if (on) delete r.off; else r.off = true; } return r; }));
     ls.set('ek_pro_plans', arr('ek_pro_plans').map(function (p) { if (p && p.status !== 'closed') { if (on) delete p.mute; else p.mute = true; } return p; }));
     var EV = ls.get('ek_pro_evalerts', null); if (EV && typeof EV === 'object') { if (on) delete EV.off; else EV.off = true; ls.set('ek_pro_evalerts', EV); }
@@ -504,6 +506,7 @@
     }
     return '';
   }
+  self.ekCondText = condTxt;          /* the inbox and the server's copy of an alert say it the same way (inbox.js) */
   function getCoins() {
     if (mkCoins) return Promise.resolve(mkCoins);
     return fetch('/data/market.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {

@@ -70,17 +70,53 @@
     SND.forEach(function (s) { opt(k, s, T('al_s_' + s)); }); k.value = SND.indexOf(z.snd) >= 0 ? z.snd : 'ring'; SDUR.forEach(function (s) { opt(dur, String(s), s ? T('al_sFor', { n: s }) : T('al_sOnce')); }); dur.value = SDUR.indexOf(+z.sd) >= 0 ? String(z.sd) : '0';
     pl.title = pl.ariaLabel = T('al_listen'); pl.onclick = function () { tone(k.value); }; k.addEventListener('change', function () { tone(k.value); }); sx.appendChild(k); sx.appendChild(dur); sx.appendChild(pl);
     if (!A.st().sound) { var off = h('<div class="al-warn"><span></span><button type="button" class="pm-btn sm"></button></div>'); $('span', off).textContent = T('al_sndOff'); $('button', off).textContent = T('al_sndOn'); $('button', off).onclick = function () { A.st().sound = 1; A.save(); off.remove(); }; sn.appendChild(off); }
+    /* the visitor's own places: the inbox in «فضای من» and the confirmed e-mail (assets/account/alerts.js). Off until ticked */
+    var X = window.ekAlerts, bx = null, em = null, want = { ib: z.ib === 1, em: z.em === 1 }, FL = null;
+    if (X) {
+      bx = row('ib', false, 'al_nBox', ''); em = row('em', false, 'al_nMail', '');
+      ['ib', 'em'].forEach(function (n) { $('[name=' + n + ']', el).addEventListener('change', function () { want[n] = this.checked; if (o.on) o.on(); places(); }); });
+      var priv = h('<p class="al-where al-np"></p>'); el.appendChild(priv); priv.textContent = T('al_nPriv'); places(); if (X.signed()) X.info().then(places, places);
+      var un = X.on(function (w) { if (!el.isConnected) { if (el._was) un(); return; } if (w === 'info') places(); }); setTimeout(function () { el._was = 1; }, 3000);
+    }
+    function link(host, key, fn) { var b = h('<button type="button" class="pm-btn sm"></button>'); b.textContent = T(key); b.onclick = fn; host.appendChild(b); return b; }
+    function places() {
+      var on = X.signed(), I = on && X.now(), bi = $('input', bx), ei = $('input', em), nb = $('.al-nx', bx), a = o.draft && o.draft(), lag = a && I ? X.reach(a) : 0; nb.innerHTML = '';
+      bi.disabled = !on; bi.checked = on && want.ib; $('small', bx).textContent = T(on ? 'al_nBoxD' : 'al_nSign');
+      if (!on) link(nb, 'al_nIn', function () { window.open('/me/', '_blank', 'noopener'); });
+      var can = !!(I && I.mail && I.mail.can), to = I && I.mail && I.mail.to; ei.disabled = !on || !to; ei.checked = on && !!to && want.em;
+      $('small', em).textContent = !on ? T('al_nSign') : !I ? '…' : !can ? T('al_nMailNo') : to ? T('al_nMailTo', { m: lri(to) }) : T('al_nMailD');
+      var me = $('.al-nx', em); if (!(on && can && !to)) { me.innerHTML = ''; FL = null; } else if (!me.firstChild) mailForm(me);
+      priv.textContent = (on && (want.ib || want.em) && a ? (lag ? T('al_nSrv', { n: A.loc(Math.max(2, Math.ceil(lag / 60) + 1)) }) : T(I && I.server && I.server.now - I.server.seen > 9e5 ? 'al_nSrvOff' : 'al_nSrvNo')) + ' ' : '') + T('al_nPriv');
+    }
+    function mailForm(host) {
+      host.innerHTML = ''; var i = h('<input class="pm-in" type="email" dir="ltr" autocomplete="email" inputmode="email" maxlength="254">'), b, e = h('<small class="al-me" role="status"></small>'), dead = false; i.placeholder = i.ariaLabel = T('al_nMailP');
+      function say(k, v) { e.textContent = k ? T(k, v) : ''; }
+      function fail(x) { b.disabled = false; var c = x && x.code; say(c === 'bad_email' ? 'al_eMail' : c === 'bad_code' ? 'al_eCode' : c === 'expired' ? 'al_eCodeOld' : c === 'slow_down' ? 'al_eSlow' : 'al_eNet'); if (c === 'expired' || (c === 'slow_down' && FL)) { FL = null; mailForm(host); $('small', host).textContent = T(c === 'expired' ? 'al_eCodeOld' : 'al_eSlow'); } }
+      function go() {
+        if (b.disabled) return; b.disabled = true; say('');
+        if (!FL) X.mailStart(i.value).then(function (r) { FL = r.flow; b.disabled = false; b.textContent = T('al_nCodeOk'); i.value = ''; i.type = 'text'; i.inputMode = 'numeric'; i.autocomplete = 'one-time-code'; i.maxLength = 12; i.placeholder = i.ariaLabel = T('al_nCodeP'); say('al_nCodeTo', { m: lri(r.to) }); i.focus(); }, fail);
+        else { var c = numIn(i.value); X.mailConfirm(FL, c >= 0 ? ('00000' + c).slice(-6) : '').then(function () { FL = null; want.em = true; host.innerHTML = ''; places(); }, fail); }
+      }
+      host.appendChild(i); b = link(host, 'al_nCode', go); host.appendChild(e); i.addEventListener('keydown', function (ev) { ev.stopPropagation(); if (ev.key === 'Enter') { ev.preventDefault(); go(); } if (ev.key === 'Escape') A.closeModal(); });
+    }
     var tg = null; if (o.bot) { tg = row('tg', false, 'al_nTg', 'al_nTgD'); }
     return { el: el, tg: function (ok) { if (tg) tg.classList.toggle('no', !ok); if (tg) { $('input', tg).disabled = !ok; $('small', tg).textContent = T(ok ? 'al_nTgD' : 'al_nTgNo'); } }, wantsTg: function () { return !!tg && !$('input', tg).disabled && $('input', tg).checked; },
       read: function (a) {
-        var c = function (n) { return $('[name=' + n + ']', el).checked; }; ['ts', 'nt', 'snd', 'sd'].forEach(function (q) { delete a[q]; });
+        var c = function (n) { return $('[name=' + n + ']', el).checked; }; ['ts', 'nt', 'snd', 'sd', 'ib', 'em'].forEach(function (q) { delete a[q]; });
         if (!c('ts')) a.ts = false; if (!c('nt')) a.nt = false; if (!c('snd')) a.snd = false; else if (k.value !== 'ring') a.snd = k.value; if (+dur.value) a.sd = +dur.value;
-      }, keep: function (a) { S.set(DEFK, { ts: a.ts, nt: a.nt, snd: a.snd, sd: a.sd }); if (a.nt !== false && perm() === 'default') try { Promise.resolve(Notification.requestPermission()).then(function () { paintViews(true); }); } catch (e) { } } };
+        if (X && X.signed()) { if (want.ib) a.ib = 1; if (want.em && (!X.now() || X.now().mail.to)) a.em = 1; }
+      }, places: function () { if (X) places(); }, keep: function (a) { S.set(DEFK, { ts: a.ts, nt: a.nt, snd: a.snd, sd: a.sd, ib: a.ib, em: a.em }); if (a.nt !== false && perm() === 'default') try { Promise.resolve(Notification.requestPermission()).then(function () { paintViews(true); }); } catch (e) { } } };
   }
   /* where this alert is looked at, in one plain sentence */
   function whereKey(a) {
+    if (window.ekAlerts && (a.ib || a.em) && ekAlerts.signed() && ekAlerts.now()) return ekAlerts.reach(a) ? 'al_wAcct' : 'al_wAcctNo';
     var known = (a.k === 'price' || (a.k === 'ind' && /^(rsi|ma|xma)$/.test(a.ind && a.ind.id))) && /^[A-Z0-9]{1,12}$/.test(a.sym);
     if (known && window.ekPush && ekPush.state && ekPush.state().live) return 'al_wPush'; return known ? 'al_wSite' : 'al_wMarket';
+  }
+  /* a market that is closed now: currencies and the ounce at the weekend (Friday to Sunday 22:00 UTC), Iran's market when its price has stood for hours */
+  function shut(sym) {
+    var k = kind(sym), t = P.tickers.d[sym], z = new Date(), w = z.getUTCDay(), hr = z.getUTCHours();
+    return k === 'fx2' ? w === 6 || (w === 5 && hr >= 22) || (w === 0 && hr < 22) : k === 'ir' ? !!(t && t.t && Date.now() - t.t > 4 * 36e5) : false;
   }
   function freshText(sym) {                                 /* the source of the price and how fresh it is */
     var I = P.inst(sym) || {}, k = I.kind, t = P.tickers.d[sym], age = t && P.pxAge ? P.pxAge(t) : '', from = P.pxFrom && P.pxFrom(t) || { usdt: 'Binance', xq: 'Binance', perp: 'Binance Futures', irt: 'Binance × tgju', fiat: 'Binance', ir: 'tgju', fut: 'Bybit', bs: 'Bitstamp', ratio: 'Entekhab', fx2: I.metal ? 'Swissquote' : 'Dukascopy' }[k] || (I.src === 'site' ? 'Entekhab' : I.src) || '';
@@ -138,7 +174,7 @@
     function cur() { return SRC[SR.value] || SRC.price; }
 
     /* ---- the lines under it follow the choice */
-    var trig = trigPart({ on: ui }, E0), exp = expPart({}, E0), ntf = ntfPart({ bot: 1 }, E0), msg = msgPart({ draft: function () { var r = build(); return r.a || null; }, live: live }, E0);
+    var trig = trigPart({ on: ui }, E0), exp = expPart({}, E0), ntf = ntfPart({ bot: 1, draft: function () { try { var r = build(); return r.a || null; } catch (e) { return null; } } }, E0), msg = msgPart({ draft: function () { var r = build(); return r.a || null; }, live: live }, E0);
     G.appendChild(trig.el); G.appendChild(exp.el); var wh = h('<p class="al-where"></p>'); G.appendChild(wh); $('[data-p=msg]', f).appendChild(msg.el); $('[data-p=ntf]', f).appendChild(ntf.el);
     var ms0 = Math.max(60, minSec(sym)), tf0 = E0 ? (E0.tf || E0.btf) : cell.cfg.tf;
     A.st().fav.concat(['5m', '15m', '1h', '4h', '1d', '1w', tf0]).filter(function (x, i, L) { var t = P.parseTF(x); return L.indexOf(x) === i && t && !t.tick && t.sec >= ms0; }).sort(function (a, b) { return secOf(a) - secOf(b); }).forEach(function (x) { opt(TF, x, A.tfLabel(x)); });
@@ -221,7 +257,7 @@
     /* ---- what it means right now: the distance, the value, a warning when it would ring at once */
     function paint() {
       var r = build(), a = r.a, p = live(), t = ''; $('.al-sym .pm-num', f).textContent = p != null ? fmtP(sym, p) : '—'; ERR.hidden = true;
-      ntf.tg(!!a && botOK(a)); wh.textContent = a ? T(whereKey(a)) : '';
+      ntf.tg(!!a && botOK(a)); if (a) ntf.read(a); wh.textContent = a ? T(whereKey(a)) + (shut(sym) ? ' ' + T('al_shut') : '') : '';
       if (a && p != null) {
         if (a.k === 'price' && PCT[a.c]) t = T('pctTargets', { p: px(sym, p), t: targets(a).map(function (v) { return px(sym, v); }).join(' / ') });
         else if (a.k === 'price') { var ds = p ? (a.v / p - 1) * 100 : 0; t = Math.abs(ds) < 0.005 ? T('al_same') : T('al_dist', { d: lri((ds >= 0 ? '+' : '−') + Math.abs(ds).toFixed(2) + '%') }); if (a.c === 'up' && p >= a.v) t += ' ' + T('al_isUp'); if (a.c === 'down' && p <= a.v) t += ' ' + T('al_isDn'); }
@@ -258,7 +294,7 @@
       if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && isFinite(numIn(z.value))) { e.preventDefault(); var v = numIn(z.value), st = z === V || z === V2 ? (cur().t === 'price' && !PCT[C.value] && !/p$/.test(C.value) ? Math.pow(10, -prec(sym, v)) * (Math.abs(v) > 1000 ? 100 : 1) : 1) : 1; v += (e.key === 'ArrowUp' ? 1 : -1) * st * (e.shiftKey ? 10 : 1); z.value = dec(+v.toPrecision(12)); paint(); }
     }); });
     var mb = $('.al-more', f); if (mb) { mb.textContent = '+ ' + T('al_more'); mb.onclick = function () { A.closeModal(); P.smartAlert(cell); }; }
-    f._tab = function (k) { if (k === 'msg') msg.say(); };
+    f._tab = function (k) { if (k === 'msg') msg.say(); if (k === 'ntf') ntf.places(); if (k === 'set') paint(); };
     var go = tabs(f, TABS);
     function err(k, el) { go('set'); ERR.textContent = T(k); ERR.hidden = false; if (el) try { el.focus(); el.select && el.select(); } catch (e) { } }
     f.onsubmit = function (e) {
@@ -284,8 +320,8 @@
     ex.value = E0 ? E0.expr : o && o.expr || 'ta.rsi(close, 14) < 30 and close > ta.ema(close, 200) and volume > 1.5 * ta.sma(volume, 20)'; var t0 = E0 ? E0.tf : o && o.tf || cell.cfg.tf;
     ['1m', '5m', '15m', '1h', '4h', '1d'].concat([t0]).filter(function (x, i, a) { var t = P.parseTF(x); return a.indexOf(x) === i && t && !t.tick && t.sec >= Math.max(60, minSec(sym)); }).forEach(function (x) { opt(tf, x, A.tfLabel(x)); }); tf.value = t0; if (!tf.value) tf.selectedIndex = 0;
     function draft() { return { id: E0 ? E0.id : P.uid(), sym: sym, k: 'multi', expr: ex.value.replace(/\s+/g, ' ').trim(), tf: tf.value, on: true, at: E0 ? E0.at : Date.now(), msg: '' }; }
-    var trig = trigPart({}, E0), exp = expPart({}, E0), ntf = ntfPart({}, E0), msg = msgPart({ draft: draft }, E0); trig.modes(['once', 'close'], 'al_onClose'); G.appendChild(trig.el); G.appendChild(exp.el); $('[data-p=msg]', f).appendChild(msg.el); $('[data-p=ntf]', f).appendChild(ntf.el);
-    ex.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Escape') A.closeModal(); }); f._tab = function (k) { if (k === 'msg') msg.say(); }; var go = tabs(f, TABS);
+    var trig = trigPart({}, E0), exp = expPart({}, E0), ntf = ntfPart({ draft: draft }, E0), msg = msgPart({ draft: draft }, E0); trig.modes(['once', 'close'], 'al_onClose'); G.appendChild(trig.el); G.appendChild(exp.el); $('[data-p=msg]', f).appendChild(msg.el); $('[data-p=ntf]', f).appendChild(ntf.el);
+    ex.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Escape') A.closeModal(); }); f._tab = function (k) { if (k === 'msg') msg.say(); if (k === 'ntf') ntf.places(); }; var go = tabs(f, TABS);
     f.onsubmit = function (e) {
       e.preventDefault(); var a = draft(), c = P.script ? P.script.cond(a.expr) : { ok: false, err: '' }; function bad(t) { go('set'); ERR.textContent = t; ERR.hidden = false; }
       if (!c.ok) return bad(c.err || T('saE_script')); trig.read(a); var x = exp.read(a); if (x) return bad(T(x)); msg.read(a); ntf.read(a); A.closeModal(); P.alertParts.put(a, E0); A.toast(T(E0 ? 'al_saved' : 'alertSet', { c: saying(a) })); ntf.keep(a);
@@ -418,7 +454,7 @@
     L.slice(0, 200).forEach(function (a) {
       var st = status(a), r = h('<div class="pm-ar al-r' + (a.on ? '' : ' off') + '" data-id="' + esc(a.id) + '"><button type="button" class="al-go"><img alt="" width="22" height="22"><span class="pm-arb"><b></b><span class="al-c"></span></span><span class="al-aw" dir="ltr"></span></button><div class="al-r2"><small></small><span class="al-act"></span></div></div>');
       $('img', r).src = P.logo(a.sym); $('b', r).textContent = a.nm || P.pair(a.sym); $('.al-c', r).textContent = (a.nm ? name(a.sym) + ' ' : '') + condText(a); $('.al-aw', r).textContent = awayT(a); $('.al-aw', r).title = T('al_awayT');
-      var s = $('small', r), bits = [T('al_st_' + st), modeText(a)]; if (a.n) bits.push(T('fired', { n: A.loc(a.n) })); if (a.exp && !a.expd) bits.push(T('expUntil', { t: A.fmtD(Math.floor(a.exp / 1000)) })); if (a.ms) bits.push(T('al_msS', { t: A.fmtD(Math.floor(a.ms / 1000)) })); if (a.msg && !a.tx) bits.push(a.msg);
+      var s = $('small', r), bits = [T('al_st_' + st), modeText(a)]; if (a.n) bits.push(T('fired', { n: A.loc(a.n) })); if (a.exp && !a.expd) bits.push(T('expUntil', { t: A.fmtD(Math.floor(a.exp / 1000)) })); if (a.ms) bits.push(T('al_msS', { t: A.fmtD(Math.floor(a.ms / 1000)) })); if (a.ib) bits.push(T('al_nBoxS')); if (a.em) bits.push(T('al_nMailS')); if (a.msg && !a.tx) bits.push(a.msg);
       s.innerHTML = '<i class="al-dot ' + st + '"></i>'; s.appendChild(d.createTextNode(bits.join(' · ')));
       var go = $('.al-go', r); go.title = T('openChart'); go.onclick = function () { if (A.active().cfg.sym !== a.sym) A.applySym(a.sym); };
       var act = $('.al-act', r); function btn(k, icon, tip, fn, txt) { var b = h('<button type="button" class="pm-ib" data-a="' + k + '">' + (txt || ic(icon)) + '</button>'); b.title = b.ariaLabel = tip; b.onclick = function (e) { e.stopPropagation(); fn(b); }; act.appendChild(b); }
