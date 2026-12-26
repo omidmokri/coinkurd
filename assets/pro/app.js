@@ -1711,7 +1711,7 @@
     var leg = $('.pm-ohlc', this.el); if (!leg) return;
     var D = this.disp, n = D.length, live = !b; if (!b) { b = D[n - 1]; prev = D[n - 2]; }
     if (live) { this.tickHooks(); this.syncPL(); }
-    if (!b) { leg.textContent = ''; return; }
+    if (!b) { leg.textContent = leg._h = ''; return; }
     var ch = prev ? (b.c / prev.c - 1) * 100 : 0, cls = b.c >= b.o ? 'up' : 'dn', f = this.fmt.bind(this);
     var LS = st.look, out = '', dc = prev ? b.c - prev.c : 0, tk = LS.sDay && P.tickers && P.tickers.d[this.cfg.sym];
     if (LS.sVals) out += '<span>O <b class="' + cls + '">' + f(b.o) + '</b></span><span>H <b class="' + cls + '">' + f(b.h) + '</b></span><span>L <b class="' + cls + '">' + f(b.l) + '</b></span><span>C <b class="' + cls + '">' + f(b.c) + '</b></span>';
@@ -1720,11 +1720,11 @@
     if (tk && tk.chg != null && !this.blind) out += '<span class="pm-lday ' + (tk.chg >= 0 ? 'up' : 'dn') + '" title="' + esc(T('sDayH')) + '">' + esc(T('sDayL')) + ' ' + (tk.chg >= 0 ? '+' : '') + tk.chg.toFixed(2) + '%</span>';
     var wv = this._wv && this._wv.facts && !this.blind ? this._wv.facts(b) : null;
     if (wv) out += '<span class="pm-wv" dir="' + (RTL() ? 'rtl' : 'ltr') + '">' + wv.map(esc).join(' · ') + '</span>';
-    leg.innerHTML = out;
+    if (leg._h !== out) { leg._h = out; leg.innerHTML = out; }      /* the same words are not written again: every write makes the browser work out the page's styles once more */
     /* «جان روند»: a row of its own under the open, high, low and close (Omid Dabbaghchi Mokri) */
     var lw = $('.pm-lfw', this.el), ln = this._wv && this._wv.line ? this._wv.line(b) : '';
     if (ln && !lw) { lw = h('<div class="pm-lfw"></div>'); leg.parentNode.insertAdjacentElement('afterend', lw); }
-    if (lw) lw.innerHTML = ln;
+    if (lw && lw._h !== ln) { lw._h = ln; lw.innerHTML = ln; }
   };
   var PENDK = { err: 'oursFail', none: 'oursNoScene', calc: 'oursCalc', own: 'oursOwn' };   /* «our» indicator without a picture yet: what the legend says */
   /* the indicator rows on the price chart fold away behind one small arrow (TradingView's «hide indicator legend»),
