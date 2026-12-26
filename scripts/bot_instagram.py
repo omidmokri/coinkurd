@@ -33,7 +33,7 @@ BRANCH = "instagram-outbox"
 FEEDS = {"report": ("pending", "edition.json", BRANCH), "daily": ("pending-daily", "daily.json", "instagram-daily")}
 DAILY_AT = (5, 30)                            # UTC: nine in the morning in Tehran; the evening (17:30) is for the reels
 PAGE_APPROVED = True                          # the ten pictures on the Facebook Page: Omid's typed yes, 25 Dec 2026 12:30 UTC
-DAILY_APPROVED = True                         # daily_report.py on Instagram: Omid's typed yes, 25 Dec 2026 12:30 UTC
+DAILY_APPROVED = False                        # held 26 Dec 2026: Omid wants a finding from the site's tools, not the price. On again only after his typed yes
 MAX_AGE = timedelta(hours=2)                  # a report older than this is not handed over: its prices are stale
 CAP_MAX = 2200                                # Instagram's caption limit
 CFG = {"home": None, "tell": None, "daily": None}   # daily: a function of the time → (one to ten JPEGs, plain text)
