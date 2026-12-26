@@ -1,4 +1,4 @@
-/* the matrix's indicators and the regime rules, on series whose answer is known */
+/* Author: Omid Dabbaghchi Mokri. The matrix's indicators and the regime rules, on series whose answer is known */
 global.window = {}; require('../assets/pro/mtf.js'); require('../assets/pro/ind.js'); var P = window.PRO, M = P.mtfCalc, n = 0, bad = 0;
 function near(a, b, tol, what) { n++; if (!(Math.abs(a - b) <= tol)) { bad++; console.log('FAIL', what, 'got', a, 'want', b); } }
 function is(a, b, what) { n++; if (a !== b) { bad++; console.log('FAIL', what, 'got', a, 'want', b); } }
@@ -30,4 +30,9 @@ var r = M.row(up); is(r.trend, 'up', 'row trend'); is(r.lean, 'up', 'row lean');
 /* a fall that slows in absolute terms has a rising histogram: one vote against, so the row is not called down */
 is(M.row(dn).lean, 'flat', 'a slowing fall is not a clean down'); is(M.row(up.slice(0, 20)).err, 'short', 'row short');
 near(M.pct([1, 2, 3, 4], 3), 75, 1e-12, 'percentile');
+/* the technical rating: in a steady climb every average is under the price, with 15 averages and 11 oscillators at work */
+var ru = M.rating(up), rd = M.rating(dn); is(ru.ma.length, 15, '15 averages'); is(ru.os.length, 11, '11 oscillators'); is(ru.ma.filter(function (x) { return x.a === 1; }).length, 14, 'all but Ichimoku vote buy'); is(rd.ma.filter(function (x) { return x.a === -1; }).length, 13, 'in a slowing fall Hull runs ahead of the price, the other 13 vote sell');
+near(ru.rt, (ru.rtm + ru.rto) / 2, 1e-12, 'the mean of the halves'); is(M.rateOf(0.5), 'b', 'limit'); is(M.rateOf(0.51), 'sb', 'limit'); is(M.rateOf(-0.1), 'n', 'limit'); is(M.rateOf(-0.11), 's', 'limit'); is(M.rating(up.slice(0, 60)).ma.some(function (x) { return /200/.test(x.k); }), false, 'EMA 200 does not vote with 60 candles');
+/* months: closed on the first of the next one */
+is(M.closeOf(Date.UTC(2026, 1, 1) / 1000, 2592000, 1), Date.UTC(2026, 2, 1) / 1000, 'February'); is(M.closeOf(Date.UTC(2026, 10, 30, 22) / 1000, 2592000, 1), Date.UTC(2027, 0, 1) / 1000, 'December opened at 22:00 the evening before'); is(M.closeOf(1000, 60, 0), 1060, 'minutes');
 console.log('test_pro_mtf.js: ' + n + ' checks, ' + bad + ' failed'); process.exit(bad ? 1 : 0);

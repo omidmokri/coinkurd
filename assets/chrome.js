@@ -432,6 +432,7 @@
   d.addEventListener('selectionchange', function () { clearTimeout(bubT); bubT = setTimeout(placeBub, 260); });
   d.addEventListener('keydown', function (e) {
     if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyR') {
+      if (e.defaultPrevented) return;                    /* on /market/ Alt+R is «reset chart view»: the page took it, so nothing is read aloud (Omid Dabbaghchi Mokri) */
       e.preventDefault(); var s = selRange(), k = s ? s.cloneRange() : null;
       reader().then(function (R) { if (k) R.range(k); else if (R.playing) R.toggle(); else R.page(); });
     } else if (e.key === 'Escape') {
@@ -547,7 +548,7 @@
 
   /* the note pad's handle and key N on every page (assets/pad/); the pad itself is fetched on the first open. Omid Dabbaghchi Mokri */
   if (!window.ekPad && !/^\/kids(\/|$)/.test(location.pathname) && !d.querySelector('script[src*="/assets/pad/pad.js"]')) {
-    var nj = d.createElement('script'); nj.src = '/assets/pad/pad.js?v=11'; nj.defer = true; d.body.appendChild(nj);
+    var nj = d.createElement('script'); nj.src = '/assets/pad/pad.js?v=12'; nj.defer = true; d.body.appendChild(nj);
   }
 
   /* price and indicator alerts (ek_pro_alerts, also set by hand in «فضای من») are checked on every page, not only on
@@ -562,7 +563,7 @@
      Nobody else downloads a byte of it, and nothing on any page waits for it. */
   try {
     if (/"on":1/.test(localStorage.getItem('ek_sync') || '') && !d.querySelector('script[src*="/assets/account/sync.js"]')) {
-      ['config', 'merge', 'sync'].forEach(function (n) { var s = d.createElement('script'); s.src = '/assets/account/' + n + '.js?v=5'; s.async = false; d.body.appendChild(s); });
+      ['config', 'merge', 'sync'].forEach(function (n) { var s = d.createElement('script'); s.src = '/assets/account/' + n + '.js?v=6'; s.async = false; d.body.appendChild(s); });
     }
   } catch (e) { /* storage blocked: nothing to sync */ }
 

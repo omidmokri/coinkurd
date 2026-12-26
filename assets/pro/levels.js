@@ -91,7 +91,11 @@
   /* ---------------------------------------------------------------- what is kept, read back field by field */
   var MANY = [4, 6, 8, 12], KEY = 'ek_pro_lv', KT = 'ek_pro_lvt', KS = 'ek_pro_setups', SMAX = 24, SONE = 3;
   function num(v) { v = v == null || v === '' ? NaN : +v; return isFinite(v) ? v : null; }
-  function readCfg() { var o = S.get(KEY, null); o = o && typeof o === 'object' ? o : {}; return { on: o.on === true, s: Object.prototype.hasOwnProperty.call(K.SENS, o.s) ? o.s : 'mid', n: MANY.indexOf(o.n) >= 0 ? o.n : 6 }; }
+  var SRC = ['chart', '15m', '1h', '4h', '1d', '1w'], LAB = ['rec', 'price', 'off'], LEN = ['born', 'full', 'short'], COL = { up: '#ef4444', dn: '#22c55e' };
+  function readCfg() {
+    var o = S.get(KEY, null); o = o && typeof o === 'object' ? o : {}; function one(L, v) { return L.indexOf(v) >= 0 ? v : L[0]; } function hex(v, d) { return /^#[0-9a-f]{6}$/i.test(v || '') ? v : d; }
+    return { on: o.on === true, s: Object.prototype.hasOwnProperty.call(K.SENS, o.s) ? o.s : 'mid', n: MANY.indexOf(o.n) >= 0 ? o.n : 6, src: one(SRC, o.src), lab: one(LAB, o.lab), len: one(LEN, o.len), w: one([1, 2, 3], o.w), up: hex(o.up, COL.up), dn: hex(o.dn, COL.dn) };
+  }
   function readT() {
     var o = S.get(KT, null), r = {}; if (!o || typeof o !== 'object' || Array.isArray(o)) return r;
     Object.keys(o).slice(0, 300).forEach(function (k) { var x = o[k]; if (k.length < 80 && Array.isArray(x) && x[0] > 0 && x[1] > 0 && isFinite(x[0]) && isFinite(x[1])) r[k] = [+x[0], +x[1], x[2] ? 1 : 0]; }); return r;
@@ -111,6 +115,7 @@
 
   /* ---------------------------------------------------------------- figures and sentences */
   function D(x) { return A.loc(String(x)); }
+  function TF(x) { return A.tfLabel ? A.tfLabel(x) : x; }
   function pct(p, d) { return D((p * 100).toFixed(d == null ? 1 : d)) + (/^(fa|ckb|ar)$/.test(A.LANG()) ? '٪' : '%'); }
   function px(cell, p) { return D(cell.fmt(p)); }
   function when(cell, t) { return D(A.fmtD(t, 'date') + (cell.tfSec() < 86400 ? ' ' + A.fmtT(t, 'hm') : '')); }
@@ -119,23 +124,48 @@
   function say(k, a) { return esc(T(k)).replace(/\{(\w+)\}/g, function (m, n) { return a && a[n] != null ? '<bdi>' + esc(a[n]) + '</bdi>' : ''; }); }
 
   /* ---------------------------------------------------------------- the levels of one chart, once per closed candle */
+  function endOf(t, sec, tf) { var M = P.mtfCalc, m = /^(\d+)M$/.exec(tf || ''); return m && M && M.closeOf ? M.closeOf(t, sec, +m[1]) : t + sec; }      /* a month ends on the first of the next one, not after 30 days */
   function closedN(cell) {
     var B = cell.bars, n = B ? B.length : 0, R = cell.replay; if (!n) return 0;
     if (R) return Math.min(n, R.i + (R.sub && R.k >= 0 ? 0 : 1));
-    return B[n - 1].t + cell.tfSec() <= Date.now() / 1000 ? n : n - 1;
+    return endOf(B[n - 1].t, cell.tfSec(), cell.cfg.tf) <= Date.now() / 1000 ? n : n - 1;
   }
-  function keyOf(cell, n) { var B = cell.bars; return cell.cfg.sym + '|' + cell.cfg.tf + '|' + CF.s + '|' + n + '|' + B[0].t + '|' + B[n - 1].t; }
+  /* the candles the levels are read from: the chart's own, or those of the timeframe chosen in the settings. Another
+     timeframe's candles are asked for once and again when its next candle has closed. st: ok | load | few | fail | tf */
+  var EXT = {}, MIN = 60;
+  function srcTf(cell) { return CF.src === 'chart' ? cell.cfg.tf : CF.src; }
+  function source(cell) {
+    var tf = srcTf(cell), n = closedN(cell);
+    if (tf === cell.cfg.tf) return { tf: tf, B: cell.bars, n: n, st: n >= MIN ? 'ok' : cell.bars && cell.bars.length ? 'few' : 'load' };
+    if (!P._mtf || !P._mtf.read) return { tf: tf, B: [], n: 0, st: 'load' };
+    var k = cell.cfg.sym + '|' + tf, e = EXT[k], sec = P.parseTF(tf).sec, now = Date.now();
+    if (!e || (!e.p && now > e.until)) {
+      e = EXT[k] = { B: e ? e.B : null, st: e && e.B ? 'ok' : 'load', until: 0, p: 1 };
+      P._mtf.read(cell.cfg.sym, tf).then(function (B) { e.B = B; e.st = 'ok'; e.until = Math.min(now + 36e5, (Math.floor(now / 1000 / sec) + 1) * sec * 1000 + 4000); }, function (x) { if (!e.B) e.st = x && x.message === 'tf' ? 'tf' : 'fail'; e.until = now + 60000; }).then(function () { e.p = 0; redraw(); if (e.on) { var f = e.on; e.on = null; f(); } });
+    }
+    var B = e.B || [], m = B.length; if (cell.replay && n) { var end = endOf(cell.bars[n - 1].t, cell.tfSec(), cell.cfg.tf); while (m && endOf(B[m - 1].t, sec, tf) > end) m--; }
+    return { tf: tf, B: B, n: m, e: e, st: !e.B ? e.st : m >= MIN ? 'ok' : 'few' };
+  }
+  function keyOf(cell, q) { return cell.cfg.sym + '|' + q.tf + '|' + CF.s + '|' + q.n + '|' + q.B[0].t + '|' + q.B[q.n - 1].t; }
+  function same(a, b) { return a.split('|').slice(0, 3).join('|') === b.split('|').slice(0, 3).join('|'); }
+  function pick(cell, r) { var n = closedN(cell), pr = n ? cell.bars[n - 1].c : r.C.c[r.n - 1]; if (r.many !== CF.n || r.price !== pr) { r.price = pr; r.many = CF.n; r.show = K.near(r.levels, pr, CF.n); } return r; }
   function calc(cell) {
-    var n = closedN(cell); if (n < 60) { cell._lr = null; return null; }
-    var k = keyOf(cell, n); if (cell._lr && cell._lr.k === k) return cell._lr;
-    var r = K.run(cell.bars.slice(Math.max(0, n - K.MAX), n), { n: K.SENS[CF.s] }); r.k = k; r.price = cell.bars[n - 1].c; r.show = K.near(r.levels, r.price, CF.n); r.many = CF.n; r.lines = {}; return (cell._lr = r);
+    var q = source(cell); if (q.st !== 'ok') { if (!q.B.length || q.st === 'few') cell._lr = null; return null; }
+    var k = keyOf(cell, q); if (cell._lr && cell._lr.k === k) return pick(cell, cell._lr);
+    var r = K.run(q.B.slice(Math.max(0, q.n - K.MAX), q.n), { n: K.SENS[CF.s] }); r.k = k; r.tf = q.tf; r.lines = {}; r.slot = {}; return (cell._lr = pick(cell, r));
   }
   /* what the chart shows now; asks for the sum outside the drawing frame when a candle has closed */
   function ready(cell) {
-    var n = closedN(cell); if (n < 60) return null; var k = keyOf(cell, n);
-    if (cell._lr && cell._lr.k === k) { if (cell._lr.many !== CF.n) { cell._lr.show = K.near(cell._lr.levels, cell._lr.price, CF.n); cell._lr.many = CF.n; } return cell._lr; }
+    var q = source(cell); if (q.st !== 'ok') return null; var k = keyOf(cell, q);
+    if (cell._lr && cell._lr.k === k) return pick(cell, cell._lr);
     if (!cell._lrT) cell._lrT = setTimeout(function () { cell._lrT = 0; if (cell.bars && cell.bars.length) { calc(cell); if (cell.ovl) cell.ovl.update(); } }, 0);
-    return cell._lr && cell._lr.k.split('|').slice(0, 3).join('|') === k.split('|').slice(0, 3).join('|') ? cell._lr : null;      /* the last picture stays until the new one is ready */
+    return cell._lr && same(cell._lr.k, k) ? cell._lr : null;      /* the last picture stays until the new one is ready */
+  }
+  /* one sentence on what the switch has done here, or on why there is nothing to see */
+  function status(cell, r) {
+    var q = source(cell), tf = '\u2066' + TF(q.tf) + '\u2069';
+    if (q.st === 'load') return T('lvx_load', { tf: tf }); if (q.st === 'tf') return T('lvx_tf', { tf: tf }); if (q.st === 'fail') return T('lvx_fail', { tf: tf });
+    if (q.st === 'few') return T('lvx_few', { tf: tf, n: D(q.n), m: D(MIN) }); r = r || calc(cell); return r && r.levels.length ? T('lvx_on', { n: D(r.show.length), tf: tf }) : T('lvx_none', { tf: tf });
   }
 
   /* ---- the visitor's own horizontal lines: when each was drawn. A line first met here (drawn before this existed, or on
@@ -155,33 +185,56 @@
   function tag(r) { return r.done ? T('lr_tag', { h: D(r.held), n: D(r.done) }) : T(r.touches ? 'lr_open' : 'lr_tag0'); }
   function xOf(cell, t) { var Q = cell.disp, ts = cell.chart.timeScale(), lg = Q && Q.length && P.t2l ? P.t2l(Q, t, cell.tfSec()) : null; if (lg == null || !isFinite(lg)) return null; return ts.logicalToCoordinate(Math.round(lg)); }
   function aims(s) { var L = s.k === 'plan' ? s.tps : s.tp ? [s.tp] : []; return L.map(function (p, i) { return [p, T('lr_tp') + (L.length > 1 ? ' ' + D(i + 1) : '')]; }); }      /* its targets: [price, name] */
+  /* what a label may not cover, in the pane's own pixels: the legend, the indicators' tables, the panels on the chart */
+  function blocks(cell) {
+    var c = cell._lrR, now = Date.now(); if (c && now - c.t < 500) return c.a; var ch = $('.pm-chart', cell.el), a = [], lw = 0; try { lw = cell.chart.priceScale('left').width() || 0; } catch (e) { }
+    if (ch) { var o = ch.getBoundingClientRect(); $$('.pm-ptb,.pm-macro,.pm-odhud,.pm-plan,.pm-leg>*', cell.el).forEach(function (x) { var b = x.getBoundingClientRect(); if (b.width && b.height) a.push([b.left - o.left - lw - 4, b.top - o.top - 2, b.right - o.left - lw + 4, b.bottom - o.top + 2]); }); }
+    cell._lrR = { t: now, a: a }; return a;
+  }
+  /* is this place free of candles? The candles under it are found by their number, so only those few are looked at */
+  function clear(cell, x, y, w, hh) {
+    var ts = cell.chart.timeScale(), Q = cell.disp || [], i, u, v, a, b; if (!ts.coordinateToLogical) return true; a = ts.coordinateToLogical(x - 3); b = ts.coordinateToLogical(x + w + 3); if (a == null || b == null) return true;
+    for (i = Math.max(0, Math.floor(a)); i <= Math.min(Q.length - 1, Math.ceil(b)); i++) { if (!(Q[i].h > 0)) continue; u = cell.main.priceToCoordinate(Q[i].h); v = cell.main.priceToCoordinate(Q[i].l); if (u != null && v != null && Math.min(u, v) < y + hh + 2 && Math.max(u, v) > y - 2) return false; } return true;
+  }
+  function rgba(c, a) { return 'rgba(' + parseInt(c.slice(1, 3), 16) + ',' + parseInt(c.slice(3, 5), 16) + ',' + parseInt(c.slice(5, 7), 16) + ',' + a + ')'; }
   function paint(ctx, W0, H, cell) {
-    cell._lrH = []; if (cell.blind || !cell.main || !cell.bars || !cell.bars.length) return;
-    var used = [], rtl = A.RTL(), hits = cell._lrH;
-    function pill(txt, y, col, o) {
-      ctx.font = '600 11px Vazirmatn, Tahoma, sans-serif'; ctx.direction = rtl ? 'rtl' : 'ltr'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      var w = ctx.measureText(txt).width + 12, x = o && o.left ? 8 : W0 - w - 8, yy = y - 10; if (yy < 9) yy = y + 11;
-      if (!(o && o.must) && used.some(function (u) { return Math.abs(u[0] - yy) < 17 && x < u[2] && x + w > u[1]; })) return null; used.push([yy, x, x + w]);
-      ctx.setLineDash([]); ctx.fillStyle = 'rgba(16,17,20,.84)'; ctx.fillRect(x, yy - 9, w, 18); ctx.fillStyle = col; ctx.fillRect(x, yy - 9, 2, 18); ctx.fillStyle = '#f1f1ea'; ctx.fillText(txt, x + 7, yy + 0.5); return { x: x, y: yy, w: w };
+    cell._lrH = []; if (cell.blind || !cell.main) return; if (!cell.bars || !cell.bars.length) return;
+    var used = [], rtl = A.RTL(), hits = cell._lrH, bad = CF.on ? blocks(cell) : [];
+    function box0(txt, x, yy, w, col) { ctx.setLineDash([]); ctx.fillStyle = 'rgba(16,17,20,.92)'; ctx.fillRect(x, yy - 9, w, 18); ctx.fillStyle = col; ctx.fillRect(x, yy - 9, 2, 18); ctx.fillStyle = '#f1f1ea'; ctx.fillText(txt, x + 7, yy + 0.5); used.push([yy, x, x + w]); return { x: x, y: yy, w: w }; }
+    function font(txt) { ctx.font = '600 11px Vazirmatn, Tahoma, sans-serif'; ctx.direction = rtl ? 'rtl' : 'ltr'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; return ctx.measureText(txt).width + 12; }
+    /* a plan's or a setup's label: at the left, above its line, never dropped */
+    function pill(txt, y, col) { var w = font(txt), yy = y - 10; if (yy < 9) yy = y + 11; return box0(txt, 8, yy, w, col); }
+    /* a level's label sits on its own line, as far right as there is room for it beside the candles, the tables and the
+       other labels; when the line has no free place it goes without one (the line itself still opens the record) */
+    function label(txt, y, x0, col, id, r) {
+      var w = font(txt), yy = Math.max(10, Math.min(H - 10, y)), n = Math.max(1, Math.floor((W0 - 8 - Math.max(0, x0)) / (w + 8))), was = r.slot[id], i, L = []; if (was != null && was < n) L.push(was); for (i = 0; i < n; i++) if (i !== was) L.push(i);
+      for (i = 0; i < L.length; i++) {
+        var x = W0 - 8 - w - L[i] * (w + 8); if (used.some(function (u) { return Math.abs(u[0] - yy) < 19 && x < u[2] + 4 && x + w > u[1] - 4; }) || bad.some(function (b) { return x < b[2] && x + w > b[0] && yy - 9 < b[3] && yy + 9 > b[1]; }) || !clear(cell, x, yy - 9, w, 18)) continue;
+        r.slot[id] = L[i]; return box0(txt, x, yy, w, col);
+      } return null;
     }
-    function line(y, x, col, w, dash) { ctx.setLineDash(dash || []); ctx.lineWidth = w; ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(x, Math.round(y) + 0.5); ctx.lineTo(W0, Math.round(y) + 0.5); ctx.stroke(); }
+    function line(y, x, col, w, dash) { ctx.setLineDash(dash || []); ctx.lineWidth = w; ctx.strokeStyle = col; ctx.beginPath(); var q = Math.round(y) + (w % 2 ? 0.5 : 0); ctx.moveTo(x, q); ctx.lineTo(W0, q); ctx.stroke(); }
     ctx.save();
     /* fired setups first: they matter most, so their labels are never dropped */
     if (!cell.replay) SU.forEach(function (s) {
       if (s.sym !== cell.cfg.sym) return; var x0 = s.k === 'plan' ? 0 : xOf(cell, s.t / 1000); x0 = x0 == null || x0 < 0 ? 0 : x0; if (x0 > W0) return;
       [['e', s.e, '#e5e7eb', T('lr_e')], ['sl', s.sl, '#ef4444', T('lr_sl')]].concat(aims(s).map(function (q) { return ['tp', q[0], '#22c55e', q[1]]; })).forEach(function (q) {
         if (!(q[1] > 0)) return; var y = cell.main.priceToCoordinate(q[1]); if (y == null || y < 0 || y > H) return;
-        line(y, x0, q[2], 1.5, q[0] === 'e' ? [] : [6, 4]); var b = pill(q[3] + ' ' + px(cell, q[1]), y, q[2], { left: 1, must: 1 }); hits.push({ y: y, x: x0, b: b, open: function () { setupBox(cell, s.id); } });
+        line(y, x0, q[2], 1.5, q[0] === 'e' ? [] : [6, 4]); var b = pill(q[3] + ' ' + px(cell, q[1]), y, q[2]); hits.push({ y: y, x: x0, b: b, open: function () { setupBox(cell, s.id); } });
       });
     });
-    var r = CF.on ? ready(cell) : null;
+    var r = CF.on ? ready(cell) : null, seen = 0;
     if (r) {
-      mine(cell).forEach(function (m) { var y = cell.main.priceToCoordinate(m.p); if (y == null || y < 0 || y > H) return; var b = pill(T('lr_own') + ' · ' + tag(lineRec(r, m).now), y, '#38bdf8'); if (b) hits.push({ y: y, x: null, b: b, open: function () { lineBox(cell, m.d.id); } }); });
-      r.show.slice().sort(function (a, b) { return Math.abs(a.p - r.price) - Math.abs(b.p - r.price); }).forEach(function (v) {
-        var y = cell.main.priceToCoordinate(v.p); if (y == null || y < 0 || y > H) return; var up = v.p >= r.price, x = xOf(cell, v.t); x = x == null || x < 0 ? 0 : x;
-        line(y, Math.min(x, W0), up ? 'rgba(239,68,68,.42)' : 'rgba(34,197,94,.42)', 1); var b = pill(tag(v.r), y, up ? '#ef4444' : '#22c55e'); hits.push({ y: y, x: x, b: b, open: function () { levelBox(cell, v); } });
+      function text(p, q) { return (CF.lab === 'price' ? '\u2066' + px(cell, p) + '\u2069 · ' : '') + tag(q); }
+      if (CF.lab !== 'off') mine(cell).forEach(function (m) { var y = cell.main.priceToCoordinate(m.p); if (y == null || y < 0 || y > H) return; var b = label(T('lr_own') + ' · ' + tag(lineRec(r, m).now), y, 0, '#38bdf8', m.d.id, r); if (b) hits.push({ y: y, x: null, b: b, open: function () { lineBox(cell, m.d.id); } }); });
+      var L = r.show.slice().sort(function (a, b) { return Math.abs(a.p - r.price) - Math.abs(b.p - r.price); }).map(function (v) {
+        var y = cell.main.priceToCoordinate(v.p); if (y == null || y < 0 || y > H) return null; seen++; var col = v.p >= r.price ? CF.up : CF.dn, x = CF.len === 'full' ? 0 : CF.len === 'short' ? W0 * 0.75 : xOf(cell, v.t); x = x == null || x < 0 ? 0 : Math.min(x, W0 - 4);
+        line(y, x, rgba(col, 0.8), CF.w); return { v: v, y: y, x: x, col: col };
       });
+      L.forEach(function (q) { if (!q) return; var b = CF.lab === 'off' ? null : label(text(q.v.p, q.v.r), q.y, CF.len === 'short' ? 0 : q.x, q.col, q.v.t + '|' + q.v.p, r); hits.push({ y: q.y, x: q.x, b: b, open: function () { levelBox(cell, q.v); } }); });
     }
+    /* switched on and nothing to see: the chart itself says why */
+    if (CF.on && !seen && (!r || !r.show.length || CF.lab !== 'off')) { var why = r && r.show.length ? T('lvx_out', { n: D(r.show.length) }) : !r && source(cell).st === 'ok' ? '' : status(cell, r); if (why) { var bw = font(why), b0 = box0(why, 8, H - 40, bw, '#f7931a'); hits.push({ y: -99, x: null, b: b0, open: function () { P.levels(cell); } }); } }
     ctx.restore();
   }
   (P.ovHooks = P.ovHooks || []).push(paint);
@@ -199,14 +252,14 @@
 
   /* ---------------------------------------------------------------- the windows */
   var CSS = '.pm-lr{display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.7}.pm-lr p{margin:0}.pm-lr h4{margin:0 0 6px;font-size:13.5px}.pm-lr .pm-btn{min-height:40px}' +
-    '.pm-lrs{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600}.pm-lrs input{width:20px;height:20px;accent-color:var(--acc);flex:none}.pm-lrf{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pm-lrf select.pm-in{font-size:16px;min-height:42px;width:100%}.pm-lrf span{font-size:12px;color:var(--mute)}' +
+    '.pm-lrs{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600}.pm-lrs input{width:20px;height:20px;accent-color:var(--acc);flex:none}.pm-lrf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}.pm-lrf label{min-width:0}.pm-lrf select.pm-in{font-size:13px;min-height:36px;width:100%;padding-block:6px}.pm-lrf span{font-size:12px;color:var(--mute)}.pm-lrf small{display:block;line-height:1.5;margin-top:3px;font-size:11px!important}.pm-lrp .c{display:inline-flex;align-items:center;gap:7px;margin-inline-end:10px;font-size:12.5px}.pm-lrp .c input{width:34px;height:26px;padding:2px;border:1px solid var(--line);border-radius:7px;background:none;cursor:pointer}@media (max-width:600px){.pm-lrf{grid-template-columns:1fr}.pm-lrf select.pm-in{font-size:16px;min-height:42px}}' +
     '.pm-lrc{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:9px;min-width:0}.pm-lrc .m,.pm-lr small{color:var(--mute);font-size:12px}' +
     '.pm-lrb{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline}.pm-lrb b{font:700 20px "Space Grotesk",Vazirmatn,sans-serif}.pm-lrb small{grid-column:1/-1}.pm-lrb i{grid-column:1/-1;position:relative;display:block;height:8px;border-radius:8px;background:rgba(140,140,150,.2);overflow:hidden;direction:ltr}.pm-lrb i u{position:absolute;inset-block:0;left:0;border-radius:8px;background:var(--c)}.pm-lrb i s{position:absolute;inset-block:0;background:rgba(255,255,255,.38);border-inline:1px solid rgba(255,255,255,.75)}' +
     '.pm-lrv{padding:9px 11px;border-radius:10px;background:rgba(140,140,150,.12);border-inline-start:3px solid var(--c)}.pm-lrl{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}.pm-lrl button{width:100%;display:flex;align-items:center;gap:10px;min-height:46px;padding:7px 11px;border:1px solid var(--line);border-radius:11px;background:none;cursor:pointer;text-align:start}.pm-lrl button:hover,.pm-lrl button:focus-visible{border-color:var(--acc)}.pm-lrl b{font:600 14.5px "Space Grotesk",Vazirmatn,sans-serif}.pm-lrl .g{flex:1;min-width:0;display:flex;flex-direction:column}.pm-lrl em{font-style:normal;white-space:nowrap}.pm-lrl button::before{content:"";width:4px;align-self:stretch;border-radius:4px;background:var(--c)}' +
     '.pm-lrk{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:7px}.pm-lrk div{border:1px solid var(--line);border-radius:11px;padding:8px 10px;min-width:0}.pm-lrk small{display:block}.pm-lrk b{font:600 16px "Space Grotesk",Vazirmatn,sans-serif;overflow-wrap:anywhere}.pm-lr .up{color:#22c55e}.pm-lr .dn{color:#ef4444}' +
-    '.pm-lre{margin:0;padding:0;list-style:none}.pm-lre li{display:flex;flex-wrap:wrap;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line)}.pm-lre li span:first-child{flex:1}.pm-lr details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:600}.pm-lr details p{margin:0 0 8px;color:var(--mute)}.pm-lrp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pm-lrm{white-space:pre-line;overflow-wrap:anywhere}#pro.pm-light .pm-lrb i s{background:rgba(0,0,0,.2);border-color:rgba(0,0,0,.45)}';
+    '.pm-lre{margin:0;padding:0;list-style:none}.pm-lre li{display:flex;flex-wrap:wrap;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line)}.pm-lre li span:first-child{flex:1}.pm-lr details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:600}.pm-lr details summary::before{content:"";width:7px;height:7px;margin-inline-end:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}.pm-lr details:not([open]) summary::before{transform:rotate(-45deg)}[dir=rtl] .pm-lr details:not([open]) summary::before{transform:rotate(135deg)}.pm-lr details p{margin:0 0 8px;color:var(--mute)}.pm-lrp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pm-lrm{white-space:pre-line;overflow-wrap:anywhere}#pro.pm-light .pm-lrb i s{background:rgba(0,0,0,.2);border-color:rgba(0,0,0,.45)}';
   function style() { if (document.getElementById('pm-lr-css')) return; var s = document.createElement('style'); s.id = 'pm-lr-css'; s.textContent = CSS; document.head.appendChild(s); }
-  function box(title, html, cell) { style(); var b = h('<div class="pm-lr">' + html + '</div>'); A.modal(title + ' · ' + (P.pair ? P.pair(cell.cfg.sym) : cell.cfg.sym) + ' · ' + (A.tfLabel ? A.tfLabel(cell.cfg.tf) : cell.cfg.tf), b); $$('[data-lr]', b).forEach(function (x) { x.onclick = function () { ACT[x.getAttribute('data-lr')](cell, x.getAttribute('data-v'), x); }; }); return b; }
+  function box(title, html, cell) { style(); var b = h('<div class="pm-lr">' + html + '</div>'); A.modal(title + ' · \u2066' + (P.pair ? P.pair(cell.cfg.sym) : cell.cfg.sym) + '\u2069 · \u2066' + TF(srcTf(cell)) + '\u2069', b); $$('[data-lr]', b).forEach(function (x) { x.onclick = function () { ACT[x.getAttribute('data-lr')](cell, x.getAttribute('data-v'), x); }; }); return b; }
   function btn(act, label, v, cls) { return '<button type="button" class="pm-btn' + (cls ? ' ' + cls : '') + '" data-lr="' + act + '"' + (v != null ? ' data-v="' + esc(v) + '"' : '') + '>' + esc(label) + '</button>'; }
   function kpi(label, val, cls) { return '<div><small>' + esc(label) + '</small><b' + (cls ? ' class="' + cls + '"' : '') + '><bdi>' + esc(val) + '</bdi></b></div>'; }
   function rate(label, w, col, sub) { var q = function (v) { return (v * 100).toFixed(1); }; return '<div class="pm-lrb" style="--c:' + col + '"><span>' + esc(label) + '</span><b>' + bdi(pct(w.p)) + '</b><i aria-hidden="true"><u style="width:' + q(w.p) + '%"></u><s style="left:' + q(w.lo) + '%;width:' + q(w.hi - w.lo) + '%"></s></i><small>' + sub + '</small></div>'; }
@@ -231,24 +284,32 @@
   function pickObj(cell) { var c = K.coin(P.inst ? P.inst(cell.cfg.sym) : null); return c && PK && PK.sym === cell.cfg.sym && PK.e && PK.sl && PK.e !== PK.sl ? { c: c, s: PK.e > PK.sl ? 'long' : 'short', e: PK.e, sl: PK.sl, tp: PK.tp } : null; }
   function useBtns(cell, p) { return K.coin(P.inst ? P.inst(cell.cfg.sym) : null) ? '<div class="pm-lrp"><span>' + esc(T('lr_use')) + '</span>' + btn('use', T('lr_e'), 'e|' + p) + btn('use', T('lr_sl'), 'sl|' + p) + btn('use', T('lr_tp'), 'tp|' + p) + '</div>' : ''; }
 
+  /* ---- the settings, each with one line of what it does. Whatever changes is on the chart at once and is kept */
+  var OPENED = {};
+  function sel(name, label, L, cur, note) { return '<label><span>' + esc(T(label)) + '</span><select class="pm-in" data-n="' + name + '">' + L.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === cur ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select>' + (note ? '<small>' + esc(T(note)) + '</small>' : '') + '</label>'; }
+  function clr(name, label) { return '<label class="c"><input type="color" data-n="' + name + '" value="' + CF[name] + '"><span>' + esc(T(label)) + '</span></label>'; }
   P.levels = function (cell0) {
-    var cell = cell0 && cell0.cfg ? cell0 : A.active(); if (!cell) return; var r = calc(cell), s = r && r.sum, V = { more: '#22c55e', same: '#f7931a', less: '#ef4444', few: '#8b8b85' };
-    function sel(name, label, L, cur) { return '<label><span>' + esc(T(label)) + '</span><select class="pm-in" data-n="' + name + '">' + L.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === cur ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></label>'; }
-    var t = '<label class="pm-lrs"><input type="checkbox" data-n="on"' + (CF.on ? ' checked' : '') + '><span>' + esc(T('lr_sw')) + '</span></label><div class="pm-lrf">' + sel('s', 'lr_sens', ['low', 'mid', 'high'].map(function (x) { return [x, T('lr_s_' + x)]; }), CF.s) + sel('n', 'lr_many', MANY.map(function (x) { return [x, D(x)]; }), CF.n) + '</div><small class="pm-lrn" hidden></small>';
-    if (!r) t += '<p>' + esc(T('lr_wait')) + '</p>';
+    var cell = cell0 && cell0.cfg ? cell0 : A.active(); if (!cell) return; var q = source(cell), r = calc(cell), s = r && r.sum, V = { more: '#22c55e', same: '#f7931a', less: '#ef4444', few: '#8b8b85' }, live = $('.pm-lr[data-main]'), top = live && live.closest('.pm-mbody') ? live.closest('.pm-mbody').scrollTop : 0;
+    var t = '<p class="m">' + esc(T('lvx_what')) + '</p><label class="pm-lrs"><input type="checkbox" data-n="on"' + (CF.on ? ' checked' : '') + '><span>' + esc(T('lr_sw')) + '</span></label><div class="pm-lrf">' +
+      sel('src', 'lvx_src', SRC.map(function (x) { return [x, x === 'chart' ? T('lvx_srcC', { tf: '\u2066' + TF(cell.cfg.tf) + '\u2069' }) : TF(x)]; }), CF.src, 'lvx_srcN') + sel('s', 'lr_sens', ['low', 'mid', 'high'].map(function (x) { return [x, T('lr_s_' + x)]; }), CF.s, 'lvx_sensN') + sel('n', 'lr_many', MANY.map(function (x) { return [x, D(x)]; }), CF.n, 'lvx_manyN') + '</div>' +
+      '<details data-o="look"' + (OPENED.look ? ' open' : '') + '><summary>' + esc(T('lvx_look')) + '</summary><div class="pm-lrf">' + sel('lab', 'lvx_lab', LAB.map(function (x) { return [x, T('lvx_l_' + x)]; }), CF.lab) + sel('len', 'lvx_len', LEN.map(function (x) { return [x, T('lvx_e_' + x)]; }), CF.len) + sel('w', 'lvx_w', [1, 2, 3].map(function (x) { return [x, D(x) + ' px']; }), CF.w) + '</div><div class="pm-lrp">' + clr('up', 'lvx_cUp') + clr('dn', 'lvx_cDn') + btn('dflt', T('lvx_dflt'), null, 'sm') + '</div></details>';
+    if (!r) t += '<div class="pm-lrc"><p role="status">' + esc(status(cell)) + '</p>' + (q.st === 'fail' ? '<div class="pm-lrp">' + btn('again', T('lvx_again')) + '</div>' : q.st === 'few' || q.st === 'tf' ? '<small>' + esc(T('lvx_fewN')) + '</small>' : '') + '</div>';
     else {
-      t += '<section class="pm-lrc"><h4>' + esc(T('lr_over')) + '</h4><p class="m">' + say('lr_base', { m: P.pair ? P.pair(cell.cfg.sym) : cell.cfg.sym, tf: A.tfLabel ? A.tfLabel(cell.cfg.tf) : cell.cfg.tf, n: D(r.n), a: when(cell, r.from), b: when(cell, r.to), k: D(s.n) }) + '</p>' +
+      t += '<section class="pm-lrc"><h4>' + esc(T('lr_over')) + '</h4><p class="m">' + say('lr_base', { m: P.pair ? P.pair(cell.cfg.sym) : cell.cfg.sym, tf: TF(r.tf), n: D(r.n), a: when(cell, r.from), b: when(cell, r.to), k: D(s.n) }) + '</p>' +
         (s.w ? rate(T('lr_real'), s.w, '#f7931a', say('lr_rr', { h: D(s.held), n: D(s.done), lo: pct(s.w.lo), hi: pct(s.w.hi) })) : '') + (s.rnd.w ? rate(T('lr_rand'), s.rnd.w, '#7c8594', say('lr_rq', { s: D(s.rnd.sets), lo: pct(s.rnd.w.lo), hi: pct(s.rnd.w.hi) })) : '') +
         '<p class="pm-lrv" style="--c:' + V[s.say] + '">' + esc(T('lr_v_' + s.say)) + '</p>' + (s.say !== 'few' ? '<small>' + esc(T('lr_v_note')) + '</small>' : '') + '</section>' + picks(cell);
       var M = mine(cell); t += '<section><h4>' + esc(T('lr_list')) + '</h4>' + (r.show.length ? '<ul class="pm-lrl">' + r.show.map(function (v) { return row(cell, 'lv', r.levels.indexOf(v), v.p, v.r, r.price); }).join('') + '</ul>' : '<p class="m">' + esc(T('lr_none')) + '</p>') + '</section>';
       if (M.length) t += '<section><h4>' + esc(T('lr_mine')) + '</h4><ul class="pm-lrl">' + M.map(function (m) { return row(cell, 'ln', m.d.id, m.p, lineRec(r, m).now, r.price, 1); }).join('') + '</ul></section>';
-      t += '<details><summary>' + esc(T('lr_how')) + '</summary><p>' + say('lr_h1', { b: D(r.opt.band), k: D(r.side) }) + '</p><p>' + say('lr_h2', { z: D(r.opt.zone), x: D(r.opt.away), y: D(r.opt.beyond) }) + '</p><p>' + say('lr_h3', { l: D(r.opt.look), w: D(K.WIN) }) + '</p><p>' + esc(T('lr_h4')) + '</p></details>';
+      t += '<details data-o="how"' + (OPENED.how ? ' open' : '') + '><summary>' + esc(T('lr_how')) + '</summary><p>' + say('lr_h1', { b: D(r.opt.band), k: D(r.side) }) + '</p><p>' + say('lr_h2', { z: D(r.opt.zone), x: D(r.opt.away), y: D(r.opt.beyond) }) + '</p><p>' + say('lr_h3', { l: D(r.opt.look), w: D(K.WIN) }) + '</p><p>' + esc(T('lr_h4')) + '</p><p>' + esc(T('lvx_h5', { m: D(K.MAX.toLocaleString('en-US')) })) + '</p></details>';
     }
-    var b = box(T('lr_t'), t, cell); cover(b);
-    $('[data-n=on]', b).onchange = function () { CF.on = this.checked; saveCfg(); redraw(); };
-    $('[data-n=s]', b).onchange = function () { if (Object.prototype.hasOwnProperty.call(K.SENS, this.value)) CF.s = this.value; saveCfg(); redraw(); P.levels(cell); back('s'); };
-    $('[data-n=n]', b).onchange = function () { var n = +this.value; if (MANY.indexOf(n) >= 0) CF.n = n; saveCfg(); if (cell._lr) cell._lr.k = ''; redraw(); P.levels(cell); back('n'); };
-    function back(n) { setTimeout(function () { var x = $('.pm-lr [data-n=' + n + ']'); if (x) x.focus(); }, 40); }      /* the window is drawn again: the reader stays on the same control */
+    t += '<small class="pm-lrn" hidden></small>';
+    var b = box(T('lr_t'), t, cell), body; b.setAttribute('data-main', ''); body = b.closest('.pm-mbody'); if (body && top) body.scrollTop = top; cover(b);
+    $$('details[data-o]', b).forEach(function (x) { x.ontoggle = function () { OPENED[x.getAttribute('data-o')] = x.open; }; });
+    if (q.st === 'load' && q.e) q.e.on = function () { if (b.isConnected) P.levels(cell); };
+    $$('[data-n]', b).forEach(function (x) { var k = x.getAttribute('data-n'); x[x.type === 'color' ? 'oninput' : 'onchange'] = function () {
+      if (k === 'on') CF.on = x.checked; else CF[k] = k === 'n' || k === 'w' ? +x.value : x.value; saveCfg(); CF = readCfg(); redraw();
+      if (k === 's' || k === 'n' || k === 'src') { P.levels(cell); setTimeout(function () { var f = $('.pm-lr [data-n=' + k + ']'); if (f) f.focus(); }, 40); }      /* the window is drawn again: the reader stays on the same control */
+    }; });
   };
   function levelBox(cell, v) {
     var r = calc(cell); if (!r || !v) return; var full = K.record(r.C, v.p, v.i + 1, r.C.n, r.opt, 1);
@@ -261,11 +322,13 @@
   }
   function setupBox(cell, id) {
     var s = SU.filter(function (x) { return x.id === id; })[0]; if (!s) return; var c = K.coin(P.inst ? P.inst(s.sym) : null), f = function (p) { return pct(Math.abs(p / s.e - 1), 2); };
-    box(T(s.k === 'plan' ? 'lr_plan' : 'lr_setup'), '<p>' + [s.side ? esc(T(s.side === 'long' ? 'rcLong' : 'rcShort2')) : '', s.tf ? bdi(A.tfLabel ? A.tfLabel(s.tf) : s.tf) : '', s.k === 'plan' ? '' : say('lr_fired', { d: when(cell, s.t / 1000) })].filter(Boolean).join(' · ') + '</p><div class="pm-lrk">' + kpi(T('lr_e'), px(cell, s.e)) + (s.sl ? kpi(T('lr_sl') + ' ' + f(s.sl), px(cell, s.sl), 'dn') : '') + aims(s).map(function (q) { return kpi(q[1] + ' ' + f(q[0]), px(cell, q[0]), 'up'); }).join('') + '</div>' +
+    box(T(s.k === 'plan' ? 'lr_plan' : 'lr_setup'), '<p>' + [s.side ? esc(T(s.side === 'long' ? 'rcLong' : 'rcShort2')) : '', s.tf ? bdi(TF(s.tf)) : '', s.k === 'plan' ? '' : say('lr_fired', { d: when(cell, s.t / 1000) })].filter(Boolean).join(' · ') + '</p><div class="pm-lrk">' + kpi(T('lr_e'), px(cell, s.e)) + (s.sl ? kpi(T('lr_sl') + ' ' + f(s.sl), px(cell, s.sl), 'dn') : '') + aims(s).map(function (q) { return kpi(q[1] + ' ' + f(q[0]), px(cell, q[0]), 'up'); }).join('') + '</div>' +
       (s.m ? '<section class="pm-lrc"><h4>' + esc(T('lr_test')) + '</h4><p class="pm-lrm" dir="auto">' + esc(s.m) + '</p><small>' + esc(T('lr_testn')) + '</small></section>' : '') + '<div class="pm-lrp">' + (c && s.sl && s.k !== 'plan' ? btn('ssend', T('lr_send'), s.id, 'pri') : '') + btn('srm', T('lr_rm'), s.id) + '</div>', cell);
   }
   function go(o) { var u = K.planHash(o); if (!u) { A.toast(T('lr_bad')); return; } window.open('/journal/' + u, '_blank', 'noopener'); }
   var ACT = {
+    again: function (cell) { delete EXT[cell.cfg.sym + '|' + srcTf(cell)]; P.levels(cell); },
+    dflt: function (cell) { CF.lab = CF.len = ''; CF.w = 1; CF.up = CF.dn = ''; saveCfg(); CF = readCfg(); saveCfg(); redraw(); P.levels(cell); },
     all: function (cell) { P.levels(cell); },
     lv: function (cell, v) { var r = calc(cell); if (r) levelBox(cell, r.levels[+v]); },
     ln: function (cell, v) { lineBox(cell, v); },
@@ -277,7 +340,7 @@
   };
   /* two rows for the Tools menu: the switch, and the window with the record and the settings */
   P.lvMenu = function () {
-    return [{ sep: 1 }, { label: T('lr_sw'), icon: 'hline', on: CF.on, act: function () { CF.on = !CF.on; saveCfg(); redraw(); var c = A.active(); if (CF.on && c && closedN(c) < 60) A.toast(T('lr_wait')); } }, { label: T('lr_rec'), icon: 'record', act: function () { P.levels(); } }];
+    return [{ sep: 1 }, { label: T('lr_sw'), icon: 'hline', on: CF.on, act: function () { CF.on = !CF.on; saveCfg(); redraw(); var c = A.active(); if (!c) return; if (!CF.on) { A.toast(T('lvx_off')); return; } var q = source(c); if (q.st === 'load' && q.e) q.e.on = function () { A.toast(status(c)); }; else A.toast(status(c)); } }, { label: T('lr_rec'), icon: 'record', act: function () { P.levels(); } }];
   };
 
   /* ---------------------------------------------------------------- the position tool → the trade plan. plan.js opens its card on the
@@ -331,5 +394,5 @@
   };
   A.on('ready', P.lvArrive);
   A.on('storage', function (k) { if (k === KEY) CF = readCfg(); else if (k === KT) LT = readT(); else if (k === KS) SU = readS(); else return; redraw(); });
-  P.lvState = function (cell) { return { cfg: CF, setups: SU, stamps: LT, run: cell ? calc(cell) : null, hits: cell ? cell._lrH : null, hitAt: hitAt }; };      /* for the tests */
+  P.lvState = function (cell) { return { cfg: CF, setups: SU, stamps: LT, run: cell ? calc(cell) : null, st: cell ? source(cell).st : null, hits: cell ? cell._lrH : null, hitAt: hitAt, clear: clear }; };      /* for the tests */
 })();

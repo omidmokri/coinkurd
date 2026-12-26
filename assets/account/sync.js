@@ -2,7 +2,7 @@
    entekhab.net — keeps this browser's saved data (watchlists, notes, alerts, progress, settings…) in step with the
    visitor's account, only after they chose to sign in. Without sign-in this file is never loaded.
    - Never blocks or slows a page: it starts after the page, and any failure (offline, filtered network) is silent.
-   - Day to day the newer change of a key wins; the first time a browser joins an account nothing is lost
+   - Day to day the newer change of a key wins (chart drawings, notes and the portfolio: the two copies are joined); the first time a browser joins an account nothing is lost
      (assets/account/merge.js), and a copy of the browser's data from before the join is kept for 30 days.
    - Device-only flags and caches stay on the device (merge.js SKIP_RE). */
 (function () {
@@ -150,7 +150,7 @@
         if (!M.syncable(x.k)) return;
         if (isScript(x.k)) { if (!script(s, x, s.fp[x.k] == null ? '' : s.fp[x.k], changed)) { failRev = Math.min(failRev, x.rev); s.err = 'storage_full'; } return; }
         var cur = ls.getItem(x.k), local = s.fp[x.k] !== M.fp(cur) && s.lt[x.k];
-        if (joins(x.k) && (cur != null || x.v != null)) {   // chart drawings and the portfolio: both copies join, nothing is lost
+        if (joins(x.k) && (cur != null || x.v != null)) {   // chart drawings, notes and the portfolio: both copies join, nothing is lost
           var mv = joined(x.k, cur, x.v);
           if (mv !== cur) { if (!setLocal(x.k, mv)) { failRev = Math.min(failRev, x.rev); s.err = 'storage_full'; return; } changed.push(x.k); }
           if (mv === x.v) mark(s, x.k, x.v, x.t);

@@ -165,6 +165,12 @@
   function door(f) { return function () { if (boot()) f(); }; }
   P.xtools = P.xtools || {}; P.xtools.heat = door(heat);
   function tool(k) { return function () { if (P.xtools[k]) P.xtools[k](); }; }              /* each lives in a file of its own: deriv.js, ratio.js, season.js */
+  /* how many notes the visitor has on the symbol in front, beside the name of the notes tool (assets/pad/pad-app.js keeps them; never during a blind test) */
+  function padCount() {
+    var c = A.active(), n = 0, i, y, I; if (!c || c.blind || !c.cfg) return ''; y = String(c.cfg.sym || ''); I = P.inst ? P.inst(y) : null; if (I && I.kind === 'usdt' && I.coin) y = I.coin;
+    for (i = 0; i < 16; i++) try { (JSON.parse(localStorage.getItem('ek_pad_' + i)) || []).forEach(function (r) { if (r && r.k === 'n' && r.y === y && !r.z) n++; }); } catch (e) { }
+    return n ? ' (' + A.loc(n) + ')' : '';
+  }
   P.xtMenu = function (anchor) {
     if (!boot()) return;
     /* owner 2026-12-14: backtest, portfolio and screener moved here from the top bar; the script editor and alerts too */
@@ -176,6 +182,6 @@
       { sep: 1 }, { label: T('mtfTitle'), icon: 'matrix', act: function () { if (P.mtf) P.mtf(); } }, { label: T('rcTitle'), icon: 'shield', act: function () { if (P.riskCentre) P.riskCentre(); } },
       /* owner 2026-12-14: the keyboard shortcuts, each one changeable (keys.js) */
       { sep: 1 }, { label: T('kbMenu'), icon: 'keyb', act: function () { if (P.keysDialog) P.keysDialog(); } }].concat(
-        [{ label: ({ fa: 'دفترچه و تخته', ckb: 'دەفتەر و تەختە', ar: 'المفكرة واللوح' })[A.LANG()] || 'Notes and whiteboard', icon: 'pen', act: function () { if (window.ekPad) window.ekPad.open({ key: 1 }); } }], P.lvMenu ? P.lvMenu() : []));
+        [{ label: (({ fa: 'دفترچه و تخته', ckb: 'دەفتەر و تەختە', ar: 'المفكرة واللوح' })[A.LANG()] || 'Notes and whiteboard') + padCount(), icon: 'pen', act: function () { if (window.ekPad) window.ekPad.open({ key: 1 }); } }], P.lvMenu ? P.lvMenu() : []));
   };
 })();

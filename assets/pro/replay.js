@@ -288,11 +288,12 @@
   }
   P.replayKey = function (cell, e) {
     var R = cell.replay; if (!R) return false;
+    /* by the key's place too: B and S also buy and sell with a Persian or Kurdish keyboard on (Omid Dabbaghchi Mokri) */
     if (e.key === ' ' || (e.key === 'ArrowDown' && e.shiftKey)) { e.preventDefault(); if (R.play) pause(cell); else play(cell); return true; }   /* Shift+↓ plays and pauses, as on TradingView */
     if (e.key === 'ArrowRight') { e.preventDefault(); pause(cell); step(cell, 1); return true; }
     if (e.key === 'ArrowLeft') { e.preventDefault(); pause(cell); step(cell, -1); return true; }
-    if (e.key.toLowerCase() === 'b' && e.shiftKey) { open(cell, 1); return true; }
-    if (e.key.toLowerCase() === 's' && e.shiftKey) { open(cell, -1); return true; }
+    if ((e.code === 'KeyB' || e.key.toLowerCase() === 'b') && e.shiftKey) { open(cell, 1); return true; }
+    if ((e.code === 'KeyS' || e.key.toLowerCase() === 's') && e.shiftKey) { open(cell, -1); return true; }
     return false;
   };
   A.on('replay', function () { var b = $('#pm-rep'); if (b) b.classList.toggle('on', !!(A.active() && (A.active().replay || A.active().picking))); });

@@ -1,5 +1,5 @@
 /* entekhab.net — account data merge rules, shared by the browser (assets/account/sync.js) and the account
-   Worker (cloudflare/account). Pure functions, no I/O.
+   Worker (cloudflare/account). Pure functions, no I/O. Author: Omid Dabbaghchi Mokri.
 
    A saved item is one localStorage entry: a key, its text value (null when deleted) and the time it last changed.
    Two rules:
@@ -198,11 +198,40 @@
     }).filter(Boolean).sort(function (p, q) { return p.id < q.id ? -1 : p.id > q.id ? 1 : 0; });
     return stable({ X: X, cur: 0, lists: out, v: 2 });
   }
+  /* The notes (assets/pad/pad-app.js, Omid Dabbaghchi Mokri, 2026-12-26). Each of ek_pad_0 … ek_pad_15 and ek_padp_0 … ek_padp_5 is a
+     list of many notes, so «the newer list wins» threw away what the other device had written in the meantime. Two copies
+     join note by note: the newer version of one note wins, one of the same moment that is deleted wins, and a deletion is a
+     newer version too. w says which device's changes a version has seen: when each side changed a note without having seen the
+     other, the older text is kept as a note of its own beside it. Both devices come to the same result. */
+  var PAD_RE = /^ek_padp?_\d{1,2}$/;
+  function isPad(k) { return typeof k === 'string' && PAD_RE.test(k); }
+  function gone(x) { return x.k === 'x' || !!x.z; }
+  function blind(win, los) {                       // the winner has not seen the loser's last change
+    if (!isObj(win.w) || !isObj(los.w)) return false;
+    return Object.keys(los.w).some(function (d) { return num(los.w[d]) === num(los.u) && !(num(win.w[d]) >= num(los.u)); });
+  }
+  function mergePad(sa, sb) {
+    if (sa == null) return sb; if (sb == null || sa === sb) return sa;
+    var pa = parse(sa), pb = parse(sb); if (!pa.ok || !Array.isArray(pa.v)) return pb.ok && Array.isArray(pb.v) ? sb : sa; if (!pb.ok || !Array.isArray(pb.v)) return sa;
+    var m = {}, twins = [];
+    function better(x, y) { return num(x.u) !== num(y.u) ? num(x.u) > num(y.u) : gone(x) !== gone(y) ? gone(x) : stable(x) >= stable(y); }
+    function take(x) {
+      if (!isObj(x) || typeof x.id !== 'string') return; var q = m['$' + x.id]; if (!q) { m['$' + x.id] = x; return; }
+      var win = better(x, q) ? x : q, los = win === x ? q : x;
+      if (!gone(los) && typeof los.x === 'string' && los.x.trim() && los.x !== win.x && blind(win, los)) { var t = {}; Object.keys(los).forEach(function (k) { t[k] = los[k]; }); t.id = los.id.slice(0, 28) + '-' + num(los.u).toString(36); delete t.n; twins.push(t); }
+      if (isObj(win.w) && isObj(los.w) && Object.keys(los.w).some(function (d) { return !(num(win.w[d]) >= num(los.w[d])); })) { var w = {}, c = {}; [los.w, win.w].forEach(function (o) { Object.keys(o).forEach(function (d) { w[d] = Math.max(w[d] || 0, num(o[d])); }); }); Object.keys(win).forEach(function (k) { c[k] = win[k]; }); c.w = w; win = c; }
+      m['$' + x.id] = win;
+    }
+    pa.v.forEach(take); pb.v.forEach(take); twins.forEach(function (t) { if (!m['$' + t.id]) m['$' + t.id] = t; });
+    var out = Object.keys(m).sort().map(function (k) { return m[k]; });
+    function same(L) { var o = {}; L.forEach(function (x) { if (isObj(x)) o['$' + x.id] = stable(x); }); return Object.keys(o).length === out.length && L.length === out.length && out.every(function (x) { return o['$' + x.id] === stable(x); }); }
+    return same(pb.v) ? sb : same(pa.v) ? sa : JSON.stringify(out);      // nothing new: that very text, so the devices do not hand it back and forth
+  }
   /* the keys whose two copies are always joined, whichever was written last */
-  function isJoin(k) { return isDraw(k) || isPf(k); }
-  function mergeJoin(k, sa, sb) { return isPf(k) ? (sa == null ? sb : sb == null ? sa : mergePf(sa, sb)) : mergeDraw(sa, sb); }
+  function isJoin(k) { return isDraw(k) || isPf(k) || isPad(k); }
+  function mergeJoin(k, sa, sb) { return isPad(k) ? mergePad(sa, sb) : isPf(k) ? (sa == null ? sb : sb == null ? sa : mergePf(sa, sb)) : mergeDraw(sa, sb); }
 
-  return { isScript: isScript, mergeScript: mergeScript, isPf: isPf, isJoin: isJoin, mergeJoin: mergeJoin, mergePf: mergePf, pfUp: pfUp, syncable: syncable, joinKey: joinKey, wins: wins, mergeValues: mergeValues, uniteLists: uniteLists,
+  return { isPad: isPad, mergePad: mergePad, isScript: isScript, mergeScript: mergeScript, isPf: isPf, isJoin: isJoin, mergeJoin: mergeJoin, mergePf: mergePf, pfUp: pfUp, syncable: syncable, joinKey: joinKey, wins: wins, mergeValues: mergeValues, uniteLists: uniteLists,
            fp: fp, stable: stable, KEY_RE: KEY_RE, SKIP_RE: SKIP_RE, MAX_VALUE: MAX_VALUE,
            isDraw: isDraw, mergeDraw: mergeDraw, mergeSym: mergeSym };
 });

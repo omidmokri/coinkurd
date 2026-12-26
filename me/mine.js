@@ -1,4 +1,4 @@
-/* entekhab.net «فضای من» — the personal part a reader comes back for: a line for the trader's mind, their own trade
+/* Author: Omid Dabbaghchi Mokri. entekhab.net «فضای من» — the personal part a reader comes back for: a line for the trader's mind, their own trade
    journal, what they read and saved, and a "for you" feed ranked by what they themselves did on this site.
    Everything is read from and written to this browser's own store (ek_journal, ek_saved, ek_recent, ek_taste…), which
    the optional account carries to the reader's other devices. Nothing here talks to anyone else: no tracker, no
@@ -288,7 +288,7 @@
   function renderDesk() {
     var box = $('#mnD'); if (!box) return; var T3 = t(), H = ls.get('ek_jx', null), bk = H && Array.isArray(H.pb) ? H.pb.length : 0, own = {};
     kAll(/^ek_floor_own\d_cache$/).forEach(function (x) { if ((x.kind === 30078 || x.kind === 30023) && typeof x.id === 'string') own[(x.tags && x.tags[0] || [])[1] || x.id] = 1; });
-    var n = [jLoad().length + kAll(/^ek_jx_t_/).length, kArr('ek_ideas').length, bk, kAll(/^ek_pad_\d+$/).filter(function (x) { return x.k === 'n'; }).length, Object.keys(own).length];
+    var n = [jLoad().length + kAll(/^ek_jx_t_/).length, kArr('ek_ideas').length, bk, kAll(/^ek_pad_\d+$/).filter(function (x) { return x.k === 'n' && !x.z; }).length, Object.keys(own).length];
     var to = ['/journal/', '/journal/#plan', '/journal/#book', '/notes/', '/floor/', '/strategy-lab/', '/market/', '/calendar/'], ic = ['📓', '🎯', '📘', '📝', '👥', '🧪', '📈', '📅'], nm = myName();
     var h = '<div class="mn-h"><h3>🗂 ' + e(T3.dkT) + '</h3></div><p class="lead mn-sub">' + e(T3.dkL) + '</p>' +
       '<form class="mn-nm" id="mnNf" autocomplete="off"><label for="mnNi"><b>' + e(T3.dkN) + '</b><small>' + e(T3.dkNs) + '</small></label><input id="mnNi" name="n" maxlength="24" dir="auto" spellcheck="false" value="' + e(nm) + '"><button class="btn' + (nm ? '' : ' p') + '" type="submit">' + e(T3.jSave) + '</button><p class="mn-nmm" role="status">' + e(nMsg) + '</p></form>' +

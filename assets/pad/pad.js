@@ -1,8 +1,8 @@
-/* Author: Omid Dabbaghchi Mokri. The note pad's handle and its key N on every page; pad-app.js, pad.css and board.js come on the
-   first open. ekPad.open() opens it. On /market/ a letter searches a symbol: no handle there, the key is Alt+N. */
+/* Author: Omid Dabbaghchi Mokri. The note pad's handle and key N; the rest comes on the first ekPad.open(). On /market/ no
+   handle, the key is Alt+N. */
 (function () {
   'use strict';
-  var w = window, d = document, de = d.documentElement, V = '11', PATH = location.pathname, at = (w.EKLP && w.EKLP.src) || PATH;
+  var w = window, d = document, de = d.documentElement, V = '12', PATH = location.pathname, at = (w.EKLP && w.EKLP.src) || PATH;
   if (w.ekPad) return;
   try { if (w.top !== w.self) return; } catch (e) { return; }
   if (/^\/(lite|tv|embed)(\/|$)/.test(at) || /[?&]embed=1/.test(location.search)) return;
@@ -10,14 +10,15 @@
   var TX = {
     fa: ['یادداشت (کلید N)', 'دفترچه باز نشد. اینترنت را ببین و دوباره بزن.'],
     ckb: ['تێبینی (کلیلی N)', 'دەفتەرەکە نەکرایەوە. ئینتەرنێت ببینە و دووبارە لێی بدە.'],
-    en: ['Notes (key N)', 'The pad did not open. Check your connection and try again.']
+    en: ['Notes (key N)', 'The pad did not open. Check your connection and try again.'],
+    ar: ['الملاحظات (المفتاح N)', 'لم تُفتح المفكرة. تحقق من الاتصال وحاول ثانية.']
   };
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lang() {
-    var c = w.EKCL, h = (de.lang || '').toLowerCase(); if (/^fa/.test(h)) c = 'fa'; else if (/^(ckb|ku)/.test(h)) c = 'ckb'; else if (h) c = 'en';
+    var c = w.EKCL, h = (de.lang || '').toLowerCase(); if (h) c = /^fa/.test(h) ? 'fa' : /^(ckb|ku)/.test(h) ? 'ckb' : /^ar/.test(h) || de.classList.contains('ek-ar') ? 'ar' : 'en';
     return TX[c] ? c : 'fa';
   }
-  function rtl() { return lang() !== 'en' || de.classList.contains('ek-ar') || de.dir === 'rtl'; }
+  function rtl() { return lang() !== 'en' || de.dir === 'rtl'; }
   function head() { try { var h = JSON.parse(get('ek_pad_h')); return h && typeof h === 'object' ? h : {}; } catch (e) { return {}; } }
 
   var H = null, CSS = '#ekpd{all:initial;direction:ltr;position:fixed;z-index:120;top:46%;width:40px;height:72px;display:flex;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
@@ -54,7 +55,7 @@
   }
   var ME = w.ekPad = { v: V, open: open, paint: paint, lang: lang, rtl: rtl, market: MARKET, path: at.replace(/index\.html$/, '') };
 
-  /* the key: not while typing; its place counts on a Persian keyboard */
+  /* the key: not while typing; by place on a Persian keyboard */
   w.addEventListener('keydown', function (e) {
     var k = e.key || '', t = (e.composedPath && e.composedPath()[0]) || e.target, K = w.PRO && w.PRO.keys;
     if (GAME || e.defaultPrevented || e.repeat || e.isComposing || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey !== MARKET) return;
