@@ -85,7 +85,7 @@ SCAN = {ROJ: ("1d", "4h", "1h", "15m"), MOKRI: ("1d", "4h", "1h", "15m"), RSI: (
 CLOSED = {MOKRI}                                            # its run holds closed candles only
 AT_OPEN = {OMID}                                            # its orders fill at the open of the candle after the signal, the others' in or at the end of theirs
 HEAD = {OMID: 0.33}                                         # the part of the picture's height its table takes at the top
-WIDE = {MOKRI: 0.75, OMID: 0.45, ROJ: 0.52, RSI: 0.6, EAGLE: 0.5}                             # room for the indicator's own table, as a share of the candles shown
+WIDE = {MOKRI: 0.12, OMID: 0.45, ROJ: 0.52, RSI: 0.6, EAGLE: 0.5}                             # room for the indicator's own table, as a share of the candles shown; Mokri Strategy has its panel beside the chart since 2026-12-26
 # Not followed on gold, each held against TradingView (OANDA:XAUUSD) on 2026-12-26: Mokri Strategy (282 trades there on 1 hour, none
 # here), Roj RSI on 4 hours (our history is 500 candles, other trend lines), and the day and the week (their candles begin at 22:00
 # there and at midnight here). Roj on 15m and 4h and Roj RSI on 15m and 1h had the same trades.
