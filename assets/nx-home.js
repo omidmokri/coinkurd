@@ -183,7 +183,10 @@
     if (cur) gx.pause(true);
   }
   (function () {
-    var go = function () { (w.requestIdleCallback || function (f) { setTimeout(f, 200); })(startCoin, { timeout: 1500 }); };
+    /* on a phone the 3D coin comes a little later: its light and its pictures are made in one go, and that belongs after the first
+       seconds, when the reader has begun to look and scroll (Omid Dabbaghchi Mokri, 2026-12-26) */
+    var begin = function () { (w.requestIdleCallback || function (f) { setTimeout(f, 200); })(function () { if (w.ekChip) w.ekChip(startCoin); else startCoin(); }, { timeout: phone ? 4000 : 1500 }); };
+    var go = phone ? function () { setTimeout(begin, 3000); } : begin;
     if (d.readyState === 'complete') go(); else w.addEventListener('load', go, { once: true });
   })();
   /* a tap on the coin (not a drag) sets it spinning, and the galaxy flares with it */
@@ -213,10 +216,11 @@
   (w.requestAnimationFrame || setTimeout)(links); [300, 1200, 3000].forEach(function (ms) { setTimeout(links, ms); });
 
   /* ------------------------------------------------------------------ pointer: the wall of glass and the coin follow it; a panel under it lights up */
-  if (FINE && !RM && !de.classList.contains('nx-lite')) {   /* without a graphics chip the wall stands flat (nx.css), so the restyle on every move would buy nothing */
+  if (FINE && !RM) {
     var pr = 0;
     nx.addEventListener('pointermove', function (e) {
-      if (pr) return; pr = requestAnimationFrame(function () { pr = 0; var b = nx.getBoundingClientRect(); nx.style.setProperty('--mx', (((e.clientX - b.left) / b.width - .5) * 2).toFixed(3)); });
+      if (pr || de.classList.contains('nx-lite')) return;   /* without a graphics chip the wall stands flat (nx.css), so the restyle on every move would buy nothing */
+      pr = requestAnimationFrame(function () { pr = 0; var b = nx.getBoundingClientRect(); nx.style.setProperty('--mx', (((e.clientX - b.left) / b.width - .5) * 2).toFixed(3)); });
     }, { passive: true });
     nx.addEventListener('pointerleave', function () { nx.style.setProperty('--mx', 0); });
   }

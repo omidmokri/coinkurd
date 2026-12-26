@@ -40,13 +40,17 @@
     return r;
   }
   /* asking the graphics chip its name takes from a tenth of a second to a few seconds, and the page stood still for it before
-     its first paint. Only the homepage needs the answer at once (its 3D coin); everywhere else it is asked in a quiet moment
-     after the page has loaded, once a day (Omid Dabbaghchi Mokri, 2026-12-25) */
+     its first paint. It is asked in a quiet moment after the page has loaded, once a day; the homepage's 3D coin waits for the
+     answer (w.ekChip, assets/nx-home.js) while the still coin is on the screen. A phone always has a chip: nobody asks it
+     (Omid Dabbaghchi Mokri, 2026-12-25; the homepage and phones 2026-12-26) */
   (function () {
-    var k = known(), set = function (r) { de.classList.toggle('nx-lite', r === 'sw'); };
-    if (k || de.classList.contains('ek-deck')) { set(k || gpu()); return; }
-    var ask = function () { (w.requestIdleCallback || function (f) { return setTimeout(f, 1); })(function () { set(gpu()); }, { timeout: 8000 }); };
-    if (d.readyState === 'complete') setTimeout(ask, 1500); else w.addEventListener('load', function () { setTimeout(ask, 1500); });
+    var k = known(), told = [], home = de.classList.contains('ek-deck');
+    var set = function (r) { k = r; de.classList.toggle('nx-lite', r === 'sw'); var q = told; told = []; q.forEach(function (f) { f(r); }); };
+    w.ekChip = function (f) { if (k) f(k); else told.push(f); };
+    if (!k && (/EntekhabApp\//.test(navigator.userAgent) || w.matchMedia && matchMedia('(pointer:coarse)').matches)) k = 'hw';
+    if (k) { set(k); return; }
+    var ask = function () { (w.requestIdleCallback || function (f) { return setTimeout(f, 1); })(function () { set(gpu()); }, { timeout: home ? 1500 : 8000 }); }, rest = home ? 0 : 1500;
+    if (d.readyState === 'complete') setTimeout(ask, rest); else w.addEventListener('load', function () { setTimeout(ask, rest); });
   })();
   var tick = null, tickP = null;
   function ticker() { return tickP || (tickP = fetch('/data/ticker.json?v=' + Math.floor(Date.now() / 3e5)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { tick = j; return j; })); }
