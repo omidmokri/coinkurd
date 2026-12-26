@@ -13,6 +13,7 @@
 .mk :focus-visible{outline:2px solid var(--or);outline-offset:1px;border-radius:6px}
 
 /* the column */
+.mk-wait .mk-sc>*,.mk-wait .mk-go>*,.mk-wait .mk-id span{visibility:hidden}
 .mk-dock[dir=ltr]{flex-basis:calc(320px*var(--z,1))!important;width:calc(320px*var(--z,1))}
 .mk-dock{flex:0 0 calc(300px*var(--z,1));width:calc(300px*var(--z,1));display:flex;flex-direction:column;min-height:0;background:var(--bg);border-inline:1px solid var(--ln);overflow:hidden}
 .mk-sc{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--s2) transparent;display:flex;flex-direction:column}

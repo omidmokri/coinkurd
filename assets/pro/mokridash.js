@@ -194,6 +194,10 @@
     if (!r || !r.pine.sc || !r.pine.sc.T || !r.pine.sc.T.length || P.Pine.kit.hid(r.pine).t) return null;
     return { cell: a, r: r, sc: r.pine.sc };
   }
+  function coming() {
+    var a = A() && A().active && A().active(); if (!a || !a.cfg || !a.series) return false;
+    return (a.cfg.inds || []).some(function (x) { var r = a.series[x.u]; return x.id === P.Mokri.pid && !x.off && !(r && r.pine && !r.pine.dead); });
+  }
   function mob() { return d.documentElement.classList.contains('pm-mob') || window.innerWidth < 900; }
   function mount() {
     var pro = d.getElementById('pro'), b = pro && pro.querySelector('.pm-body'), g = b && b.querySelector('.pm-grid'); if (!g) return null;
@@ -211,11 +215,16 @@
     return D;
   }
   var q0 = 0; function soon() { if (q0) return; q0 = requestAnimationFrame(function () { q0 = 0; sync(); }); }
-  function hide() { if (!D) return; if (!D.dock.hidden || !D.bar.hidden) { D.dock.hidden = D.bar.hidden = true; D.pro.classList.remove('mk-on', 'mk-half'); D.sig = ''; bye(); } }
+  function hide() { if (!D) return; if (D.at) { D.at = 0; D.pro.classList.remove('mk-wait'); } if (!D.dock.hidden || !D.bar.hidden) { D.dock.hidden = D.bar.hidden = true; D.pro.classList.remove('mk-on', 'mk-half'); D.sig = ''; bye(); } }
   function sync() {
     var q = null; try { q = rec(); } catch (e) { }
-    if (!q) { hide(); return; }
+    if (!q) {
+      /* another market or timeframe is on its way: the column keeps its place, empty, so the chart does not jump twice; the old figures are never shown for the new market */
+      if (coming() && D && (!D.dock.hidden || !D.bar.hidden) && D.pro.contains(D.dock)) { if (!D.at) { D.at = Date.now(); bye(); D.pro.classList.add('mk-wait'); } if (Date.now() - D.at < 9000) { setTimeout(soon, 400); return; } }
+      hide(); return;
+    }
     if (!mount()) return;
+    if (D.at) { D.at = 0; D.pro.classList.remove('mk-wait'); }
     if (D.sc !== q.sc) { D.sc = q.sc; D.m = read(q.sc); D.o = D.m ? parts(D.m) : null; D.sig = ''; }
     if (!D.m) { hide(); return; }
     D.q = q;

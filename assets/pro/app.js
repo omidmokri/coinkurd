@@ -170,7 +170,7 @@
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6"/><path d="M12 17h0"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', bt: '<path d="M3 20h18"/><path d="M5 16l4-5 3 3 6-8"/><path d="M15 6h3v3"/>', side: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>', pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>'
   };
   /* the 3D view: its script and styles are fetched only when it is first opened (Omid Dabbaghchi Mokri) */
-  P.M3D_V = 25;
+  P.M3D_V = 26;
   var m3dP = null;
   function open3d(cell) {
     if (P.m3d) { P.m3d.toggle(cell); return; }
@@ -1663,6 +1663,19 @@
   };
 
   /* ---- legend (top-left): symbol, timeframe, source, OHLC of the bar under the cursor, indicator values */
+  /* a coin's chart that stands on a stored copy (the open bank, the site's own file, this browser's last candles) because no
+     exchange answers, or because the bank itself was picked: the moment its candles reach to, else 0. Its age is written
+     beside the source, and no countdown runs, so an old price is never read as the live one (Omid Dabbaghchi Mokri) */
+  Cell.prototype.lateAt = function () {
+    var F = this.feed, s = this.cfg.sym, I, D = this.bars, z = D && D[D.length - 1]; if (!F || !z || this.replay || this.blind || F.state !== 'snap') return 0;
+    I = P.inst(s) || {}; if (!(F._old || I.kind === 'usdt' || (P.isPerp && P.isPerp(s)))) return 0;
+    var at = F.at || (z.t + this.tfSec()) * 1000; return at > Date.now() ? z.t * 1000 : at;   /* a day or week still being formed */
+  };
+  Cell.prototype.lateUpd = function () {
+    var e = $('.pm-late', this.el); if (!e) return; var t = this.lateAt(), a = t && P.pxAge ? P.pxAge({ t: t }) : '';
+    if (e.textContent !== a) { e.textContent = a; e.title = a ? fmtT(Math.floor(t / 1000)) : ''; }
+    $('.pm-l1', this.el).classList.toggle('late', !!t);
+  };
   Cell.prototype.legend = function () {
     var c = this.cfg, F = this.feed, self = this;
     var stc = this.replay ? 'rep' : !F ? 'load' : F.state === 'live' ? 'live' : F.state === 'poll' ? 'poll' : F.state === 'snap' ? 'snap' : F.state === 'error' ? 'err' : 'load';
@@ -1673,7 +1686,7 @@
     var leg = $('.pm-leg', this.el), bl = this.blind, LS = st.look;
     if (bl) { isFut = false; src = esc(T('blIdx')); }                /* the blind challenge: no name, no source, prices as an index */
     leg.innerHTML = '<div class="pm-l1"><button type="button" class="pm-lsym" data-a="sym"' + (bl ? ' disabled' : '') + '>' + (bl ? '<b>🙈 ' + esc(T('blCoin')) + '</b>' : (LS.sLogo ? '<img src="' + esc(P.logo(c.sym)) + '" alt="" width="18" height="18" onerror="this.style.visibility=\'hidden\'">' : '') + (LS.sTitle ? '<b>' + esc(symTitle(c.sym)) + '</b>' : '')) + '</button>' +
-      '<button type="button" class="pm-ltf" data-a="tf"' + (bl ? ' disabled' : '') + '>' + esc(tfLabel(bl ? bl.base : c.tf)) + '</button>' + (isFut ? '<button type="button" class="pm-badj' + (adj ? ' on' : '') + '" data-a="badj" aria-pressed="' + !!adj + '" title="' + esc(T('badjT')) + '">B-ADJ</button>' : '') + (LS.sMkt ? '<span class="pm-src">' + src + '</span><i class="pm-dot ' + stc + '" title="' + esc(stTitle) + '"></i>' : '') +
+      '<button type="button" class="pm-ltf" data-a="tf"' + (bl ? ' disabled' : '') + '>' + esc(tfLabel(bl ? bl.base : c.tf)) + '</button>' + (isFut ? '<button type="button" class="pm-badj' + (adj ? ' on' : '') + '" data-a="badj" aria-pressed="' + !!adj + '" title="' + esc(T('badjT')) + '">B-ADJ</button>' : '') + (LS.sMkt || this.lateAt() ? '<span class="pm-src">' + src + '</span><i class="pm-dot ' + stc + '" title="' + esc(stTitle) + '"></i><span class="pm-late" dir="auto"></span>' : '') +
       (this.replay ? '<span class="pm-repb">' + esc(T('replay')) + '</span>' : '') + '<span class="pm-ohlc"></span><span class="pm-cd"></span></div>' + (LS.sBuy && !bl ? bsbHtml() : '') + '<div class="pm-linds"></div><div class="pm-live"></div>';
     leg.querySelector('[data-a="sym"]').onclick = function (e) { setActive(self.i); symbolSearch(''); };
     leg.querySelector('[data-a="tf"]').onclick = function (e) { setActive(self.i); tfMenu(e.currentTarget); };
@@ -1682,7 +1695,7 @@
     /* the indicator rows outlive a redraw of the legend (same nodes), so a button under the pointer never vanishes */
     var fresh = $('.pm-linds', leg);
     if (this.legInds && this.legInds !== fresh && fresh && fresh.parentNode) { fresh.parentNode.replaceChild(this.legInds, fresh); } else this.legInds = fresh;
-    this.legendInds(); this.legendLast(); this.liveBox(); this.legendHooks();
+    this.lateUpd(); this.legendInds(); this.legendLast(); this.liveBox(); this.legendHooks();
   };
   Cell.prototype.legendLast = function (b, prev) {
     var leg = $('.pm-ohlc', this.el); if (!leg) return;
@@ -4745,7 +4758,7 @@
     modal(T('goTo'), f);
   }
   function cdText(cell) {
-    var D = cell.disp, sec = cell.tfSec(); if (!st.look.cd || !D || !D.length || cell.replay || sec < 60) return '';
+    var D = cell.disp, sec = cell.tfSec(); if (!st.look.cd || !D || !D.length || cell.replay || sec < 60 || cell.lateAt()) return '';
     var t0 = D[D.length - 1].t, end = t0 + sec;
     if (sec >= 28 * 86400) { var d = new Date(t0 * 1000), m = Math.max(1, Math.round(sec / (30 * 86400))); end = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + m, d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes()) / 1000; }
     var left = end - Date.now() / 1000;
@@ -4757,6 +4770,7 @@
     var c = $('#pm-clock'); if (c) c.textContent = fmtT(Math.floor(Date.now() / 1000), 'hms') + ' (' + tzLabel() + ')';
     cells.forEach(function (cell) {
       var e = $('.pm-cd', cell.el); if (e && e.textContent) e.textContent = '';   /* the countdown lives on the price scale now */
+      cell.lateUpd();
       if (!cell._cd) { cell.scOver(); return; }
       var t = cdText(cell); if (t !== cell._cd.txt) { cell._cd.txt = t; if (cell._cd.req) cell._cd.req(); }
       cell.scOver();
