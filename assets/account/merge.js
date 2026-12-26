@@ -78,6 +78,10 @@
     if (newer.v == null) return older.v == null ? newer : older;      // first contact: a deletion never wipes data
     if (older.v == null) return newer;
     var pn = parse(newer.v), po = parse(older.v);
+    if (pn.ok && po.ok && isBook(pn.v) && isBook(po.v)) {               // a portfolio book has its own rule (below)
+      var bk = mergePf(newer.v, older.v);
+      if (bk.length <= MAX_VALUE) return { v: bk, t: Math.max(a.t, b.t) };
+    }
     if (pn.ok && po.ok && ((Array.isArray(pn.v) && Array.isArray(po.v)) || (isObj(pn.v) && isObj(po.v)))) {
       var s = JSON.stringify(mergeValues(pn.v, po.v, 0));
       if (s.length <= MAX_VALUE) return { v: s, t: Math.max(a.t, b.t) };
@@ -154,7 +158,51 @@
     return { v: nv, copy: { k: 'ek_ps_' + id, v: JSON.stringify(c) } };
   }
 
-  return { isScript: isScript, mergeScript: mergeScript, syncable: syncable, joinKey: joinKey, wins: wins, mergeValues: mergeValues, uniteLists: uniteLists,
+  /* /market portfolio (Omid Dabbaghchi Mokri): one key, ek_pro_pf = {v: 2, lists: [{id, n, cur, u, tx: [transaction…], rows}], X: {id: deleted at}}.
+     Every list and every transaction carries an id and u, the time it last changed, so two copies always join without
+     loss, as the drawings do. Until December 2026 it was {lists: [{n, rows: [{s, q, p}]}], cur}: a coin, an amount and an
+     average price. pfUp turns such a row into an undated opening purchase whose id comes from its content, so two devices
+     that upgrade the same old copy on their own arrive at the same book. assets/pro/portfolio.js holds the same pfUp. */
+  var PF_KEY = 'ek_pro_pf';
+  function isPf(k) { return k === PF_KEY; }
+  function isBook(o) { return isObj(o) && Array.isArray(o.lists) && o.lists.every(function (l) { return isObj(l) && (Array.isArray(l.rows) || Array.isArray(l.tx)); }); }
+  function pfUp(o) {
+    var out = { X: {}, lists: [], v: 2 }; if (!isBook(o)) return out;
+    if (isObj(o.X)) Object.keys(o.X).forEach(function (i) { var t = num(o.X[i]); if (t > 0) out.X[i] = t; });
+    o.lists.forEach(function (l) {
+      if (Array.isArray(l.tx) && l.id != null) { out.lists.push({ cur: String(l.cur || 'USDT'), id: String(l.id), n: String(l.n || ''), rows: Array.isArray(l.rows) ? l.rows : [], tx: l.tx.filter(function (x) { return isObj(x) && x.id != null; }), u: num(l.u) }); return; }
+      var R = (l.rows || []).filter(function (r) { return isObj(r) && typeof r.s === 'string' && num(r.q) > 0 && num(r.p) >= 0; }).map(function (r) { return { p: num(r.p), q: num(r.q), s: r.s }; }), id = 'm' + fp(String(l.n || '') + '|' + JSON.stringify(R));
+      out.lists.push({ cur: 'USDT', id: id, n: String(l.n || ''), rows: R, tx: R.map(function (r, i) { return { id: 'o' + fp(id + i), k: 'b', o: 1, p: r.p, q: r.q, s: r.s, t: 0, u: 0 }; }), u: 0 });
+    });
+    return out;
+  }
+  function pfOrder(a, b) { return num(a.t) - num(b.t) || (String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0); }
+  function mergePf(sa, sb) {
+    if (sa === sb) return sa;
+    var pa = parse(sa), pb = parse(sb); if (!pa.ok || !isBook(pa.v)) return sb; if (!pb.ok || !isBook(pb.v)) return sa;
+    var A = pfUp(pa.v), B = pfUp(pb.v), X = {}, cut = Date.now() - TOMB_MS;
+    [A.X, B.X].forEach(function (o) { Object.keys(o).forEach(function (i) { if (o[i] > cut && !(X[i] >= o[i])) X[i] = o[i]; }); });
+    /* a page that was still open on the old version writes only what is held: that is no second portfolio */
+    function echo(l, other) { return l.id.charAt(0) === 'm' && l.tx.length && l.tx.every(function (x) { return !x.u; }) && !other.lists.some(function (m) { return m.id === l.id; }) && other.lists.some(function (m) { return m.n === l.n && stable(m.rows) === stable(l.rows); }); }
+    var La = A.lists.filter(function (l) { return !echo(l, B); }), Lb = B.lists.filter(function (l) { return !echo(l, A); });
+    function best(p, q) { return !p ? q : !q ? p : num(p.u) !== num(q.u) ? (num(p.u) > num(q.u) ? p : q) : stable(p) >= stable(q) ? p : q; }
+    var by = {}; La.concat(Lb).forEach(function (l) { by[l.id] = 1; });
+    var out = Object.keys(by).map(function (id) {
+      var a = La.filter(function (l) { return l.id === id; })[0], b = Lb.filter(function (l) { return l.id === id; })[0], head = best(a, b), T = {}, last = num(head.u);
+      [a, b].forEach(function (l) { if (l) l.tx.forEach(function (x) { T[x.id] = best(T[x.id], x); }); });
+      var tx = Object.keys(T).map(function (i) { return T[i]; }).filter(function (x) { last = Math.max(last, num(x.u)); return !(X[x.id] >= num(x.u) && X[x.id] > 0); }).sort(pfOrder);
+      if (X[id] > 0 && X[id] >= last) return null;                       /* deleted, and nothing in it changed after that */
+      /* rows (what is held) belongs to its own transactions: a joined list gets it again from portfolio.js at the next change */
+      var rows = [a, b].filter(function (l) { return l && stable(l.tx) === stable(tx); }).map(function (l) { return l.rows; }).sort(function (p, q) { return stable(p) < stable(q) ? 1 : -1; })[0] || [];
+      return { cur: head.cur, id: id, n: head.n, rows: rows, tx: tx, u: num(head.u) };
+    }).filter(Boolean).sort(function (p, q) { return p.id < q.id ? -1 : p.id > q.id ? 1 : 0; });
+    return stable({ X: X, cur: 0, lists: out, v: 2 });
+  }
+  /* the keys whose two copies are always joined, whichever was written last */
+  function isJoin(k) { return isDraw(k) || isPf(k); }
+  function mergeJoin(k, sa, sb) { return isPf(k) ? (sa == null ? sb : sb == null ? sa : mergePf(sa, sb)) : mergeDraw(sa, sb); }
+
+  return { isScript: isScript, mergeScript: mergeScript, isPf: isPf, isJoin: isJoin, mergeJoin: mergeJoin, mergePf: mergePf, pfUp: pfUp, syncable: syncable, joinKey: joinKey, wins: wins, mergeValues: mergeValues, uniteLists: uniteLists,
            fp: fp, stable: stable, KEY_RE: KEY_RE, SKIP_RE: SKIP_RE, MAX_VALUE: MAX_VALUE,
            isDraw: isDraw, mergeDraw: mergeDraw, mergeSym: mergeSym };
 });

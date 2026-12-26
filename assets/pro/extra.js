@@ -1,58 +1,10 @@
-/* entekhab.net — /market/ extras: the portfolio book and the options chain.
-   The portfolio lives only in this browser (nothing is sent anywhere); it never asks for exchange keys.
+/* Author: Omid Dabbaghchi Mokri. entekhab.net — /market/ extras: the options chain (the portfolio is in portfolio.js).
    The options chain reads Deribit's public market data in the visitor's browser (BTC and ETH). */
 (function () {
   'use strict';
   var P = window.PRO, A = P && P.app; if (!A) return;
-  var T = A.T, esc = A.esc, h = A.h, $ = A.$, $$ = A.$$, S = P.store;
-  function num(v) { v = parseFloat(String(v).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace(/[,٬\s]/g, '')); return isFinite(v) ? v : NaN; }
+  var T = A.T, esc = A.esc, h = A.h, $ = A.$, $$ = A.$$;
   function f2(v, dg) { return isFinite(v) ? v.toLocaleString('en-US', { maximumFractionDigits: dg == null ? 2 : dg, minimumFractionDigits: 0 }) : '—'; }
-
-  /* ================================================================ portfolio */
-  var PF = S.get('ek_pro_pf', null);
-  if (!PF || typeof PF !== 'object' || !Array.isArray(PF.lists)) PF = { lists: [{ n: '', rows: [] }], cur: 0 };
-  PF.lists = PF.lists.filter(function (l) { return l && Array.isArray(l.rows); }).map(function (l) {
-    return { n: String(l.n || '').slice(0, 40), rows: l.rows.filter(function (r) { return r && A.SYM_RE.test(r.s) && isFinite(r.q) && isFinite(r.p); }).map(function (r) { return { s: r.s, q: +r.q, p: +r.p }; }) };
-  });
-  if (!PF.lists.length) PF.lists = [{ n: '', rows: [] }];
-  PF.cur = Math.max(0, Math.min(PF.lists.length - 1, PF.cur | 0));
-  function savePF() { S.set('ek_pro_pf', PF); demand(); }
-  function demand() { var all = {}; PF.lists.forEach(function (l) { l.rows.forEach(function (r) { all[r.s] = 1; }); }); if (P.want) P.want('pf', Object.keys(all)); }
-  var COLS = ['#f7931a', '#38bdf8', '#34d399', '#a78bfa', '#f472b6', '#facc15', '#ff5a4d', '#22d3ee', '#a3e635', '#e879f9', '#94a3b8'];
-  P.portfolio = function () {
-    var box = h('<div class="pm-pf"></div>'), off = null;
-    function draw() {
-      var L = PF.lists[PF.cur], tot = 0, cost = 0, rows = L.rows.map(function (r) { var t = P.tickers.d[r.s], px = t ? t.c : NaN, val = r.q * px, c = r.q * r.p; if (isFinite(val)) tot += val; cost += c; return { r: r, px: px, val: val, cost: c }; });
-      var known = rows.filter(function (x) { return isFinite(x.val); }), kc = known.reduce(function (s, x) { return s + x.cost; }, 0), pnl = tot - kc;
-      var tabs = PF.lists.map(function (l, i) { return '<button type="button" class="pm-chip' + (i === PF.cur ? ' on' : '') + '" data-l="' + i + '">' + esc(l.n || T('pfName', { n: i + 1 })) + '</button>'; }).join('') + '<button type="button" class="pm-chip" data-a="newl">+</button>';
-      var seg = known.slice().sort(function (a, b) { return b.val - a.val; }), bar = tot > 0 ? '<div class="pm-pfbar">' + seg.map(function (x, i) { return '<i style="width:' + (x.val / tot * 100).toFixed(2) + '%;background:' + COLS[i % COLS.length] + '" title="' + esc(x.r.s) + ' ' + (x.val / tot * 100).toFixed(1) + '%"></i>'; }).join('') + '</div>' : '';
-      box.innerHTML = '<div class="pm-idt">' + tabs + '</div>' +
-        '<div class="pm-btg"><div class="pm-btc"><small>' + esc(T('pfValue')) + '</small><b class="pm-num">' + f2(tot) + ' <small>USDT</small></b></div><div class="pm-btc"><small>' + esc(T('pfCost')) + '</small><b class="pm-num">' + f2(kc) + '</b></div>' +
-        '<div class="pm-btc"><small>' + esc(T('pfPnl')) + '</small><b class="pm-num ' + (pnl >= 0 ? 'up' : 'dn') + '">' + (pnl >= 0 ? '+' : '') + f2(pnl) + (kc > 0 ? ' <small>(' + (pnl / kc * 100).toFixed(2) + '%)</small>' : '') + '</b></div></div>' + bar +
-        '<div class="pm-tw"><table class="pm-tbl" dir="ltr"><tr><th>' + esc(T('symbol')) + '</th><th>' + esc(T('pfQty')) + '</th><th>' + esc(T('pfAvg')) + '</th><th>' + esc(T('pfNow')) + '</th><th>' + esc(T('pfValue')) + '</th><th>%</th><th>' + esc(T('pfPnl')) + '</th><th></th></tr>' +
-        rows.map(function (x, i) { var g = x.val - x.cost, share = tot > 0 && isFinite(x.val) ? x.val / tot * 100 : NaN; return '<tr><td><b>' + esc(x.r.s) + '</b></td><td class="pm-num">' + f2(x.r.q, 8) + '</td><td class="pm-num">' + f2(x.r.p, 8) + '</td><td class="pm-num">' + (isFinite(x.px) ? f2(x.px, 8) : '…') + '</td><td class="pm-num">' + f2(x.val) + '</td><td class="pm-num">' + (isFinite(share) ? share.toFixed(1) : '—') + '</td><td class="pm-num ' + (g >= 0 ? 'up' : 'dn') + '">' + (isFinite(g) ? (g >= 0 ? '+' : '') + f2(g) + ' (' + (x.cost > 0 ? (g / x.cost * 100).toFixed(1) : '0') + '%)' : '—') + '</td><td><button type="button" class="pm-ib" data-del="' + i + '">' + A.ic('trash') + '</button></td></tr>'; }).join('') +
-        '</table></div>' + (rows.length ? '' : '<p class="pm-note">' + esc(T('pfEmpty')) + '</p>') +
-        '<form class="pm-row pm-pfadd"><input class="pm-in" name="s" placeholder="BTC" maxlength="12" dir="ltr" autocomplete="off"><input class="pm-in" name="q" placeholder="' + esc(T('pfQty')) + '" inputmode="decimal" dir="ltr"><input class="pm-in" name="p" placeholder="' + esc(T('pfAvg')) + '" inputmode="decimal" dir="ltr"><button class="pm-btn pri" type="submit">' + esc(T('pfAdd')) + '</button></form>' +
-        '<div class="pm-row"><button type="button" class="pm-btn" data-a="ren">' + esc(T('renameList')) + '</button><button type="button" class="pm-btn" data-a="csv">CSV</button>' + (PF.lists.length > 1 ? '<button type="button" class="pm-btn pm-del" data-a="dell">' + esc(T('remove')) + '</button>' : '') + '</div><p class="pm-note">' + esc(T('pfNote')) + '</p>';
-      $$('[data-l]', box).forEach(function (b) { b.onclick = function () { PF.cur = +b.getAttribute('data-l'); savePF(); draw(); }; });
-      $('[data-a="newl"]', box).onclick = function () { PF.lists.push({ n: '', rows: [] }); PF.cur = PF.lists.length - 1; savePF(); draw(); };
-      $$('[data-del]', box).forEach(function (b) { b.onclick = function () { L.rows.splice(+b.getAttribute('data-del'), 1); savePF(); draw(); }; });
-      $('[data-a="ren"]', box).onclick = function () { A.ask(T('renameList'), L.n, function (n) { L.n = String(n || '').replace(/[<>]/g, '').slice(0, 40); savePF(); P.portfolio(); }); };
-      $('[data-a="csv"]', box).onclick = function () { A.download('entekhab_portfolio.csv', '﻿symbol,quantity,avg_price,price,value,pnl\n' + rows.map(function (x) { return [x.r.s, x.r.q, x.r.p, isFinite(x.px) ? x.px : '', isFinite(x.val) ? x.val.toFixed(2) : '', isFinite(x.val) ? (x.val - x.cost).toFixed(2) : ''].join(','); }).join('\n') + '\n', 'text/csv'); };
-      var dl = $('[data-a="dell"]', box); if (dl) dl.onclick = function () { PF.lists.splice(PF.cur, 1); PF.cur = 0; savePF(); draw(); };
-      $('.pm-pfadd', box).onsubmit = function (e) {
-        e.preventDefault(); var f = e.target, s = String(f.s.value).trim().toUpperCase().replace(/USDT$/, ''), q = num(f.q.value), p = num(f.p.value);
-        if (!A.SYM_RE.test(s) || !(q > 0) || !(p >= 0)) { A.toast(T('badValue')); return; }
-        var ex = L.rows.filter(function (r) { return r.s === s; })[0];
-        if (ex) { var nq = ex.q + q; ex.p = nq > 0 ? (ex.q * ex.p + q * p) / nq : p; ex.q = nq; } else L.rows.push({ s: s, q: q, p: p });   /* buying more: the average price moves */
-        savePF(); draw();
-      };
-    }
-    demand(); draw();
-    var t = setInterval(function () { if (!box.isConnected) { clearInterval(t); return; } if (!document.activeElement || !box.contains(document.activeElement) || document.activeElement.tagName !== 'INPUT') draw(); }, 4000);
-    A.modal(T('pfTitle'), box, { wide: true, nofocus: true, onclose: function () { clearInterval(t); } });
-  };
-  demand();
 
   /* ================================================================ options chain (Deribit, public data) */
   var MON = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };

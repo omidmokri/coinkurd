@@ -1,9 +1,9 @@
-/* entekhab.net — /market/ risk centre: the calculators a trade is planned with, and an OCO planner.
+/* Author: Omid Dabbaghchi Mokri. entekhab.net — /market/ risk centre: the arithmetic of the calculators and of the OCO planner.
    Everything here is arithmetic done in the visitor's browser on the numbers they type. Nothing is sent anywhere, no
    exchange is contacted and NO ORDER IS EVER PLACED: the OCO tab is a plan — what each outcome of a bracket would pay —
    not an order ticket. Each tab shows its formula under the result, so a number can be checked by hand.
-   The maths lives in P.calc (pure functions, tested by tests/test_pro_calc.js); the dialog below only reads inputs,
-   calls them and prints. Inputs are validated: a stop on the wrong side of the entry, a zero distance, a probability
+   The maths lives here, in P.calc (pure functions, tested by tests/test_pro_calc.js and, against a second calculation,
+   tests/test_pro_risk.js); the window (risk.js) only reads inputs, calls them and prints. Inputs are validated: a stop on the wrong side of the entry, a zero distance, a probability
    outside 0–100 or a non-number gives a message, never a figure. */
 (function () {
   'use strict';
@@ -85,14 +85,18 @@
     var p = +o.winPct / 100, rr = +o.rr, r = +o.riskPct / 100, D = +o.ddPct / 100, N = Math.floor(+o.trades), paths = Math.floor(+o.paths || 4000);
     if (!(p >= 0 && p <= 1) || !(rr > 0) || !(r > 0 && r < 1) || !(D > 0 && D < 1) || !(N >= 1) || N > 5000 || !(paths >= 100) || paths > 20000) return { err: 'num' };
     var seed = 0x2F6E2B1 >>> 0; function rnd() { seed ^= seed << 13; seed >>>= 0; seed ^= seed >>> 17; seed ^= seed << 5; seed >>>= 0; return seed / 4294967296; }
-    var hit = 0, sumEnd = 0, ends = [];
+    /* fan: how the accounts spread on the way, at up to 40 moments (o.fan): the 5th, 25th, 50th, 75th and 95th of a hundred */
+    var hit = 0, ends = [], gap = o.fan ? Math.max(1, Math.ceil(N / 40)) : 0, at = []; if (gap) for (var g = gap; g < N + gap; g += gap) at.push({ n: Math.min(g, N), v: [] });
     for (var k = 0; k < paths; k++) {
-      var eq = 1, peak = 1, dead = false;
-      for (var i = 0; i < N; i++) { eq *= rnd() < p ? 1 + r * rr : 1 - r; if (eq > peak) peak = eq; else if (eq <= peak * (1 - D)) { dead = true; break; } }
-      if (dead) hit++; sumEnd += eq; ends.push(eq);
+      var eq = 1, peak = 1, dead = false, c = 0;
+      for (var i = 0; i < N; i++) { eq *= rnd() < p ? 1 + r * rr : 1 - r; if (eq > peak) peak = eq; else if (eq <= peak * (1 - D)) dead = true; if (gap && (i + 1 === N || (i + 1) % gap === 0)) at[c++].v.push(eq); if (dead) break; }
+      if (gap) for (; c < at.length; c++) at[c].v.push(eq);                  /* trading stops at the limit: the account stays where it was */
+      if (dead) hit++; ends.push(eq);
     }
-    ends.sort(function (a, b) { return a - b; });
-    return { prob: hit / paths * 100, median: (ends[Math.floor(paths / 2)] - 1) * 100, paths: paths };
+    function up(a, b) { return a - b; } ends.sort(up);
+    var out = { prob: hit / paths * 100, median: (ends[Math.floor(paths / 2)] - 1) * 100, low: (ends[Math.floor(paths * 0.05)] - 1) * 100, high: (ends[Math.floor(paths * 0.95)] - 1) * 100, paths: paths };
+    if (gap) out.fan = at.map(function (x) { x.v.sort(up); return { n: x.n, q: [0.05, 0.25, 0.5, 0.75, 0.95].map(function (f) { return (x.v[Math.floor(paths * f)] - 1) * 100; }) }; });
+    return out;
   };
 
   /* a bracket (entry, one stop, up to three targets that each close a share of the position) and what every way it can
@@ -117,112 +121,47 @@
     return { long: long, R: R, rows: rows, best: banked };
   };
 
-  /* ================================================================ the dialog */
-  var A = P.app; if (!A) return;
-  var T = A.T, esc = A.esc, h = A.h, $ = A.$, $$ = A.$$, S = P.store;
-  function num(v) { v = parseFloat(String(v).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace(/[,٬\s]/g, '')); return isFinite(v) ? v : NaN; }
-  function f(v, dg) { return isFinite(v) ? v.toLocaleString('en-US', { maximumFractionDigits: dg == null ? 2 : dg }) : v === Infinity ? '∞' : '—'; }
-  function px(v) { return isFinite(v) ? v.toLocaleString('en-US', { maximumFractionDigits: v >= 100 ? 2 : v >= 1 ? 4 : 8 }) : '—'; }
-  var MEM = S.get('ek_pro_calc', {}); if (!MEM || typeof MEM !== 'object' || Array.isArray(MEM)) MEM = {};
-  function keep(k, v) { if (typeof v === 'string' && v.length <= 24) { MEM[k] = v; S.set('ek_pro_calc', MEM); } }
-
-  var TABS = ['pos', 'oco', 'ev', 'kelly', 'comp', 'dd', 'ruin'];
-  P.riskCentre = function (tab) {
-    tab = TABS.indexOf(tab) >= 0 ? tab : (TABS.indexOf(MEM._tab) >= 0 ? MEM._tab : 'pos');
-    var box = h('<div class="pm-calc"><div class="pm-dtabs" role="tablist"></div><div class="pm-calcb"></div><p class="pm-enote"></p></div>'), tb = $('.pm-dtabs', box), body = $('.pm-calcb', box);
-    $('p', box).textContent = T('rcNote');
-    var a = A.active(), last = a && a.bars.length ? a.bars[a.bars.length - 1].c : NaN;
-    function field(k, lbl, def, opt) {
-      var w = h('<label class="pm-cf"><span></span><input class="pm-in" inputmode="decimal" dir="ltr" autocomplete="off"></label>'), i = $('input', w); $('span', w).textContent = T(lbl);
-      i.value = MEM[k] != null ? MEM[k] : (def == null ? '' : def); if (opt) i.placeholder = T('rcOpt'); i._k = k; return w;
-    }
-    function pick(k, lbl, opts) {
-      var w = h('<label class="pm-cf"><span></span><select class="pm-in"></select></label>'), sel = $('select', w); $('span', w).textContent = T(lbl);
-      opts.forEach(function (x) { var op = document.createElement('option'); op.value = x; op.textContent = T('rcO_' + x); sel.appendChild(op); });
-      sel.value = opts.indexOf(MEM[k]) >= 0 ? MEM[k] : opts[0]; sel._k = k; return w;
-    }
-    function out(rows, formula, warn) {
-      var o = h('<div class="pm-co"></div>');
-      rows.forEach(function (r) { var d = h('<div class="pm-cor' + (r[2] ? ' ' + r[2] : '') + '"><small></small><b class="pm-num" dir="ltr"></b></div>'); $('small', d).textContent = r[0]; $('b', d).textContent = r[1]; o.appendChild(d); });
-      if (warn) { var wn = h('<div class="pm-cw2"></div>'); wn.textContent = warn; o.appendChild(wn); }
-      if (formula) { var fm = h('<code class="pm-cfm" dir="ltr"></code>'); fm.textContent = formula; o.appendChild(fm); }
-      return o;
-    }
-    function err(k) { var e = h('<div class="pm-cw2"></div>'); e.textContent = T('rcE_' + k); return e; }
-    function form(fields, run) {
-      var g = h('<div class="pm-cg"></div>'), res = h('<div class="pm-cres"></div>');
-      fields.forEach(function (x) { g.appendChild(x); });
-      function go() { var v = {}; $$('input,select', g).forEach(function (i) { if (i._k) { v[i._k.split('.')[1]] = i.tagName === 'SELECT' ? i.value : (i.value.trim() === '' ? '' : num(i.value)); keep(i._k, i.value); } }); res.innerHTML = ''; res.appendChild(run(v)); }
-      g.addEventListener('input', go); g.addEventListener('change', go);
-      body.innerHTML = ''; body.appendChild(g); body.appendChild(res); go();
-    }
-    var PAGES = {
-      pos: function () {
-        form([field('pos.balance', 'rcBal', 1000), field('pos.riskPct', 'rcRisk', 1), field('pos.entry', 'rcEntry', isFinite(last) ? px(last).replace(/,/g, '') : ''), field('pos.stop', 'rcStop', ''), field('pos.target', 'rcTarget', '', 1),
-          field('pos.leverage', 'rcLev', 1), field('pos.feePct', 'rcFee', 0.1), field('pos.slip', 'rcSlip', 0), pick('pos.contract', 'rcCt', ['linear', 'inverse', 'spot']), pick('pos.marginMode', 'rcMode', ['isolated', 'cross']), field('pos.mmrPct', 'rcMmr', 0.5)], function (v) {
-          var r = C.position(v); if (r.err) return err(r.err);
-          var rows = [[T('rcSide'), T(r.long ? 'rcLong' : 'rcShort2')], [T('rcQty'), f(r.qty, 6)], [T('rcNotional'), f(r.notional)], [T('rcMargin'), f(r.margin)], [T('rcMaxLoss'), f(r.risk), 'dn'], [T('rcFees'), f(r.fees, 4)], [T('rcBE'), px(r.breakeven)]];
-          if (r.profit != null) rows.push([T('rcProfit'), f(r.profit), 'up'], [T('rcRR'), '1 : ' + f(r.rr, 2)]);
-          if (r.liq != null) rows.push([T('rcLiqS'), px(r.liq)]); else if (r.liqWhy) rows.push([T('rcLiqS'), T('rcLiq_' + r.liqWhy)]);
-          return out(rows, 'qty = balance × risk% ÷ ( |entry − stop| + fee × (entry + stop) + slippage )', !r.marginOk ? T('rcW_margin') : r.liqBeforeStop ? T('rcW_liq') : r.liq != null ? T('rcLiqNote') : '');
-        });
-      },
-      oco: function () {
-        var be = h('<label class="pm-cf"><span></span><select class="pm-in"><option value="0"></option><option value="1"></option></select></label>'); $('span', be).textContent = T('rcBEafter'); $$('option', be)[0].textContent = T('rcNo'); $$('option', be)[1].textContent = T('rcYes');
-        var bs = $('select', be); bs._k = 'oco.be'; bs.value = MEM['oco.be'] === '1' ? '1' : '0';
-        form([field('oco.entry', 'rcEntry', isFinite(last) ? px(last).replace(/,/g, '') : ''), field('oco.stop', 'rcStop', ''), field('oco.risk', 'rcRiskMoney', 10),
-          field('oco.p1', 'rcTp1', ''), field('oco.q1', 'rcShare', 50), field('oco.p2', 'rcTp2', '', 1), field('oco.q2', 'rcShare', 30, 1), field('oco.p3', 'rcTp3', '', 1), field('oco.q3', 'rcShare', 20, 1), be], function (v) {
-          var tg = [{ price: v.p1, pct: v.q1 }, { price: v.p2, pct: v.q2 }, { price: v.p3, pct: v.q3 }];
-          var r = C.oco({ entry: v.entry, stop: v.stop, risk: v.risk, breakeven: v.be === '1', targets: tg }); if (r.err) return err('oco_' + r.err);
-          var rows = r.rows.map(function (x) { return [x.hit === 0 ? T('rcO_stop') : x.all ? T('rcO_all') : T('rcO_then', { n: x.hit }), (x.r >= 0 ? '+' : '') + f(x.r, 2) + ' R   ' + (x.money >= 0 ? '+' : '') + f(x.money), x.r > 0 ? 'up' : x.r < 0 ? 'dn' : '']; });
-          return out(rows, 'R = |entry − stop| · result = Σ share × (target − entry)/R  −  share left × 1R (0R at break-even)', T('rcOcoPlan'));
-        });
-      },
-      ev: function () {
-        form([field('ev.winPct', 'rcWin', 45), field('ev.rr', 'rcRRin', 2)], function (v) {
-          var r = C.expectancy(v); if (r.err) return err(r.err);
-          return out([[T('rcEV'), (r.ev >= 0 ? '+' : '') + f(r.ev, 3) + ' R', r.ev > 0 ? 'up' : 'dn'], [T('rcBEwin'), f(r.breakevenWin, 1) + '%'], [T('rcPF'), f(r.profitFactor, 2)]], 'EV = p × RR − (1 − p)      break-even win rate = 1 ÷ (1 + RR)      PF = p × RR ÷ (1 − p)');
-        });
-      },
-      kelly: function () {
-        form([field('ke.winPct', 'rcWin', 45), field('ke.rr', 'rcRRin', 2)], function (v) {
-          var r = C.kelly(v); if (r.err) return err(r.err);
-          return out([[T('rcKfull'), f(r.full, 2) + '%'], [T('rcKhalf'), f(r.half, 2) + '%', 'up'], [T('rcKq'), f(r.quarter, 2) + '%', 'up']], 'f* = p − (1 − p) ÷ RR', r.edge ? T('rcW_kelly') : T('rcW_noedge'));
-        });
-      },
-      comp: function () {
-        form([field('co.start', 'rcStart', 1000), field('co.ratePct', 'rcRate', 5), field('co.periods', 'rcPeriods', 12), field('co.add', 'rcAdd', 0)], function (v) {
-          var r = C.compound(v); if (r.err) return err(r.err);
-          var o = out([[T('rcFinal'), f(r.final)], [T('rcPaid'), f(r.paidIn)], [T('rcGain'), f(r.gain), r.gain >= 0 ? 'up' : 'dn']], 'B(n) = P(1 + r)ⁿ + c × ((1 + r)ⁿ − 1) ÷ r');
-          var mx = Math.max.apply(null, r.curve), mn = Math.min.apply(null, r.curve), W = 300, H = 70, n = r.curve.length - 1;
-          var pts = r.curve.map(function (y, i) { return (i / n * W).toFixed(1) + ',' + (H - 4 - (mx > mn ? (y - mn) / (mx - mn) : 0.5) * (H - 8)).toFixed(1); }).join(' ');
-          o.insertBefore(h('<svg class="pm-cspark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'), o.lastChild);
-          return o;
-        });
-      },
-      dd: function () {
-        form([field('dd.ddPct', 'rcDD', 20), field('dd.riskPct', 'rcRisk', 1, 1), field('dd.losses', 'rcLosses', 10, 1)], function (v) {
-          var r = C.drawdown(v); if (r.err) return err(r.err);
-          var rows = [[T('rcRecover'), '+' + f(r.recover, 2) + '%', 'dn']]; if (r.afterStreak != null) rows.push([T('rcStreak'), '−' + f(r.afterStreak, 2) + '%', 'dn'], [T('rcStreakRec'), '+' + f(r.streakRecover, 2) + '%']);
-          return out(rows, 'gain needed = d ÷ (1 − d)      after n losses of r: 1 − (1 − r)ⁿ');
-        });
-      },
-      ruin: function () {
-        form([field('ru.winPct', 'rcWin', 45), field('ru.rr', 'rcRRin', 2), field('ru.riskPct', 'rcRisk', 2), field('ru.ddPct', 'rcDDlimit', 30), field('ru.trades', 'rcTrades', 200)], function (v) {
-          var r = C.ruin(v); if (r.err) return err(r.err);
-          return out([[T('rcRuinP'), f(r.prob, 1) + '%', r.prob > 20 ? 'dn' : ''], [T('rcMedian'), (r.median >= 0 ? '+' : '') + f(r.median, 1) + '%', r.median >= 0 ? 'up' : 'dn']], '', T('rcSim', { n: f(r.paths, 0) }));
-        });
-      }
-    };
-    TABS.forEach(function (t) {
-      var b = h('<button type="button" role="tab" class="pm-dtab' + (t === tab ? ' on' : '') + '"></button>'); b.textContent = T('rcT_' + t);
-      b.onclick = function () { tab = t; MEM._tab = t; S.set('ek_pro_calc', MEM); $$('.pm-dtab', tb).forEach(function (x) { x.classList.toggle('on', x === b); }); PAGES[t](); };
-      tb.appendChild(b);
-    });
-    PAGES[tab]();
-    var ob = h('<button type="button" class="pm-btn pri"></button>'); ob.textContent = T('rcOdm'); ob.onclick = function () { if (P.odmDialog) P.odmDialog(); }; box.insertBefore(ob, box.lastChild);
-    var bb = h('<button type="button" class="pm-btn"></button>'); bb.textContent = T('plBoardT'); bb.onclick = function () { if (P.riskBoard) P.riskBoard(); }; box.insertBefore(bb, box.lastChild);
-    if (P.journal) { var jb = h('<button type="button" class="pm-btn"></button>'); jb.textContent = T('djTitle'); jb.onclick = function () { P.journal(); }; box.insertBefore(jb, box.lastChild); }
-    A.modal(T('rcTitle'), box, { wide: true, nofocus: true });
+  /* ---- the figures the risk centre works with (risk.js) — Omid Dabbaghchi Mokri */
+  /* a typed number: Persian and Arabic digits, thousands separators and a Persian decimal point; anything else is no number */
+  C.num = function (v) {
+    v = String(v == null ? '' : v).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace(/٫/g, '.').replace(/−/g, '-').replace(/[,٬\s\u200e\u200f]/g, '');
+    return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(v) ? +v : NaN;
+  };
+  /* average true range over n candles, Wilder's smoothing, as the ATR indicator draws it: the mean of the first n true ranges,
+     then ATR = (ATR·(n−1) + TR) ÷ n */
+  C.atr = function (bars, n) {
+    n = n || 14; if (!bars || bars.length < n + 1) return null; var a = 0, i, tr;
+    for (i = 1; i < bars.length; i++) { var b = bars[i], p = bars[i - 1].c; tr = Math.max(b.h - b.l, Math.abs(b.h - p), Math.abs(b.l - p)); a = i <= n ? a + tr / n : (a * (n - 1) + tr) / n; }
+    return a > 0 ? a : null;
+  };
+  /* the size of a position when the account is in another currency than the price, in lots where the market has them.
+     rate: account currency for one unit of the price's currency.  lot: units in one lot (forex 100,000 · gold 100 ounces).
+     step: the smallest part of a lot that can be traded (0: any); the size is rounded DOWN to it, so the loss never exceeds
+     the risk chosen. Money comes back in the account's currency, prices in the market's own. */
+  C.size = function (o) {
+    var bal = +o.balance, rate = o.rate == null ? 1 : +o.rate, lot = +o.lot > 0 ? +o.lot : 1, step = +o.step > 0 ? +o.step : 0, money = o.riskUnit === 'm' ? +o.risk : bal * +o.risk / 100;
+    if (!(bal > 0)) return { err: 'bal' }; if (!(money > 0) || money > bal) return { err: 'risk' }; if (!(rate > 0)) return { err: 'rate' };
+    var r = C.position({ balance: bal / rate, riskPct: money / bal * 100, entry: o.entry, stop: o.stop, target: o.target, side: o.side, leverage: o.leverage, feePct: o.feePct, slip: o.slip, contract: o.contract, marginMode: o.marginMode, mmrPct: o.mmrPct });
+    if (r.err) return r;
+    var want = r.qty, lots = want / lot, k = 1; if (step) { lots = Math.floor(lots / step * (1 + 1e-12) + 1e-9) * step; k = lots * lot / want; }
+    var out = { long: r.long, qty: want * k, lots: lots, wanted: want / lot, rounded: k < 1 - 1e-9, tooSmall: k === 0, smallest: step ? step * lot * r.perUnit * rate : 0, risk: money * k, riskPct: money * k / bal * 100, perUnit: r.perUnit,
+      dist: Math.abs(+o.entry - +o.stop), distPct: Math.abs(+o.entry - +o.stop) / +o.entry * 100, notional: r.notional * k * rate, margin: r.margin * k * rate, fees: r.fees * k * rate, breakeven: r.breakeven, liq: r.liq, liqWhy: r.liqWhy, liqBeforeStop: r.liqBeforeStop, contract: r.contract, marginMode: r.marginMode };
+    out.marginOk = out.margin <= bal; out.x = out.notional / bal; if (r.profit != null) { out.profit = r.profit * k * rate; out.rr = r.rr; out.winNeed = 100 / (1 + r.rr); }
+    /* funding: paid once per interval on the position's value; a positive rate is paid by longs and received by shorts */
+    var fr = +o.fundingPct, h = +o.hours, iv = +o.fundHrs > 0 ? +o.fundHrs : 8; if (r.contract !== 'spot' && fr && h > 0) out.funding = out.notional * fr / 100 * Math.floor(h / iv) * (r.long ? 1 : -1);
+    return out;
+  };
+  /* the smallest leverage whose margin fits the balance (1 when it fits anyway) */
+  C.minLev = function (notional, balance) { return notional > 0 && balance > 0 ? Math.max(1, Math.ceil(notional / balance * 10 - 1e-9) / 10) : null; };
+  /* the average growth of the account per trade when a share f of it is risked each time:  g(f) = p·ln(1 + f·RR) + (1 − p)·ln(1 − f).
+     Its highest point is Kelly's fraction */
+  C.growth = function (winPct, rr, f) { var p = winPct / 100; return f >= 1 ? (p >= 1 ? Math.log(1 + f * rr) : -Infinity) : p * Math.log(1 + f * rr) + (1 - p) * Math.log(1 - f); };
+  /* the chance that n trades hold at least one run of k losses in a row, losses coming with probability q each time:
+     s[j] = chance of standing at j losses in a row with no full run so far */
+  C.runs = function (lossPct, k, n) {
+    var q = lossPct / 100; if (!(q >= 0 && q <= 1) || !(k >= 1) || !(n >= 1) || n > 20000 || k > 1000) return null; if (k > n) return 0;
+    var s = [1], hit = 0, i, j; for (j = 1; j < k; j++) s.push(0);
+    for (i = 0; i < n; i++) { var t = [0], a = 0; for (j = 0; j < k; j++) { a += s[j]; if (j + 1 < k) t[j + 1] = s[j] * q; else hit += s[j] * q; } t[0] = a * (1 - q); s = t; }
+    return Math.min(100, hit * 100);
   };
 })();
