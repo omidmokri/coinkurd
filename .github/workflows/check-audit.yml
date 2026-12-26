@@ -56,3 +56,11 @@ jobs:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tests/audit }
       - run: python3 tests/audit/live_scripts.py
+  new:
+    if: contains(github.event.head_commit.message, '[new]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tests/audit }
+      - run: npm i --silent --no-save playwright-core && node tests/audit/live_new.mjs
