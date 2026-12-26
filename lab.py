@@ -1,15 +1,16 @@
-# Omid Dabbaghchi Mokri: the added markets on 4 hours and the day, and the queue (nothing is sent)
+# Omid Dabbaghchi Mokri: trades of the last two days the group should have had (nothing is sent)
 import sys, os, time, requests
+from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, "scripts"); import bot_signals as B
-os.makedirs("out", exist_ok=True); U = B.ENGINES[0]; f = lambda t: t and time.strftime("%m-%d %H:%M", time.gmtime(t)); now = time.time(); print(f(now))
-D = type("D", (), {"d": {"new": [], "sent": {}, "on": {}}})()
-S = B.Scan(D); more = [k for k in S.keys if k[1] in B.MORE and k[2] not in B.FAST]
-old = []
-for k in more:
-    sc = B.scene(*k); a = sc and B.times(sc["x"])[-1]; want = B.start_of(now, k[2]) - (B.SEC[k[2]] if k[0] == B.MOKRI else 0)
-    if not sc: old.append((*k, None)); continue
-    if a < want: old.append((*k, f(a)))
-    for x in B.events(*k, sc, now):
-        if now - x["at"] < 86400: print("event of the last day:", k, x["kind"], x["dir"], f(x["at"]), x["price"])
-print(len(more), "watched, fresh", len(more) - len(old), "| not fresh:", old)
-d = requests.get(U + "state", headers=B.UA, timeout=20).json()["deep"]; print(d["look"], d["wait"], d["sig"], d["sigLate"], d["checked"], [(time.strftime("%H:%M", time.gmtime(x[0])), *x[1:3]) for x in d["last"]])
+os.makedirs("out", exist_ok=True); f = lambda t: t and time.strftime("%m-%d %H:%M", time.gmtime(t)); now = time.time(); print(f(now))
+K = [(i, s, tf) for i in (B.ROJ, B.RSI, B.MOKRI) for s in B.NINE for tf in ("15m", "1h", "4h", "1d")]
+def one(k):
+    r = requests.get(B.ENGINES[0] + "scene/" + k[0], params={"s": k[1], "tf": k[2]}, headers=B.UA, timeout=40)
+    if not r.ok: return k, None, None, []
+    sc = r.json(); last = B.times(sc["x"])[-1]; run = int((r.headers.get("etag") or '"s0-').strip('W/"')[1:].split("-")[0])
+    return k, last, run, [x for x in B.events(*k, sc, now) if now - x["at"] < 48 * 3600]
+closed = {}
+for k, last, run, ev in ThreadPoolExecutor(5).map(one, K):
+    if last: closed.setdefault((k[0], k[2]), []).append(run >= last + B.SEC[k[2]])
+    for x in ev: print(k, x["kind"], x["dir"], "candle closed", f(x["at"]), x["price"], x["code"], "run", f(run), "last", f(last))
+for q, v in closed.items(): print(q, "closed runs", sum(v), "of", len(v))
