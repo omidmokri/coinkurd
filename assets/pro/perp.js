@@ -165,7 +165,7 @@
     var self = this, tf = this.tf, iv = tf.base, sec = IV[iv];
     clearInterval(this.poller); this.poller = null;
     if (!sec || tf.sec < 60) return this.fail('tf');
-    this.state = 'load'; this.tell('state');
+    this.bank = false; this.state = 'load'; this.tell('state');
     var need = tf.ratio === 1 ? 1000 : Math.min(6000, 600 * tf.ratio);
     var fromStore = STORED[iv] && P.storeRows ? P.storeRows(this.sym, iv, need, null) : Promise.reject(new Error('not stored'));
     fromStore.then(function (S) {
@@ -193,7 +193,23 @@
     return kl(this.I.base, tf.base, 1500).then(function (rows) {
       if (self.dead) return; if (!rows.length) throw new Error('empty');
       self.base = rows; self.src = rows.src || HOST; self.err = null; self.full = rows.src === 'srv' || rows.length < (rows.src && rows.src !== HOST ? 900 : 1400); self.at = Date.now(); self.rebuild(); self.tell('reset'); self.poll();
-    }).catch(function (e) { if (!self.dead) self.fail(/unreachable/.test(String(e && e.message)) ? 'exdown' : 'nodata'); });
+    }).catch(function (e) {
+      if (self.dead) return;
+      return self.fromBank().catch(function () { if (!self.dead) self.fail(/unreachable/.test(String(e && e.message)) ? 'exdown' : 'nodata'); });
+    });
+  };
+  /* none of the exchanges answers and the site keeps no candles of this contract: the coin's own contract on Hyperliquid,
+     from the site's open bank (data.js), under that name and with its time; the exchanges are asked again every two minutes */
+  Feed.prototype.fromBank = function () {
+    var self = this, tf = this.tf, sec = IV[tf.base]; clearInterval(this.poller); this.poller = null;
+    if (this.I.trad || !P.bankRows) return Promise.reject(new Error('none'));
+    return P.bankRows(this.sym, sec, tf.ratio === 1 ? 1000 : Math.min(6000, 600 * tf.ratio), null).then(function (S) {
+      if (self.dead) return; var z = S.rows[S.rows.length - 1];
+      if (!z || !P._sameCoin(self.sym, z.c)) throw new Error('none');
+      self.base = S.rows; self.bank = true; self.stored = false; self.full = S.done; self.src = 'hyper'; self.err = null; self.at = S.last * 1000; self.state = 'snap';
+      self.rebuild(); self.tell('reset'); self.tell('state');
+      clearTimeout(self.retryT); self.retryT = setTimeout(function () { if (!self.dead && self.refs) { P.forget(HOST); self.start(); } }, 120000);
+    });
   };
   Feed.prototype.tick = function (b) {
     if (this.dead || !ok(b)) return;
@@ -227,7 +243,8 @@
     if (this.busy || this.full || !this.base.length || this.base.length >= MAXBASE) return Promise.resolve(false);
     this.busy = true;
     var before = this.bars.length, first = this.base[0].t;
-    var p = this.stored ? P.storeRows(this.sym, tf.base, tf.ratio === 1 ? 1000 : Math.min(3000, 300 * tf.ratio), first).then(function (S) { return { rows: S.rows, done: S.done || !S.rows.length }; })
+    var p = this.bank ? P.bankRows(this.sym, sec, tf.ratio === 1 ? 1000 : Math.min(3000, 300 * tf.ratio), first).then(function (S) { return { rows: S.rows, done: S.done || !S.rows.length }; })
+      : this.stored ? P.storeRows(this.sym, tf.base, tf.ratio === 1 ? 1000 : Math.min(3000, 300 * tf.ratio), first).then(function (S) { return { rows: S.rows, done: S.done || !S.rows.length }; })
       : kl(this.I.base, tf.base, 1500, null, first * 1000 - 1).then(function (r) { var d = r.src && r.src !== HOST ? 200 : 1400; r = r.filter(function (b) { return b.t < first; }); return { rows: r, done: r.length < d }; });
     return p.then(function (R) {
       self.busy = false; if (self.dead) return false;

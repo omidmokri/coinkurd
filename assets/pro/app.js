@@ -253,7 +253,7 @@
       if (c && TYPES.indexOf(c.type) >= 0) n.type = c.type;
       if (c && c.tp && typeof c.tp === 'object') n.tp = tpSane(c.tp);
       if (c && Array.isArray(c.inds)) n.inds = c.inds.filter(function (x) { return x && (I.DEF[x.id] || LAYERS[x.id]); }).map(function (x) { var o = { id: x.id, p: I.DEF[x.id] ? I.params(x.id, x.p) : {}, u: typeof x.u === 'string' ? x.u.slice(0, 16) : P.uid(), off: !!x.off, st: saneSt(x.id, x.st) }, pn = P.Pine && x.pn ? P.Pine.sane(x.pn) : undefined; if (pn) o.pn = pn; if (x.pin === 'l' || x.pin === 'r' || x.pin === 'n') o.pin = x.pin; if (typeof x.pj === 'string' && x.pj) o.pj = x.pj.slice(0, 16); if (x.pm === 'main' || x.pm === 'pane') o.pm = x.pm; return o; });
-      if (typeof c.ex === 'string' && ['coinbase', 'bybit', 'okx', 'kraken'].indexOf(c.ex) >= 0) n.ex = c.ex;
+      if (typeof c.ex === 'string' && ['coinbase', 'bybit', 'okx', 'kraken', 'hyper'].indexOf(c.ex) >= 0) n.ex = c.ex;
       var sg = stratSane(c && c.strat); if (sg) n.strat = sg;
       if (c && c.scale) n.scale = { mode: [0, 1, 2, 3].indexOf(c.scale.mode) >= 0 ? c.scale.mode : 0, auto: 1, inv: c.scale.inv ? 1 : 0 };  /* a manual price range is never stored, so a restored auto:0 would pin the series to the pane edge and the chart would look empty */
       return n;
@@ -1087,7 +1087,7 @@
          TradingView does for such a symbol, instead of an empty chart (Omid Dabbaghchi Mokri) */
       if (F.state === 'error' && F.err === 'tf') { var In = P.inst(this.cfg.sym) || {}, cur = P.parseTF(this.cfg.tf), to = In.minSec >= 86400 ? '1d' : In.minSec >= 3600 ? '1h' : In.minSec >= 900 ? '15m' : null;
         if (to && In.kind !== 'fut' && !(P.isPerp && P.isPerp(this.cfg.sym)) && cur && cur.sec < In.minSec && this._tfAuto !== this.cfg.sym) { var me = this; this._tfAuto = this.cfg.sym; setTimeout(function () { me.setTF(to); }, 0); return; } }
-      if (F.state === 'error') this.msg(F.err === 'rate' ? T('noRate', { c: P.quoteOf ? P.quoteOf(this.cfg.sym) : '' }) : F.err === 'tf' ? (P.isPerp && P.isPerp(this.cfg.sym) ? T('perpTf') : (P.inst(this.cfg.sym) || {}).dom ? T('domTf') : T('gmDaily')) : F.err === 'exdown' && P.isPerp && P.isPerp(this.cfg.sym) ? T('perpDown') : F.err === 'exdown' ? T('exNoData', { s: P.pair ? P.pair(this.cfg.sym) : this.cfg.sym, x: P.isBitstamp && P.isBitstamp(this.cfg.sym) ? 'Bitstamp' : P.exName ? P.exName(F.ex) : F.ex }) : T('noData', { s: this.cfg.sym })); }
+      if (F.state === 'error') this.msg(F.err === 'rate' ? T('noRate', { c: P.quoteOf ? P.quoteOf(this.cfg.sym) : '' }) : F.err === 'tf' ? (P.isPerp && P.isPerp(this.cfg.sym) ? T('perpTf') : (P.inst(this.cfg.sym) || {}).dom ? T('domTf') : T('gmDaily')) : F.err === 'exdown' && P.isPerp && P.isPerp(this.cfg.sym) ? T('perpDown') : F.err === 'exdown' && F.ex && P.EX[F.ex].snap && (F.exErr || {}).message !== 'hyper unreachable' ? T((P.parseTF(this.cfg.tf) || {}).sec < 3600 ? 'bankTf' : 'bankNo', { s: this.cfg.sym }) : F.err === 'exdown' ? T('exNoData', { s: P.pair ? P.pair(this.cfg.sym) : this.cfg.sym, x: P.isBitstamp && P.isBitstamp(this.cfg.sym) ? 'Bitstamp' : P.exName ? P.exName(F.ex) : F.ex }) : T('noData', { s: this.cfg.sym })); }
   };
   Cell.prototype.fit = function () {
     var n = this.disp.length; if (!n) return;
@@ -1667,7 +1667,7 @@
     var c = this.cfg, F = this.feed, self = this;
     var stc = this.replay ? 'rep' : !F ? 'load' : F.state === 'live' ? 'live' : F.state === 'poll' ? 'poll' : F.state === 'snap' ? 'snap' : F.state === 'error' ? 'err' : 'load';
     var rs = F && F.R && F.R.source ? F.R.source() : '', rsn = rs === 'own' ? T('yourRate') : rs, ref = F && F.R ? ({ ecb: 'ECB', xapi: 'exchange-api' })[F.R.src] || '' : '';
-    var src = P.isBitstamp && P.isBitstamp(c.sym) ? 'Bitstamp' : F && F.src === 'fx2' ? (P.fx2Source ? P.fx2Source(c.sym) : 'fx') : F && F.src === 'coinbase' ? 'Coinbase' : F && F.src === 'kraken' ? 'Kraken' : F && F.src === 'okx' ? 'OKX' : F && F.src === 'site' ? 'entekhab' + (F.meta && F.meta.src && F.meta.src.label ? ' · ' + esc(F.meta.src.label) : '') : F && F.src === 'tgju' ? 'tgju' : F && (F.src === 'irt' || F.src === 'fiat') ? 'Binance × ' + (rsn || '…') : F && F.src === 'fxr' ? ref : F && F.src === 'bybit' ? 'Bybit' : F && F.src === 'srv' ? 'Binance Futures · entekhab' : F && F.src === 'binancef' ? 'Binance Futures' : F && F.src === 'ratio' ? esc(T('xt_rSrc')) : 'Binance';
+    var src = P.isBitstamp && P.isBitstamp(c.sym) ? 'Bitstamp' : F && F.src === 'fx2' ? (P.fx2Source ? P.fx2Source(c.sym) : 'fx') : F && F.src === 'coinbase' ? 'Coinbase' : F && F.src === 'kraken' ? 'Kraken' : F && F.src === 'okx' ? 'OKX' : F && F.src === 'site' ? 'entekhab' + (F.meta && F.meta.src && F.meta.src.label ? ' · ' + esc(F.meta.src.label) : '') : F && F.src === 'tgju' ? 'tgju' : F && (F.src === 'irt' || F.src === 'fiat') ? 'Binance × ' + (rsn || '…') : F && F.src === 'fxr' ? ref : F && F.src === 'bybit' ? 'Bybit' : F && F.src === 'hyper' ? 'Hyperliquid' : F && F.src === 'srv' ? 'Binance Futures · entekhab' : F && F.src === 'binancef' ? 'Binance Futures' : F && F.src === 'ratio' ? esc(T('xt_rSrc')) : 'Binance';
     var I0 = P.inst(c.sym) || {}, isFut = I0.kind === 'fut', adj = isFut && P.futAdj && P.futAdj(c.sym);
     var stTitle = (F && F.src === 'fxr' && F.state === 'snap' ? T('refDaily') : T('st_' + stc)) + (F && F.state === 'snap' && F.at && F.src !== 'fxr' ? ' · ' + fmtT(Math.floor(F.at / 1000)) : '');
     var leg = $('.pm-leg', this.el), bl = this.blind, LS = st.look;
@@ -1995,7 +1995,7 @@
     var self = this;
     ex = P.EX && P.EX[ex] && ex !== 'binance' ? ex : null;
     if ((this.cfg.ex || null) === ex) return;
-    function go() { self.cfg.ex = ex || undefined; if (self.replay && P.replayStop) P.replayStop(self, true); self.load(); paintTop(); save(); }
+    function go() { var t0 = self.cfg.tf; self.cfg.ex = ex || undefined; if (ex && P.EX[ex].snap && (P.parseTF(t0) || {}).sec < 3600) self.cfg.tf = '1h'; if (self.replay && P.replayStop) P.replayStop(self, true); self.load(); paintTop(); save(); if (self.cfg.tf !== t0) emit('tf', self); }
     /* Coinbase and Kraken answer nothing at all on some networks. The host is probed when picked (data.js), so this says so straight away instead of leaving the chart waiting out a timeout. */
     if (!ex || !P.reach) return go();
     if (P.forget) P.forget(ex);       /* a pick asks the exchange itself, never an old "did not answer" */

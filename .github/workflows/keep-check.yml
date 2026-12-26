@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [ok, cut, empty, half, slow, "dead,wrong,old,bybit,alert,phone", lists, chart, files]
+        part: [ok, cut, empty, half, slow, "dead,wrong,old,bybit,alert,phone", lists, chart, files, bank]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -60,6 +60,14 @@ const HOSTS = {
     if (/history/.test(u.pathname)) { const b = bars('BTC', '1d', 200); return { s: 'ok', t: b.map(x => x[0]), o: b.map(x => 1e6), h: b.map(x => 1.1e6), l: b.map(x => 9e5), c: b.map((x, i) => 1e6 + i), v: b.map(x => 0) }; }
     return { data: [['1,000,000', '12:00:00', '1', '0.1%']] };
   }],
+  /* the open bank (data.entekhab.net/bank): 1,500 hours of a few coins, a thousand FLOKI as one unit, WIF50 at a false price */
+  bank: [/data\.entekhab\.net/, (u, M) => {
+    const now = Math.floor(Date.now() / 36e5) * 3600 - 7200, S = { '1h': 3600, '4h': 14400, '1d': 86400, '1w': 604800 }, C = ['JUP', '1000FLOKI', 'GMX', 'BTC', 'KAS'].filter(c => c !== M.nobank);
+    const rows = (c, tf) => { const k = c.startsWith('1000') ? 1000 : c === 'GMX' ? 50 : 1, n = tf === '1h' ? 1500 : 60; return bars(c.replace(/^1000/, ''), tf, n, now).map(b => [b[0], b[1] * k, b[2] * k, b[3] * k, b[4] * k, 10, 4]); };
+    if (/bank\/index\.json$/.test(u.pathname)) { const s = {}; C.forEach(c => { s[c] = {}; Object.keys(S).forEach(tf => { const r = rows(c, tf); s[c][tf] = [r[0][0], r[r.length - 1][0], r.length]; }); }); return { t: new Date().toISOString(), s }; }
+    const m = /bank\/([A-Z0-9]+)\/(\w+)\/([\d-]+)\.json$/.exec(u.pathname); if (!m || !C.includes(m[1])) return 404;
+    return rows(m[1], m[2]).filter(b => new Date(b[0] * 1000).toISOString().startsWith(m[3]));
+  }],
   server: [/sslip\.io/, (u, M) => /\/v1\/spot$/.test(u.pathname) ? { q: { XAUUSD: { p: M.oldspot ? 1 : LAST.FX_XAUUSD[1] * 1.001, t: M.oldspot ? 1700000000 : Math.floor(Date.now() / 1000) }, XAGUSD: { p: LAST.FX_XAGUSD[1], t: Math.floor(Date.now() / 1000) } } } : /candles/.test(u.pathname) && /_F1$/.test(u.searchParams.get('s')) ? { k: bars('BTC', u.searchParams.get('tf'), 300).map(b => [b[0] * 1000, ...b.slice(1)]) } : 404]
 };
 const LAST = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/last.json'), 'utf8')).p;
@@ -195,6 +203,26 @@ const TG = [...fs.readFileSync(path.join(ROOT, 'assets/pro/markets.js'), 'utf8')
     await a.ctx.close();
   }
   /* the site's own lists broken after a first good visit, and on a first visit */
+  if (run('bank')) {
+    const see = p => p.evaluate(() => { const c = PRO.app.cells()[0], F = c.feed && (c.feed.feed || c.feed); return { sym: c.cfg.sym, tf: c.cfg.tf, n: c.bars.length, st: F && F.state, src: F && F.src, late: F && F.at ? Math.round((Date.now() - F.at) / 36e5) : null, c: c.bars.length ? c.bars[c.bars.length - 1].c : 0, lab: (document.querySelector('.pm-src') || {}).textContent, msg: ((document.querySelector('.pm-msg') || {}).textContent || '').slice(0, 90) }; });
+    const show = async (p, sym, tf, ms = 6500) => { await p.evaluate(([s, t]) => { const c = PRO.app.cells()[0]; if (c.cfg.tf !== t) c.setTF(t); PRO.app.applySym(s); }, [sym, tf]); await p.waitForTimeout(ms); return see(p); };
+    const { page, ctx } = await open({ binance: 'cut', fapi: 'cut', okx: 'cut', bybit: 'cut', server: 'cut' });
+    let r = await show(page, 'JUP', '1h', 9000);
+    ok('no exchange answers, first visit: the coin’s chart comes from the open bank, under its own name and with its time', r.sym === 'JUP' && r.n >= 900 && r.src === 'hyper' && r.st === 'snap' && /Hyperliquid/.test(r.lab) && r.late >= 1 && r.late < 4, JSON.stringify(r));
+    await page.screenshot({ path: path.join(OUT, '12_bank.png') });
+    const more = await page.evaluate(() => { const F = PRO.app.cells()[0].feed, f = F.feed || F, n = f.bars.length; return f.more().then(() => [n, f.bars.length]); });
+    ok('its older candles come too', more[1] > more[0], more.join(' → '));
+    r = await show(page, 'FLOKI', '4h'); ok('a coin kept a thousand at a time is shown in its own price', r.src === 'hyper' && Math.abs(r.c / px('FLOKI') - 1) < 0.1, JSON.stringify(r));
+    r = await show(page, '1000FLOKI_PERP', '1h'); ok('the perpetual too', r.src === 'hyper' && r.n > 500 && Math.abs(r.c / px('FLOKI') / 1000 - 1) < 0.1 && /Hyperliquid/.test(r.lab), JSON.stringify(r));
+    r = await show(page, 'GMX', '1h'); ok('a price far from the coin’s last known one is another coin: not shown', r.src !== 'hyper', JSON.stringify(r));
+    r = await show(page, 'BTC', '1h'); ok('Binance’s stored candles are never continued with the bank’s', r.src !== 'hyper' && r.n > 500, JSON.stringify(r)); await ctx.close();
+    const b = await open({}), q = b.page; await show(q, 'KAS', '15m', 4000); await q.evaluate(() => PRO.app.cells()[0].setEx('hyper')); await q.waitForTimeout(5000);
+    r = await see(q); ok('picked in the exchange list on 15 minutes: the chart goes to 1 hour and shows it', r.tf === '1h' && r.src === 'hyper' && r.n >= 900, JSON.stringify(r));
+    r = await show(q, 'KAS', '15m', 4000); ok('shorter than an hour says what there is', r.n === 0 || /Hyperliquid/.test(r.msg), JSON.stringify(r));
+    r = await show(q, 'NEAR', '1h', 4000); ok('a coin the bank does not have says so', /Hyperliquid/.test(r.msg), JSON.stringify(r));
+    await q.evaluate(() => { PRO.app.cells()[0].setEx('binance'); }); await q.waitForTimeout(4000); r = await see(q); ok('back to Binance', r.src === 'binance' || r.src === 'store', JSON.stringify(r));
+    await q.evaluate(() => document.querySelector('#pm-ex').click()); await q.waitForTimeout(600); await q.screenshot({ path: path.join(OUT, '13_ex_menu.png') }); await b.ctx.close();
+  }
   if (run('files')) for (const how of ['cut', '404', 'half', 'empty']) {
     const files = 'logos/index|market.json|mm.json|last.json|markets/index|fx/latest|ohlc/index|fxo/index';
     const a = await open({}); await a.page.waitForTimeout(5000); await a.page.evaluate(() => PRO.markets()); await a.page.close();

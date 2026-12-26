@@ -113,7 +113,7 @@
      out the whole timeout on every chart before seeing an error. */
   var RPROBE = { binance: API + 'ping', binancef: 'https://fapi.binance.com/fapi/v1/ping', okx: 'https://www.okx.com/api/v5/public/time',
     coinbase: 'https://api.exchange.coinbase.com/time', bybit: 'https://api.bybit.com/v5/market/time', kraken: 'https://api.kraken.com/0/public/Time',
-    bitstamp: 'https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=60&limit=1' }; /* Bitstamp lets a browser read its candles, not its ticker (Omid Dabbaghchi Mokri) */
+    hyper: 'https://data.entekhab.net/bank/index.json', bitstamp: 'https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=60&limit=1' }; /* Bitstamp lets a browser read its candles, not its ticker (Omid Dabbaghchi Mokri) */
   try {
     var _r = JSON.parse(localStorage.getItem(RKEY) || '{}');
     for (var _h in _r) if (_r[_h] && Date.now() - _r[_h].t < (_r[_h].up ? RTTL : RNEG)) REACH[_h] = _r[_h];
@@ -214,10 +214,17 @@
           return rows.map(function (x) { return { t: +x[0], o: +x[1], h: +x[2], l: +x[3], c: +x[4], v: +x[6] }; });
         });
       }
+    },
+    /* not asked live: the site's open bank (bankRows below), hours behind; snap: shown as such, with its time */
+    hyper: {
+      n: 'Hyperliquid', q: 'USDC', max: 1000, snap: true, nat: [3600, 14400, 86400, 604800],
+      get: function (sym, sec, limit, endMs) {
+        return bankRows(sym, sec, limit || 1000, endMs ? Math.ceil(endMs / 1000) : null).then(function (S) { if (S.rows.length) S.rows.last = S.last; return S.rows; });
+      }
     }
   };
   P.EX = EX;
-  P.exList = function () { return ['binance', 'coinbase', 'bybit', 'okx', 'kraken']; };
+  P.exList = function () { return ['binance', 'coinbase', 'bybit', 'okx', 'kraken', 'hyper']; };
   P.exName = function (id) { return (EX[id] || EX.binance).n; };
   /* the largest native bar of this exchange that divides the asked-for timeframe */
   function exBase(ex, tf) {
@@ -342,6 +349,51 @@
   }
   P.storeRows = storeRows;
 
+  /* ---------------------------------------------------------------- the open bank: every coin's candles from Hyperliquid
+     https://data.entekhab.net/bank (repository coinkurd-data, bank.py): made from the single trades of the Hyperliquid
+     blockchain, which Amazon publishes as open data (registry.opendata.aws/aws-public-blockchain) for anyone to use and pass
+     on. Hyperliquid's perpetual contracts, in dollars; two to eight hours behind the market. It is an exchange of its own in
+     the chart's exchange list, and the last resort of a coin no exchange answers for; its candles are always shown under
+     its own name and never joined to another exchange's. Author: Omid Dabbaghchi Mokri */
+  var BANK = DHOST + '/bank/', BIDX = null, BTF = { 3600: '1h', 14400: '4h', 86400: '1d', 604800: '1w' };
+  function bankIndex(fresh) {
+    if (!BIDX || (fresh && Date.now() - BIDX.t > 6e5)) {
+      BIDX = { t: Date.now() };
+      BIDX.p = getJSON(BANK + 'index.json?v=' + Math.floor(Date.now() / 6e5), 12000).then(function (j) { if (!j || !j.s || typeof j.s !== 'object') throw new Error('bad'); return j; });
+      BIDX.p.catch(function () { BIDX = null; });
+    }
+    return BIDX.p;
+  }
+  function units(b) { return /^1000000[A-Z]/.test(b) ? 1e6 : /^1000[A-Z]/.test(b) ? 1e3 : 1; }
+  /* the coin of a symbol in the bank and how its prices are scaled: PEPE is a thousandth of the bank's 1000PEPE */
+  function bankOf(ix, sym) {
+    var b = String(sym).replace(/_PERP$/, ''), u = units(b), c = u > 1 ? b.slice(String(u).length) : b;
+    if (!/^[A-Z0-9]{1,16}$/.test(b)) return null;
+    if (ix.s[b]) return [b, 1]; if (ix.s[c]) return [c, u]; if (ix.s['1000' + c]) return ['1000' + c, u / 1000]; return null;
+  }
+  /* like storeRows: at least `need` rows before `before`, whole files, newest first */
+  function bankRows(sym, sec, need, before) {
+    return bankIndex(!before).then(function (ix) {
+      var B = bankOf(ix, sym), tf = BTF[sec], e = B && tf && ix.s[B[0]][tf]; if (!e) throw new Error('not in the bank');
+      var hi = before ? Math.min(e[1], before - 1) : e[1], end = { rows: [], done: true, last: e[1] }; if (hi < e[0]) return end;
+      var keys = sChunks(tf, e[0], hi), i = keys.length, got = [], k = B[1];
+      function next() {
+        if (i <= 0 || got.length >= need) return { rows: got, done: i <= 0, last: e[1] + sec };
+        var n = keys[--i];
+        return getJSON(BANK + B[0] + '/' + tf + '/' + n + '.json?v=' + e[1], 15000).catch(function (x) { if (x && x.status === 404) return []; throw x; }).then(function (a) {     /* a month without a trade has no file */
+          got = (Array.isArray(a) ? a : []).filter(function (x) { return x && x[0] <= hi && x[4] > 0; }).map(function (x) {
+            return { t: x[0], o: x[1] * k, h: x[2] * k, l: x[3] * k, c: x[4] * k, v: x[5] / k, tb: x[6] / k };
+          }).concat(got); return next();
+        });
+      }
+      return next();
+    });
+  }
+  P.bankRows = bankRows;
+  /* the same letters can be another coin elsewhere: a price far from the last one known here is not taken */
+  function sameCoin(sym, c) { var k = P._keep && P._keep.known && P._keep.known(sym), r = k && k[0] > 0 ? c / k[0] : 1; return r > 0.4 && r < 2.5; }
+  P._sameCoin = sameCoin;
+
   /* ---------------------------------------------------------------- a feed: one symbol + timeframe, shared by every chart that shows it */
   var feeds = {};
   function Feed(sym, tf, ex) {
@@ -420,11 +472,25 @@
   };
   Feed.prototype.exPoll = function () {
     var self = this, E = EX[this.ex]; clearInterval(this.poller);
+    if (E.snap) return this.bankPoll(E);
     this.state = 'poll'; this.tell('state');
     this.poller = setInterval(function () {
       if (self.dead || document.hidden) return;
       E.get(self.sym, self.exSec, 3).then(function (rows) { rows.forEach(function (r) { self.tick(r, false); }); self.at = Date.now(); self.tell('state'); }, function () { });
     }, P.saver ? 30000 : 10000);
+  };
+  /* the bank: marked as a copy with the time it reaches to, and looked at again every ten minutes */
+  Feed.prototype.bankPoll = function (E) {
+    var self = this, B = this.base; clearInterval(this.poller);
+    this.state = 'snap'; this.at = (B.length ? B[B.length - 1].t + this.exSec : 0) * 1000; this.tell('state');
+    this.poller = setInterval(function () {
+      if (self.dead || document.hidden) return;
+      if (self.alt) { forget('binance'); reach('binance').then(function (up) { if (up && !self.dead && self.alt) { clearInterval(self.poller); self.start(); } }); }
+      E.get(self.sym, self.exSec, 3).then(function (rows) {
+        if (self.dead || !rows.length) return; rows.slice(-48).forEach(function (r) { self.tick(r, false); });
+        self.state = 'snap'; self.at = (rows[rows.length - 1].t + self.exSec) * 1000; self.tell('state');
+      }, function () { });
+    }, 6e5);
   };
   Feed.prototype.start = function () {
     var self = this, tf = this.tf;
@@ -476,7 +542,7 @@
         function alt(i) {
           if (i >= ALT.length || XQ_RE.test(self.sym)) return Promise.reject(new Error('no alt'));
           var id = ALT[i], E = EX[id];
-          if (!E || !E.get || (E.nat || []).indexOf(sec0) < 0) return alt(i + 1);
+          if (!E || !E.get || E.snap || (E.nat || []).indexOf(sec0) < 0) return alt(i + 1);      /* the bank is never joined to Binance's stored candles */
           return ifUp(id, function () { return E.get(self.sym, sec0, E.max || 300); }).then(function (rows) {
             rows = (rows || []).filter(function (b) { return b.t >= from; });
             if (!rows.length) throw new Error('empty');
@@ -551,7 +617,7 @@
   /* when Binance and OKX both fail: Bybit, then Coinbase, then Kraken (owner 2026-12-16: the chart must always load).
      The candles are polled like a picked exchange's, and every two minutes Binance is asked again; once it answers,
      the chart goes back to it and its live stream. */
-  var ALT = ['bybit', 'coinbase', 'kraken'];
+  var ALT = ['bybit', 'coinbase', 'kraken', 'hyper'];
   Feed.prototype.fromAlt = function (i) {
     var self = this, tf = this.tf;
     if (i >= ALT.length || XQ_RE.test(this.sym)) return Promise.reject(new Error('no alt'));
@@ -559,12 +625,14 @@
     if (!E || !E.get || !bsec) return this.fromAlt(i + 1);
     return ifUp(id, function () { return E.get(self.sym, bsec, E.max || 300); }).then(function (rows) {
       if (!rows || !rows.length) throw new Error('empty');
+      if (E.snap && !sameCoin(self.sym, rows[rows.length - 1].c)) throw new Error('another coin');
       return rows;
     }).then(function (rows) {
       if (self.dead) return;
       self.tf = { id: tf.id, sec: tf.sec, base: 'x' + bsec, ratio: tf.sec / bsec, u: tf.u, n: tf.n, mon: tf.u === 'M' ? tf.n : undefined };
       self.exSec = bsec; self.alt = true; self.base = merge([], rows); self.src = id; self.err = null; self.at = Date.now();
       self.full = E.back === false; self.rebuild(); self.tell('reset');
+      if (E.snap) return self.bankPoll(E);
       clearInterval(self.poller); self.state = 'poll'; self.tell('state');
       var n = 0;
       self.poller = setInterval(function () {
