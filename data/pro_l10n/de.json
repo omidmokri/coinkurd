@@ -6102,8 +6102,8 @@
 "Verkauft {r}-mal so viel wie gekauft"
 ],
 "m3_keys": [
-"05d2f0f2e0",
-"Ziehen zum Drehen · Rad oder Spreizen zum Zoomen · Rechtsklick-Ziehen, Shift-Ziehen oder zwei Finger zum Bewegen · Doppelklick zum Heranzoomen · Tasten 1–7 ändern die Ansicht · Leertaste spielt ab · R setzt zurück · Esc schließt"
+"df18991f3d",
+"Ziehen zum Drehen · Mausrad oder Pinch zum Zoomen auf den Zeiger · Rechtsklick-Ziehen, Shift-Ziehen oder zwei Finger zum Bewegen · Preise oder Daten ziehen zum Strecken · Doppelklick zum Heranzoomen · + und − zum Zoomen · F für alles · Z für Rahmen · Backspace für letzte Ansicht · 1–7 Ansichten · Leertaste zum Abspielen · Esc zum Schließen"
 ],
 "m3_like": [
 "dde523003f",
@@ -6333,6 +6333,14 @@
 "7d65da962b",
 "Nummer {n} der Ähnlichkeit von {a} Tagen"
 ],
+"m3d_t": [
+"982a4a97ec",
+"{n} Tage wie die letzten 24 Stunden von {s}"
+],
+"m3d_t2": [
+"a88196261b",
+"Was ist in den 24 Stunden danach passiert?"
+],
 "m3d_title": [
 "794b6eaccb",
 "{n} ähnlichste Tage: Was als Nächstes kam"
@@ -6349,9 +6357,25 @@
 "bf14b6329a",
 "Vom aktuellen Preis"
 ],
+"m3f_dn": [
+"39c3d20694",
+"Nächstes gemeinsames Niveau darunter"
+],
 "m3f_h": [
 "cd771e8432",
 "Zeitrahmen-Ebenen: 15m, 1h, 4h und 1D stehen hintereinander auf einer Preisachse. Ein Level ist ein Preis, an dem dieser Zeitrahmen mindestens zweimal drehte (das Hoch oder Tief von elf Kerzen). Wenn Level mehrerer Zeitrahmen aufeinandertreffen, läuft ein Strahl durch ihre Scheiben; je mehr Zeitrahmen, desto heller."
+],
+"m3f_kN": [
+"942784b5e5",
+"Der Preis jetzt"
+],
+"m3f_kO": [
+"d4e6323fc4",
+"Hier zuvor auf einem Zeitrahmen umgekehrt"
+],
+"m3f_kS": [
+"4bda9d6caa",
+"Ein von mehreren Zeitrahmen geteiltes Niveau"
 ],
 "m3f_lHow": [
 "4e15c6f8c4",
@@ -6373,6 +6397,10 @@
 "1a4b9e3b75",
 "{n} von {a} Zeitrahmen"
 ],
+"m3f_none": [
+"65e916d934",
+"Kein gemeinsames Niveau in diesem Preisbereich."
+],
 "m3f_note": [
 "8625fe3a69",
 "Wo der Preis zuvor drehte; keine Garantie, dass er dort erneut dreht"
@@ -6381,9 +6409,21 @@
 "48c75d4b26",
 "Nur geteilte Level"
 ],
+"m3f_t": [
+"841387ad55",
+"{s}: eine Preisskala, {n} Zeitrahmen"
+],
+"m3f_t2": [
+"512c0348af",
+"Jede Ebene ist ein Zeitrahmen, die kleinste vorne."
+],
 "m3f_turns": [
 "a3be37c4cd",
 "drehte {n} Mal"
+],
+"m3f_up": [
+"c78f8c7b48",
+"Nächstes gemeinsames Niveau darüber"
 ],
 "m3f_wide": [
 "1cd99f36d5",
@@ -6412,6 +6452,10 @@
 "m3j_top": [
 "9eeddd3852",
 "Letztes Hoch"
+],
+"m3j_what": [
+"37db9b0dc1",
+"Wahrscheinlichkeit, zuerst den Höchstpreis zu erreichen"
 ],
 "m3k_busiest": [
 "6e33ee5fb6",
@@ -6617,9 +6661,17 @@
 "f48376fd8b",
 "Zu wenige abgeschlossene Trades auf diesem Chart zum Vergleichen."
 ],
+"m3t_fewN": [
+"ef584845f2",
+"Nur {n} Trades: zu wenige, um viel daraus abzuleiten."
+],
 "m3t_free": [
 "72ecc1a0ce",
 "nichts zu sehen"
+],
+"m3t_go": [
+"27f46a2199",
+"Diesen Trade im Hauptchart anzeigen"
 ],
 "m3t_hF": [
 "7e1d1343ed",
@@ -6630,12 +6682,12 @@
 "Dein Trade-Plan: Erstelle einen Plan in ODM, und er steht als Körper vor dem Preis – rot vom Einstieg bis zum Stop, grün bis zu den Zielen, und so tief wie der Teil der Position, der dort noch offen ist. Die massiven Blöcke sind große Orders, die jetzt im Buch warten (BTC, ETH und SOL), die orangen Balken sind Niveaus, die sich mehrere Zeitrahmen teilen."
 ],
 "m3t_howF": [
-"61a3b3af83",
-"Prozentual in die Richtung des Trades; die neuesten Trades vorne"
+"a91123b7ef",
+"Oben ist Gewinn, unten ist Verlust. Auf eine Linie zeigen, um diesen einen Trade zu sehen."
 ],
 "m3t_howP": [
-"49e2f147d1",
-"Tiefe = wie viel von der Position dort noch offen ist"
+"10b2734130",
+"Tiefe = wie viel von Ihrer Position dort noch offen ist"
 ],
 "m3t_lBand": [
 "c683761ad5",
@@ -6665,13 +6717,21 @@
 "e9cfe7a6f4",
 "Mit Gewinn geschlossen"
 ],
+"m3t_lastN": [
+"cdb96c88b3",
+"die letzten {n} Trades"
+],
 "m3t_left": [
-"1a22ad8f29",
-"{n} ältere Trades werden nicht mitgezählt."
+"41bf3b6383",
+"{n} ältere Trades werden hier nicht angezeigt."
 ],
 "m3t_len": [
 "fad29404d2",
 "Kerzen"
+],
+"m3t_less": [
+"ba54319982",
+"Weniger Kennzahlen"
 ],
 "m3t_lev": [
 "d526d60837",
@@ -6685,9 +6745,53 @@
 "f31041bd5b",
 "Dein Plan, die Wände und die Niveaus werden geladen…"
 ],
+"m3t_loss": [
+"b3e8eac511",
+"im Verlust"
+],
+"m3t_more": [
+"c15c52ab1a",
+"Mehr Kennzahlen"
+],
+"m3t_n50": [
+"159bcdc574",
+"die Hälfte der Gewinner ging zuerst so weit dagegen"
+],
+"m3t_n90": [
+"7323478b48",
+"9 von 10 Gewinnern gingen nie weiter dagegen"
+],
+"m3t_nAll": [
+"cef2b5dd0d",
+"{n} Trades"
+],
+"m3t_nBand": [
+"8c9d688404",
+"die Hälfte davon liegt im Band darum herum"
+],
+"m3t_nDot": [
+"41093105b7",
+"Jede dünne Linie ist ein Trade, ihr Punkt markiert den Schließungspunkt"
+],
+"m3t_nL": [
+"5d1e1e97fd",
+"Mittlerer Verlierer"
+],
+"m3t_nW": [
+"4ddc67ec08",
+"Mittlerer Gewinner"
+],
+"m3t_name": [
+"1b9b567190",
+"Kurdistani Mokri Strategie"
+],
 "m3t_netf": [
 "bfca6965f7",
 "Netto-Zahlen"
+],
+"m3t_new": [
+"d044282472",
+"Neueste"
 ],
 "m3t_nl": [
 "5d8d2399cc",
@@ -6709,9 +6813,33 @@
 "32ac5e364a",
 "Wände: {n}"
 ],
+"m3t_old": [
+"c47bb88fdb",
+"Älteste"
+],
 "m3t_other": [
 "c64d6398b4",
 "Dein ODM-Plan ist für {s}. Öffne diesen Markt oder erstelle einen Plan für diesen."
+],
+"m3t_pL": [
+"ab672604dd",
+"Ihr Plan: {s} kaufen"
+],
+"m3t_pS": [
+"afdd934069",
+"Ihr Plan: {s} verkaufen"
+],
+"m3t_pSub": [
+"2044169a95",
+"Von ODM, vor dem Einstieg"
+],
+"m3t_past": [
+"a41663b3b8",
+"Dies sind vergangene Trades, keine Prognose."
+],
+"m3t_pin": [
+"b30218aca8",
+"Einstiegspreis"
 ],
 "m3t_pnote": [
 "5f01c5d9a8",
@@ -6720,6 +6848,10 @@
 "m3t_pnoteN": [
 "02a360511f",
 "Wände sind für BTC, ETH und SOL bekannt. Keine Prognose."
+],
+"m3t_pout": [
+"6a55015140",
+"Ausstiegspreis"
 ],
 "m3t_prof": [
 "66c6caadfe",
@@ -6753,6 +6885,18 @@
 "89677cad37",
 "SL"
 ],
+"m3t_span": [
+"15a6106a98",
+"{a} bis {b}"
+],
+"m3t_t1": [
+"dffde99696",
+"Geschlossene Trades von"
+],
+"m3t_tap": [
+"ef84f9d4a4",
+"Klicken, um diesen Trade zu halten"
+],
 "m3t_tf": [
 "4f74f56e80",
 "Die Strategie funktioniert auf 15m, 1h, 4h und 1D. Wähle einen davon."
@@ -6784,6 +6928,26 @@
 "m3t_wall": [
 "a3f8958b1e",
 "Orderwand"
+],
+"m3t_win": [
+"ec47dfb43d",
+"im Gewinn"
+],
+"m3t_x": [
+"bbfa773e5a",
+"Schließen"
+],
+"m3t_xR": [
+"87b105229a",
+"× Ihr Risiko"
+],
+"m3t_xavg": [
+"f64480e47d",
+"Durchschnittlicher Ausstiegspreis"
+],
+"m3t_zero": [
+"b30218aca8",
+"Einstiegspreis"
 ],
 "m3v_ask": [
 "eb1535fa95",
@@ -6833,6 +6997,10 @@
 "da033a3e29",
 "Orders von {u} und mehr"
 ],
+"m3v_hr": [
+"bc7107f4a7",
+"{n} Stunden"
+],
 "m3v_lAsk": [
 "6bbb960b31",
 "Verkaufsorder steht"
@@ -6861,6 +7029,10 @@
 "c03ad1635c",
 "Der Preis hat sie erreicht. Sie wurde dort gehandelt oder entfernt; das öffentliche Buch kann das nicht zeigen."
 ],
+"m3v_min": [
+"5bac86d4ed",
+"{n} Minuten"
+],
 "m3v_moved": [
 "11066bbae5",
 "Entfernt, bevor der Preis sie erreichte; dieselbe Größe erschien sofort bei"
@@ -6868,6 +7040,18 @@
 "m3v_mvN": [
 "574ce01e6a",
 "{n} der verschwundenen sind nur zu einem anderen Preis gewechselt."
+],
+"m3v_nB": [
+"ad6458f163",
+"warten auf Kauf"
+],
+"m3v_nP": [
+"d0451ba3e2",
+"Diese Linie ist der Preis"
+],
+"m3v_nS": [
+"082eefcb51",
+"warten auf Verkauf"
 ],
 "m3v_no": [
 "7e3e90314d",
@@ -6904,6 +7088,14 @@
 "m3v_stand": [
 "5873c5abdd",
 "Noch im Buch."
+],
+"m3v_t": [
+"2f32f0cc1a",
+"{s}: große Orders warten auf Binance"
+],
+"m3v_t2": [
+"c8bfe00dca",
+"Gezählt über die letzten {d}; gezeichnet: die letzten {v}"
 ],
 "m3v_title": [
 "5ea6e5f031",
@@ -6942,8 +7134,8 @@
 "Reihen: Gekauft nach rechts und auf Sie zu, verkauft nach links und weg"
 ],
 "m3w_lThread": [
-"6b9ff01ba3",
-"Faden: Der reale Weg des Preises; dicker = mehr Volumen"
+"4e8ec6d0f8",
+"Thread: der wahre Pfad des Preises, grün auf und rot ab; dicker = mehr Volumen"
 ],
 "m3w_lZoom": [
 "5b2e828c2d",
@@ -7108,6 +7300,234 @@
 "m3x_worst": [
 "a6ac300b85",
 "Schlechtester Moment"
+],
+"m3y_a": [
+"6ea4a03474",
+"Gekauft"
+],
+"m3y_a_ahead": [
+"a16c5bbe4b",
+"Spanne"
+],
+"m3y_a_candles": [
+"2038bdec92",
+"Auf"
+],
+"m3y_a_liq": [
+"3316c8ddab",
+"Longs"
+],
+"m3y_a_relief": [
+"d11a885651",
+"Spitzen"
+],
+"m3y_all": [
+"6a72085653",
+"Alle"
+],
+"m3y_b": [
+"e6560d9c29",
+"Verkauft"
+],
+"m3y_b_candles": [
+"bf93e5ce8b",
+"Ab"
+],
+"m3y_b_liq": [
+"2acf35cdb9",
+"Shorts"
+],
+"m3y_col": [
+"f28563a477",
+"Farbe"
+],
+"m3y_dr0": [
+"f9ca82522c",
+"Sie haben noch nichts auf diesen Coin gezeichnet."
+],
+"m3y_drOut": [
+"e2d0d1311a",
+"Alle {n} Ihrer Zeichnungen befinden sich außerhalb dieses Preisbereichs."
+],
+"m3y_h": [
+"56cb254c2d",
+"Ebenen: jede hat ihren eigenen Schalter, und die Regler daneben öffnen Größe, Deckkraft, Mindestbetrag, Position und Farben. Sie werden in diesem Browser gespeichert. Eine Ebene, die hier nichts anzuzeigen hat, nennt den Grund. Keine Ebene verdeckt jemals den Preis."
+],
+"m3y_liq": [
+"30d1693268",
+"Liquidationen"
+],
+"m3y_liq0": [
+"35295d9ae0",
+"Bisher hier keine gesehen. Die erste schaltet dies ein."
+],
+"m3y_liqMin": [
+"44f224d824",
+"{n} gesehen, keine so groß. Mindestbetrag verringern."
+],
+"m3y_liqR": [
+"ff02781ebe",
+"Keine für diesen Abschnitt des Replays aufgezeichnet."
+],
+"m3y_liqW": [
+"e3dae5312f",
+"Liquidationen des letzten Tages werden gelesen…"
+],
+"m3y_liqX": [
+"a6d8c03c9b",
+"Liquidationen sind nur für Coins auf Binance- und Bybit-Futures bekannt."
+],
+"m3y_min": [
+"2233bfd2f5",
+"Mindestens"
+],
+"m3y_min_ahead": [
+"cded093321",
+"Orders"
+],
+"m3y_n": [
+"503ce86651",
+"Wie viele"
+],
+"m3y_noVol": [
+"6655b345db",
+"Dieser Markt hat kein Volumen."
+],
+"m3y_op": [
+"f0fa69f38b",
+"Deckkraft"
+],
+"m3y_p_draws_on": [
+"ea96760037",
+"Linie"
+],
+"m3y_p_draws_sheet": [
+"ed76f892d5",
+"Blatt mit Tiefe"
+],
+"m3y_p_liq_by": [
+"9ce5ab2dfc",
+"An der Kerze"
+],
+"m3y_p_liq_floor": [
+"ac7360035d",
+"Auf dem Boden"
+],
+"m3y_p_liq_top": [
+"d836635cfa",
+"Reihe oben"
+],
+"m3y_p_prof_day": [
+"a91e799c66",
+"Jeder Zeitraum"
+],
+"m3y_p_prof_right": [
+"9ed6462dde",
+"Einer, rechts"
+],
+"m3y_p_relief_far": [
+"ec6ee4aa1b",
+"An der Rückwand"
+],
+"m3y_p_relief_near": [
+"460a8285ba",
+"Nahe den Kerzen"
+],
+"m3y_pos": [
+"c32a0147f2",
+"Position"
+],
+"m3y_reset": [
+"3b082022c9",
+"Zurück zu den Standardeinstellungen"
+],
+"m3y_resetAll": [
+"d993b99155",
+"Alle Ebenen auf Standardeinstellungen zurücksetzen"
+],
+"m3y_set": [
+"242cdb04ca",
+"Einstellungen: {l}"
+],
+"m3y_setS": [
+"2f1883ffb2",
+"Einstellungen dieses Stils: {l}"
+],
+"m3y_strip": [
+"e4591a6cf1",
+"Volumen auf dem Boden"
+],
+"m3y_stripL": [
+"d7c3a70538",
+"In Trend Life zeigt der Boden die Zeitrahmen."
+],
+"m3y_sz": [
+"b7152342a2",
+"Größe"
+],
+"m3y_sz_candles": [
+"a58ddf50c5",
+"Breite"
+],
+"m3y_sz_draws": [
+"ad48f34186",
+"Dicke"
+],
+"m3y_sz_form": [
+"df0e298e35",
+"Tiefe"
+],
+"m3y_sz_prof": [
+"a58ddf50c5",
+"Breite"
+],
+"m3y_sz_relief": [
+"3f608b4935",
+"Höhe"
+],
+"m3y_sz_strip": [
+"df0e298e35",
+"Tiefe"
+],
+"m3z_axP": [
+"ccc8a8e68e",
+"Nach oben oder unten ziehen zum Strecken der Preise; Doppelklick zum Rückgängigmachen"
+],
+"m3z_axT": [
+"91b3b47d18",
+"Zur Seite ziehen zum Strecken der Zeit; Doppelklick zum Rückgängigmachen"
+],
+"m3z_back": [
+"8d760c17ba",
+"Zurück zur letzten Ansicht (Backspace)"
+],
+"m3z_bar": [
+"9b3cbed5c4",
+"Zoom"
+],
+"m3z_box": [
+"19fe24c12c",
+"Auf Rahmen zoomen (Z)"
+],
+"m3z_boxH": [
+"1316713b9e",
+"Einen Rahmen um den gewünschten Bereich ziehen"
+],
+"m3z_fit": [
+"5025f97487",
+"Alles in Ansicht (F)"
+],
+"m3z_h": [
+"94e513fd99",
+"Zoom: Das Mausrad oder ein Pinch bewegt sich zum Zeiger hin. Zwei Finger zur Seite oder Shift mit dem Mausrad bewegen entlang der Zeit. Ziehen Sie die Preise an der Seite oder die Daten unten, um sie wie beim flachen Chart zu strecken; ein Doppelklick setzt sie zurück. Die Schaltflächen unten zoomen heran, heraus, zeigen alles, zoomen auf einen Rahmen und gehen einen Schritt zurück."
+],
+"m3z_in": [
+"d9ab107345",
+"Heran (+)"
+],
+"m3z_out": [
+"ca156d7ca8",
+"Heraus (−)"
 ],
 "mMode": [
 "659eba1219",
@@ -7461,6 +7881,10 @@
 "bdbf1deddd",
 "Die Linien, die Sie in den Chart gezeichnet haben"
 ],
+"mu_l_liq": [
+"53a56992b7",
+"Longs zwangsliquidiert unter der Kerze, Shorts darüber"
+],
 "mu_l_netf": [
 "a2100905f6",
 "Gekauft minus verkauft, unter den Kerzen"
@@ -7484,6 +7908,10 @@
 "mu_l_rule": [
 "566221cf03",
 "Von einem Punkt zum anderen: Preis, Prozent, Kerzen"
+],
+"mu_l_strip": [
+"2afca79cf7",
+"Gekauft und verkauft jeder Spalte"
 ],
 "mu_layers": [
 "f055f18aea",

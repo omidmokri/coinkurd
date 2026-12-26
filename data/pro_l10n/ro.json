@@ -6114,8 +6114,8 @@
 "Vândut de {r} ori cât s-a cumpărat"
 ],
 "m3_keys": [
-"05d2f0f2e0",
-"Trage pentru a roti · rotița sau ciupire pentru zoom · trage cu dreapta, Shift-trage sau două degete pentru a muta · dublu-clic pentru a privi mai de aproape · tastele 1–7 schimbă vizualizarea · Spațiu redă · R resetează · Esc închide"
+"df18991f3d",
+"Glisează pentru rotire · rotița sau ciupire pentru zoom în punctul indicat · clic dreapta, Shift-clic sau două degete pentru deplasare · trage de prețuri sau date pentru redimensionare · dublu-clic pentru a mări · + și − pentru zoom · F tot · Z încadrare · Backspace ultima vizualizare · 1–7 vizualizări · Spațiu redă · Esc închide"
 ],
 "m3_like": [
 "dde523003f",
@@ -6345,6 +6345,14 @@
 "7d65da962b",
 "Numărul {n} ca asemănare din {a} zile"
 ],
+"m3d_t": [
+"982a4a97ec",
+"{n} zile ca ultimele 24 de ore ale lui {s}"
+],
+"m3d_t2": [
+"a88196261b",
+"Ce s-a întâmplat în cele 24 de ore de după ele?"
+],
 "m3d_title": [
 "794b6eaccb",
 "{n} cele mai similare zile: ce a urmat"
@@ -6361,9 +6369,25 @@
 "bf14b6329a",
 "Față de prețul actual"
 ],
+"m3f_dn": [
+"39c3d20694",
+"Următorul nivel comun în jos"
+],
 "m3f_h": [
 "cd771e8432",
 "Niveluri de timeframe: 15m, 1h, 4h și 1D sunt plasate succesiv pe o singură axă a prețului. Un nivel reprezintă un preț la care acel timeframe a inversat direcția de cel puțin două ori (cel mai ridicat sau cel mai scăzut din unsprezece lumânări). Când nivelurile mai multor timeframe-uri se întâlnesc, o rază trece prin panourile lor; cu cât sunt mai multe timeframe-uri, cu atât raza este mai luminoasă."
+],
+"m3f_kN": [
+"942784b5e5",
+"Prețul actual"
+],
+"m3f_kO": [
+"d4e6323fc4",
+"A inversat aici anterior, pe un timeframe"
+],
+"m3f_kS": [
+"4bda9d6caa",
+"Un nivel împărțit de mai multe timeframe-uri"
 ],
 "m3f_lHow": [
 "4e15c6f8c4",
@@ -6385,6 +6409,10 @@
 "1a4b9e3b75",
 "{n} din {a} timeframe-uri"
 ],
+"m3f_none": [
+"65e916d934",
+"Niciun nivel comun în acest interval de preț."
+],
 "m3f_note": [
 "8625fe3a69",
 "Unde prețul a inversat anterior; nicio garanție că va inversa din nou acolo"
@@ -6393,9 +6421,21 @@
 "48c75d4b26",
 "Doar niveluri partajate"
 ],
+"m3f_t": [
+"841387ad55",
+"{s}: o scală de preț, {n} timeframe-uri"
+],
+"m3f_t2": [
+"512c0348af",
+"Fiecare nivel este un timeframe, cel mai mic în față."
+],
 "m3f_turns": [
 "a3be37c4cd",
 "inversat de {n} ori"
+],
+"m3f_up": [
+"c78f8c7b48",
+"Următorul nivel comun în sus"
 ],
 "m3f_wide": [
 "1cd99f36d5",
@@ -6424,6 +6464,10 @@
 "m3j_top": [
 "9eeddd3852",
 "ultimul maxim"
+],
+"m3j_what": [
+"37db9b0dc1",
+"șansa de a atinge primul prețul maxim"
 ],
 "m3k_busiest": [
 "6e33ee5fb6",
@@ -6629,9 +6673,17 @@
 "f48376fd8b",
 "Prea puține tranzacții finalizate pe acest grafic pentru a putea fi comparate."
 ],
+"m3t_fewN": [
+"ef584845f2",
+"Doar {n} trade-uri: prea puține pentru a trage concluzii majore."
+],
 "m3t_free": [
 "72ecc1a0ce",
 "nu se vede nimic"
+],
+"m3t_go": [
+"27f46a2199",
+"Arată acest trade pe graficul principal"
 ],
 "m3t_hF": [
 "7e1d1343ed",
@@ -6642,12 +6694,12 @@
 "Planul tău de tranzacționare: construiește un plan în ODM și acesta stă în fața prețului ca un corp, roșu de la intrare la stop, verde la ținte și la fel de adânc precum partea din poziție încă deschisă acolo. Blocurile solide sunt ordine mari care așteaptă în carnet acum (BTC, ETH și SOL), grinzile portocalii sunt niveluri pe care le împart mai multe timeframe-uri."
 ],
 "m3t_howF": [
-"61a3b3af83",
-"Procente în direcția proprie a tranzacției; cele mai noi tranzacții în față"
+"a91123b7ef",
+"Sus este profit, jos este pierdere. Indică o linie pentru a vedea acel trade."
 ],
 "m3t_howP": [
-"49e2f147d1",
-"Adâncime = cât la sută din poziție este încă deschis acolo"
+"10b2734130",
+"Adâncime = cât la sută din poziția ta este încă deschisă acolo"
 ],
 "m3t_lBand": [
 "c683761ad5",
@@ -6677,13 +6729,21 @@
 "e9cfe7a6f4",
 "Închis în profit"
 ],
+"m3t_lastN": [
+"cdb96c88b3",
+"ultimele {n} trade-uri"
+],
 "m3t_left": [
-"1a22ad8f29",
-"{n} tranzacții mai vechi nu sunt luate în considerare."
+"41bf3b6383",
+"{n} trade-uri mai vechi nu sunt afișate aici."
 ],
 "m3t_len": [
 "fad29404d2",
 "Lumânări"
+],
+"m3t_less": [
+"ba54319982",
+"Mai puține cifre"
 ],
 "m3t_lev": [
 "d526d60837",
@@ -6697,9 +6757,53 @@
 "f31041bd5b",
 "Se citește planul tău, pereții și nivelurile…"
 ],
+"m3t_loss": [
+"b3e8eac511",
+"în pierdere"
+],
+"m3t_more": [
+"c15c52ab1a",
+"Mai multe cifre"
+],
+"m3t_n50": [
+"159bcdc574",
+"jumătate dintre câștigători au mers mai întâi atât de mult împotrivă"
+],
+"m3t_n90": [
+"7323478b48",
+"9 din 10 câștigători nu au mers niciodată mai departe împotrivă"
+],
+"m3t_nAll": [
+"cef2b5dd0d",
+"{n} trade-uri"
+],
+"m3t_nBand": [
+"8c9d688404",
+"jumătate dintre ele se află în banda din jurul său"
+],
+"m3t_nDot": [
+"41093105b7",
+"Fiecare linie subțire este un trade, punctul său reprezentând locul unde s-a închis"
+],
+"m3t_nL": [
+"5d1e1e97fd",
+"Loser median"
+],
+"m3t_nW": [
+"4ddc67ec08",
+"Winner median"
+],
+"m3t_name": [
+"1b9b567190",
+"Strategia Kurdistani Mokri"
+],
 "m3t_netf": [
 "bfca6965f7",
 "Cifre nete"
+],
+"m3t_new": [
+"d044282472",
+"Cele mai noi"
 ],
 "m3t_nl": [
 "5d8d2399cc",
@@ -6721,9 +6825,33 @@
 "32ac5e364a",
 "pereți: {n}"
 ],
+"m3t_old": [
+"c47bb88fdb",
+"Cele mai vechi"
+],
 "m3t_other": [
 "c64d6398b4",
 "Planul tău ODM este pentru {s}. Deschide acea piață sau construiește un plan pentru aceasta."
+],
+"m3t_pL": [
+"ab672604dd",
+"Planul tău: cumpără {s}"
+],
+"m3t_pS": [
+"afdd934069",
+"Planul tău: vinde {s}"
+],
+"m3t_pSub": [
+"2044169a95",
+"Din ODM, înainte de intrare"
+],
+"m3t_past": [
+"a41663b3b8",
+"Acestea sunt trade-uri trecute, nu o prognoză."
+],
+"m3t_pin": [
+"b30218aca8",
+"Preț de intrare"
 ],
 "m3t_pnote": [
 "5f01c5d9a8",
@@ -6732,6 +6860,10 @@
 "m3t_pnoteN": [
 "02a360511f",
 "Pereții sunt cunoscuți pentru BTC, ETH și SOL. Nu este o prognoză."
+],
+"m3t_pout": [
+"6a55015140",
+"Preț de ieșire"
 ],
 "m3t_prof": [
 "66c6caadfe",
@@ -6765,6 +6897,18 @@
 "89677cad37",
 "SL"
 ],
+"m3t_span": [
+"15a6106a98",
+"{a} la {b}"
+],
+"m3t_t1": [
+"dffde99696",
+"Trade-uri închise ale"
+],
+"m3t_tap": [
+"ef84f9d4a4",
+"Apasă pentru a menține acest trade"
+],
 "m3t_tf": [
 "4f74f56e80",
 "Strategia funcționează pe 15m, 1h, 4h și 1D. Alege unul dintre ele."
@@ -6796,6 +6940,26 @@
 "m3t_wall": [
 "a3f8958b1e",
 "Zid de ordine"
+],
+"m3t_win": [
+"ec47dfb43d",
+"în profit"
+],
+"m3t_x": [
+"bbfa773e5a",
+"Închide"
+],
+"m3t_xR": [
+"87b105229a",
+"× riscul tău"
+],
+"m3t_xavg": [
+"f64480e47d",
+"Preț mediu de ieșire"
+],
+"m3t_zero": [
+"b30218aca8",
+"Preț de intrare"
 ],
 "m3v_ask": [
 "eb1535fa95",
@@ -6845,6 +7009,10 @@
 "da033a3e29",
 "Ordine de {u} și mai mari"
 ],
+"m3v_hr": [
+"bc7107f4a7",
+"{n} ore"
+],
 "m3v_lAsk": [
 "6bbb960b31",
 "Ordin de vânzare activ"
@@ -6873,6 +7041,10 @@
 "c03ad1635c",
 "Prețul l-a atins. A fost tranzacționat sau retras acolo; registrul public nu poate arăta care variantă."
 ],
+"m3v_min": [
+"5bac86d4ed",
+"{n} minute"
+],
 "m3v_moved": [
 "11066bbae5",
 "Retras înainte ca prețul să ajungă la el; aceeași dimensiune a apărut imediat la"
@@ -6880,6 +7052,18 @@
 "m3v_mvN": [
 "574ce01e6a",
 "{n} dintre cele dispărute s-au mutat doar la alt preț."
+],
+"m3v_nB": [
+"ad6458f163",
+"în așteptare pentru cumpărare"
+],
+"m3v_nP": [
+"d0451ba3e2",
+"Această linie este prețul"
+],
+"m3v_nS": [
+"082eefcb51",
+"în așteptare pentru vânzare"
 ],
 "m3v_no": [
 "7e3e90314d",
@@ -6916,6 +7100,14 @@
 "m3v_stand": [
 "5873c5abdd",
 "Încă în registrul de ordine."
+],
+"m3v_t": [
+"2f32f0cc1a",
+"{s}: ordine mari în așteptare pe Binance"
+],
+"m3v_t2": [
+"c8bfe00dca",
+"Contorizate în ultimele {d}; desenate: ultimele {v}"
 ],
 "m3v_title": [
 "5ea6e5f031",
@@ -6954,8 +7146,8 @@
 "Rânduri: cumpărat spre dreapta și spre tine, vândut spre stânga și departe"
 ],
 "m3w_lThread": [
-"6b9ff01ba3",
-"Fir: drumul real al prețului; mai gros = volum mai mare"
+"4e8ec6d0f8",
+"Fir: calea reală a prețului, verde în sus și roșu în jos; mai gros = volum mai mare"
 ],
 "m3w_lZoom": [
 "5b2e828c2d",
@@ -7120,6 +7312,234 @@
 "m3x_worst": [
 "a6ac300b85",
 "Cel mai slab moment"
+],
+"m3y_a": [
+"6ea4a03474",
+"Cumpărat"
+],
+"m3y_a_ahead": [
+"a16c5bbe4b",
+"Interval"
+],
+"m3y_a_candles": [
+"2038bdec92",
+"Sus"
+],
+"m3y_a_liq": [
+"3316c8ddab",
+"Longs"
+],
+"m3y_a_relief": [
+"d11a885651",
+"Vârfuri"
+],
+"m3y_all": [
+"6a72085653",
+"Toate"
+],
+"m3y_b": [
+"e6560d9c29",
+"Vândut"
+],
+"m3y_b_candles": [
+"bf93e5ce8b",
+"Jos"
+],
+"m3y_b_liq": [
+"2acf35cdb9",
+"Shorts"
+],
+"m3y_col": [
+"f28563a477",
+"Culoare"
+],
+"m3y_dr0": [
+"f9ca82522c",
+"Nu ai desenat încă nimic pe acest coin."
+],
+"m3y_drOut": [
+"e2d0d1311a",
+"Toate cele {n} desene ale tale sunt în afara acestui interval de preț."
+],
+"m3y_h": [
+"56cb254c2d",
+"Straturi: fiecare are propriul comutator, iar glisoarele de lângă acesta deschid dimensiunea, opacitatea, suma minimă, locul și culorile. Ele sunt păstrate în acest browser. Un strat care nu are nimic de afișat aici explică de ce. Niciun strat nu acoperă vreodată prețul."
+],
+"m3y_liq": [
+"30d1693268",
+"Lichidări"
+],
+"m3y_liq0": [
+"35295d9ae0",
+"Niciuna văzută aici până acum. Prima activează această opțiune."
+],
+"m3y_liqMin": [
+"44f224d824",
+"{n} văzute, niciuna atât de mare. Scade suma minimă."
+],
+"m3y_liqR": [
+"ff02781ebe",
+"Niciuna înregistrată pentru acest segment al replay-ului."
+],
+"m3y_liqW": [
+"e3dae5312f",
+"Se citesc lichidările din ultima zi…"
+],
+"m3y_liqX": [
+"a6d8c03c9b",
+"Lichidările sunt cunoscute doar pentru monedele de pe Binance și Bybit futures."
+],
+"m3y_min": [
+"2233bfd2f5",
+"Cel puțin"
+],
+"m3y_min_ahead": [
+"cded093321",
+"Ordine"
+],
+"m3y_n": [
+"503ce86651",
+"Câte"
+],
+"m3y_noVol": [
+"6655b345db",
+"Această piață nu are volum."
+],
+"m3y_op": [
+"f0fa69f38b",
+"Opacitate"
+],
+"m3y_p_draws_on": [
+"ea96760037",
+"Linie"
+],
+"m3y_p_draws_sheet": [
+"ed76f892d5",
+"Foaie cu adâncime"
+],
+"m3y_p_liq_by": [
+"9ce5ab2dfc",
+"La lumânare"
+],
+"m3y_p_liq_floor": [
+"ac7360035d",
+"Pe podea"
+],
+"m3y_p_liq_top": [
+"d836635cfa",
+"Rând sus"
+],
+"m3y_p_prof_day": [
+"a91e799c66",
+"Fiecare perioadă"
+],
+"m3y_p_prof_right": [
+"9ed6462dde",
+"Una, în dreapta"
+],
+"m3y_p_relief_far": [
+"ec6ee4aa1b",
+"La peretele din spate"
+],
+"m3y_p_relief_near": [
+"460a8285ba",
+"Lângă lumânări"
+],
+"m3y_pos": [
+"c32a0147f2",
+"Loc"
+],
+"m3y_reset": [
+"3b082022c9",
+"Înapoi la setările inițiale"
+],
+"m3y_resetAll": [
+"d993b99155",
+"Toate straturile înapoi la setările inițiale"
+],
+"m3y_set": [
+"242cdb04ca",
+"Setări: {l}"
+],
+"m3y_setS": [
+"2f1883ffb2",
+"Setări pentru acest stil: {l}"
+],
+"m3y_strip": [
+"e4591a6cf1",
+"Volum pe podea"
+],
+"m3y_stripL": [
+"d7c3a70538",
+"În Trend Life, podeaua arată timeframe-urile."
+],
+"m3y_sz": [
+"b7152342a2",
+"Dimensiune"
+],
+"m3y_sz_candles": [
+"a58ddf50c5",
+"Lățime"
+],
+"m3y_sz_draws": [
+"ad48f34186",
+"Grosime"
+],
+"m3y_sz_form": [
+"df0e298e35",
+"Adâncime"
+],
+"m3y_sz_prof": [
+"a58ddf50c5",
+"Lățime"
+],
+"m3y_sz_relief": [
+"3f608b4935",
+"Înălțime"
+],
+"m3y_sz_strip": [
+"df0e298e35",
+"Adâncime"
+],
+"m3z_axP": [
+"ccc8a8e68e",
+"Trage în sus sau în jos pentru a întinde prețurile; dublu-clic pentru a anula"
+],
+"m3z_axT": [
+"91b3b47d18",
+"Trage lateral pentru a întinde timpul; dublu-clic pentru a anula"
+],
+"m3z_back": [
+"8d760c17ba",
+"Înapoi la ultima vizualizare (Backspace)"
+],
+"m3z_bar": [
+"9b3cbed5c4",
+"Zoom"
+],
+"m3z_box": [
+"19fe24c12c",
+"Zoom la un cadru (Z)"
+],
+"m3z_boxH": [
+"1316713b9e",
+"Desenează un cadru în jurul părții pe care vrei să o vezi"
+],
+"m3z_fit": [
+"5025f97487",
+"Totul în vizualizare (F)"
+],
+"m3z_h": [
+"94e513fd99",
+"Zoom: rotița sau ciupirea se apropie de punctul indicat. Două degete lateral sau Shift cu rotița se deplasează de-a lungul timpului. Trage prețurile în lateral sau datele dedesubt pentru a le întinde, ca pe graficul plat; un dublu-clic le pune înapoi. Butoanele din partea de jos apropie, îndepărtează, arată totul, fac zoom pe un cadru și merg înapoi."
+],
+"m3z_in": [
+"d9ab107345",
+"Mai aproape (+)"
+],
+"m3z_out": [
+"ca156d7ca8",
+"Mai departe (−)"
 ],
 "mMode": [
 "659eba1219",
@@ -7473,6 +7893,10 @@
 "bdbf1deddd",
 "Liniile pe care le-ai desenat pe grafic"
 ],
+"mu_l_liq": [
+"53a56992b7",
+"Longs închise forțat sub lumânare, shorts deasupra ei"
+],
 "mu_l_netf": [
 "a2100905f6",
 "Cumpărate minus vândute, sub lumânări"
@@ -7496,6 +7920,10 @@
 "mu_l_rule": [
 "566221cf03",
 "De la un punct la altul: preț, procent, lumânări"
+],
+"mu_l_strip": [
+"2afca79cf7",
+"Cumpărate și vândute din fiecare coloană"
 ],
 "mu_layers": [
 "f055f18aea",
