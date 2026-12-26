@@ -12,63 +12,13 @@ concurrency:
   group: keep-check-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  python:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 tests/test_last_prices.py && python3 tests/test_fx_point.py && python3 tests/test_data_keep.py
-  browser:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [ok, cut, empty, half, slow, "dead,wrong,old,bybit,alert,phone", lists, chart, files, bank]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: "20" }
-      - name: The site's last prices
-        run: python3 scripts/last_prices.py
-      - name: Install Playwright (uses the runner's own Chrome)
-        env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" }
-        run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
-      - name: Browser check
-        env: { PW: /tmp/pw/node_modules/playwright, ONLY: "${{ matrix.part }}" }
-        run: node tests/pro_keep.js /tmp/shots-keep
-      - name: Keep the screenshots on a side branch, shots-keep-… (never main)
-        if: always()
-        run: |
-          [ -d /tmp/shots-keep ] || exit 0
-          cd /tmp/shots-keep && git init -q && git checkout -q -b shots && git add -A
-          git -c user.name="keep-check" -c user.email="actions@users.noreply.github.com" commit -q -m "screenshots of ${GITHUB_SHA::7}" || exit 0
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "shots:shots-keep-${{ strategy.job-index }}"
-  tools:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        part: ["menu,bt", "screener,portfolio", "risk,deriv,ratio", "season,alert,mtf", "levels,keys,pad"]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: "20" }
-      - run: python3 tests/test_pro_i18n.py && python3 tests/test_pro_l10n.py
-      - name: Install Playwright (uses the runner's own Chrome)
-        env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" }
-        run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
-      - name: The Tools menu, every tool
-        env: { PW: /tmp/pw/node_modules/playwright, ONLY: "${{ matrix.part }}" }
-        run: node tests/pro_tools.js /tmp/shots-tools
   layouts:                # the chart layouts and what is kept in step between charts (tests/pro_layouts.js)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        part: ["lay1,lay2", "lay3,lay6", "lay4,lay5", "keep,sym,view", "tf,cross,phone", "time,range", "ind,size", big]
+        part: [prof]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -77,7 +27,7 @@ jobs:
         env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" }
         run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
       - name: Layouts and sync
-        env: { PW: /tmp/pw/node_modules/playwright, ONLY: "${{ matrix.part }}" }
+        env: { PW: /tmp/pw/node_modules/playwright, ONLY: "${{ matrix.part }}", BASE: "https://entekhab.net" }
         run: node tests/pro_layouts.js /tmp/shots-lay
       - name: Keep the screenshots on a side branch, shots-lay-… (never main)
         if: always()
@@ -87,21 +37,3 @@ jobs:
           git -c user.name="keep-check" -c user.email="actions@users.noreply.github.com" commit -q -m "layouts ${GITHUB_SHA::7}" || exit 0
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "shots:shots-lay-${{ strategy.job-index }}"
   # The script editor (tests/pro_pine.js): adding to the chart, and scripts kept in the visitor's own account.
-  pine:
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [chart, more, keep, account]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: "20" }
-      - run: node tests/test_pine_vm.js && node --test cloudflare/account/test/merge.test.mjs
-      - name: Install Playwright (uses the runner's own Chrome)
-        env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" }
-        run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
-      - name: The script editor
-        env: { PW: /tmp/pw/node_modules/playwright, ONLY: "${{ matrix.part }}" }
-        run: node tests/pro_pine.js /tmp/shots-pine

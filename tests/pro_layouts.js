@@ -144,6 +144,21 @@ const SHAPE = { '1': [1, 1], '2v': [2, 1], '2h': [1, 2], '3v': [3, 1], '3': [2, 
     await ctx.close();
   });
 
+  await part('prof', async () => {
+    const { page, ctx } = await open({}); const cdp = await ctx.newCDPSession(page); await cdp.send('Profiler.enable');
+    const prof = async (n, f) => { await cdp.send('Profiler.start'); const t0 = Date.now(); await f(); const { profile: p } = await cdp.send('Profiler.stop'); const ms = Date.now() - t0;
+      const self = {}, dt = p.timeDeltas, by = {}; p.nodes.forEach(x => by[x.id] = x); p.samples.forEach((id, i) => { const c = by[id].callFrame, k = c.functionName + ' ' + c.url.split('/').pop() + ':' + (c.lineNumber + 1); self[k] = (self[k] || 0) + dt[i] / 1000; });
+      const par = {}; p.nodes.forEach(x => (x.children || []).forEach(c => par[c] = x.id)); const inc = {}; p.samples.forEach((id, i) => { const seen = {}; for (let q = id; q; q = par[q]) { const f = by[q].callFrame, k = f.functionName + ' ' + f.url.split('/').pop().replace(/\?.*/, '') + ':' + (f.lineNumber + 1) + ':' + f.columnNumber; if (/lwc5/.test(k) || !/\.js/.test(k) || seen[k]) continue; seen[k] = 1; inc[k] = (inc[k] || 0) + dt[i] / 1000; } });
+      console.log('PASS INC', n, Object.entries(inc).sort((a, b) => b[1] - a[1]).slice(0, 26).map(x => x[0] + '=' + Math.round(x[1])).join(' | '));
+      console.log('PASS PROF', n, ms + 'ms', Object.entries(self).sort((a, b) => b[1] - a[1]).slice(0, 22).map(x => x[0] + '=' + Math.round(x[1])).join(' | ')); };
+    await prof('open 16', () => lay(page, '16'));
+    await prof('rest', () => page.waitForTimeout(6000));
+    await sync(page, {}); const s = await see(page);
+    await prof('drag, nothing in step', () => drag(page, mid(s.c[5], 0.2), mid(s.c[5], 0.8), 30));
+    await sync(page, { cross: 1, time: 1, range: 1 });
+    await prof('drag, all in step', () => drag(page, mid(s.c[5], 0.2), mid(s.c[5], 0.8), 30));
+    await prof('rest after', () => page.waitForTimeout(6000)); await ctx.close();
+  });
   /* ---- symbol */
   await part('sym', async () => {
     const { page, ctx } = await open({}); await lay(page, '3'); await sync(page, {}); const S = async () => (await see(page)).c.map(c => c.sym).join();
