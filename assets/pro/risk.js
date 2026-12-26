@@ -197,7 +197,7 @@
     ['balance', 'risk', 'leverage', 'feePct', 'slip', 'mmrPct', 'hours', 'fundingPct', 'lot', 'step'].forEach(function (k) { if (f[k]) f[k].input.addEventListener('input', run); });
     function loadRate() { res.innerHTML = '<p class="pm-note">' + esc(T('loading')) + '</p>'; Promise.all([P.money.load(M.q), P.money.load(cur)].map(function (q) { return q.catch(function () { }); })).then(function () { if (left.isConnected) { rates(); fill(); } }); }
     W._live = function () { var n = market(); if (n.s !== M.s || !left.isConnected) return; var p = prices(), ch = n.last !== M.last; M.last = n.last; M.atr = n.atr; M.bars = n.bars; if (ch && !p.own.e) fill(); };
-    shape(); if (more.open) askFund(); if (cur === M.q || !P.money) { M.rate = RT = 1; fill(); } else { RT = NaN; fill(); loadRate(); }
+    shape(); if (more.open) askFund(); if (cur === M.q) { M.rate = RT = 1; fill(); } else { RT = NaN; fill(); loadRate(); }
   };
   function copy(t) {
     function old() { var a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; (W || document.body).appendChild(a); a.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) { } a.remove(); return ok; }

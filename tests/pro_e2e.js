@@ -111,7 +111,7 @@ async function mockNet(page, stats) {
 
 (async () => {
   const srv = await serve(), port = srv.address().port, base = `http://127.0.0.1:${port}`;
-  const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-gpu'] });
+  const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-gpu'] });
   /* the older checks were written for the classic layout: they run it (?mshell=0, still offered on the site); the phone
      shell itself (on for phones since Dec 2026) is checked in its own section, 'mob', which opens the page with ?mshell=1 */
   const _nc = browser.newContext.bind(browser);
