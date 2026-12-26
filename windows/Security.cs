@@ -14,12 +14,12 @@ using System.Threading.Tasks;
 namespace Entekhab
 {
     /// <summary>
-    /// Entekhab for Windows: the program firewall and the file check (owner 2026-12-22: the firewall goes into every
-    /// app). Author: Omid Dabbaghchi Mokri.
+    /// Entekhab for Windows: the few things the security window may change, and the file check (owner 2026-12-22: the
+    /// firewall goes into every app; 2026-12-26: the same security sections as the Android app). Author: Omid Dabbaghchi Mokri.
     ///  • Firewall: cutting a program's internet adds two rules to the Windows Firewall itself (outbound and inbound,
     ///    named "Entekhab block: …"); Windows asks for the administrator's consent each time (UAC), and allowing the
-    ///    program again removes exactly those two rules. Nothing else in the firewall is read or changed, and the rules
-    ///    keep working when this app is closed or uninstalled (they can also be removed in Windows Defender Firewall).
+    ///    program again removes exactly those two rules. Of the rest of the firewall only the on/off of a kind of network
+    ///    can be changed, and only when the person asks. The rules keep working when this app is closed or uninstalled (they can also be removed in Windows Defender Firewall).
     ///  • File check: only the file's SHA-256 fingerprint is sent to entekhab's checker (MalwareBazaar + VirusTotal);
     ///    the file never leaves the computer.
     /// </summary>
@@ -36,63 +36,93 @@ namespace Entekhab
             return Prefix + Path.GetFileName(exe) + " [" + tag + "]";
         }
 
-        /// <summary>a path netsh can take safely: a full, existing .exe path with no quote, percent sign or line break</summary>
+        /// <summary>a path netsh can take safely: a full, existing .exe path on this computer with no quote, percent sign or line break</summary>
         public static bool Usable(string exe)
         {
-            if (string.IsNullOrEmpty(exe) || exe.IndexOfAny(new[] { '"', '%', '\r', '\n' }) >= 0) return false;
+            if (!Plain(exe) || exe.Length > 1000 || exe.StartsWith("\\\\")) return false;
             try { return Path.IsPathRooted(exe) && File.Exists(exe) && exe.EndsWith(".exe", StringComparison.OrdinalIgnoreCase); }
             catch { return false; }   // .NET Framework throws on characters a path cannot hold
         }
 
-        /// <summary>names of the rules this app made, read from the Windows Firewall (whatever the Windows language)</summary>
+        /// <summary>names of the rules this app made, read from the Windows Firewall's own list (any language, any script)</summary>
         public static List<string> Blocked()
         {
-            var o = Run("netsh.exe", "advfirewall firewall show rule name=all dir=out", false, 30000);
             var names = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var line in (o.Output ?? "").Split('\n'))
-            {
-                int i = line.IndexOf(Prefix, StringComparison.Ordinal);
-                if (i >= 0) names.Add(line.Substring(i).Trim());
-            }
+            foreach (var r in Fw.Rules()) if (r.Name.StartsWith(Prefix, StringComparison.Ordinal) && !r.Inbound && !r.Allow && r.Enabled) names.Add(r.Name);
             return names.ToList();
         }
 
-        /// <summary>cut a program's internet: one elevated netsh run with both rules; false when cancelled or refused</summary>
+        /// <summary>cut a program's internet: one consent for both rules; false when cancelled or refused</summary>
         public static bool Block(string exe, out string err)
         {
             err = null;
             if (!Usable(exe)) { err = "path"; return false; }
             var n = RuleName(exe);
-            var script = "advfirewall firewall delete rule name=\"" + n + "\"\r\n" +
-                         "advfirewall firewall add rule name=\"" + n + "\" dir=out action=block program=\"" + exe + "\" enable=yes profile=any\r\n" +
-                         "advfirewall firewall add rule name=\"" + n + "\" dir=in action=block program=\"" + exe + "\" enable=yes profile=any\r\n";
-            return Elevated(script, out err) && Exists(n);
+            var add = "advfirewall firewall add rule name=\"" + n + "\" action=block program=\"" + exe + "\" enable=yes profile=any dir=";
+            return Netsh(out err, "advfirewall firewall delete rule name=\"" + n + "\"", add + "out", add + "in") && Exists(n);
         }
+
+        /// <summary>a rule name this app could have made itself, and nothing that could leave its quotes</summary>
+        public static bool OwnRule(string name) => name != null && name.Length < 400 && name.StartsWith(Prefix, StringComparison.Ordinal) && Plain(name);
 
         /// <summary>allow it again: removes only the rules with this name, which this app made</summary>
         public static bool Allow(string name, out string err)
         {
             err = null;
-            if (name == null || !name.StartsWith(Prefix, StringComparison.Ordinal) || name.IndexOfAny(new[] { '"', '%', '\r', '\n' }) >= 0) { err = "name"; return false; }
-            return Elevated("advfirewall firewall delete rule name=\"" + name + "\"\r\n", out err) && !Exists(name);
+            if (!OwnRule(name)) { err = "name"; return false; }
+            return Netsh(out err, "advfirewall firewall delete rule name=\"" + name + "\"") && !Exists(name);
         }
 
-        public static bool Exists(string name) => Run("netsh.exe", "advfirewall firewall show rule name=\"" + name + "\"", false, 20000).Code == 0;
+        /// <summary>all of them at once, with one consent (used by the uninstaller)</summary>
+        public static bool AllowAll(List<string> names, out string err) =>
+            Netsh(out err, names.Where(OwnRule).Take(20).Select(n => "advfirewall firewall delete rule name=\"" + n + "\"").ToArray());
 
-        static bool Elevated(string script, out string err)
+        public static bool Exists(string name) => Blocked().Contains(name, StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>the firewall of one kind of network on or off (0 domain, 1 private, 2 public)</summary>
+        public static bool Profile(int p, bool on, out string err)
         {
             err = null;
-            var f = Path.Combine(Path.GetTempPath(), "entekhab-fw-" + Guid.NewGuid().ToString("N") + ".txt");
-            try
-            {
-                File.WriteAllText(f, script, new UTF8Encoding(false));
-                var r = Run("netsh.exe", "-f \"" + f + "\"", true, 60000);
-                if (r.Cancelled) { err = "cancelled"; return false; }
-                return true;
-            }
-            catch (Exception e) { err = e.Message; return false; }
-            finally { try { File.Delete(f); } catch { } }
+            if (p < 0 || p > 2) { err = "name"; return false; }
+            var ok = Netsh(out err, "advfirewall set " + new[] { "domainprofile", "privateprofile", "publicprofile" }[p] + " state " + (on ? "on" : "off"));
+            return ok && Fw.ProfileOn(p) == on;
         }
+
+        /// <summary>no quote, percent sign or control character: what stays inside a pair of quotes on a command line</summary>
+        public static bool Plain(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return false;
+            foreach (var c in s) if (c == '"' || c == '%' || c < ' ' || c == '\u007f') return false;
+            return true;
+        }
+
+        /// <summary>
+        /// Runs netsh as administrator after Windows' own consent window. The commands travel on the command line and
+        /// nowhere else. Until 1.2.1 they were written to a file in the temp folder, which another program of the same
+        /// user could have swapped between the writing and the consent; there is no such file any more.
+        /// </summary>
+        static bool Netsh(out string err, params string[] commands)
+        {
+            err = null;
+            var netsh = Sys("netsh.exe");
+            var line = string.Join(" & ", commands.Select(c => "\"" + netsh + "\" " + c));
+            return Admin(Sys("cmd.exe"), "/d /s /c \"" + line + "\"", 60000, out err);
+        }
+
+        /// <summary>one program of Windows itself, once, as administrator; every admin step of the app goes through here</summary>
+        public static bool Admin(string file, string args, int ms, out string err)
+        {
+            err = null;
+            if (NoAdmin) { err = "cancelled"; return false; }
+            var r = Run(file, args, true, ms);
+            if (r.Cancelled) { err = "cancelled"; return false; }
+            return true;                                    // whether it worked is read back from Windows by the caller
+        }
+
+        /// <summary>tests as a person without administrator rights: never raise a consent window nobody can answer</summary>
+        public static bool NoAdmin;
+
+        public static string Sys(string exe) => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), exe);
 
         public sealed class Result { public int Code = -1; public string Output; public bool Cancelled; }
 
@@ -127,23 +157,35 @@ namespace Entekhab
         /// <summary>the checker's verdict for one fingerprint: bad, sus, ok, unknown, pending; null when it cannot be reached</summary>
         public static async Task<Verdict> Lookup(string sha)
         {
-            if (!Regex.IsMatch(sha ?? "", "^[0-9a-f]{64}$")) return null;
+            var r = await LookupMany(new List<string> { sha }).ConfigureAwait(false);
+            return r != null && r.TryGetValue(sha ?? "", out var v) ? v : null;
+        }
+
+        /// <summary>up to 100 fingerprints at once; null when the checker cannot be reached. Only fingerprints are sent, no name and no path.</summary>
+        public static async Task<Dictionary<string, Verdict>> LookupMany(List<string> shas)
+        {
+            shas = shas.Where(x => Regex.IsMatch(x ?? "", "^[0-9a-f]{64}$")).Distinct().Take(100).ToList();
+            if (shas.Count == 0) return null;
             try
             {
-                using (var c = new HttpClient { Timeout = TimeSpan.FromSeconds(25) })
+                using (var c = new HttpClient { Timeout = TimeSpan.FromSeconds(25), MaxResponseContentBufferSize = 1 << 20 })
                 {
                     c.DefaultRequestHeaders.UserAgent.ParseAdd("EntekhabWindows/" + Program.Version);
-                    var body = new StringContent("{\"h\":[{\"s\":\"" + sha + "\"}]}", Encoding.UTF8, "application/json");
+                    var body = new StringContent("{\"h\":[" + string.Join(",", shas.Select(x => "{\"s\":\"" + x + "\"}")) + "]}", Encoding.UTF8, "application/json");
                     var res = await c.PostAsync(Api, body).ConfigureAwait(false);
                     if (!res.IsSuccessStatusCode) return null;
                     var j = await res.Content.ReadAsStringAsync().ConfigureAwait(false);
-                    var m = Regex.Match(j, "\"" + sha + "\"\\s*:\\s*\\{([^}]*)\\}");
-                    if (!m.Success) return null;
-                    var v = new Verdict();
-                    var a = Regex.Match(m.Groups[1].Value, "\"v\"\\s*:\\s*\"([a-z]+)\""); v.V = a.Success ? a.Groups[1].Value : "pending";
-                    a = Regex.Match(m.Groups[1].Value, "\"n\"\\s*:\\s*(\\d+)"); v.N = a.Success ? int.Parse(a.Groups[1].Value) : 0;
-                    a = Regex.Match(m.Groups[1].Value, "\"src\"\\s*:\\s*\"([^\"]*)\""); v.Src = a.Success ? a.Groups[1].Value : "";
-                    return v;
+                    var r = new Dictionary<string, Verdict>();
+                    foreach (Match m in Regex.Matches(j, "\"([0-9a-f]{64})\"\\s*:\\s*\\{([^}]*)\\}"))
+                    {
+                        if (!shas.Contains(m.Groups[1].Value)) continue;
+                        var v = new Verdict(); var t = m.Groups[2].Value;
+                        var a = Regex.Match(t, "\"v\"\\s*:\\s*\"([a-z]{1,12})\""); v.V = a.Success ? a.Groups[1].Value : "pending";
+                        a = Regex.Match(t, "\"n\"\\s*:\\s*(\\d{1,4})"); v.N = a.Success ? int.Parse(a.Groups[1].Value) : 0;
+                        a = Regex.Match(t, "\"src\"\\s*:\\s*\"([^\"]{0,60})\""); v.Src = a.Success ? a.Groups[1].Value : "";
+                        r[m.Groups[1].Value] = v;
+                    }
+                    return r.Count == 0 ? null : r;
                 }
             }
             catch { return null; }
@@ -151,7 +193,7 @@ namespace Entekhab
 
         public sealed class Verdict { public string V; public int N; public string Src; }
 
-        static Encoding Oem() { try { return Encoding.GetEncoding(System.Globalization.CultureInfo.CurrentCulture.TextInfo.OEMCodePage); } catch { return Encoding.UTF8; } }
+        public static Encoding Oem() { try { return Encoding.GetEncoding(System.Globalization.CultureInfo.CurrentCulture.TextInfo.OEMCodePage); } catch { return Encoding.UTF8; } }
 
         static string Hex(byte[] b) { var sb = new StringBuilder(b.Length * 2); foreach (var x in b) sb.Append(x.ToString("x2")); return sb.ToString(); }
 

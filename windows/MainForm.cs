@@ -46,8 +46,10 @@ namespace Entekhab
         public int ExitCode { get; private set; }
         public string MeshTestRoot;
 
-        public MainForm(string selftest, string start)
+        readonly bool startSecurity;
+        public MainForm(string selftest, string start, bool security = false)
         {
+            startSecurity = security;
             this.selftest = selftest;
             this.start = start;
             Text = "Entekhab";
@@ -92,6 +94,7 @@ namespace Entekhab
         protected override void WndProc(ref Message m)
         {
             if (m.Msg == Native.WM_SHOWME) BringBack();
+            if (m.Msg == Native.WM_SECURITY) OpenSecurity();
             base.WndProc(ref m);
         }
 
@@ -158,6 +161,7 @@ namespace Entekhab
                 guard.Start();
             }
             c.Navigate(start ?? Site + "?source=windows");
+            if (startSecurity) OpenSecurity();
             if (meshWanted && selftest == null) _ = MeshStart();   // the person left the nearby chat on
             ticker.Start();
             _ = RefreshPrice();
@@ -178,6 +182,7 @@ namespace Entekhab
             if (url.StartsWith("about:") || url.StartsWith("data:")) return;          // the offline page
             if (IsSite(url))
             {
+                if (SecurityLink(url)) { e.Cancel = true; OpenSecurity(); return; }      // the site's own button for the security window (Omid Dabbaghchi Mokri)
                 if (url.StartsWith("http://")) { e.Cancel = true; web.CoreWebView2.Navigate("https://" + url.Substring(7)); }
                 return;
             }
@@ -188,7 +193,8 @@ namespace Entekhab
         void OnNewWindow(object sender, CoreWebView2NewWindowRequestedEventArgs e)
         {
             e.Handled = true;           // no second window: our pages open here, the rest outside
-            if (IsSite(e.Uri)) web.CoreWebView2.Navigate(e.Uri.Replace("http://", "https://"));
+            if (SecurityLink(e.Uri)) OpenSecurity();
+            else if (IsSite(e.Uri)) web.CoreWebView2.Navigate(e.Uri.Replace("http://", "https://"));
             else OpenExternal(e.Uri);
         }
 
@@ -245,7 +251,7 @@ namespace Entekhab
             {
                 var r = await web.CoreWebView2.ExecuteScriptAsync("(function(){try{return localStorage.getItem('ek_ar')==='1'?'ar':(localStorage.getItem('ck_lang')||document.documentElement.lang||'fa')}catch(e){return ''}})()");
                 var l = S.Known((r ?? "").Trim('"'));
-                if (l != null && l != S.Lang) { S.Lang = l; BuildTray(); }
+                if (l != null && l != S.Lang) { S.Lang = l; BuildTray(); sec?.Speak(); }
             }
             catch { }
         }
@@ -255,13 +261,13 @@ namespace Entekhab
         {
             var menu = new ContextMenuStrip { RightToLeft = S.Rtl ? RightToLeft.Yes : RightToLeft.No, ShowImageMargin = false };
             menu.Items.Add(S.Get("open"), null, (o, e) => BringBack());
+            menu.Items.Add(S.Get("secMenu"), null, (o, e) => OpenSecurity());   // Omid Dabbaghchi Mokri
             menu.Items.Add(S.Get("home"), null, (o, e) => { BringBack(); web.CoreWebView2?.Navigate(Site); });
             menu.Items.Add(S.Get("reload"), null, (o, e) => { BringBack(); web.CoreWebView2?.Reload(); });
             // Some pages need a wallet extension, which this window has none of: /swap/ is one. This hands the page
             // the person is on to their own browser, where their wallet lives.
             menu.Items.Add(S.Get("inBrowser"), null, (o, e) => OpenExternal(web.CoreWebView2?.Source ?? Site));
             menu.Items.Add(new ToolStripSeparator());
-            menu.Items.Add(S.Get("secMenu"), null, (o, e) => OpenSecurity());   // firewall + file check (Omid Dabbaghchi Mokri)
             menu.Items.Add(S.Get("update"), null, async (o, e) => await CheckUpdate(true));
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(S.Get("exit"), null, (o, e) => Close());
@@ -275,10 +281,13 @@ namespace Entekhab
             tray.BalloonTipClicked -= BalloonClick; tray.BalloonTipClicked += BalloonClick;
         }
 
+        /// <summary>https://entekhab.net/app/security… opens the security window; it can carry no command, only open it</summary>
+        public static bool SecurityLink(string url) => IsSite(url) && Uri.TryCreate(url, UriKind.Absolute, out var u) && (u.AbsolutePath == "/app/security" || u.AbsolutePath.StartsWith("/app/security/"));
+
         SecurityForm sec;
         void OpenSecurity()
         {
-            if (sec == null || sec.IsDisposed) { sec = new SecurityForm(); sec.Show(); }
+            if (sec == null || sec.IsDisposed) { sec = new SecurityForm(dataDir, page => { BringBack(); web.CoreWebView2?.Navigate(Site + page); }); sec.Show(); }
             else { if (sec.WindowState == FormWindowState.Minimized) sec.WindowState = FormWindowState.Normal; sec.Activate(); }
         }
 

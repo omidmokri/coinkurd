@@ -1,3 +1,4 @@
+// Author: Omid Dabbaghchi Mokri
 using System;
 using System.Runtime.InteropServices;
 
@@ -13,7 +14,10 @@ namespace Entekhab
         /// <summary>the message a second launch sends so the open window comes forward instead</summary>
         public static readonly int WM_SHOWME = RegisterWindowMessage("Entekhab.Desktop.ShowMe");
 
-        public static void ActivateExisting() => PostMessage(HWND_BROADCAST, WM_SHOWME, IntPtr.Zero, IntPtr.Zero);
+        /// <summary>the same, from the "Entekhab Security" shortcut: the open app shows its security window</summary>
+        public static readonly int WM_SECURITY = RegisterWindowMessage("Entekhab.Desktop.Security");
+
+        public static void ActivateExisting(bool security = false) => PostMessage(HWND_BROADCAST, security ? WM_SECURITY : WM_SHOWME, IntPtr.Zero, IntPtr.Zero);
 
         /// <summary>a dark title bar (Windows 10 2004+ / 11) and, on Windows 11, a dark caption with the site's orange edge</summary>
         public static void DarkFrame(IntPtr hwnd)

@@ -45,6 +45,16 @@ namespace Entekhab
                 Application.Run(mf);
                 return mf.ExitCode;
             }
+            // --sectest report.json [user]: every section of the security window on this machine, in CI; "user" is the run without administrator rights
+            if (args.Length >= 2 && args[0] == "--sectest")
+            {
+                ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12 | (SecurityProtocolType)12288;
+                Application.EnableVisualStyles();
+                return SecTest.Go(args[1], args.Length > 2 && args[2] == "user");
+            }
+            // --release-blocks: the uninstaller offers to give cut programs their internet back before the app goes
+            if (args.Length == 1 && args[0] == "--release-blocks") return Release();
+            bool security = Array.IndexOf(args, "--security") >= 0;
             for (int i = 0; i < args.Length; i++)
             {
                 if (args[i] == "--selftest" && i + 1 < args.Length) selftest = args[++i];
@@ -55,14 +65,23 @@ namespace Entekhab
             bool first;
             using (var one = new Mutex(true, selftest == null ? "Entekhab.Desktop.Single" : "Entekhab.Desktop.Test." + Guid.NewGuid(), out first))
             {
-                if (!first) { Native.ActivateExisting(); return 0; }
+                if (!first) { Native.ActivateExisting(security); return 0; }
                 ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12 | (SecurityProtocolType)12288;   // TLS 1.2 + 1.3
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
-                var form = new MainForm(selftest, start);
+                var form = new MainForm(selftest, start, security);
                 Application.Run(form);
                 return form.ExitCode;
             }
+        }
+
+        static int Release()
+        {
+            var l = Sec.Blocked(); if (l.Count == 0) return 0;
+            S.Lang = S.FromWindows();
+            if (MessageBox.Show(string.Format(S.Get("leftCut"), l.Count), "Entekhab", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1,
+                    S.Rtl ? MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign : 0) == DialogResult.Yes) Sec.AllowAll(l, out _);
+            return 0;
         }
     }
 }

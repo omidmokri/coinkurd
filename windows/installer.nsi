@@ -1,4 +1,5 @@
-﻿; Entekhab for Windows (64-bit) — installer
+﻿; Author: Omid Dabbaghchi Mokri
+; Entekhab for Windows (64-bit) — installer
 ; Built in CI:  makensis /DVERSION=1.0.0 /DSRC=<build output> /DOUT=<folder> installer.nsi
 ; Per-user install (no administrator prompt) into %LOCALAPPDATA%\Programs\Entekhab, Start-menu and desktop shortcuts,
 ; an uninstaller in "Apps & features". The site's own data (settings, alerts, progress) lives in %LOCALAPPDATA%\Entekhab
@@ -103,6 +104,7 @@ Section "Entekhab" SecMain
   Delete "$SMPROGRAMS\Entekhab - Ø§Ù†ØªØ®Ø§Ø¨.lnk"
   Delete "$DESKTOP\Entekhab - Ø§Ù†ØªØ®Ø§Ø¨.lnk"
   CreateShortcut "$SMPROGRAMS\Entekhab.lnk" "$INSTDIR\Entekhab.exe" "" "$INSTDIR\Entekhab.exe" 0 SW_SHOWNORMAL "" "entekhab.net"
+  CreateShortcut "$SMPROGRAMS\Entekhab Security.lnk" "$INSTDIR\Entekhab.exe" "--security" "$INSTDIR\Entekhab.exe" 0 SW_SHOWNORMAL "" "entekhab.net"
   CreateShortcut "$DESKTOP\Entekhab.lnk" "$INSTDIR\Entekhab.exe" "" "$INSTDIR\Entekhab.exe" 0 SW_SHOWNORMAL "" "entekhab.net"
   WriteRegStr HKCU "Software\Entekhab" "InstallDir" "$INSTDIR"
   WriteRegStr HKCU "${UNINST}" "DisplayName" "Entekhab"
@@ -126,6 +128,11 @@ FunctionEnd
 
 Section "Uninstall"
   !insertmacro WaitForAppClosed
+  ; programs whose internet was cut from the app stay cut in the Windows Firewall: offer to give it back first (Omid Dabbaghchi Mokri)
+  ${IfNot} ${Silent}
+    ExecWait '"$INSTDIR\Entekhab.exe" --release-blocks'
+  ${EndIf}
+  Delete "$SMPROGRAMS\Entekhab Security.lnk"
   Delete "$SMPROGRAMS\Entekhab.lnk"
   Delete "$DESKTOP\Entekhab.lnk"
   Delete "$SMPROGRAMS\Entekhab - انتخاب.lnk"

@@ -3,12 +3,14 @@ name: Windows app
 # Entekhab for Windows (64-bit): built, tested and published on a real Windows machine.
 #   build → the app's own self-test (loads entekhab.net, checks the link rules, saves a picture) → the firewall and
 #   file-check test (Omid Dabbaghchi Mokri)
+#   → the security window (Omid Dabbaghchi Mokri): its real buttons on Microsoft Defender, the Windows Firewall and the start-up list,
+#   as administrator and again as a person without administrator rights
 #   → installer (NSIS: Persian, Arabic, English) → silent install → the installed app's self-test → a screenshot of
 #   the window as a person sees it → silent uninstall (must leave nothing behind) → publish to /app/windows/.
 # Nothing is published unless every step passed. Pictures of each run go to the ci-windows branch for review.
 on:
   push:
-    branches: [main]
+    branches: [main, "security-*"]          # other branches are built and tested, never published
     paths: ["windows/**", ".github/workflows/windows-app.yml"]
   workflow_dispatch:
 
@@ -22,7 +24,7 @@ concurrency:
 jobs:
   build:
     runs-on: windows-2022
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -76,6 +78,33 @@ jobs:
             if (Test-Path ci\fwtest.json) { Get-Content ci\fwtest.json }
             if ($p.ExitCode -ne 0) { throw "the firewall test failed (exit $($p.ExitCode))" }
           } finally { foreach ($b in $before) { Set-NetFirewallProfile -Name $b.Name -Enabled $b.Enabled } }
+
+      - name: Security window test (as administrator)
+        # Author: Omid Dabbaghchi Mokri. GitHub's machines switch Defender's real-time watch off and leave the whole disk out of its scans;
+        # both are put right first, so that the EICAR test file is met by a Defender like a person's own.
+        shell: pwsh
+        run: |
+          $p = Get-MpPreference; foreach ($x in $p.ExclusionPath) { Remove-MpPreference -ExclusionPath $x }; foreach ($x in $p.ExclusionProcess) { Remove-MpPreference -ExclusionProcess $x }; foreach ($x in $p.ExclusionExtension) { Remove-MpPreference -ExclusionExtension $x }
+          Set-MpPreference -DisableRealtimeMonitoring $false -DisableArchiveScanning $false -DisableBehaviorMonitoring $false -DisableBlockAtFirstSeen $true -MAPSReporting 0 -SubmitSamplesConsent NeverSend
+          Start-Sleep 5; Get-MpComputerStatus | Format-List AMServiceEnabled, AMRunningMode, AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated, QuickScanEndTime
+          Set-NetFirewallProfile -All -Enabled True
+          $p = Start-Process windows/bin/Release/net48/Entekhab.exe -ArgumentList '--sectest', "$PWD\ci\sectest.json" -PassThru
+          if (-not $p.WaitForExit(900000)) { $p.Kill(); throw 'the security test hung' }
+          $r = Get-Content ci\sectest.json -Raw | ConvertFrom-Json; $r.log | ForEach-Object { "$(if ($_.ok) {'ok  '} else {'FAIL'}) $($_.what)  [$($_.got)]" }
+          if ($p.ExitCode -ne 0) { throw "the security test failed (exit $($p.ExitCode))" }
+
+      - name: Security window test (a person without administrator rights)
+        shell: pwsh
+        run: |
+          $pw = -join ((48..57) + (65..90) + (97..122) | Get-Random -Count 24 | ForEach-Object { [char]$_ }); $sec = ConvertTo-SecureString "$pw!aA1" -AsPlainText -Force
+          New-LocalUser -Name ekuser -Password $sec | Out-Null; Add-LocalGroupMember -Group Users -Member ekuser
+          New-Item -ItemType Directory -Force C:\ekuser\out | Out-Null; Copy-Item windows/bin/Release/net48 C:\ekuser\app -Recurse; icacls C:\ekuser /grant 'ekuser:(OI)(CI)M' | Out-Null
+          $cred = New-Object System.Management.Automation.PSCredential 'ekuser', $sec
+          $p = Start-Process C:\ekuser\app\Entekhab.exe -ArgumentList '--sectest', 'C:\ekuser\out\sectest-user.json', 'user' -Credential $cred -LoadUserProfile -WorkingDirectory C:\ekuser\out -PassThru
+          if (-not $p.WaitForExit(900000)) { $p.Kill(); throw 'the security test hung' }
+          Copy-Item C:\ekuser\out\* ci -Force
+          $r = Get-Content ci\sectest-user.json -Raw | ConvertFrom-Json; $r.log | ForEach-Object { "$(if ($_.ok) {'ok  '} else {'FAIL'}) $($_.what)  [$($_.got)]" }
+          if (-not $r.pass) { throw 'the security test without administrator rights failed' }
 
       - name: Nearby chat tests (shared protocol, and the page bridge in the real window)
         # Author: Omid Dabbaghchi Mokri. The mesh protocol that the Windows app shares with Android (same frames, byte for
@@ -149,7 +178,7 @@ jobs:
           cp -f out/*.exe ci/ 2>/dev/null || true
           cd ci && git init -q -b ci-windows && git config user.name ci && git config user.email ci@users.noreply.github.com
           git add . && git commit -qm "Windows app CI run ${{ github.run_id }} (${{ github.sha }})"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:ci-windows
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:${{ github.ref == 'refs/heads/main' && 'ci-windows' || 'ci-windows-test' }}
 
       - name: Publish to /app/windows/
         if: github.ref == 'refs/heads/main'
