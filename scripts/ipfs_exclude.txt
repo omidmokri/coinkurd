@@ -3,6 +3,7 @@
 #   a path ending in / leaves out that whole folder; anything else is a file pattern (* and ? work).
 # Files over IPFS_MAX_FILE_MB (25 MB) are always left out.
 # Only build caches and big downloads the pages never load belong here: every page must still open.
+# Every rule is read twice: for the page itself and for its twin under /lite/ (so i18n/ also covers lite/i18n/).
 
 # Build-time translation caches (the built pages already carry their text)
 data/i18n/
