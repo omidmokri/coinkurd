@@ -1,7 +1,8 @@
 /* entekhab.net — keeps this browser's saved data (watchlists, notes, alerts, progress, settings…) in step with the
    visitor's account, only after they chose to sign in. Without sign-in this file is never loaded.
    - Never blocks or slows a page: it starts after the page, and any failure (offline, filtered network) is silent.
-   - Day to day the newer change of a key wins; the first time a browser joins an account nothing is lost
+   Author: Omid Dabbaghchi Mokri.
+   - Day to day the newer change of a key wins (chart drawings and notes: the two copies are joined); the first time a browser joins an account nothing is lost
      (assets/account/merge.js), and a copy of the browser's data from before the join is kept for 30 days.
    - Device-only flags and caches stay on the device (merge.js SKIP_RE). */
 (function () {
@@ -64,6 +65,10 @@
   function safe(v) { try { return JSON.parse(v); } catch (e) { return { _raw: v }; } }
   function grouped(k) { for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].re.test(k)) return true; return false; }
 
+  /* chart drawings and notes (merge.js): their two copies are joined, never replaced. An older merge.js may still be in the browser's cache */
+  function joins(k) { return M.joins ? M.joins(k) : !!(M.isDraw && M.isDraw(k)); }
+  function join2(k, a, b) { return M.join2 ? M.join2(k, a, b) : M.mergeDraw(a, b); }
+
   function setLocal(k, v) { try { if (v == null) rawDel.call(ls, k); else rawSet.call(ls, k, v); return true; } catch (e) { return false; } }
 
   // local changes since the last sync, found by comparing fingerprints (catches every way a page writes storage)
@@ -100,8 +105,8 @@
           r.applied.forEach(function (k) { mark(s, k, by[k].v, by[k].t); });
           (r.quota || []).forEach(function (k) { mark(s, k, by[k].v, by[k].t); s.full = 1; });
           (r.stale || []).forEach(function (x) {
-            if (M.isDraw && M.isDraw(x.k)) {                    // a newer copy is in the account: join the two and send the result
-              var mine = ls.getItem(x.k), mv = M.mergeDraw(mine, x.v);
+            if (joins(x.k)) {                    // a newer copy is in the account: join the two and send the result
+              var mine = ls.getItem(x.k), mv = join2(x.k, mine, x.v);
               if (mv !== mine && !setLocal(x.k, mv)) return;
               if (mv !== mine) stale.push(x.k);
               if (mv === x.v) mark(s, x.k, x.v, x.t); else { s.fp[x.k] = M.fp(x.v); s.t[x.k] = x.t; delete s.lt[x.k]; delete s.lf[x.k]; again = true; }
@@ -121,8 +126,8 @@
       r.items.forEach(function (x) {
         if (!M.syncable(x.k)) return;
         var cur = ls.getItem(x.k), local = s.fp[x.k] !== M.fp(cur) && s.lt[x.k];
-        if (M.isDraw && M.isDraw(x.k) && (cur != null || x.v != null)) {   // chart drawings: both copies join, nothing is lost
-          var mv = M.mergeDraw(cur, x.v);
+        if (joins(x.k) && (cur != null || x.v != null)) {   // chart drawings and notes: both copies join, nothing is lost
+          var mv = join2(x.k, cur, x.v);
           if (mv !== cur) { if (!setLocal(x.k, mv)) { failRev = Math.min(failRev, x.rev); s.err = 'storage_full'; return; } changed.push(x.k); }
           if (mv === x.v) mark(s, x.k, x.v, x.t);
           else { s.fp[x.k] = M.fp(x.v); s.t[x.k] = x.t; delete s.lt[x.k]; delete s.lf[x.k]; }   // the joined copy goes up next
@@ -153,7 +158,7 @@
       r.items.forEach(function (x) { if (M.syncable(x.k)) server[x.k] = x; });
       Object.keys(before).forEach(function (k) {
         var sv = server[k], lv = { v: before[k], t: 0 };       // an untimed local value: the account's plain values win, lists and objects are united
-        var j = M.isDraw && M.isDraw(k) && sv ? { v: M.mergeDraw(before[k], sv.v) } : M.joinKey(lv, sv ? { v: sv.v, t: sv.t } : null);
+        var j = joins(k) && sv ? { v: join2(k, before[k], sv.v) } : M.joinKey(lv, sv ? { v: sv.v, t: sv.t } : null);
         if (!sv || j.v !== sv.v) ups.push({ k: k, v: j.v, t: now });
         if (j.v !== before[k]) {
           if (!setLocal(k, j.v)) { failed = true; s.fp[k] = M.fp(before[k]); s.t[k] = sv ? sv.t : 0; return; }   // stays as it was; fetched again later
