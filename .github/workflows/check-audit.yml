@@ -75,3 +75,11 @@ jobs:
         run: |
           W=$(printf '%s' "$MSG" | grep -oP '\[last:\K[a-z,]+' || true)
           npm i --silent --no-save playwright-core && WHAT="${W:-me,header,chain,gone,pics,pass,start}" node tests/audit/live_last.mjs
+  loaf:
+    if: contains(github.event.head_commit.message, '[loaf]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tests/audit }
+      - run: npm i --silent --no-save playwright-core && nproc && node tests/audit/live_loaf.mjs
