@@ -70,6 +70,7 @@ jobs:
         shell: pwsh
         run: |
           $before = Get-NetFirewallProfile | Select-Object Name, Enabled
+          try { (Invoke-WebRequest -UseBasicParsing -TimeoutSec 20 https://guard.77-216-236-152.sslip.io/guard/health).Content } catch { "checker: $_" }
           $before | Format-Table
           Set-NetFirewallProfile -All -Enabled True
           try {
