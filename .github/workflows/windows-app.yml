@@ -162,11 +162,12 @@ jobs:
         run: |
           $pw = -join ((48..57) + (65..90) + (97..122) | Get-Random -Count 24 | ForEach-Object { [char]$_ }); $sec = ConvertTo-SecureString "$pw!aA1" -AsPlainText -Force
           New-LocalUser -Name ekuser -Password $sec | Out-Null; Add-LocalGroupMember -Group Users -Member ekuser
-          New-Item -ItemType Directory -Force C:\ekuser\out | Out-Null; Copy-Item windows/bin/Release/net48 C:\ekuser\app -Recurse; icacls C:\ekuser /grant 'ekuser:(OI)(CI)M' | Out-Null
+          New-Item -ItemType Directory -Force C:\ekuser\out, C:\ekuser\tmp | Out-Null; Copy-Item windows/bin/Release/net48 C:\ekuser\app -Recurse; icacls C:\ekuser /grant 'ekuser:(OI)(CI)M' | Out-Null
           $cred = New-Object System.Management.Automation.PSCredential 'ekuser', $sec
-          $p = Start-Process C:\ekuser\app\Entekhab.exe -ArgumentList '--sectest', 'C:\ekuser\out\sectest-user.json', 'user' -Credential $cred -LoadUserProfile -WorkingDirectory C:\ekuser\out -PassThru
+          $p = Start-Process C:\ekuser\app\Entekhab.exe -ArgumentList '--sectest', 'C:\ekuser\out\sectest-user.json', 'user' -Credential $cred -LoadUserProfile -WorkingDirectory C:\ekuser\out -PassThru -Environment @{ TEMP = 'C:\ekuser\tmp'; TMP = 'C:\ekuser\tmp'; USERPROFILE = 'C:\Users\ekuser'; LOCALAPPDATA = 'C:\Users\ekuser\AppData\Local'; APPDATA = 'C:\Users\ekuser\AppData\Roaming' }
           $ended = $p.WaitForExit(780000); if (-not $ended) { $p.Kill() }
-          Copy-Item C:\ekuser\out\* ci -Force
+          Copy-Item C:\ekuser\out\* ci -Force; "exit $($p.ExitCode)"
+          if (-not (Test-Path ci\sectest-user.json)) { Get-WinEvent -LogName Application -MaxEvents 12 | Where-Object LevelDisplayName -eq Error | Format-List ProviderName, Message; throw 'the app did not start' }
           $r = Get-Content ci\sectest-user.json -Raw | ConvertFrom-Json; $r.log | ForEach-Object { "$($_.at) $(if ($_.ok) {'ok  '} else {'FAIL'}) $($_.what)  [$($_.got)]" }
           if (-not $ended) { throw 'the security test hung after the last line above' }
           if (-not $r.pass) { throw 'the security test without administrator rights failed' }

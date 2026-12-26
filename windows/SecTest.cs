@@ -28,7 +28,7 @@ namespace Entekhab
 
         public static int Go(string report, bool user)
         {
-            file = report; asUser = user; var dir = Path.GetDirectoryName(Path.GetFullPath(report)); var data = Path.Combine(Path.GetTempPath(), "ek-sectest-" + Guid.NewGuid().ToString("N").Substring(0, 8)); Directory.CreateDirectory(data);
+            file = report; asUser = user; Ok("started", true, Environment.UserName); var dir = Path.GetDirectoryName(Path.GetFullPath(report)); var data = Path.Combine(Path.GetTempPath(), "ek-sectest-" + Guid.NewGuid().ToString("N").Substring(0, 8)); Directory.CreateDirectory(data);
             SecLog.File_ = Path.Combine(data, "security-log.json"); S.Lang = "fa"; Sec.NoAdmin = user;
             string link = null; var asked = new List<string>(); bool say = true;
             var f = new SecurityForm(data, u => link = u) { Answer = q => { asked.Add(q); return say; } };
