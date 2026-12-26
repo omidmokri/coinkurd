@@ -1,7 +1,8 @@
 /* entekhab.net — Author: Omid Dabbaghchi Mokri.
    The live market's price and indicator alerts (ek_pro_alerts), checked on every page of the site, not
    only on /market: Binance's public price every 20 seconds while the page is in view, an indicator on each closed candle.
-   /market checks them itself, so the checking stays out of its way there. A fired alert goes into the same history, switches
+   /market checks them itself, so the checking stays out of its way there, and here too while a tab of /market is open anywhere
+   in this browser: it holds the lock «ek-alerts» (assets/pro/alert.js), and an alert must not ring twice. A fired alert goes into the same history, switches
    itself off when it was set for once, and shows a toast (with a sound unless the alert was set silent). */
 (function () {
   'use strict';
@@ -55,7 +56,18 @@
   }
   function tick() {
     if (MARKET || busy || document.hidden || pushLive()) return; var now = Date.now(), A = rd(K).filter(function (a) { return live(a, now); }); if (!A.length) return;
-    busy = true;
+    busy = true; marketOpen().then(function (on) { if (on) busy = false; else look(A, now); });
+  }
+  function marketOpen() {
+    if (!navigator.locks || !navigator.locks.query) return Promise.resolve(false);
+    return navigator.locks.query().then(function (q) { return (q.held || []).some(function (l) { return l.name === 'ek-alerts'; }); }).catch(function () { return false; });
+  }
+  /* rang in a tab of /market that is out of sight: this page, the one being read, shows it too (its sound was played there) */
+  window.addEventListener('storage', function (e) {
+    if (e.key !== KL || MARKET || document.hidden) return; var x = rd(KL)[0], o = null; try { o = JSON.parse(e.oldValue || '[]')[0]; } catch (z) { }
+    if (x && !x.ms && Date.now() - x.t < 10000 && !(o && o.t === x.t && o.id === x.id) && !/^(news:|ev-)/.test(x.id || '')) toast(x.msg);
+  });
+  function look(A, now) {
     var syms = {}, pairs = {};
     A.forEach(function (a) { if (a.k === 'price') syms[a.sym] = 1; else pairs[a.sym + '|' + a.tf] = 1; });
     var jobs = Object.keys(syms).map(function (s) { return J(API + 'ticker/price?symbol=' + s + 'USDT').then(function (j) { var p = j && +j.price; if (!(p > 0)) return;
@@ -109,20 +121,21 @@
   }
   /* what fired on the server: switch the alert as the server did, add it to the history, and say it if the page is in view */
   function applyFired(evs, loud) {
-    var s = pst(), la = +s.la || 0, L = rd(K), lg = rd(KL), news = [];
+    var s = pst(), la = +s.la || 0, L = rd(K), lg = rd(KL), news = [], any = false;
     (evs || []).forEach(function (v) {
       if (!v || v.hello || !(+v.t > la) || typeof v.aid !== 'string') return;
+      var here = false;                                      /* this browser rang it already, a moment before the server's word came */
       for (var i = 0; i < L.length; i++) {
-        var a = L[i]; if (!a || a.id !== v.aid) continue;
+        var a = L[i]; if (!a || a.id !== v.aid) continue; if (+a.last && Math.abs(+a.last - +v.t) < 120000) here = true;
         if (!(+a.last >= +v.t)) { var st = v.set || {}; ['on', 'last', 'n', 'px', 'base', 'wb', 'bar'].forEach(function (k) { if (st[k] !== undefined && st[k] !== null) a[k] = st[k]; }); }
       }
+      any = true; if (+v.t > (+s.la || 0)) s.la = +v.t; if (here) return;
       lg.unshift({ t: +v.t, id: v.aid, sym: String(v.sym || ''), msg: String(v.body || '').slice(0, 240) }); news.push(v);
-      if (+v.t > (+s.la || 0)) s.la = +v.t;
     });
-    if (!news.length) return;
+    if (!any) return;
     lg.sort(function (x, y) { return y.t - x.t; });
     wr(K, L); wr(KL, lg.slice(0, 100)); s.h = hsh(JSON.stringify(rd(K))); psv(s);
-    if (loud && !document.hidden) { toast(news[0].body); beep(); }
+    if (loud && news.length && !document.hidden) { toast(news[0].body); beep(); }
     try { window.dispatchEvent(new Event('ek-alerts')); } catch (e) { }
   }
   function catchUp() {

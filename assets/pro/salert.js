@@ -152,39 +152,45 @@
     }).join(' ' + T('saTx_' + sp.j) + ' ');
   };
 
-  P.smartAlert = function (cell, start) {
-    if (!ready() || !cell) return;
-    var sym = cell.cfg.sym, tfs = ['5m', '15m', '1h', '4h', '1d', '1w'].concat([cell.cfg.tf]).filter(function (x, i, a) { return a.indexOf(x) === i && P.parseTF(x); });
-    var sp = clean(start || PRESETS.dip), tf = cell.cfg.tf, sub = null, bars = [], lastRes = null, tmr = 0;
+  /* o.edit: a saved smart alert to change. The parts every alert has (how often, until when, message, notifications) are alertui.js's */
+  P.smartAlert = function (cell, start, o) { if (ready() && cell && P.alertUI) P.alertUI(function () { build(cell, start, o && o.edit || null); }); };
+  function build(cell, start, E0) {
+    var K = P.alertParts, sym = E0 ? E0.sym : cell.cfg.sym, tf = E0 ? E0.tf : cell.cfg.tf, ms = Math.max(60, (P.inst(sym) || {}).minSec || 1);
+    var tfs = ['5m', '15m', '1h', '4h', '1d', '1w'].concat([tf]).filter(function (x, i, a) { var t = P.parseTF(x); return a.indexOf(x) === i && t && !t.tick && t.sec >= ms; });      /* only what this market has candles for */
+    if (tfs.indexOf(tf) < 0) tf = tfs.indexOf('1h') >= 0 ? '1h' : tfs[0];
+    var sp = clean(start || PRESETS.dip), sub = null, bars = [], lastRes = null, tmr = 0;
     var box = h('<div class="pm-sa"><details class="pm-odwhy"><summary></summary><p></p><p></p><p></p></details>' +
       '<div class="pm-sarow"><label class="pm-field"><span></span><select class="pm-in pm-satf"></select></label><div class="pm-sapre"></div></div>' +
       '<div class="pm-sag"></div><div class="pm-row"><button type="button" class="pm-btn sm pm-saaddg"></button><label class="pm-field pm-satop"><span></span><select class="pm-in"><option value="and"></option><option value="or"></option></select></label></div>' +
       '<section class="pm-odsec pm-sanow"><h4></h4><div class="pm-sast"></div><p class="pm-odhint pm-sahist"></p><ul class="pm-safires"></ul></section>' +
       '<details class="pm-saexp"><summary></summary><code dir="ltr"></code><div class="pm-row"><button type="button" class="pm-btn sm pm-sacopy"></button><button type="button" class="pm-btn sm pm-sascript"></button></div></details>' +
-      '<div class="pm-sarow"><label class="pm-field"><span></span><select class="pm-in pm-samode"></select></label>' +
-      '<label class="pm-field pm-samsg"><span></span><input class="pm-in" maxlength="80"></label></div>' +
-      '<p class="pm-odhint pm-sanote"></p><p class="pm-scerr bad pm-saerr" hidden></p><div class="pm-row"><button type="button" class="pm-btn pri pm-sasave"></button></div></div>');
+      '<div class="pm-saopt"></div><p class="pm-odhint pm-sanote"></p></div>');
+    var f = h(K.shell); $('[data-p=set]', f).appendChild(box); $('[data-x]', f).textContent = T('cancel'); $('[data-x]', f).onclick = A.closeModal;
+    var SAVE = $('[type=submit]', f); SAVE.classList.add('pm-sasave'); SAVE.textContent = T(E0 ? 'al_save' : 'saSave');
+    function draft() { var r = expr(sp); return r.err ? null : { id: E0 ? E0.id : P.uid(), sym: sym, k: 'multi', expr: r.expr, spec: r.spec, tf: tf, on: true, at: E0 ? E0.at : Date.now(), msg: '' }; }
+    var pT = K.trig({}, E0), pE = K.exp({}, E0), pM = K.msg({ draft: draft, live: function () { var t = P.tickers.d[sym]; return t ? t.c : null; } }, E0), pN = K.ntf({}, E0);
+    pT.modes(['once', 'close'], 'al_onClose'); $('.pm-saopt', box).appendChild(pT.el); $('.pm-saopt', box).appendChild(pE.el); $('[data-p=msg]', f).appendChild(pM.el); $('[data-p=ntf]', f).appendChild(pN.el);
+    f._tab = function (k) { if (k === 'msg') pM.say(); }; var go = K.tabs(f, K.TABS);
     var why = $$('.pm-odwhy p', box); $('.pm-odwhy summary', box).textContent = T('saWhyT'); why[0].textContent = T('saWhy1'); why[1].textContent = T('saWhy2'); why[2].textContent = T('saWhy3');
-    var FL = $$('.pm-field > span', box); FL[0].textContent = T('mTf'); FL[1].textContent = T('saTop'); FL[2].textContent = T('mMode'); FL[3].textContent = T('mMsg');
+    var FL = $$('.pm-field > span', box); FL[0].textContent = T('mTf'); FL[1].textContent = T('saTop');
     var TF = $('.pm-satf', box); tfs.forEach(function (x) { var o = new Option(A.tfLabel(x), x); if (x === tf) o.selected = true; TF.appendChild(o); });
     var TOP = $('.pm-satop select', box); TOP.options[0].textContent = T('saJT_and'); TOP.options[1].textContent = T('saJT_or');
     $('.pm-saaddg', box).textContent = '+ ' + T('saAddG'); $('.pm-sanow h4', box).textContent = T('saNowT');
     $('.pm-saexp summary', box).textContent = T('saExpT'); $('.pm-sacopy', box).textContent = T('saCopy'); $('.pm-sascript', box).textContent = T('saScript');
-    var MODE = $('.pm-samode', box); [['once', 'once'], ['bar', 'onceBar'], ['close', 'onceClose'], ['every', 'every']].forEach(function (m) { MODE.appendChild(new Option(T(m[1]), m[0])); });   /* TradingView's four trigger modes (Omid Dabbaghchi Mokri) */
-    $('.pm-sanote', box).textContent = T('saNote'); $('.pm-sasave', box).textContent = T('saSave');
+    $('.pm-sanote', box).textContent = T('saNote');
     var pre = $('.pm-sapre', box);
     Object.keys(PRESETS).forEach(function (k) {
       var b = h('<button type="button" class="pm-chip"></button>'); b.textContent = T('saP_' + k); b.title = T('saP_' + k);
       b.onclick = function () { sp = clean(PRESETS[k]); draw(); }; pre.appendChild(b);
     });
-    var G = $('.pm-sag', box), ERR = $('.pm-saerr', box);
+    var G = $('.pm-sag', box), ERR = $('.al-err', f); ERR.classList.add('pm-saerr');
     function opt(sel, v, label) { var o = new Option(label, v); sel.appendChild(o); return o; }
     function srcSel(cur, cls) {
       var s = h('<select class="pm-in ' + cls + '"></select>');
       SRCK.forEach(function (k) { opt(s, k, T('saS_' + k)); }); s.value = cur; return s;
     }
     function lenIn(src, v, cls) {
-      var i = h('<input class="pm-in pm-salen ' + cls + '" type="number" min="1" max="500" step="1" inputmode="numeric">');
+      var i = h('<input class="pm-in pm-salen ' + cls + '" type="text" dir="ltr" maxlength="6" inputmode="numeric" autocomplete="off">');      /* text, so Persian digits are read too (P.numIn) */
       i.value = SRC[src].d ? int(v, 1, 500, SRC[src].d) : ''; i.hidden = !SRC[src].d; i.title = i.ariaLabel = T('length'); return i;
     }
     /* the form is drawn from sp; every change reads the form back into sp and runs the rule again */
@@ -208,9 +214,9 @@
           var row = h('<div class="pm-sacr"><span class="pm-sadot" aria-hidden="true"></span><label class="pm-sanotl"><input type="checkbox" class="pm-sanot"> <span></span></label></div>');
           $('.pm-sanot', row).checked = C.not; $('.pm-sanotl span', row).textContent = T('saNot'); $('.pm-sanotl', row).title = T('saNotTip');
           var a = srcSel(C.a.s, 'pm-saa'), al = lenIn(C.a.s, C.a.l, 'pm-saal'), op = h('<select class="pm-in pm-saop"></select>');
-          OPK.forEach(function (k) { opt(op, k, T('saO_' + k)); }); op.value = C.op;
+          OPK.forEach(function (k) { opt(op, k, k === 'gt' || k === 'lt' ? T('c_' + k) : k === 'ge' || k === 'le' ? T('al_' + k) : T('saO_' + k)); });      /* words: < and > turn around in a right-to-left list */ op.value = C.op;
           var bt = h('<select class="pm-in pm-sabt"></select>'); opt(bt, 'n', T('saBN')); opt(bt, 's', T('saBS')); bt.value = C.b.t;
-          var bv = h('<input class="pm-in pm-sabv" type="number" step="any" inputmode="decimal">'), bs = srcSel(C.b.s || 'ema', 'pm-sabs'), bl = lenIn(C.b.s || 'ema', C.b.l, 'pm-sabl');
+          var bv = h('<input class="pm-in pm-sabv" type="text" dir="ltr" inputmode="decimal" autocomplete="off">'), bs = srcSel(C.b.s || 'ema', 'pm-sabs'), bl = lenIn(C.b.s || 'ema', C.b.l, 'pm-sabl');
           var rf = C.op === 'rise' || C.op === 'fall';
           bv.value = isFinite(C.b.v) ? C.b.v : ''; bv.title = bv.ariaLabel = rf ? T('saBarsN') : T('saBN');
           bt.hidden = rf; bs.hidden = rf || C.b.t !== 's'; bl.hidden = rf || C.b.t !== 's' || !SRC[bs.value].d; bv.hidden = !rf && C.b.t === 's';
@@ -218,11 +224,11 @@
           var x = h('<button type="button" class="pm-ib pm-sacx">×</button>'); x.title = x.ariaLabel = T('remove'); x.hidden = g.c.length < 2 && sp.g.length < 2; row.appendChild(x);
           row.appendChild(h('<small class="pm-saval" dir="ltr"></small>'));
           function back(redraw) {
-            C.not = $('.pm-sanot', row).checked; C.a = { s: a.value }; if (SRC[a.value].d) C.a.l = int(al.value, 1, 500, SRC[a.value].d);
+            C.not = $('.pm-sanot', row).checked; C.a = { s: a.value }; if (SRC[a.value].d) C.a.l = int(P.numIn(al.value), 1, 500, SRC[a.value].d);
             C.op = op.value;
-            if (C.op === 'rise' || C.op === 'fall') C.b = { t: 'n', v: int(bv.value, 1, 50, 3) };
-            else if (bt.value === 's') { C.b = { t: 's', s: bs.value }; if (SRC[bs.value].d) C.b.l = int(bl.value, 1, 500, SRC[bs.value].d); }
-            else C.b = { t: 'n', v: bv.value === '' ? NaN : +bv.value };
+            if (C.op === 'rise' || C.op === 'fall') C.b = { t: 'n', v: int(P.numIn(bv.value), 1, 50, 3) };
+            else if (bt.value === 's') { C.b = { t: 's', s: bs.value }; if (SRC[bs.value].d) C.b.l = int(P.numIn(bl.value), 1, 500, SRC[bs.value].d); }
+            else C.b = { t: 'n', v: P.numIn(bv.value) };
             if (redraw) draw(); else run();
           }
           a.onchange = op.onchange = bt.onchange = bs.onchange = function () { back(true); };
@@ -247,7 +253,7 @@
       clearTimeout(tmr); tmr = setTimeout(run0, 60);
     }
     function run0() {
-      var r = expr(sp); ERR.hidden = !r.err; $('.pm-sasave', box).disabled = !!r.err; $('.pm-sacopy', box).disabled = $('.pm-sascript', box).disabled = !!r.err;
+      var r = expr(sp); ERR.hidden = !r.err; SAVE.disabled = !!r.err; $('.pm-sacopy', box).disabled = $('.pm-sascript', box).disabled = !!r.err;
       $$('.pm-sacr', box).forEach(function (row) { row.classList.remove('bad'); });
       if (r.err) {
         ERR.textContent = T(r.err, { n: r.n });
@@ -292,19 +298,16 @@
     TF.onchange = function () { tf = TF.value; listen(); };
     $('.pm-sacopy', box).onclick = function () { var t = $('.pm-saexp code', box).textContent; try { navigator.clipboard.writeText(t).then(function () { A.toast(T('copied')); }, function () { }); } catch (e) { } };
     $('.pm-sascript', box).onclick = function () {
-      var t = $('.pm-saexp code', box).textContent; A.closeModal(); P.multiAlert(cell);
-      setTimeout(function () { var ta = document.querySelector('.pm-mexp'); if (ta) ta.value = t; var tsel = document.querySelector('.pm-iset [name=tf]'); if (tsel) tsel.value = tf; }, 0);
+      var t = $('.pm-saexp code', box).textContent; A.closeModal(); P.multiAlert(cell, { expr: t, tf: tf });
     };
-    $('.pm-sasave', box).onclick = function () {
-      var r = expr(sp); if (r.err) { run0(); return; }
-      var c = P.script && P.script.cond(r.expr); if (!c || !c.ok) { ERR.hidden = false; ERR.textContent = T('saE_script'); return; }
-      P.addAlert({ id: P.uid(), sym: sym, k: 'multi', expr: r.expr, spec: r.spec, tf: tf, mode: ['once', 'bar', 'close', 'every'].indexOf(MODE.value) >= 0 ? MODE.value : 'once', on: true, at: Date.now(), msg: $('.pm-samsg input', box).value.trim().slice(0, 80) });
-      A.closeModal(); A.toast(T('alertSet', { c: (P.pair ? P.pair(sym) : sym) + ' · ' + P.saText(r.spec) }));
-      if (window.Notification && Notification.permission === 'default') { try { Notification.requestPermission(); } catch (e) { } }
+    f.onsubmit = function (e) {
+      e.preventDefault(); var a = draft(); if (!a) { go('set'); run0(); return; }
+      var c = P.script && P.script.cond(a.expr); function bad(k) { go('set'); ERR.hidden = false; ERR.textContent = T(k); }
+      if (!c || !c.ok) return bad('saE_script'); pT.read(a); var x = pE.read(a); if (x) return bad(x); pM.read(a); pN.read(a);
+      A.closeModal(); K.put(a, E0); A.toast(T(E0 ? 'al_saved' : 'alertSet', { c: K.say(a) })); pN.keep(a);
     };
-    $('.pm-samsg input', box).addEventListener('keydown', function (e) { e.stopPropagation(); });
     draw(); listen();
-    A.modal(T('saTitle') + ' · ' + (P.pair ? P.pair(sym) : sym), box, { wide: true, nofocus: true, onclose: function () { clearTimeout(tmr); if (sub) { sub.off(); sub = null; } } });
-  };
+    var m = A.modal(T('saTitle') + ' · ' + (P.pair ? P.pair(sym) : sym), f, { wide: true, nofocus: true, onclose: function () { clearTimeout(tmr); if (sub) { sub.off(); sub = null; } } }); if (m) m.classList.add('al-m', 'al-big');
+  }
   P.saReady = true;
 })();
