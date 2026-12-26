@@ -267,8 +267,8 @@ class Chrome:
         self.ui.goto(f"chrome-extension://{self.id}/popup.html")
         self.p = self.cx.new_page()
         self.res = None
-        self.p.goto("about:blank?tab")
-        self.tab = self.ui.evaluate("() => chrome.tabs.query({}).then(a => a.find(t => t.url === 'about:blank?tab').id)")
+        self.p.goto(U("good-site.example", "/?tab"))
+        self.tab = self.ui.evaluate("() => chrome.tabs.query({}).then(a => a.find(t => (t.url || '').endsWith('/?tab')).id)")
         self.cx.new_cdp_session(self.p).send("Browser.setDownloadBehavior", {"behavior": "default"})     # the browser's own downloads, not Playwright's
         time.sleep(1.5)
 
@@ -375,7 +375,6 @@ class Firefox(Chrome):
                      "dom.events.testing.asyncClipboard": True, "browser.download.folderList": 2, "browser.download.dir": tempfile.mkdtemp(), "browser.helperApps.neverAsk.saveToDisk": "application/octet-stream", "browser.download.always_ask_before_handling_new_types": False,
                      "dom.security.https_first": False, "browser.fixup.alternate.enabled": False}.items():
             o.set_preference(k, v)
-        o.add_argument("-remote-allow-system-access")
         o.page_load_strategy = "eager"
         self.d = webdriver.Firefox(options=o)
         self.d.set_window_size(1100, 800)
