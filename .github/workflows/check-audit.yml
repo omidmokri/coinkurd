@@ -64,3 +64,14 @@ jobs:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tests/audit }
       - run: npm i --silent --no-save playwright-core && node tests/audit/live_new.mjs
+  last:
+    if: contains(github.event.head_commit.message, '[last')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tests/audit }
+      - env: { MSG: '${{ github.event.head_commit.message }}' }
+        run: |
+          W=$(printf '%s' "$MSG" | grep -oP '\[last:\K[a-z,]+' || true)
+          npm i --silent --no-save playwright-core && WHAT="${W:-me,header,chain,gone,pics,pass,start}" node tests/audit/live_last.mjs
