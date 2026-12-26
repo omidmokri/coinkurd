@@ -58,6 +58,7 @@
       }
       K.put(hit, x, (Y(b.h) + Y(b.l)) / 2, zm, cw * 0.96, Math.max(Y(b.h) - Y(b.l), 6 * one), zd, c, t, inf);
     }
+    K.onTop([wick, body, edge]);      /* the price stands over every layer */
     [body, edge, wick, cap, leaf, halo, hit].forEach(function (m) { root.add(K.done(m)); V.timed.push(m); }); hit.visible = false;   /* only for the pointer: not drawn */ V.pick.push(hit);
     if (o.river) river(R, bars, a, n, cx);
     if (o.strip) floor(M, a, n, cx);

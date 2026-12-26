@@ -462,7 +462,7 @@
       for (k = 0; k < 36; k++) ix[i * 36 + k] = I0[k] + i * 24;
     }
     var G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(p, 3)); G.setAttribute('normal', new THREE.BufferAttribute(q, 3, true)); G.setAttribute('color', new THREE.BufferAttribute(c, 3, true)); G.setIndex(new THREE.BufferAttribute(ix, 1));
-    var mt = m.material.clone(); mt.vertexColors = true; var t = new THREE.Mesh(G, mt); t.frustumCulled = false; t.renderOrder = m.renderOrder; m.userData.twin = t; m.layers.set(1); return t;
+    var mt = m.material.clone(); mt.vertexColors = true; var t = new THREE.Mesh(G, mt); t.frustumCulled = false; t.renderOrder = m.renderOrder; if (m.userData.price) { t.userData.price = 1; t.onBeforeRender = m.onBeforeRender; } m.userData.twin = t; m.layers.set(1); return t;
   }
   function trim() {
     var c = V.cam.position, add = null; V.root.children.forEach(function (m) {
@@ -493,6 +493,14 @@
     if (x + hx < b[0]) b[0] = x + hx; if (x - hx > b[1]) b[1] = x - hx; if (y + hy < b[2]) b[2] = y + hy; if (y - hy > b[3]) b[3] = y - hy; if (z + hz < b[4]) b[4] = z + hz; if (z - hz > b[5]) b[5] = z - hz;
   }
   function done(m) { var w = m.userData.twin; if (w) { if (w.parent) w.parent.remove(w); w.geometry.dispose(); w.material.dispose(); m.userData.twin = null; m.layers.set(0); } m.userData.n = m.count; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; return m; }
+  /* the price is what everybody came for: its candles are drawn after everything else, on a cleaned depth, so no layer can hide them from any angle, zoom or timeframe.
+     Among themselves they still stand in front of and behind each other. The first mesh cleans the depth, the others follow it */
+  function onTop(ms) {
+    ms.forEach(function (m, i) {
+      m.userData.price = 1; m.material.transparent = true; m.renderOrder = 60 + i;
+      if (!i) m.onBeforeRender = function (r) { r.state.buffers.depth.setMask(true); r.clearDepth(); };
+    }); return ms;
+  }
   function lam(o) { return new THREE.MeshLambertMaterial(Object.assign({ color: 0xffffff }, o || {})); }
   function basic(o) { return new THREE.MeshBasicMaterial(Object.assign({ color: 0xffffff }, o || {})); }
   function lines(pos, colors, o) {
@@ -564,7 +572,7 @@
       put(body, x, (y0 + y1) / 2, 0, bw, Math.max(y1 - y0, rowH * 0.18, 0.05), bd, cc, c.t, info);
       put(wick, x, (Y(c.h) + Y(c.l)) / 2, 0, Math.max(bw * 0.18, 0.04), Math.max(Y(c.h) - Y(c.l), 0.05), Math.max(bw * 0.18, 0.04), slim ? cW : cc, c.t, info);
     });
-    root.add(done(body)); root.add(done(wick)); V.timed.push(body, wick); V.pick.push(body);
+    onTop([wick, body]); root.add(done(body)); root.add(done(wick)); V.timed.push(body, wick); V.pick.push(body);
     /* the footprint, in the chosen style */
     if (fpOn) {
       var nRows = 0; cols.forEach(function (c) { nRows += c.ks.length; });
@@ -709,18 +717,28 @@
     var mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }));
     mesh.frustumCulled = false; full(mesh);
   }
-  /* liquidations seen since the view opened, at their time and price; size by dollars */
+  /* liquidations: what one candle of the view held of them is one ball a side, never on the price: longs closed by force stand under the candle's low, shorts over its high.
+     A ball is never wider than its own candle's place, so a busy day cannot pile up into a lump; the area says how many dollars, against the biggest in view */
   function liqs() {
-    var L = LIVE.old.concat(LIVE.liq).filter(function (x) { return x.t >= V.M.t0 && (!V.M.rp || x.t < V.M.now) && x.p >= V.ext.lo && x.p <= V.ext.hi; });
-    V.liqN = L.length; if (!L.length) return;
-    if (!SPH) SPH = new THREE.IcosahedronGeometry(1, 1);
-    var m = new THREE.InstancedMesh(SPH, lam({ color: 0xffffff, emissive: V.pal.liq, emissiveIntensity: 0.35 }), L.length); m.count = 0;
-    m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(L.length * 3), 3); m.userData.t = []; m.userData.info = []; m.frustumCulled = false;
+    var M = V.M, cs = V.colSec, by = {}, G = [], n = 0, idx = {}; V.cols.forEach(function (c, i) { idx[c.t] = i; });
+    LIVE.old.concat(LIVE.liq).forEach(function (x) {
+      if (x.t < M.t0 || (M.rp && x.t >= M.now)) return; var i = idx[floorT(x.t, cs)]; if (i == null) i = colOf(x.t); if (i < 0) return; n++;
+      var k = i + x.side, g = by[k]; if (!g) { g = by[k] = { i: i, side: x.side, usd: 0, n: 0, big: x }; G.push(g); } g.usd += x.usd; g.n++; if (x.usd > g.big.usd) g.big = x;
+    });
+    V.liqN = n; V.liqG = G; if (!n) return;
+    if (!SPH) SPH = new THREE.IcosahedronGeometry(1, 2);
+    var top = G.reduce(function (a, g) { return Math.max(a, g.usd); }, 0), cw = cs / (M.t1 - M.t0) * WX, R = clamp(cw * 0.48, 0.2, 1.5), gap = R * 0.35 + 0.25;
+    var m = new THREE.InstancedMesh(SPH, lam({ color: 0xffffff, emissive: V.pal.liq, emissiveIntensity: 0.35 }), G.length); m.count = 0;
+    m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(G.length * 3), 3); m.userData.t = []; m.userData.info = []; m.frustumCulled = false;
     if (!_m4) { _m4 = new THREE.Matrix4(); _q = new THREE.Quaternion(); _v = new THREE.Vector3(); _s = new THREE.Vector3(); }
-    var gc = col(V.pal.liq);
-    L.forEach(function (x) { var r = clamp(Math.cbrt(x.usd / 2e4), 0.18, 1.6); _v.set(V.X(x.t), V.Y(x.p), x.side === 'long' ? -0.6 : 0.6); _s.set(r, r, r); _m4.compose(_v, _q, _s); m.setMatrixAt(m.count, _m4); m.setColorAt(m.count, gc); m.userData.t[m.count] = x.t; m.userData.info[m.count] = { k: 'l', x: x }; m.count++; });
+    var gc = col(V.pal.liq); G.sort(function (a, b) { return a.i - b.i; });
+    G.forEach(function (g) {
+      var c = V.cols[g.i], r = R * Math.max(0.34, Math.sqrt(g.usd / top)), lg = g.side === 'long', y = lg ? V.Y(c.l) - gap - r : V.Y(c.h) + gap + r;
+      _v.set(V.X(c.t + cs / 2), y, 0); _s.set(r, r, r); _m4.compose(_v, _q, _s); m.setMatrixAt(m.count, _m4); m.setColorAt(m.count, gc); m.userData.t[m.count] = c.t; m.userData.info[m.count] = { k: 'l', g: g }; m.count++;
+    });
     done(m); V.root.add(m); V.timed.push(m); V.pick.push(m);
   }
+  function colOf(t) { var c = V.cols, lo = 0, hi = c.length - 1; if (hi < 0 || t < c[0].t || t >= c[hi].t + V.colSec) return -1; while (lo < hi) { var m = (lo + hi + 1) >> 1; if (c[m].t <= t) lo = m; else hi = m - 1; } return lo; }
   /* Liang-Barsky: the part of the segment (x1,y1)-(x2,y2) inside the box, or null */
   function clipSeg(x1, y1, x2, y2, bx0, by0, bx1, by1) {
     if (![x1, y1, x2, y2].every(isFinite)) return null;
@@ -824,7 +842,7 @@
     var poc = null; if (pk != null) { poc = (pk + 0.5) * M.step; var pos = [V.ext.x0, Y(poc), 0.03, V.ext.x1, Y(poc), 0.03]; full(lines(pos, null, { color: nu() ? V.pal.poc : V.pal.acc, opacity: 0.7 })); }
     if (poc != null) label(V.ext.x0 + 1, Y(poc), 0.03, T('m3k_poc') + ' <b>' + ltr(esc(fp(poc))) + '</b>', 'm3d-call m3d-pocall', 6, M.t1);
     var big = LIVE.old.concat(LIVE.liq).filter(function (x) { return x.t >= M.t0 && (!M.rp || x.t < M.now); }).sort(function (a, b) { return b.usd - a.usd; })[0];
-    if (big) out.push({ t: big.t, y: big.p, txt: T('m3k_liq') + ' <b>' + ltr(esc(usd(big.usd))) + '</b>', sub: ffull(big.t), cls: 'l' });
+    var bi = big ? colOf(big.t) : -1; if (bi >= 0) out.push({ t: cols[bi].t + cs / 2, y: big.side === 'long' ? cols[bi].l : cols[bi].h, below: big.side === 'long', far: 1, txt: T('m3k_liq') + ' <b>' + ltr(esc(usd(big.usd))) + '</b>', sub: ffull(big.t), cls: 'l' });
     if (nu()) {
       /* the first four say what most want to know; several about one candle become one after the other, never on top of each other */
       var rank = { hi: 9, lo: 8.9 }; out.forEach(function (o, i) {
@@ -1029,6 +1047,7 @@
       if (poc && L.px < 74 && ++few > (MOBILE ? 2 : 4)) return off(L);
       if (!L.on) { L.el.style.display = ''; L.on = true; } if (!L.w || L.dirtyW) { L.w = L.el.offsetWidth; L.hgt = L.el.offsetHeight; L.dirtyW = false; }
       if (L.el.classList.contains('dn')) a = [-0.5, 0]; var w = L.w, h = L.hgt, C2 = [[L.sx + a[0] * w + (a[2] || 0), L.sy + a[1] * h]];
+      if (side && V.mode === 'one' && (L === V.tag || /^m3d-j[cp]/.test(cls))) C2[0][0] += 30;      /* along the time axis the candles stand in one line: the tag steps beside it */
       if (call) { var u = L.opt.side === 'b' ? 1 : -1; C2 = []; [12, 30, 52, 78].forEach(function (q) { [-0.5, 0.08, -1.08].forEach(function (f) { C2.push([L.sx + f * w, u < 0 ? L.sy - q - h : L.sy + q]); }); }); C2.push([L.sx + 14, L.sy - h / 2], [L.sx - 14 - w, L.sy - h / 2]); }
       if (poc) C2 = [[L.sx - w / 2, L.sy - h - 7], [L.sx - w / 2, L.sy + 7], [L.sx - w / 2, L.sy - h - 30], [L.sx - w / 2, L.sy + 30], [L.sx - w / 2, L.sy - h - 54], [L.sx - w / 2, L.sy + 54]];
       var best = null, cost = 1e9; for (var i = 0; i < C2.length && cost > 0; i++) {
@@ -1036,7 +1055,7 @@
         if (r[2] < 0 || r[0] > W || r[3] < 0 || r[1] < 0 || r[1] > H || placed.some(function (q) { return r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]; })) continue;
         var c = (call || poc) && S ? S.hit(r) : 0; if (c < cost) { cost = c; best = r; }
       }
-      if (!best || (cost > 0 && (poc || call && L.pri < 8 && cost > h * 3))) return off(L);
+      if (!best || cost > (call && L.pri >= 8 ? 14 : 2)) return off(L);
       placed.push(best); L.el.style.transform = 'translate(' + (best[0] + 3) + 'px,' + (best[1] + 2) + 'px)';
       if ((call || poc) && ov) { var bx = clamp(L.sx, best[0] + 8, best[2] - 8), by = best[1] > L.sy ? best[1] + 2 : best[3] - 2; if (Math.abs(by - L.sy) > 5) { if (!ctx) { ctx = ov.getContext('2d'); ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.lineWidth = 1; } ctx.strokeStyle = poc ? V.pal.poc : V.pal.light ? 'rgba(0,0,0,.45)' : 'rgba(255,255,255,.5)'; ctx.globalAlpha = poc ? 0.7 : 1; ctx.beginPath(); ctx.moveTo(L.sx, L.sy); ctx.lineTo(bx, by); ctx.stroke(); } }
     });
@@ -1108,7 +1127,11 @@
       return s;
     }
     if (f.k === 'x') return f.html();
-    if (f.k === 'l') return '<div class="m3d-th">' + esc(ffull(f.x.t)) + '</div>' + row(T(f.x.side === 'long' ? 'm3_liqL' : 'm3_liqS'), ltr(esc(usd(f.x.usd))), 'l') + row(T('m3_at'), ltr(esc(fp(f.x.p)))) + row(T('m3_venue'), esc(f.x.v === 'bn' ? 'Binance' : 'Bybit'));
+    if (f.k === 'l') {
+      var g = f.g, gb = g.big, lh = '<div class="m3d-th">' + esc(ffull(V.cols[g.i] ? V.cols[g.i].t : gb.t)) + ' · ' + esc(colName(V.colSec)) + '</div>' + row(T(g.side === 'long' ? 'm3_liqL' : 'm3_liqS'), ltr(esc(usd(g.usd))), 'l');
+      if (g.n > 1) lh += row(T('m3_liqC'), ltr(String(g.n))) + '<div class="m3d-th2">' + esc(T('m3k_liq')) + '</div>' + row(esc(ffull(gb.t)), ltr(esc(usd(gb.usd))), 'l');
+      return lh + row(T('m3_at'), ltr(esc(fp(gb.p)))) + row(T('m3_venue'), esc(gb.v === 'bn' ? 'Binance' : 'Bybit'));
+    }
     if (f.k === 'w') return '<div class="m3d-th">' + esc(T(f.w.side === 'bid' ? 'm3_bids' : 'm3_asks')) + '</div>' + row(T('m3_at'), ltr(esc(fp(f.w.p - V.bookStep / 2) + ' – ' + fp(f.w.p + V.bookStep / 2)))) + row(T('m3_size'), ltr(esc(fv(f.w.q) + ' ' + M.coin + ' · ' + usd(f.w.q * f.w.p))), f.w.side === 'bid' ? 'b' : 's') + '<div class="m3d-tn">' + esc(T('m3_wallNote')) + '</div>';
     if (f.k === 'p') { var r = f.g.rows[f.kk]; return '<div class="m3d-th">' + esc(V.days.kind === 'm' ? fmon(f.g.a) : fday(f.g.a)) + '</div>' + row(T('m3_at'), ltr(esc(fp(f.kk * M.step) + ' – ' + fp((f.kk + 1) * M.step)))) + row(T('m3l_bought'), ltr(esc(fv(r[0]))), 'b') + row(T('m3l_sold'), ltr(esc(fv(r[1]))), 's'); }
     if (f.k === 'm') {
@@ -1200,7 +1223,7 @@
   function fitRoom(pr) {
     var E = V.ext, cam = V.cam.clone(), dir = pr[0].clone().sub(pr[1]), base = dir.length(), v = new THREE.Vector3(), W = V.cv.clientWidth, H = V.cv.clientHeight, m = V.room, pr0 = V.padR || 0;
     if (P.m3u.room) m = P.m3u.room() || m; V.fitAt = m;
-    var hw = Math.max(0.2, 1 - (m.l + m.r + pr0) / W), hh = Math.max(0.2, 1 - (m.t + m.b) / H), pt = [], ph = P.m3u.phone(), lx = (ph ? 46 : 58) / W * 2, rx = (ph ? 40 : 122) / W * 2, dy = 34 / H * 2, tgt = pr[1].clone();
+    var hw = Math.max(0.2, 1 - (m.l + m.r + pr0) / W), hh = Math.max(0.2, 1 - (m.t + m.b) / H), pt = [], ph = P.m3u.phone(), lx = (ph ? 46 : 58) / W * 2, rx = (ph ? (V.mode === 'one' ? 84 : 40) : 122) / W * 2, dy = 34 / H * 2, tgt = pr[1].clone();
     var ys = [E.floor != null ? Math.min(E.floor, E.y0) : E.y0, V.mode === 'many' ? HR : E.y1]; cam.clearViewOffset(); cam.updateProjectionMatrix();
     [E.x0, E.x1].forEach(function (x) { ys.forEach(function (y) { [E.z0, E.z1].forEach(function (z) { pt.push([x, y, z]); }); }); });
     function box(k) {
@@ -1686,7 +1709,7 @@
   var K = {
     V: function () { return V; }, C: function () { return C; }, A: function () { return A; }, THREE: function () { return THREE; }, M: MOBILE, nu: nu, view: function () { if (V && V.cam && P.m3x && P.m3x.view) P.m3x.view(); }, WX: WX, HY: HY, DZ: DZ, IV: IV, API: API, WS: WS_BN,
     T: T, $: $, $$: $$, h: h, esc: esc, ltr: ltr, fp: fp, fv: fv, fsv: fsv, usd: usd, pct: pct, clamp: clamp, ffull: ffull, fday: fday, colName: colName, ivName: ivName, floorT: floorT, chip: chip, svg: svg, row: row,
-    trim: trim, boxes: boxes, put: put, done: done, lam: lam, basic: basic, lines: lines, col: col, mix: mix, label: label, full: full, clearRoot: clearRoot, clipSeg: clipSeg, pctile: pctile, niceStep: niceStep, niceTicks: niceTicks, spread: spread,
+    trim: trim, onTop: onTop, boxes: boxes, put: put, done: done, lam: lam, basic: basic, lines: lines, col: col, mix: mix, label: label, full: full, clearRoot: clearRoot, clipSeg: clipSeg, pctile: pctile, niceStep: niceStep, niceTicks: niceTicks, spread: spread,
     save: saveCfg, focus: focus, getJSON: getJSON, klines: klines, pickSrc: pickSrc, sock: sock, paintUi: paintUi, setPlay: setPlay, legend: legend, goCam: goCam, loading: loading, msg: msg, hideTip: hideTip, anc: ANC,
     rebuild: function () { if (!V || V.mode !== 'one' || !V.cols) return; var j = V.play.j, end = j >= V.cols.length - 0.5; buildOne(); setPlay(end ? V.cols.length : j, true); paintUi(); },
     load: loadMd, build: buildOne, columns: columns, close: close, coneOf: coneOf, floor: floorT,

@@ -90,8 +90,8 @@
       for (i = 0; i < th.length; i++) { var s = th[i], dx = s[2] - s[0], dy = s[3] - s[1], len = Math.sqrt(dx * dx + dy * dy); Q.setFromAxisAngle(ax, Math.atan2(dy, dx)); pos.set((s[0] + s[2]) / 2, (s[1] + s[3]) / 2, 0); sc.set(len + s[4] * 0.6, s[4], s[4]); M4.compose(pos, Q, sc); m.setMatrixAt(i, M4); m.setColorAt(i, s[5]); m.userData.t[i] = s[6]; m.count = i + 1; }
       root.add(K.done(m)); V.timed.push(m);
     }
-    mesh(solid, tr(0.42)); mesh(pale, tr(0.13)); mesh(rim, K.basic());
-    mesh(inn, tr(0.5), true); mesh(out, tr(0.24), true);
+    var top = [m || null, mesh(rim, K.basic()), mesh(solid, tr(0.42)), mesh(pale, tr(0.13))];
+    top.push(mesh(inn, tr(0.5), true), mesh(out, tr(0.24), true)); K.onTop(top.filter(Boolean));      /* the price form stands over every layer */
     if (kn.length) {
       var km = K.boxes(kn.length, K.basic()), kc = K.col(pal.acc); km.geometry = new THREE.OctahedronGeometry(0.5, 0);
       kn.forEach(function (q) { K.put(km, q[0], q[1], q[2], q[3], q[3], q[3], kc, q[4], q[5]); }); root.add(K.done(km)); V.timed.push(km); V.pick.push(km);

@@ -61,6 +61,7 @@
     var pos = [], tick = K.niceTicks(lo, hi, K.M ? 5 : 8), cU = K.col(pal.up), cD = K.col(pal.dn);
     tick.forEach(function (p) { on.forEach(function (i) { pos.push(x0, Y(p), Zof[i], x1, Y(p), Zof[i]); }); K.label(x0 - 0.8, Y(p), 0, ltr(K.fp(p).replace(/\.0+$/, '')), 'm3d-px', 2); });
     root.add(K.lines(pos, null, { color: pal.grid, opacity: pal.gridA }));
+    var top = [];
     on.forEach(function (i, k) {
       var x = F.X[i], b = x.bars, z = Zof[i], cw = WX / b.length, body = K.boxes(b.length, K.lam()), wick = K.boxes(b.length, K.basic()), out = 0, dim = K.col(pal.bg), f = k * 0.09;
       b.forEach(function (q, j) {
@@ -70,12 +71,13 @@
         put(body, cx, (Y(a) + Y(e)) / 2, z, cw * 0.66, Math.max(Y(e) - Y(a), 0.08), Math.min(cw * 0.66, 1), c, inf);
         put(wick, cx, (Y(l) + Y(h)) / 2, z, Math.max(cw * 0.12, 0.05), Math.max(Y(h) - Y(l), 0.05), Math.max(cw * 0.12, 0.05), c, inf);
       });
-      root.add(K.done(body)); root.add(K.done(wick)); V.pick.push(body, wick); x.out = out;
+      top.push(wick, body); root.add(K.done(body)); root.add(K.done(wick)); V.pick.push(body, wick); x.out = out;
       /* the pane itself: a sheet of glass with its frame */
       var g = new THREE.Mesh(new THREE.PlaneGeometry(WX, HY), K.basic({ color: pal.light ? '#5b6b86' : '#8fa2c4', transparent: true, opacity: pal.light ? 0.05 : 0.045, depthWrite: false, side: THREE.DoubleSide })); g.position.set(0, 0, z - 0.6); root.add(g);
       root.add(K.lines([x0, y0, z, x1, y0, z, x1, y0, z, x1, y1, z, x1, y1, z, x0, y1, z, x0, y1, z, x0, y0, z], null, { color: pal.grid, opacity: pal.gridA * 3.2 }));
       K.label(x0 + 1, y1, z, '<b>' + K.esc(K.colName(x.tf.sec)) + '</b>&nbsp;<small>' + ltr(spanOf(b.length * x.tf.sec)) + '</small>', 'm3d-flr', 6 - k * 0.1);
     });
+    K.onTop(top);      /* the price of every floor stands over the glass and the levels */
     /* the levels */
     F.M = meet(F.X.map(function (x, i) { return on.indexOf(i) >= 0 ? x : null; }), F.tol).filter(function (m) { return m.p > lo && m.p < hi; });
     var acc = K.col(pal.acc), bg = K.col(pal.bg), shared = F.M.filter(function (m) { return m.n >= 2; }).sort(function (a, b) { return b.n - a.n || Math.abs(a.p - F.price) - Math.abs(b.p - F.price); }).slice(0, 14), single = F.M.filter(function (m) { return m.n === 1; });
@@ -149,7 +151,7 @@
     var n = D.bars.length - 1, cw = WX / 2 / H, body = K.boxes(n, K.lam()), wick = K.boxes(n, K.basic());
     for (var i = 1; i <= n; i++) { var b = D.bars[i], up = b.c >= b.o, c = K.col(up ? pal.up : pal.dn), f = function (p) { return Y((p / D.c - 1) * 100); }, cx = X(i - H - 0.5), inf = { k: 'x', q: b, tf: { sec: 3600 }, html: candleHtml };
       put(body, cx, (f(b.o) + f(b.c)) / 2, 0, cw * 0.66, Math.max(Math.abs(f(b.o) - f(b.c)), 0.08), 1.2, c, inf); put(wick, cx, (f(b.h) + f(b.l)) / 2, 0, 0.16, Math.max(f(b.h) - f(b.l), 0.05), 0.16, c, inf); }
-    root.add(K.done(body)); root.add(K.done(wick)); V.pick.push(body, wick); K.label(-WX / 2, Y(D.me[0]), 0, '<b>' + K.esc(T('m3d_today')) + '</b>', 'm3d-flr l', 9);
+    K.onTop([wick, body]); root.add(K.done(body)); root.add(K.done(wick)); V.pick.push(body, wick); K.label(-WX / 2, Y(D.me[0]), 0, '<b>' + K.esc(T('m3d_today')) + '</b>', 'm3d-flr l', 9);
     /* the past days: a ribbon standing on its own line, the 24 hours that were alike in grey, what came after them in colour */
     D.near.forEach(function (x, k) {
       var z = -(k + 1) * G2, e = x.post[H], c = K.col(e > 0 ? pal.up : pal.dn), g = K.col(pal.ridge), inf = { k: 'x', x: x, n: k + 1, html: dayHtml }, segs = [], v, h;
