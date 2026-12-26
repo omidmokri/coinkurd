@@ -87,26 +87,41 @@
        1 the switcher becomes one «language» button · 2 the profile icon goes · 3 «more» goes · 4 the app button shrinks ·
        5 «security» and «games» go · 6 «data» and «reality check» go (ten groups since 2026-12-24; whatever goes is one tap
        away in the full menu. Omid Dabbaghchi Mokri) */
-    var FIT = ['ekh-c1', 'ekh-c2', 'ekh-c3', 'ekh-c4', 'ekh-c5', 'ekh-c6'], fitting = false, fq = 0;
-    function clash() {
+    var FIT = ['ekh-c1', 'ekh-c2', 'ekh-c3', 'ekh-c4', 'ekh-c5', 'ekh-c6'], fitting = false, fq = 0, had = -1;
+    function clash(room) {
       var nav = H.querySelector('.ek-nav'); if (!nav || !nav.offsetParent) return false;
       var t = tools.getBoundingClientRect(), lo = 1e9, hi = -1e9;
       [].forEach.call(nav.querySelectorAll('.ek-mi,.ek-mt,.ek-ml'), function (e) { if (!e.offsetParent) return; var r = e.getBoundingClientRect(); if (r.width) { lo = Math.min(lo, r.left); hi = Math.max(hi, r.right); } });
-      return hi > lo && Math.min(hi, t.right) - Math.max(lo, t.left) > -6;
+      return hi > lo && Math.min(hi, t.right) - Math.max(lo, t.left) > -room;
+    }
+    /* how many steps the style sheet's guess for the first paint has taken (ui2.css, html:not(.ekh-f)) */
+    function guess() {
+      var L = ['.ek-lang', '.ek-meb', '.ek-mi[data-k=more]', '.ek-appb .ek-i', '.ek-mi[data-k=sec]', '.ek-mi[data-k=data]'], n = 0, e;
+      while (n < L.length && (e = H.querySelector(L[n])) && w.getComputedStyle(e).display === 'none') n++;   /* only steps in a row: the market's app button is small at every width */
+      return n;
     }
     var NARROW = w.matchMedia ? matchMedia('(max-width:1180px)') : { matches: false };   /* no menu in the header there (chrome.css): nothing to measure */
     function fit() {
       if (fitting) return; fitting = true;
+      /* a step that stands is taken back only for thirty pixels of room, so a header on the edge does not fold and unfold in front of the
+         reader: in English two groups came into the menu and went out again on every page (2026-12-26, Omid Dabbaghchi Mokri) */
+      var was = had < 0 ? guess() : had, i = 0;
       if (!de.classList.contains('ekh-f')) de.classList.add('ekh-f');   /* measured: the style sheet's own guess for the first paint (ui2.css, html:not(.ekh-f)) steps back */
       FIT.forEach(function (c) { if (de.classList.contains(c)) de.classList.remove(c); });
-      if (!NARROW.matches) for (var i = 0; i < FIT.length && clash(); i++) de.classList.add(FIT[i]);
+      if (!NARROW.matches) { for (; i < FIT.length && clash(i < was ? 30 : 6); i++) de.classList.add(FIT[i]); had = i; }
       fitting = false;
     }
-    function refit() { if (!fq) fq = (w.requestAnimationFrame || setTimeout)(function () { fq = 0; fit(); }); }
+    /* until the letters are in and the language row has its globe (assets/i18n.js; two of its four names go then), the style sheet's own guess
+       stands (ui2.css): on a laptop the row became one button and a row again within a tenth of a second */
+    var early = true, LG = H.querySelector('.ek-lang');
+    function whole() { var g = LG.querySelector('.ekw-globe,.pm-hglobe'), f = LG.querySelector('[data-l=fa]'); return !!g && (!f || f.style.display === 'none'); }   /* the live market draws its own globe (assets/pro/app.js) */
+    function set() { return !(d.fonts && d.fonts.status === 'loading') && (!LG || whole()); }
+    if (LG && w.MutationObserver) new MutationObserver(function (m, o) { if (LG.querySelector('.ekw-globe,.pm-hglobe')) de.classList.add('ekh-g'); if (whole()) { o.disconnect(); refit(); } }).observe(LG, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+    function refit() { if (early && !set()) return; early = false; if (!fq) fq = (w.requestAnimationFrame || setTimeout)(function () { fq = 0; fit(); }); }
     w.addEventListener('resize', refit);
     if (w.ResizeObserver) { var ro = new ResizeObserver(function () { if (!fitting) refit(); }); var nv = H.querySelector('.ek-nav'); if (nv) ro.observe(nv); }
     fontsIn(refit);
-    setTimeout(refit, 0); setTimeout(refit, 1500);
+    setTimeout(refit, 0); setTimeout(function () { early = false; refit(); }, 1500);
     /* the top-level items open the same full-screen menu on their own category (the old drop-down panels are hidden) */
     H.addEventListener('click', function (e) {
       var bt = e.target.closest && e.target.closest('.ek-mt'); if (!bt) return;
