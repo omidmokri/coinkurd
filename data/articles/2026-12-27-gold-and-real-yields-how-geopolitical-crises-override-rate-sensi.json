@@ -1,0 +1,2329 @@
+{
+ "slug": "2026-12-27-gold-and-real-yields-how-geopolitical-crises-override-rate-sensi",
+ "date": "2026-12-27",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-27T17:37:22+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "GOLD",
+  "US10Y",
+  "DXY",
+  "OIL"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-24",
+   "close": 3651.5,
+   "chg_1d": 0.91,
+   "chg_1w": -2.23,
+   "chg_1m": 2.52,
+   "chg_1y": -18.96,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-24",
+   "close": 106.06,
+   "chg_1d": -0.29,
+   "chg_1w": 0.01,
+   "chg_1m": 2.17,
+   "chg_1y": 8.29,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-24",
+   "close": 5.028,
+   "chg_1d": 0.0,
+   "chg_1w": 1.15,
+   "chg_1m": 2.53,
+   "chg_1y": 20.6,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-24",
+   "close": 80.63,
+   "chg_1d": -0.81,
+   "chg_1w": -1.08,
+   "chg_1m": -1.73,
+   "chg_1y": 38.11,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-22",
+   "close": 5.02,
+   "chg_1m": 0.1,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-22",
+   "close": 86.64,
+   "chg_1m": -1.08,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     2,
+     3,
+     4
+    ]
+   ],
+   [
+    [
+     2,
+     5,
+     6
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   [
+    [
+     9,
+     10,
+     11,
+     12
+    ],
+    [
+     13,
+     10,
+     14,
+     11,
+     15,
+     16,
+     1
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     13
+    ],
+    [
+     13
+    ],
+    [],
+    [
+     13
+    ],
+    []
+   ],
+   [
+    [
+     10,
+     11,
+     15,
+     16,
+     1,
+     5
+    ],
+    [
+     14,
+     11,
+     15,
+     12,
+     5
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "concept",
+   "concept",
+   "evidence",
+   "context",
+   "practice",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   []
+  ],
+  "terms": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    5
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    []
+   ],
+   [
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "100000 × 1.5 ÷ 100",
+      "result": "1500",
+      "given": {
+       "hypothetical account balance (USD)": 100000.0,
+       "risk tolerance per trade (%)": 1.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "3651.5 × (1 - 2.5 ÷ 100)",
+      "result": "3560.21",
+      "given": {
+       "hypothetical stop-loss buffer (%)": 2.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "3651.5 - 3560.21",
+      "result": "91.29",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1500 ÷ 91.29",
+      "result": "16.43",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "16.43 × 3651.5",
+      "result": "59994.15",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "59994.15 ÷ 100000",
+      "result": "0.60",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Gold and Real Yields: How Geopolitical Crises Override Rate Sensitivity",
+   "dek": "Understand how safe-haven demand breaks the standard inverse relationship between gold and interest rates during severe geopolitical turmoil, and learn position sizing methods.",
+   "sections": [
+    {
+     "h": "The Opportunity Cost Model: Why Real Yields Normally Govern Gold",
+     "t": [
+      "In microeconomic theory, the opportunity cost of a choice represents the value of the best alternative forgone when selecting among mutually exclusive options under limited resources. The real interest rate measures the yield an investor receives after allowing for inflation, formalised by the Fisher equation as approximately the nominal interest rate minus the rate of inflation.",
+      "Gold lease rates represent observable market yields that can be earned from bullion. In addition, if emerging markets increase their gold holdings, the real price of gold may rise."
+     ]
+    },
+    {
+     "h": "Regime Breakdown: How Geopolitical Risk Spikes Shift Correlation Signatures",
+     "t": [
+      "Geopolitical risk spikes—driven by both threats and actual military conflict—foreshadow lower investment, reduced employment, and elevated disaster probability. Gold functions as a safe-haven asset."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Safe-Haven Convexity and Non-Linear Crisis Payoffs",
+     "t": [
+      "Quantitative research analyzed asset performance from 2 January 2016 to 5 January 2023 using a DVECH-GARCH empirical model. The findings show that gold beats Bitcoin in terms of hedging efficiency and both serve as safe-haven assets during the COVID-19 pandemic and Russia–Ukraine war.",
+      "Research using TVP-VAR frequency connectedness revealed that foreign geopolitical risk shocks affected stock market dynamics during the Russo-Ukrainian conflict. Additionally, safe-haven currencies such as the Swiss franc and Japanese yen experience non-linear appreciation during crises."
+     ]
+    },
+    {
+     "h": "Evaluating Current Conditions: 5.03% US10Y vs. Escalating Hormuz Supply Distortions",
+     "t": [
+      "On December 24, 2026, the US 10-year Treasury yield daily close reached 5.028%, while the US dollar index closed at 106.06. Kalshi probability markets priced an 88.1% likelihood of a 25-basis-point interest rate hike at the Federal Reserve's January 27, 2027 meeting from the current target range of 4.0–4.25%. A Wall Street Journal report noted corporate price increases, such as Netgear raising prices by 10% on some products.",
+      "On December 24, 2026, COMEX gold futures closed at 3651.5 USD per ounce, while WTI crude oil closed at 80.63 USD per barrel and the US 10-year yield closed at 5.028%. Al Jazeera Economy reported on December 26 and 27, 2026, that an oil tanker caught fire after colliding with a naval mine—marking 5 tankers catching fire from mines over two days—and at least 27 seafarers have died since the US-Israeli war on Iran began, creating oil spills and pollution along Oman's coast."
+     ]
+    },
+    {
+     "h": "Practical Application: Sizing and Hedging Gold Positions in High-Yield Crisis Regimes",
+     "t": [
+      "To calculate an appropriate position size, first determine maximum capital risk per trade, defined as a fixed percentage of total portfolio equity. Next, establish a technical stop-loss level that allows for crisis volatility while bounding total downside. Dividing the total allowed dollar risk by the distance to the stop-loss yields the precise volume of bullion contracts to trade.",
+      "Consider a hypothetical portfolio with 100,000 USD in equity, where the trader risks 1.5% of equity per trade. Multiplying 100,000 USD by 1.5% gives an allowable risk capital of 1,500 USD.",
+      "With COMEX gold priced at 3651.5 USD per ounce, placing an example stop-loss 2.5% below the entry price establishes a protective stop level at 3560.21 USD per ounce.",
+      "Subtracting the stop-loss price of 3560.21 USD from the entry price of 3651.5 USD results in a per-ounce risk distance of 91.29 USD.",
+      "Dividing the maximum dollar risk of 1,500 USD by the per-ounce risk distance of 91.29 USD yields an optimal position size of 16.43 ounces of gold.",
+      "Multiplying the position size of 16.43 ounces by the current price of 3651.5 USD per ounce gives a total nominal position value of 59,994.15 USD.",
+      "Dividing the nominal position value of 59,994.15 USD by the 100,000 USD portfolio equity results in a conservative effective leverage ratio of 0.60 times account capital."
+     ]
+    },
+    {
+     "h": "Risk Framework: Key Signs That the Geopolitical Premium is Fading",
+     "t": [
+      "Naval conflict in the Strait of Hormuz has resulted in damaged oil tankers, while the US 10-year Treasury yield reached 5.028% alongside hawkish central bank rate expectations.",
+      "Carlyle Group chief economist Jason Thomas states that falling sales will curb pricing. Market participants monitor oil prices, shipping disruptions, Fed rate expectations, and military operations in the Strait of Hormuz."
+     ]
+    }
+   ],
+   "checklist": [
+    "Monitor Strait of Hormuz shipping disruptions and naval reports to assess the geopolitical threat level.",
+    "Calculate position volume based on dollar risk capital and volatility stop-loss distance rather than fixed lot sizes.",
+    "Track Fed rate hike probabilities on Kalshi alongside US dollar index levels to evaluate macroeconomic headwinds."
+   ],
+   "mistakes": [
+    "Using standard unadjusted position sizes during high-volatility safe-haven regime shifts.",
+    "Ignoring supply chain and maritime crisis escalation when modeling interest rate sensitivity."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate",
+     "The yield earned on an asset or investment after adjusting nominal interest rates for the effect of inflation."
+    ],
+    [
+     "Opportunity Cost",
+     "The forgone profit or potential gain from alternative choices when selecting one specific asset over others."
+    ],
+    [
+     "Geopolitical Risk Index",
+     "A news-based measure of adverse geopolitical events and associated risks."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "طلا و بازده حقیقی: چگونه بحران‌های ژئوپلیتیک حساسیت به نرخ بهره را بی‌اثر می‌کنند",
+   "dek": "درک کنید که چگونه تقاضا برای دارایی‌های امن، رابطه معکوس استاندارد بین طلا و نرخ بهره را در جریان تنش‌های شدید ژئوپلیتیک از بین می‌برد و روش‌های تعیین حجم پوزیشن را بیاموزید.",
+   "sections": [
+    {
+     "h": "مدل هزینه فرصت: چرا بازده حقیقی معمولاً بر طلا حاکم است",
+     "t": [
+      "در تئوری اقتصاد خرد، هزینه فرصت یک انتخاب، نشان‌دهنده ارزش بهترین جایگزینِ ازدست‌رفته هنگام انتخاب میان گزینه‌های متضاد تحت منابع محدود است. نرخ بهره حقیقی، بازدهی را اندازه‌گیری می‌کند که سرمایه‌گذار پس از کسر تورم دریافت می‌کند و طبق معادله فیشر، تقریباً برابر است با نرخ بهره اسمی منهای نرخ تورم.",
+      "نرخ‌های اجاره طلا (gold lease rates) نشان‌دهنده بازده قابل‌مشاهده بازار است که می‌توان از شمش طلا به دست آورد. علاوه بر این، اگر بازارهای نوظهور ذخایر طلای خود را افزایش دهند، قیمت حقیقی طلا ممکن است رشد کند."
+     ]
+    },
+    {
+     "h": "فروپاشی رژیم بازار: چگونه جهش خطر ژئوپلیتیک ماهیت همبستگی را تغییر می‌دهد",
+     "t": [
+      "جهش‌های خطر ژئوپلیتیک — که هم ناشی از تهدیدها و هم درگیری‌های نظامی واقعی هستند — پیش‌زمینه‌ای برای سرمایه‌گذاری کمتر، کاهش اشتغال و افزایش احتمال بحران محسوب می‌شوند. طلا به عنوان یک دارایی امن عمل می‌کند."
+     ]
+    },
+    {
+     "h": "شواهد تجربی: محدب بودن دارایی امن و بازدهی‌های غیرخطی در زمان بحران",
+     "t": [
+      "تحقیقات کمی با استفاده از مدل تجربی DVECH-GARCH، عملکرد دارایی‌ها را از 2 ژانویه 2016 تا 5 ژانویه 2023 تحلیل کرده است. یافته‌ها نشان می‌دهد که طلا از نظر کارایی پوشش ریسک (hedging) برتر از Bitcoin است و هر دو در طول همه‌گیری COVID-19 و جنگ روسیه و اوکراین به عنوان دارایی امن عمل کرده‌اند.",
+      "تحقیقات صورت‌گرفته با استفاده از پیوستگی فرکانسی TVP-VAR نشان داد که شوک‌های ریسک ژئوپلیتیک خارجی بر پویایی بازار سهام در طول درگیری روسیه و اوکراین تأثیر گذاشته است. علاوه بر این، ارزهای امن مانند فرانک سوئیس و ین ژاپن در طول بحران‌ها افزایش ارزش غیرخطی را تجربه می‌کنند."
+     ]
+    },
+    {
+     "h": "ارزیابی شرایط فعلی: 5.03% در US10Y در مقابل اختلالات رو‌به‌افزایش عرضه در هرمز",
+     "t": [
+      "در 24 دسامبر 2026، قیمت پایانی روزانه بازده اوراق 10 ساله خزانه داری آمریکا (US10Y) به 5.028% رسید، در حالی که شاخص دلار آمریکا در 106.06 بسته شد. بازارهای پیش‌بینی Kalshi احتمال 88.1 درصدی برای افزایش 25 نقطه پایه‌ای (basis point) نرخ بهره در نشست 27 ژانویه 2027 فدرال رزرو از محدوده هدف فعلی 4.0–4.25% را قیمت‌گذاری کردند. گزارش Wall Street Journal به افزایش قیمت‌های شرکتی اشاره کرد، از جمله Netgear که قیمت برخی محصولات را 10% افزایش داد.",
+      "در 24 دسامبر 2026، معاملات آتی طلای COMEX در قیمت 3651.5 دلار به ازای هر اونس بسته شد، در حالی که نفت خام WTI در 80.63 دلار به ازای هر بشکه و بازده 10 ساله آمریکا در 5.028% بسته شدند. Al Jazeera Economy در 26 و 27 دسامبر 2026 گزارش داد که یک نفتکش پس از برخورد با مین دریایی دچار آتش‌سوزی شد — که نشان‌دهنده آتش‌سوزی 5 نفتکش بر اثر مین طی دو روز است — و از زمان آغاز جنگ آمریکا و اسرائیل علیه ایران، حداقل 27 دریانورد جان باخته‌اند که باعث لکه‌های نفتی و آلودگی در طول ساحل عمان شده است."
+     ]
+    },
+    {
+     "h": "کاربرد عملی: تعیین حجم و پوشش ریسک پوزیشن‌های طلا در رژیم‌های بحرانی با بازده بالا",
+     "t": [
+      "برای محاسبه حجم مناسب پوزیشن، ابتدا حداکثر ریسک سرمایه در هر معامله را تعیین کنید که به صورت درصد ثابتی از کل ارزش پرتفوی تعریف می‌شود. سپس، یک حد ضرر (stop-loss) تکنیکال تعیین کنید که نوسانات زمان بحران را در نظر گرفته و در عین حال کل ریسک نزولی را محدود کند. تقسیم کل ریسک دلاری مجاز بر فاصله تا حد ضرر، حجم دقیق قراردادهای شمش طلا را برای معامله به دست می‌دهد.",
+      "یک پرتفوی فرض با سرمایه 100,000 دلار را در نظر بگیرید که در آن معامله‌گر 1.5% از سرمایه را در هر معامله ریسک می‌کند. ضرب 100,000 دلار در 1.5%، سرمایه در معرض ریسک مجاز را 1,500 دلار به دست می‌دهد.",
+      "با قیمت طلای COMEX در 3651.5 دلار به ازای هر اونس، قرار دادن یک نمونه حد ضرر 2.5% پایین‌تر از قیمت ورود، سطح حد ضرر محافظتی را در 3560.21 دلار به ازای هر اونس تعیین می‌کند.",
+      "کم کردن قیمت حد ضرر 3560.21 دلار از قیمت ورود 3651.5 دلار، فاصله ریسک هر اونس را 91.29 دلار به دست می‌دهد.",
+      "تقسیم حداکثر ریسک دلاری 1,500 دلار بر فاصله ریسک هر اونس 91.29 دلار، حجم بهینه پوزیشن را 16.43 اونس طلا به دست می‌دهد.",
+      "ضرب حجم پوزیشن 16.43 اونس در قیمت فعلی 3651.5 دلار به ازای هر اونس، ارزش اسمی کل پوزیشن را 59,994.15 دلار به دست می‌دهد.",
+      "تقسیم ارزش اسمی پوزیشن 59,994.15 دلار بر سرمایه 100,000 دلاری پرتفوی، ضریب اهرم موثر محافظه‌کارانه‌ای برابر با 0.60 برابر سرمایه حساب را نتیجه می‌دهد."
+     ]
+    },
+    {
+     "h": "چارچوب ریسک: نشانه‌های کلیدی از فروکش کردن پرمیوم ژئوپلیتیک",
+     "t": [
+      "نبرد دریایی در تنگه هرمز منجر به آسیب دیدن نفتکش‌ها شده است، در حالی که بازده اوراق 10 ساله خزانه داری آمریکا همراه با انتظارات انقباضی (hawkish) نرخ بهره بانک مرکزی به 5.028% رسیده است.",
+      "جیسون توماس، اقتصاددان ارشد Carlyle Group اظهار می‌دارد که کاهش فروش باعث مهار قیمت‌گذاری خواهد شد. فعالان بازار قیمت نفت، اختلالات کشتیرانی، انتظارات نرخ بهره Fed و عملیات نظامی در تنگه هرمز را زیر نظر دارند."
+     ]
+    }
+   ],
+   "checklist": [
+    "اختلالات کشتیرانی در تنگه هرمز و گزارش‌های نیروی دریایی را برای ارزیابی سطح تهدید ژئوپلیتیک رصد کنید.",
+    "حجم پوزیشن را بر اساس سرمایه در معرض ریسک دلاری و فاصله حد ضرر نوسانات محاسبه کنید، نه بر اساس حجم ثابت لوت.",
+    "احتمالات افزایش نرخ بهره Fed در Kalshi را در کنار سطوح شاخص دلار آمریکا دنبال کنید تا فشارهای اقتصاد کلان را ارزیابی نمایید."
+   ],
+   "mistakes": [
+    "استفاده از حجم‌های پوزیشن غیراصلاح‌شده و استاندارد در طول تغییر رژیم بازار به دارایی‌های امن با نوسان بالا.",
+    "نادیده گرفتن تشدید بحران‌های زنجیره تامین و maritime (دریایی) هنگام مدل‌سازی حساسیت به نرخ بهره."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate",
+     "بازده به دست آمده از یک دارایی یا سرمایه‌گذاری پس از تعدیل نرخ‌های بهره اسمی برای اعمال اثر تورم."
+    ],
+    [
+     "Opportunity Cost",
+     "سود ازدست‌رفته یا مزیت بالقوه حاصل از گزینه‌های جایگزین هنگام انتخاب یک دارایی خاص نسبت به سایر دارایی‌ها."
+    ],
+    [
+     "Geopolitical Risk Index",
+     "معیاری مبتنی بر اخبار برای سنجش رویدادهای ناگوار ژئوپلیتیک و ریسک‌های مرتبط با آن."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "زێڕ و قازانجی ڕاستەقینە: چۆن قەیرانە جیۆپۆلیتیکییەکان کاریگەریی هەستیاریی نرخ بێدەسەڵات دەکەن",
+   "dek": "تێبگە چۆن داواکاریی پەناگەی ئارام پەیوەندییە پێچەوانە ئاساییەکەی نێوان زێڕ و ڕێژەی سوود لە کاتی ئاڵۆزییە سەختە جیۆپۆلیتیکییەکاندا دەپچڕێنێت، و فێری ڕێگاکانی دیاریکردنی قەبارەی پۆزیشن ببە.",
+   "sections": [
+    {
+     "h": "مۆدێلی تێچووی دەرپەڕیو: بۆچی بەزۆری قازانجی ڕاستەقینە کۆنتڕۆڵی زێڕ دەکات",
+     "t": [
+      "لە تیۆری ئابووریی ورددا، تێچووی دەرپەڕیوی هەڵبژاردنێک بریتییە لە بەهای باشترین بەدیل کە لەدەست دراوە لە کاتی هەڵبژاردن لە نێوان بژاردە دژبەیەکەکندا لە ژێر سایەی سەرچاوە سنووردارەکاندا. ڕێژەی سوودی ڕاستەقینە پێوەری ئەو قازانجەیە کە وەبەرهێنەرێک بەدەستی دەهێنێت پاش لێدەرکردنی هەڵاوسان، کە بە هاوکێشەی فیشەر بەنزیکەیی وەک ڕێژەی سوودی ناوی پاش لێدەرکردنی ڕێژەی هەڵاوسان دیاری کراوە.",
+      "نرخەکانی بەکرێدانی زێڕ دەربڕی ئەو قازانجە بەدیارکراوانەی بازاڕن کە دەکرێت لە زێڕی بێگەرد بەدەست بهێنرێن. لەگەڵ ئەوەشدا، ئەگەر بازاڕە تازەپێگەیشتووەکان داراییەکانی زێڕیان زیاد بکەن، دەکرێت نرخی ڕاستەقینەی زێڕ بەرز ببێتەوە."
+     ]
+    },
+    {
+     "h": "تێکچوونی ڕژێم: چۆن هەڵکشانی مەترسییە جیۆپۆلیتیکییەکان ئاڕاستەی هاوبەندی دەگۆڕن",
+     "t": [
+      "هەڵکشانی مەترسییە جیۆپۆلیتیکییەکان—کە لەلایەن هەم هەڕەشەکان و هەم ململانێی سەربازیی ڕاستەقینەوە بەڕێوەدەبرێن—پێشبینی وەبەرهێنانی کەمتر، دامەزراندنی کەمکراوە و ئەگەری بەرزی کارەسات دەکەن. زێڕ وەک داراییەکی پەناگەی ئارام کار دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەزموونی: سەریەکی پەناگەی ئارام و دەستکەوتە نەهێڵییەکانی کاتی قەیران",
+     "t": [
+      "توێژینەوەی چەندێتی ئەنجامدانی داراییەکانی لە 2 کانوونی دووەمی 2016 تا 5 کانوونی دووەمی 2023 شیکردەوە بە بەکارهێنانی مۆدێلی ئەزموونیی DVECH-GARCH. دەرئەنجامەکان نیشانی دەدەن کە زێڕ لە ڕووی کارایی پەرژینکردنەوە لە Bitcoin دەباتەوە و هەردووکیان وەک دارایی پەناگەی ئارام خزمەت دەکەن لە کاتی پەتای COVID-19 و جەنگی ڕووسیا–ئۆکراینادا.",
+      "توێژینەوەیەک بە بەکارهێنانی بەستراوەیی فرێکوێنسیی TVP-VAR ئاشکرای کرد کە شۆکەکانی مەترسیی جیۆپۆلیتیکیی دەرەکی کاریگەرییان لەسەر دینامیکی بازاڕی پشکەکان هەبووە لە کاتی ململانێی ڕووسیا-ئۆکراینادا. سەرباری ئەمەش، دراوەکانی پەناگەی ئارام وەک فرەنکی سویسری و یەنی ژاپۆنی بەهایان بە شێوەیەکی نەهێڵی لە کاتی قەیرانەکاندا بەرز دەبێتەوە."
+     ]
+    },
+    {
+     "h": "هەڵسەنگاندنی بارودۆخی ئێستا: 5.03% لە US10Y بەرامبەر تێکچوونی پەرەسەندوی خستنەڕووی هورمز",
+     "t": [
+      "لە 24 کانوونی یەکەمی 2026، داخرانی ڕۆژانەی قازانجی سندۆقی دارایی 10 ساڵەی ئەمریکا گەیشتە 5.028%، لە کاتێکدا پێوەری دۆلاری ئەمریکی لە 106.06 داخرا. بازاڕەکانی ئەگەری Kalshi ئەگەری 88.1%یان دانا بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27 کانوونی دووەمی 2027ی ئەنجومەنی یەدەگی فیدراڵیدا لە مەودای ئامانجی ئێستای 4.0–4.25%. ڕاپۆرتێکی Wall Street Journal ئاماژەی بە بەرزبوونەوەی نرخەکان لەلایەن کۆمپانیاکانەوە کرد، وەک کۆمپانیای Netgear کە نرخەکانی بە ڕێژەی 10% لەسەر هەندێک بەرهەم بەرزکردەوە.",
+      "لە 24 کانوونی یەکەمی 2026، گرێبەستەکانی داهاتووی زێڕ لە COMEX لە 3651.5 USD بۆ هەر ئۆنسەیەک داخرا، لە کاتێکدا نەوتی خاوی WTI لە 80.63 USD بۆ هەر بەرمیلێک داخرا و قازانجی 10 ساڵەی ئەمریکا لە 5.028% داخرا. Al Jazeera Economy لە 26 و 27 کانوونی یەکەمی 2026 ڕاپۆرتی دادا کە کەشتییەکی نەوتکێش ئاگری گرت پاش خۆکێشانی بە مینێکی دەریاییدا—کە تۆمارکردنی ئاگرگرتنی 5 نەوتکێش بوو بەهۆی مینەوە لە دوو ڕۆژدا—و لە کاتی دەستپێکردنی جەنگی ئەمریکا-ئیسرائیل بۆ سەر ئێرانەوە لانی کەم 27 دەریەوان گیانیان لەدەستداوە، کە بووەتە هۆی ڕژانی نەوت و پیسبوونی ژینگە لە درێژایی کەناراوەکانی عومان."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی پرۆسەیی: دیاریکردنی قەبارە و پەرژینکردنی پۆزیشنەکانی زێڕ لە ڕژێمەکانی قەیرانی قازانج-بەرزدا",
+     "t": [
+      "بۆ هەژمارکردنی قەبارەی گونجاوی پۆزیشن، پێشەکێ بڕی زۆرترین مەترسیی سەرمایە لە هەر مامەڵەیەکدا دیاری بکە، کە وەک ڕێژەیەکی سەدیی جێگیر لە کۆی سەرمایەی پۆرتفۆلیۆ پێناسە دەکرێت. دواتر، ئاستێکی تەکنیکیی stop-loss دابنێ کە ڕێگە بە هەڵبەزودابەزی کاتی قەیران بدات و لە هەمان کاتدا بەرگری لە کۆی داڕمانی بەها بکات. دابەشکردنی کۆی مەترسیی ڕێگەپێدراوی دۆلار بەسەر دووریی تا stop-loss، قەبارەی وردی گرێبەستەکانی زێڕی بێگەرد بۆ مامەڵەپێکردن بەدەستەوە دەدات.",
+      "پۆرتفۆلیۆیەکی گریمانەیی لەبەرچاو بگرە کە 100,000 USD سەرمایەی هەیە، کە مامەڵەکار تێیدا مەترسیی 1.5% لە سەرمایە لە هەر مامەڵەیەکدا دەگرێتە ئەستۆ. جاربەکردنی 100,000 USD لە 1.5% مەترسیی سەرمایەی ڕێگەپێدراو بە بڕی 1,500 USD دەدات.",
+      "لەگەڵ دیاریکردنی نرخی زێڕ لە COMEX بە 3651.5 USD بۆ هەر ئۆنسەیەک، دانانی نموونەی stop-loss بە ڕێژەی 2.5% لە خوار نرخی چوونەژوورەوە، ئاستێکی بەرگریی stop لە 3560.21 USD بۆ هەر ئۆنسەیەک دیاری دەکات.",
+      "پاش لێدەرکردنی نرخی stop-lossی 3560.21 USD لە نرخی چوونەژوورەوەی 3651.5 USD، دووریی مەترسی لەسەر هەر ئۆنسەیەک بە بڕی 91.29 USD بەدەست دێت.",
+      "دابەشکردنی زۆرترین مەترسیی دۆلار کە 1,500 USDە بەسەر دووریی مەترسیی هەر ئۆنسەیەک کە 91.29 USDە، قەبارەی گونجاوی پۆزیشن بە بڕی 16.43 ئۆنسە زێڕ بەدەستەوە دەدات.",
+      "جاربەکردنی قەبارەی پۆزیشنی 16.43 ئۆنسە لە نرخی ئێستای 3651.5 USD بۆ هەر ئۆنسەیەک، کۆی بەهای ناویی پۆزیشن بە بڕی 59,994.15 USD دەدات.",
+      "دابەشکردنی بەهای ناویی پۆزیشنی 59,994.15 USD بەسەر سەرمایەی پۆرتفۆلیۆی 100,000 USD، ڕێژەیەکی لێڤریجی کاریگەری پاشپارێزانەی 0.60 ×ی سەرمایەی هەژمارەکە بەدەستەوە دەدات."
+     ]
+    },
+    {
+     "h": "دارێژەی مەترسی: نیشانە سەرەکییەکان بۆ ڕەواندنەوەی پریمیۆمی جیۆپۆلیتیکی",
+     "t": [
+      "ململانێی دەریایی لە تەنگەی هورمز بووەتە هۆی زیانگەیشتن بە نەوتکێشەکان، لە کاتێکدا قازانجی سندۆقی دارایی 10 ساڵەی ئەمریکا گەیشتە 5.028% لەگەڵ پێشبینییە توندەکانی ڕێژەی سوودی بانکە ناوەندییەکان.",
+      "جەیسن تۆماس، سەرۆکی ئابووریناسانی Carlyle Group ڕایدەگەیەنێت کە دابەزینی فرۆشتن نرخگەرمکردن دەستەمۆ دەکات. بەشداربووانی بازاڕ چاودێریی نرخەکانی نەوت، تێکچوونی گواستنەوەی دەریایی، پێشبینییەکانی ڕێژەی سوودی Fed، و عملیاتە سەربازییەکان لە تەنگەی هورمز دەکەن."
+     ]
+    }
+   ],
+   "checklist": [
+    "چاودێریی تێکچوونی گواستنەوە لە تەنگەی هورمز و ڕاپۆرتە دەریاییەکان بکە بۆ هەڵسەنگاندنی ئاستی هەڕەشەی جیۆپۆلیتیکی.",
+    "قەبارەی پۆزیشن لەسەر بنەمای مەترسیی سەرمایەی دۆلاری و دووریی stop-lossی هەڵبەزودابەز هەژمار بکە لەبری قەبارەی جێگیری لۆت.",
+    "بەدواداچوون بۆ ئەگەری بەرزکردنەوەی ڕێژەی سوودی Fed لەسەر Kalshi لەگەڵ ئاستەکانی پێوەری دۆلاری ئەمریکی بکە بۆ هەڵسەنگاندنی تەگەرە ماکرۆئابوورییەکان."
+   ],
+   "mistakes": [
+    "بەکارهێنانی قەبارەی پۆزیشنی ئاسایی ڕێکنەخراو لە کاتی گۆڕانی ڕژێمی پەناگەی ئارامی هەڵبەزودابەز-بەرزدا.",
+    "پشتگوێخستنی پەرەسەندنی زنجیرەی دابینکردن و قەیرانی دەریایی لە کاتی مۆدێلکردنی هەستیاریی ڕێژەی سووددا."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate",
+     "ئەو قازانجەی لە داراییەک یاخود وەبەرهێنانێک بەدەست دێت پاش ڕێکخستنی ڕێژەکانی سوودی ناوی بۆ کاریگەریی هەڵاوسان."
+    ],
+    [
+     "Opportunity Cost",
+     "قازانجی لەدەستچوو یاخود دەستکەوتی شاراوە لە بژاردەکانی تر لە کاتی هەڵبژاردنی داراییەکی دیاریکراو بەسەر ئەوانی تردا."
+    ],
+    [
+     "Geopolitical Risk Index",
+     "پێوەرێکی سەرچاوەگرتوو لە هەواڵەکان بۆ ڕووداوە نەرێنییە جیۆپۆلیتیکییەکان و مەترسییە پەیوەندیدارەکانیان."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "ref",
+   "title": "Real interest rate",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Real_interest_rate",
+   "date": "2026-11-29",
+   "excerpt": "The real interest rate is the rate of interest an investor, saver or lender receives after allowing for inflation. It can be described more formally by the Fisher equation, which states that the real interest rate is approximately the nominal interest rate minus the inflation rate.",
+   "checked": {
+    "at": "2026-12-27T17:30:48+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "ref",
+   "title": "Opportunity cost",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Opportunity_cost",
+   "date": "2026-11-18",
+   "excerpt": "In microeconomic theory, the opportunity cost of a choice is the value of the best alternative forgone where, given limited resources, a choice needs to be made between several mutually exclusive alternatives. Assuming the best choice is made, it is the \"cost\" incurred by not enjoying the benefit that would have been had if the second best available choice had been taken instead. The New Oxford American Dictionary defines it as \"the loss of potential gain from other alternatives when one alternative is chosen\". As a representation of the relationship between scarcity and choice, the objective of opportunity cost is to ensure efficient use of scarce resources. It incorporates all associated costs of a decision, both explicit and implicit. Thus, opportunity costs are not restricted to monetary or financial costs: the real cost of output forgone, lost time, pleasure, or any other benefit that provides utility should also be considered an opportunity cost.",
+   "checked": {
+    "at": "2026-12-27T17:30:48+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "paper",
+   "title": "The Golden Dilemma",
+   "url": "https://doi.org/10.2469/faj.v69.n4.1",
+   "publisher": "Financial Analysts Journal",
+   "authors": [
+    "Claude B. Erb",
+    "Campbell R. Harvey"
+   ],
+   "date": "2013",
+   "cited_by": 228,
+   "excerpt": "Although gold has been around for thousands of years, its role in diversified portfolios is not well understood. The authors critically examined such popular stories as “gold is an inflation hedge.” Investors face the following dilemma: The real price of gold is historically very high and may revert to the mean, but if prominent emerging markets increase their gold holdings, the real price of gold may rise even further from today’s elevated levels.",
+   "checked": {
+    "at": "2026-12-27T17:30:48+00:00",
+    "status": 302
+   },
+   "n": 3
+  },
+  {
+   "kind": "paper",
+   "title": "Do bubbles occur in the gold price? An investigation of gold lease rates and Markov Switching models",
+   "url": "https://doi.org/10.1016/j.bir.2013.10.008",
+   "publisher": "Borsa Istanbul Review",
+   "authors": [
+    "Brian M. Lucey",
+    "Fergal A. O’Connor"
+   ],
+   "date": "2013",
+   "cited_by": 60,
+   "excerpt": "We assess whether two classes of bubbles occur in the spot price of gold, rational speculative and periodically bursting bubbles, using gold's lease rates for the first time in the literature as a measure of its fundamental value. This question is of particular significance as these are the only observable market measures of a yield that can be earned from gold. We use unit root and cointegration tests to look for rational speculative bubbles and Markov Switching Augmented Dickey–Fuller tests for periodically bursting bubbles. ADF and cointegration tests point to a rational speculative bubble. The more theoretically valid Markov Switching ADF test gives mixed evidence. No bubble is found to be present if we allow the variance to switch between regimes, the gold and its lease rate relationship is instead characterised by high and low variance periods. Imposing a constant variance gives evidence of a bubble for the 2, 3 and 12 month lease rates, but no bubble when we use the 1 and 6 month rates as determinants.",
+   "checked": {
+    "at": "2026-12-27T17:30:49+00:00",
+    "status": 302
+   },
+   "n": 4
+  },
+  {
+   "kind": "paper",
+   "title": "Measuring Geopolitical Risk",
+   "url": "https://doi.org/10.1257/aer.20191823",
+   "publisher": "American Economic Review",
+   "authors": [
+    "Dario Caldara",
+    "Matteo Iacoviello"
+   ],
+   "date": "2022",
+   "cited_by": 5460,
+   "excerpt": "We present a news-based measure of adverse geopolitical events and associated risks. The geopolitical risk (GPR) index spikes around the two world wars, at the beginning of the Korean War, during the Cuban Missile Crisis, and after 9/11. Higher geopolitical risk foreshadows lower investment and employment and is associated with higher disaster probability and larger downside risks. The adverse consequences of the GPR index are driven by both the threat and the realization of adverse geopolitical events. We complement our aggregate measures with industry- and firm-level indicators of geopolitical risk. Investment drops more in industries that are exposed to aggregate geopolitical risk. Higher firm-level geopolitical risk is associated with lower firm-level investment. (JEL C43, E32, F51, F52, G31, H56, N40)",
+   "checked": {
+    "at": "2026-12-27T17:30:48+00:00",
+    "status": 302
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Are Bitcoin and Gold a Safe Haven during COVID-19 and the 2022 Russia–Ukraine War?",
+   "url": "https://doi.org/10.3390/jrfm16040222",
+   "publisher": "Journal of risk and financial management",
+   "authors": [
+    "İhsan Erdem Kayral",
+    "Ahmed Jeribi",
+    "Sahar Loukil"
+   ],
+   "date": "2023",
+   "cited_by": 86,
+   "excerpt": "Our investigation strives to unearth the best portfolio hedging strategy for the G7 stock indices through Bitcoin and gold using daily data relevant to the period 2 January 2016 to 5 January 2023. This study uses the DVECH-GARCH model to model dynamic correlation and then compute optimal hedge ratios and hedging effectiveness. The empirical findings show that Bitcoin and gold were rather effective hedge assets before COVID-19 and diversifiers during the pandemic and Russia–Ukraine war. From hedging effectiveness perspectives, gold and Bitcoin are safe-haven assets, and the investment risk of G7 stock indices could be hedged by taking a short position during thepandemic period and war except for the pair Nikkei/Gold. Additionally, gold beats Bitcoin in terms of hedging efficiency. We thus demonstrate the central role of Bitcoin and gold as financial market participants, particularly during market turmoil and downward movements. Our findings can be of interest to investors, regulators, and governments to take into consideration the role of Bitcoin in financial markets.",
+   "checked": {
+    "at": "2026-12-27T17:30:49+00:00",
+    "status": 302
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Market responses to geopolitical risk and economic policy uncertainty: Evidence from Vietnam",
+   "url": "https://doi.org/10.1016/j.heliyon.2025.e42703",
+   "publisher": "Heliyon",
+   "authors": [
+    "Phuong Thi-Ha Cao",
+    "Duc Hong Vo"
+   ],
+   "date": "2025",
+   "cited_by": 27,
+   "excerpt": "The Vietnamese stock market has traditionally been affected by local factors. However, little attention has been given to the role of external shocks, such as the geopolitical risk (GPR) and economic policy uncertainty (EPU), from Vietnam's major trade partners. Existing literature suggests that while local factors are well understood, the impact of external shocks on emerging markets such as Vietnam remains underexplored. This study investigates the effects of GPR and EPU from Vietnam's key trade partners on its stock market returns and volatility from 2000 to 2023, using the novel time-varying parameter vector autoregressive (TVP-VAR) frequency connectedness approach. Our findings reveal that EPU has a more significant effect on market volatility than GPR (42.45 per cent versus 18.80 per cent), with a long-term transmission effect for both EPU and GPR on stock returns. However, stock volatility is mainly driven by short-term transmissions. Notably, foreign EPU had a profound impact on Vietnam's stock market during the COVID-19 pandemic, whereas foreign GPR was more influential during the Russo-Ukrainian conflict. These results underscore the importance of considering external shocks when assessing stock market dynamics in Vietnam, offering valuable insights for policymakers and investors on managing risks associated with global uncertainty.",
+   "checked": {
+    "at": "2026-12-27T17:30:48+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Safe Haven Currencies",
+   "url": "https://doi.org/10.1093/rof/rfq007",
+   "publisher": "European Finance Review",
+   "authors": [
+    "Angelo Ranaldo",
+    "Paul Söderlind"
+   ],
+   "date": "2010",
+   "cited_by": 614,
+   "excerpt": "We study high-frequency exchange rates over the period 1993–2008. Based on the recent literature on volatility and liquidity risk premia, we use a factor model to capture linear and non-linear linkages between currencies, stock and bond markets as well as proxies for market volatility and liquidity. We document that the Swiss franc and Japanese yen appreciate against the US dollar when US stock prices decrease and US bond prices and FX volatility increase. These safe haven properties materialise over different time granularities (from a few hours to several days) and non-linearly with the volatility factor and during crises. The latter effects were particularly discernible for the yen during the recent financial crisis.",
+   "checked": {
+    "at": "2026-12-27T17:30:48+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.06 on 2026-12-24; change over 1 day: -0.29%; change over 1 week: 0.01%; change over 1 month: 2.17%; change over 1 year: 8.29%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-27T17:30:07+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.028 on 2026-12-24; change over 1 day: 0.0%; change over 1 week: 1.15%; change over 1 month: 2.53%; change over 1 year: 20.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-27T17:30:07+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-27",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 88.1, \"hold\": 9.5, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 59.7, \"hold\": 34.5, \"cut 25bp\": 3.9}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-27T17:30:47+00:00",
+    "status": 429
+   },
+   "n": 11
+  },
+  {
+   "kind": "news",
+   "title": "WSJ Flags New Inflation Threat as Corporate Price Hikes Stick",
+   "url": "https://news.bitcoin.com/finance/wsj-flags-new-inflation-threat-as-corporate-price-hikes-stick/",
+   "publisher": "Bitcoin.com News",
+   "date": "2026-12-27",
+   "excerpt": "Headline published by Bitcoin.com News on 2026-12-27T17:00: WSJ Flags New Inflation Threat as Corporate Price Hikes Stick. The article's own text: U.S. firms keep hiking prices as demand holds, fueling inflation and 2027 Fed rate-hike risks. Key Takeaways WSJ reports Netgear, Coca-Cola, and Netflix are raising prices, lifting margins as demand stays strong. Fading corporate price caution shifts inflation beyond labor, forcing the Fed to adjust its policy. Fed's Hammack sees more 2027 rate hikes to hit 2%; Carlyle's Thomas says falling sales will curb pricing. American Corporations Are Now Willing To Hike Prices Often, And Customers Are Paying A recent Wall Street Journal (WSJ) report has put a new inflationary phenomenon in the spotlight, one that has dire implications for the future of the U.S. economy. According to the research, which involves large U.S.-based corporations, the mindset of keeping prices low to avoid testing whether customers will keep buying certain products after hikes is eroding. Several companies are now more willing to raise prices, and customers are getting used to these hikes, paying for goods and services regardless. Netgear, which sells network equipment, has maintained sales even after it raised prices by 10% on some products. Companies like Coca-Cola, Whirlpool, and even Netflix, a subscription service, share the same mindset and raised prices in 2026 or plan to do so next year, predicting they will not lose many customers after the hikes. Jason Thomas, chief economist at Carlyle Group, a…",
+   "checked": {
+    "at": "2026-12-27T17:30:48+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3651.5 on 2026-12-24; change over 1 day: 0.91%; change over 1 week: -2.23%; change over 1 month: 2.52%; change over 1 year: -18.96%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-27T17:30:06+00:00",
+    "status": 200
+   },
+   "n": 13
+  },
+  {
+   "kind": "data",
+   "title": "WTI crude oil — WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "WTI crude oil (USD/bbl), source WTI crude oil · Yahoo Finance: daily close 80.63 on 2026-12-24; change over 1 day: -0.81%; change over 1 week: -1.08%; change over 1 month: -1.73%; change over 1 year: 38.11%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-27T17:30:07+00:00",
+    "status": 200
+   },
+   "n": 14
+  },
+  {
+   "kind": "news",
+   "title": "Sailors killed and oil spills mount as Iran war engulfs Hormuz",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-27",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-27T15:06: Sailors killed and oil spills mount as Iran war engulfs Hormuz. The article's own text: Al Jazeera’s Malik Traina reports from a boat in the Strait of Hormuz as vessels come under attack. At least 27 seafarers have been killed since the US-Israeli war on Iran began. Along Oman’s coastline, authorities are tracking oil spills and pollution from damaged ships. Al Jazeera’s Malik Traina reports from a boat in the Strait of Hormuz as vessels come under attack.",
+   "checked": {
+    "at": "2026-12-27T17:30:47+00:00",
+    "status": 200
+   },
+   "n": 15
+  },
+  {
+   "kind": "news",
+   "title": "Iran says oil tanker ablaze after sea mine collision in Hormuz",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-26",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-26T16:55: Iran says oil tanker ablaze after sea mine collision in Hormuz. The article's own text: An oil tanker caught fire after hitting a naval mine in the Strait of Hormuz, Iran’s navy said. An oil tanker caught fire after hitting a naval mine in the Strait of Hormuz, Iran’s navy said. The latest incident brings to five the number of tankers that have caught fire after colliding with naval mines in the strategic waterway in the past two days.",
+   "checked": {
+    "at": "2026-12-27T17:30:47+00:00",
+    "status": 200
+   },
+   "n": 16
+  }
+ ],
+ "words": 735,
+ "read_min": 4,
+ "check": {
+  "supported": 15,
+  "partial": 11,
+  "unsupported": 2,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "GOLD",
+    "name": "Gold (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX gold futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/GC%3DF/",
+    "pts": [
+     [
+      "2026-06-28",
+      4038.9
+     ],
+     [
+      "2026-06-29",
+      4038.5
+     ],
+     [
+      "2026-06-30",
+      4082.4
+     ],
+     [
+      "2026-07-01",
+      4125.7
+     ],
+     [
+      "2026-07-05",
+      4167.5
+     ],
+     [
+      "2026-07-06",
+      4157.4
+     ],
+     [
+      "2026-07-07",
+      4082.4
+     ],
+     [
+      "2026-07-08",
+      4140.8
+     ],
+     [
+      "2026-07-09",
+      4113.7
+     ],
+     [
+      "2026-07-12",
+      4005.7
+     ],
+     [
+      "2026-07-13",
+      4069.7
+     ],
+     [
+      "2026-07-14",
+      4051.8
+     ],
+     [
+      "2026-07-15",
+      3992.1
+     ],
+     [
+      "2026-07-16",
+      4018.8
+     ],
+     [
+      "2026-07-19",
+      4015.9
+     ],
+     [
+      "2026-07-20",
+      4076.4
+     ],
+     [
+      "2026-07-21",
+      4151.9
+     ],
+     [
+      "2026-07-22",
+      4050.2
+     ],
+     [
+      "2026-07-23",
+      4070.8
+     ],
+     [
+      "2026-07-26",
+      4077.0
+     ],
+     [
+      "2026-07-27",
+      4038.7
+     ],
+     [
+      "2026-07-28",
+      4036.3
+     ],
+     [
+      "2026-07-29",
+      4100.1
+     ],
+     [
+      "2026-07-30",
+      4107.0
+     ],
+     [
+      "2026-08-02",
+      4090.5
+     ],
+     [
+      "2026-08-03",
+      4152.6
+     ],
+     [
+      "2026-08-04",
+      4305.2
+     ],
+     [
+      "2026-08-05",
+      4299.6
+     ],
+     [
+      "2026-08-06",
+      4399.7
+     ],
+     [
+      "2026-08-09",
+      4419.7
+     ],
+     [
+      "2026-08-10",
+      4441.1
+     ],
+     [
+      "2026-08-11",
+      4467.5
+     ],
+     [
+      "2026-08-12",
+      4420.4
+     ],
+     [
+      "2026-08-13",
+      4437.3
+     ],
+     [
+      "2026-08-16",
+      4473.7
+     ],
+     [
+      "2026-08-17",
+      4420.6
+     ],
+     [
+      "2026-08-18",
+      4545.3
+     ],
+     [
+      "2026-08-19",
+      4571.4
+     ],
+     [
+      "2026-08-20",
+      4680.6
+     ],
+     [
+      "2026-08-23",
+      4697.8
+     ],
+     [
+      "2026-08-24",
+      4694.5
+     ],
+     [
+      "2026-08-25",
+      4653.3
+     ],
+     [
+      "2026-08-26",
+      4664.0
+     ],
+     [
+      "2026-08-27",
+      4529.9
+     ],
+     [
+      "2026-08-30",
+      4481.5
+     ],
+     [
+      "2026-08-31",
+      4396.4
+     ],
+     [
+      "2026-09-01",
+      4414.6
+     ],
+     [
+      "2026-09-02",
+      4539.9
+     ],
+     [
+      "2026-09-03",
+      4476.6
+     ],
+     [
+      "2026-09-07",
+      4439.0
+     ],
+     [
+      "2026-09-08",
+      4460.7
+     ],
+     [
+      "2026-09-09",
+      4407.3
+     ],
+     [
+      "2026-09-10",
+      4408.9
+     ],
+     [
+      "2026-09-13",
+      4351.9
+     ],
+     [
+      "2026-09-14",
+      4332.8
+     ],
+     [
+      "2026-09-15",
+      4387.5
+     ],
+     [
+      "2026-09-16",
+      4399.7
+     ],
+     [
+      "2026-09-17",
+      4424.9
+     ],
+     [
+      "2026-09-20",
+      4383.9
+     ],
+     [
+      "2026-09-21",
+      4376.4
+     ],
+     [
+      "2026-09-22",
+      4318.4
+     ],
+     [
+      "2026-09-23",
+      4298.0
+     ],
+     [
+      "2026-09-24",
+      4321.2
+     ],
+     [
+      "2026-09-27",
+      4168.4
+     ],
+     [
+      "2026-09-28",
+      4179.7
+     ],
+     [
+      "2026-09-29",
+      4186.7
+     ],
+     [
+      "2026-09-30",
+      4202.3
+     ],
+     [
+      "2026-10-01",
+      4162.3
+     ],
+     [
+      "2026-10-04",
+      4156.8
+     ],
+     [
+      "2026-10-05",
+      4187.1
+     ],
+     [
+      "2026-10-06",
+      4140.7
+     ],
+     [
+      "2026-10-07",
+      4157.0
+     ],
+     [
+      "2026-10-08",
+      4216.3
+     ],
+     [
+      "2026-10-11",
+      4190.6
+     ],
+     [
+      "2026-10-12",
+      4177.3
+     ],
+     [
+      "2026-10-13",
+      4107.9
+     ],
+     [
+      "2026-10-14",
+      4170.1
+     ],
+     [
+      "2026-10-15",
+      4181.1
+     ],
+     [
+      "2026-10-18",
+      4160.1
+     ],
+     [
+      "2026-10-19",
+      4142.6
+     ],
+     [
+      "2026-10-20",
+      4150.0
+     ],
+     [
+      "2026-10-21",
+      4060.4
+     ],
+     [
+      "2026-10-22",
+      4007.9
+     ],
+     [
+      "2026-10-25",
+      4038.4
+     ],
+     [
+      "2026-10-26",
+      4074.6
+     ],
+     [
+      "2026-10-27",
+      4051.6
+     ],
+     [
+      "2026-10-28",
+      4031.4
+     ],
+     [
+      "2026-10-29",
+      3898.9
+     ],
+     [
+      "2026-11-02",
+      3969.6
+     ],
+     [
+      "2026-11-03",
+      3940.4
+     ],
+     [
+      "2026-11-04",
+      4073.0
+     ],
+     [
+      "2026-11-05",
+      4113.5
+     ],
+     [
+      "2026-11-06",
+      4074.9
+     ],
+     [
+      "2026-11-09",
+      4114.5
+     ],
+     [
+      "2026-11-10",
+      4030.2
+     ],
+     [
+      "2026-11-11",
+      4000.5
+     ],
+     [
+      "2026-11-12",
+      3885.3
+     ],
+     [
+      "2026-11-13",
+      3886.3
+     ],
+     [
+      "2026-11-16",
+      3853.0
+     ],
+     [
+      "2026-11-17",
+      3864.2
+     ],
+     [
+      "2026-11-18",
+      3741.9
+     ],
+     [
+      "2026-11-19",
+      3685.5
+     ],
+     [
+      "2026-11-20",
+      3515.4
+     ],
+     [
+      "2026-11-23",
+      3651.4
+     ],
+     [
+      "2026-11-24",
+      3561.9
+     ],
+     [
+      "2026-11-25",
+      3535.8
+     ],
+     [
+      "2026-11-27",
+      3639.6
+     ],
+     [
+      "2026-11-30",
+      3665.8
+     ],
+     [
+      "2026-12-01",
+      3627.7
+     ],
+     [
+      "2026-12-02",
+      3679.5
+     ],
+     [
+      "2026-12-03",
+      3770.9
+     ],
+     [
+      "2026-12-04",
+      3783.3
+     ],
+     [
+      "2026-12-07",
+      3784.8
+     ],
+     [
+      "2026-12-08",
+      3797.1
+     ],
+     [
+      "2026-12-09",
+      3801.8
+     ],
+     [
+      "2026-12-10",
+      3745.8
+     ],
+     [
+      "2026-12-11",
+      3743.7
+     ],
+     [
+      "2026-12-14",
+      3689.6
+     ],
+     [
+      "2026-12-15",
+      3738.1
+     ],
+     [
+      "2026-12-16",
+      3638.8
+     ],
+     [
+      "2026-12-17",
+      3734.6
+     ],
+     [
+      "2026-12-18",
+      3677.9
+     ],
+     [
+      "2026-12-21",
+      3635.9
+     ],
+     [
+      "2026-12-22",
+      3607.3
+     ],
+     [
+      "2026-12-23",
+      3618.6
+     ],
+     [
+      "2026-12-24",
+      3651.5
+     ]
+    ]
+   },
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ],
+     [
+      "2026-12-22",
+      5.011
+     ],
+     [
+      "2026-12-23",
+      5.028
+     ],
+     [
+      "2026-12-24",
+      5.028
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ],
+     [
+      "2026-12-22",
+      106.11
+     ],
+     [
+      "2026-12-23",
+      106.37
+     ],
+     [
+      "2026-12-24",
+      106.06
+     ]
+    ]
+   }
+  ]
+ }
+}
