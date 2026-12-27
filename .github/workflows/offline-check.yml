@@ -1,0 +1,20 @@
+name: Offline copy, live site
+
+# Author: Omid Dabbaghchi Mokri. The site without internet, as the apps show it. On its own branch or by hand; only reads.
+on:
+  push: { branches: ["check-offline*"] }
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { lang: ["", "/krd", "/en"] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tests }
+      - run: npm i --no-save --silent playwright@1.49.1 && npx playwright install --with-deps chromium > /dev/null 2>&1
+      - run: node tests/offline_live.mjs https://entekhab.net "${{ matrix.lang }}"
