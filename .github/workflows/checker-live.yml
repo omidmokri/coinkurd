@@ -15,6 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
       - run: pip install -q playwright==1.49.1 && python -m playwright install --with-deps chromium >/dev/null
       - run: xvfb-run -a python tests/live_checker.py pics
   windows:
