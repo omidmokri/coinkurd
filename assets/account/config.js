@@ -3,4 +3,4 @@
    Switch on (after the Worker in cloudflare/account is deployed): api: 'https://api.entekhab.net' */
 self.EK_ACCT = { api: 'https://api.entekhab.net', v: 1,
   alerts: true,      /* the chart's alerts to «فضای من» (alerts.js), on since 2026-12-27. Omid Dabbaghchi Mokri */
-  mail: false };     /* the same alerts by e-mail: nothing on the pages speaks of it before the mail service is there */
+  mail: true };      /* the same alerts by e-mail, to an address confirmed with a code (Resend, mail.entekhab.net), on since 2026-12-27 */

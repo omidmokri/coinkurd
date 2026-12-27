@@ -563,7 +563,7 @@
      Nobody else downloads a byte of it, and nothing on any page waits for it. */
   try {
     if (/"on":1/.test(localStorage.getItem('ek_sync') || '') && !d.querySelector('script[src*="/assets/account/sync.js"]')) {
-      ['config', 'merge', 'sync'].forEach(function (n) { var s = d.createElement('script'); s.src = '/assets/account/' + n + '.js?v=6'; s.async = false; d.body.appendChild(s); });
+      ['config', 'merge', 'sync'].forEach(function (n) { var s = d.createElement('script'); s.src = '/assets/account/' + n + '.js?v=' + (n === 'config' ? 7 : 6); s.async = false; d.body.appendChild(s); });
     }
   } catch (e) { /* storage blocked: nothing to sync */ }
 
