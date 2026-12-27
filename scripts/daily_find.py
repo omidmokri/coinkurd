@@ -109,7 +109,7 @@ def toman(now, days):
         p2=dict(kind="race", a=f"{best} جلو زد:", b=f"شد {n(round(bv * 100))} میلیون.", cb=GREEN if bv > 1 else RED, rows=rows, line=100, lab="۱۰۰", note=note,
                 note2=f"از {gday(start)} تا {gday(D[-1])}، قیمت بازار آزاد ایران. کارمزد حساب نشده."),
         p3=dict(a="یعنی چی؟", b="تومن رو هم ببین.", rows=say, ask=["پول خودت توی کدومش بود؟", "بازه و مبلغ خودت رو توی همین ابزار بزن."]),
-        text=f"""{ago(span)} پیش ۱۰۰ میلیون تومن داشتی. اگه {best} خریده بودی، الان چقدر بود؟
+        text=f"""اگه {ago(span)} پیش ۱۰۰ میلیون تومن داشتی و باهاش {best} می‌خریدی، الان چقدر بود؟
 
 {chr(10).join(f"{k}: {n(round(v * 100))} میلیون" for k, v in q)}
 
