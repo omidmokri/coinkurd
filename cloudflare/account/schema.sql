@@ -23,3 +23,5 @@ CREATE TABLE IF NOT EXISTS al_events  (user_id TEXT NOT NULL, ek TEXT NOT NULL, 
 CREATE INDEX IF NOT EXISTS al_events_t ON al_events(user_id, t);
 CREATE TABLE IF NOT EXISTS al_mail    (user_id TEXT PRIMARY KEY, eh TEXT NOT NULL, sh TEXT NOT NULL UNIQUE, box TEXT NOT NULL, created INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS al_meta    (k TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0, v TEXT);
+-- the weekly newsletter (src/news.js): only confirmed addresses, sealed; kh finds the same address again, sh is the stop link's hash, last: the last issue sent
+CREATE TABLE IF NOT EXISTS nl_subs    (id TEXT PRIMARY KEY, kh TEXT NOT NULL UNIQUE, sh TEXT NOT NULL UNIQUE, box TEXT NOT NULL, lang TEXT NOT NULL, created INTEGER NOT NULL, last TEXT NOT NULL DEFAULT '');

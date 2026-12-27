@@ -21,6 +21,7 @@ import { verifyRegistration, verifyAssertion } from './webauthn.js';
 import { message as siweMessage, recover, checksum } from './siwe.js';
 import { checkLogin } from './telegram.js';
 import { alerts, sweep as sweepAlerts } from './alerts.js';
+import { news, run as newsRun } from './news.js';
 import Merge from '../../../assets/account/merge.js';
 
 const SID = '__Host-eks', FID = '__Host-ekf';
@@ -261,6 +262,8 @@ async function api(req, env, ctx, url) {
     return p;
   }
 
+  if (path === '/v1/news' || path.startsWith('/v1/news/')) return news(S, req, env, url, { reply, body, ipOf, Fail, origins: c.origins });      // the weekly newsletter: no account needed
+
   // everything else is fetch() from the site
   if (method === 'POST') {
     const o = req.headers.get('origin');
@@ -485,6 +488,7 @@ async function sendMail(env, to, link, lang) {
 }
 
 export default {
+  async scheduled(ev, env, ctx) { ctx.waitUntil(newsRun(S, env).then(r => console.log('newsletter', r))); },
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (Math.random() < 0.02) ctx.waitUntil(S.sweep(env).then(() => sweepAlerts(env)).catch(() => null));

@@ -17,9 +17,14 @@ EXTRA_ORIGINS = "https://www.entekhab.net,android:apk-key-hash:ekI3rmKYEl7q6U-So
 TG_BOT_NAME = ""
 EMAIL_FROM = ""
 EMAIL_DAILY = "90"
-ALERT_FROM = ""             # sender of the chart's alert mails; empty (or no RESEND_KEY) = e-mail for alerts is off (src/alerts.js)
+ALERT_FROM = "entekhab.net <alerts@mail.entekhab.net>"   # sender of the chart's alert mails; empty (or no RESEND_KEY) = e-mail for alerts is off (src/alerts.js)
 ALERT_DAILY = "80"          # alert mails a day, all people together
 NEW_DAILY = "2000"          # new accounts a day, all together (each network: 10)
+
+NEWS_FROM = "entekhab.net <news@mail.entekhab.net>"      # sender of the weekly newsletter; empty = the newsletter is off (src/news.js)
+
+[triggers]
+crons = ["25,35,45 23 * * *"]   # the newsletter takes its share of the day's mails at the end of the UTC day
 
 [[d1_databases]]
 binding = "DB"

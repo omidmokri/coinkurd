@@ -130,6 +130,9 @@ jobs:
       - name: Kurdish addresses at /krd/ (old /ckb/ and /kmr/ addresses forward there)
         timeout-minutes: 5
         run: python scripts/krd_paths.py
+      - name: This week's newsletter, from the pages just built (Omid Dabbaghchi Mokri)
+        continue-on-error: true
+        run: python scripts/newsletter.py
       - name: Addresses of the earlier site that searches still list (they open today's page on the subject)
         continue-on-error: true
         timeout-minutes: 1

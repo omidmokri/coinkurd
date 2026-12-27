@@ -44,6 +44,7 @@ S = {
     "lead": L("مقاله‌های تازه دربارهٔ همهٔ بازارهای مالی، از سهام و فارکس تا طلا، نفت، شاخص‌ها و کریپتو. هر مقاله از آنچه همین حالا در بازار می‌گذرد شروع می‌شود، مفهومش را با پژوهش‌های معتبر توضیح می‌دهد و نشان می‌دهد چطور به کارش ببرید. هر بند به منبعش وصل است.",
               "وتاری نوێ دەربارەی هەموو بازاڕە داراییەکان، لە پشک و فۆرێکسەوە تا زێڕ، نەوت، پێوەرەکان و کریپتۆ. هەر وتارێک لەوەوە دەست پێدەکات کە ئێستا لە بازاڕدا ڕوودەدات، چەمکەکەی بە توێژینەوەی باوەڕپێکراو ڕوون دەکاتەوە و پیشان دەدات چۆن بەکاری بهێنیت. هەر بڕگەیەک بە سەرچاوەکەیەوە بەستراوە.",
               "New articles on every financial market, from stocks and forex to gold, oil, indices and crypto. Each starts from what is happening in the market now, explains the concept with reliable research and shows how to apply it. Every paragraph is linked to its source."),
+    "mail": L("هفته‌ای یک بار با ایمیل بگیر", "هەفتەی جارێک بە ئیمەیڵ وەریبگرە", "Get them by e-mail once a week"),
     "all": L("همه", "هەموو", "All"),
     "none": L("هنوز مقاله‌ای منتشر نشده.", "هێشتا هیچ وتارێک بڵاو نەکراوەتەوە.", "No articles yet."),
     "min": L("{n} دقیقه مطالعه", "{n} خولەک خوێندنەوە", "{n} min read"),
@@ -474,7 +475,7 @@ def hub_body(items, lg, names):
     grid = "".join(card(x, lg, names) for x in items) if items else f"<p class='note'>{e(s('none', lg))}</p>"
     return (f"<div class='meta'><a href='/'>{e(s('home', lg))}</a> / <a href='/learn/'>{e(s('learn', lg))}</a> / {e(s('hub', lg))}</div>"
             f"<div class='ar-hero'><h1>{e(s('hub', lg))}</h1><p>{e(s('lead', lg))}</p><p class='ar-meta'>"
-            f"<span>{e(s('nfa', lg))}</span></p></div>{flt}<div class='ar-grid'>{grid}</div>")
+            f"<span>{e(s('nfa', lg))}</span></p><p><a href='/me/#news'>✉️ {e(s('mail', lg))}</a></p></div>{flt}<div class='ar-grid'>{grid}</div>")
 
 
 CSS = """

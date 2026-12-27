@@ -13,6 +13,7 @@
    become a link. A mail goes only to the confirmed address of the account the alert belongs to.
    The checking service signs each call with the key it already has for browser notifications (its public half is below). */
 import { randId, sha256hex, unb64u, enc, same, maskEmail, SEC } from './util.js';
+import { count } from './news.js';
 
 export const LIM = { rules: 50, inbox: 200, dayEvents: 300, dayMail: 20, putDay: 400, ruleBytes: 4096, page: 120, all: 3000 };
 const SERVER_KEY = 'BDtusigAVdRG9TtJUaSu5AH6sCxY8O32OU45hI8ackgvtmRbcVHh-ZqS2K5kIuLO4wUohxrJ_drIzru0shSm3Mg';
@@ -118,7 +119,7 @@ async function send(env, to, m, idem, stop) {
     method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_KEY, 'content-type': 'application/json', 'idempotency-key': idem },
     body: JSON.stringify({ from: env.ALERT_FROM, to: [to], subject: m.subject, text: m.text, html: m.html, headers }),
   }).catch(() => null);
-  if (!r || !r.ok) console.error('alert mail refused', r ? r.status : 'no answer');
+  if (!r || !r.ok) console.error('alert mail refused', r ? r.status : 'no answer'); else await count(env, 1).catch(() => null);
   return !!(r && r.ok);
 }
 export const mailOn = env => !!(env.RESEND_KEY && env.ALERT_FROM);
