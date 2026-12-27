@@ -1,13 +1,14 @@
 // Author: Omid Dabbaghchi Mokri. The offline copy as the apps and the browsers keep it: open the home page, let the worker
-// fill its store, cut the internet, open the main pages. Usage: node tests/offline_live.mjs [https://entekhab.net] [lang path ''|/krd|/en]
+// fill its store, cut the internet, open the main pages. HERE=1: entekhab.net is android/files-test-server.py on this
+// machine, the live site with some files of this copy (LOCAL='/sw.js /assets/chrome.js'). Usage: node tests/offline_live.mjs [https://entekhab.net] [lang path ''|/krd|/en]
 import { chromium } from 'playwright'; import http from 'http'; import net from 'net';
 // the internet of this browser is one small tunnel here; closing it cuts the pages and the worker alike (setOffline leaves the worker online)
 let cut = false; const socks = new Set(), tun = http.createServer((q, r) => r.destroy());
-tun.on('connect', (q, c, h) => { if (cut) return c.destroy(); const [ho, po] = q.url.split(':'), s = net.connect(po, ho, () => { c.write('HTTP/1.1 200 OK\r\n\r\n'); s.write(h); s.pipe(c); c.pipe(s); }); for (const x of [s, c]) { socks.add(x); x.on('error', () => { s.destroy(); c.destroy(); }); x.on('close', () => socks.delete(x)); } });
+tun.on('connect', (q, c, h) => { if (cut) return c.destroy(); const [ho, po] = q.url.split(':'), s = net.connect(...(process.env.HERE && ho === 'entekhab.net' ? [8443, '127.0.0.1'] : [po, ho]), () => { c.write('HTTP/1.1 200 OK\r\n\r\n'); s.write(h); s.pipe(c); c.pipe(s); }); for (const x of [s, c]) { socks.add(x); x.on('error', () => { s.destroy(); c.destroy(); }); x.on('close', () => socks.delete(x)); } });
 await new Promise(r => tun.listen(8899, r));
 const B = process.argv[2] || 'https://entekhab.net', LP = process.argv[3] || '';
 const PAGES = ['/', '/market/', '/board/', '/me/', '/journal/', '/floor/', '/notes/', '/station/', '/chat/', '/academy/', '/games/', '/calendar/', '/safety/', '/safety/passwords/', '/app/', '/trader/', '/indicators/', '/tools/', '/time/', '/heatmap/', '/charts/', '/encyclopedia/', '/today/', '/map/'];
-const br = await chromium.launch({ proxy: { server: 'http://127.0.0.1:8899' } }), cx = await br.newContext({ viewport: { width: 1366, height: 768 } }), p = await cx.newPage();
+const br = await chromium.launch({ proxy: { server: 'http://127.0.0.1:8899' }, args: process.env.HERE ? ['--ignore-certificate-errors'] : [] }), cx = await br.newContext({ viewport: { width: 1366, height: 768 } }), p = await cx.newPage();
 await p.goto(B + LP + '/', { waitUntil: 'load' });
 let last = -1, same = 0;
 for (let i = 0; i < 40 && same < 3; i++) {

@@ -2,7 +2,7 @@
 # files under test, which come from this copy of the repository, and one test page with the site's own security policy.
 import http.server, json, os, ssl, subprocess, sys, urllib.request
 sys.path.insert(0, 'scripts'); ROOT = os.getcwd()
-LOCAL = ('/assets/chrome.js',)
+LOCAL = tuple(os.environ.get('LOCAL', '/assets/chrome.js').split())
 def policy():
     s = open('scripts/chrome.py', encoding='utf-8').read(); i = s.index('CSP = ("default-src'); j = s.index('CSP_META =', i); g = {}
     exec(s[i:j], g); return g['CSP'].replace('; upgrade-insecure-requests', '')

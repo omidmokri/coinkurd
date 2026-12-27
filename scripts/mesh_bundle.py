@@ -7,7 +7,7 @@ and a list of them signed with the site's update key (ECDSA P-256, private key o
 
   python3 scripts/mesh_bundle.py <site root> [<out dir>]     (out: <root>/offline/mesh)
 Without MESH_SIGN_KEY nothing is written (the apps then simply have no copy to pass on)."""
-import gzip, hashlib, json, os, re, sys, time, base64
+import gzip, hashlib, json, os, re, sys, time, base64, urllib.parse
 
 CORE = ['/', '/offline.html', '/assets/ui.css', '/assets/ui.js', '/assets/logo-h.webp', '/assets/favicon-32.png', '/assets/icon-192.png',
         '/assets/fonts/Vazirmatn-Regular.woff2', '/assets/fonts/Vazirmatn-Bold.woff2', '/assets/offline.js']
@@ -41,8 +41,11 @@ def collect(root):
         if not os.path.isfile(f):
             continue
         html = open(f, encoding='utf-8', errors='ignore').read()
-        for m in re.finditer(r'(?:(?:src|href)=|"u":)"(/assets/[^"#?]+\.(?:js|css))(?:\?[^"]*)?"', html):
-            add(m.group(1))
+        # the same rule as codeOf() in sw.js: either kind of quotes, any place on this site, relative ones too (2026-12-27)
+        for m in re.finditer(r'''<(?:script|link)\b[^>]*?\b(?:src|href)\s*=\s*(["'])([^"'#?]+\.(?:m?js|css))(?:\?[^"']*)?\1|"u":"(/assets/[^"#?]+\.(?:js|css))''', html):
+            u = urllib.parse.urljoin('https://entekhab.net' + p, m.group(2) or m.group(3))
+            if u.startswith('https://entekhab.net/'):
+                add(u[len('https://entekhab.net'):])
     for p in DATA:
         add(p)
     return paths
