@@ -52,7 +52,7 @@ const isDeep = id => DEEP.on && DEEP_IDS.includes(id);
 // Omid Dabbaghchi Mokri
 const DSUF = '--d', ALSO_OK = ['kurdistan-roj', 'kurdistan-omid-d-mokri', 'kurdistan-roj-rsi', 'kurdistani-mokri', 'kurdistan-eagle-v2', 'kurdistani-rsi-helper'];
 Object.assign(DEEP, { also: ['kurdistan-roj', 'kurdistan-omid-d-mokri', 'kurdistan-roj-rsi'], live: [], atop: 2, mext: 1000, drain: false, reopen: false });
-const LATE = { '15m': 6 * 3600, '1h': 8 * 3600, '2h': 12 * 3600, '4h': 86400, '1d': 2 * 86400 };   // how long after its next bar a long-history result is still shown: some bars old, but with TradingView's trades; the short history has other ones (2026-12-27: Roj on bitcoin's 2 hours showed no trade at all)
+const LATE = { '15m': 2 * 86400, '1h': 14 * 86400, '2h': 14 * 86400, '4h': 14 * 86400, '1d': 30 * 86400 };   // how long after its next bar a long-history result is still shown: some bars old, but with TradingView's trades, until its new run has ended; the short history has other ones (2026-12-27: Omid D Mokri on bitcoin's hour, 231 trades). Opening the chart asks for the new run
 // feed: scripts the Telegram group's signals read on a few more markets and timeframes (Kurdistan Eagle 2 on the day and the week
 // for fifteen big coins, owner 2026-12-25). They run in the long-history browsers on closed bars only, once a bar closes, and are
 // kept under the name with DSUF. The site goes on showing its own result; this one is read with &c=1 (Omid Dabbaghchi Mokri)
@@ -581,8 +581,10 @@ async function dqStep() {
       // among the group's coins the quick ones first (a look, a day's run), then the full runs. Among the site's charts the time
       // waited is weighed against the time it takes, so that a day's chart of 20 seconds is not behind many of three minutes; a
       // chart somebody opened and found empty counts five times (Omid Dabbaghchi Mokri, 2026-12-25)
-      const quick = q => q.pri >= 3 && (q.short || runSec(q) <= 60) ? 1 : 0, rank = q => q.pri >= 3 ? wait(q) : (now - q.at) / 1000 / Math.max(10, runSec(q)) * (isNear(q.s) ? 2 : 1) * (q.none ? 5 : 1);
+      const quick = q => q.pri >= 3 && (q.short || runSec(q) <= 60) ? 1 : 0, rank = q => q.pri >= 3 ? wait(q) : q.pri === 2 && now - q.at > 40 * 60e3 ? 1e6 + (now - q.at) / 1000 : (now - q.at) / 1000 / Math.max(10, runSec(q)) * (isNear(q.s) ? 2 : 1) * (q.none ? 5 : 1);
       l2.sort((a, b) => (b[1].boot | 0) - (a[1].boot | 0) || b[1].pri - a[1].pri || (a[1].pri >= 3 ? isMore(a[1].s) - isMore(b[1].s) : 0) || quick(b[1]) - quick(a[1]) || rank(b[1]) - rank(a[1]));
+      // A chart that has waited 40 minutes goes before the quick ones: these came back every ten minutes and the longest run,
+      // Omid D Mokri on bitcoin's hour, was never reached (2026-12-27)
       // one browser takes every fourth run from the charts open on the site; the other one only when no coin of the group waits
       let pick = ((LN.length === 1 || l.i > 0) && ++dqN % 4 === 0 && l2.find(x => x[1].pri === 2)) || l2[0];
       // the first browser is free again when a quarter of an hour ends, for the short looks of the group's coins
@@ -952,6 +954,7 @@ async function routes(ctx, deep = false) {
           if (cq && cq.short) { if (cq.s === b.s && cq.tf === b.tf && !live) await shortDone(cq, (b.scn || {})[cq.id]); return json(route, 200, { ok: true, n: 0 }); }   // looked at, never kept
           if (a && !live) for (const id of Object.keys(b.res || {})) { const k = b.s + '|' + b.tf + '|' + id; if (CHK[k]) longDone(k, (b.scn || {})[id], await readScn(b.s, b.tf, isDeep(id) ? id : id + DSUF)); }
           if (a && !live) for (const id of Object.keys(b.res || {})) { const g = DEEP.good || (DEEP.good = {}), x = g[id] || (g[id] = [0, 0, '']); x[0]++; x[1] = Math.floor(Date.now() / 1000); x[2] = b.s + ' ' + b.tf; }   // finished and kept
+          if (a && !live && cq && cq.boot && cq.s === b.s && cq.tf === b.tf) (DEEP.boots || (DEEP.boots = {}))[cq.id] = Math.floor(Date.now() / 1000);   // the install waits for these
           for (const id of Object.keys(b.res || {})) if (typeof b.res[id] === 'string') b.res[id] = cutRes(b.res[id], 1000, live && !isLive(id) ? 1 : isDeep(id) ? deepKey() : alsoKey(id));
           for (const id of Object.keys(b.scn || {})) if (typeof b.scn[id] === 'string') b.scn[id] = cutScn(b.scn[id]);
           for (const o of [b.res, b.scn]) for (const id of Object.keys(o || {})) if (!isDeep(id)) { if (isAlso(id) || isFeedId(id)) o[id + DSUF] = o[id]; delete o[id]; }
