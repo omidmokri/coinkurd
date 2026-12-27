@@ -67,7 +67,7 @@ O=""; for _ in $(seq 1 24); do O=$(curl -fs -m 10 "https://guard.$SITE_HOST/guar
 [ -n "$O" ] || { docker logs --tail 15 entekhab-guard; die "https://guard.$SITE_HOST/guard/health does not answer yet"; }
 ok "scam checker answers"
 # the lists of scam sites arrive after the start; the older service ran out of memory right here and started over and over
-N=0; for _ in $(seq 1 48); do O=$(curl -fs -m 10 "https://guard.$SITE_HOST/guard/health" || true); N=$(grep -oP '"lists":\{\K[^}]*' <<<"$O" | grep -oP ':\K[0-9]+' | awk '{n+=$1} END {print n+0}' || echo 0); [ "${N:-0}" -gt 100000 ] && break; sleep 5; done
+N=0; for _ in $(seq 1 48); do O=$(curl -fs -m 10 "https://guard.$SITE_HOST/guard/health" || true); N=$(grep -oP '"lists":\{\K[^}]*' <<<"$O" | grep -oP ':\K[0-9]+' | awk '{n+=$1} END {print n+0}' || true); [ "${N:-0}" -gt 100000 ] && break; sleep 5; done
 R=$(docker inspect -f '{{.RestartCount}}' entekhab-guard)
 [ "${N:-0}" -gt 100000 ] && [ "$R" = 0 ] || { echo "$O"; docker logs --tail 15 entekhab-guard; die "the lists did not load (names: ${N:-0}, restarts: $R)"; }
 ok "lists loaded: $N names, memory $(docker stats --no-stream --format '{{.MemUsage}}' entekhab-guard), restarts $R"

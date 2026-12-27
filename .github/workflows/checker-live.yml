@@ -1,0 +1,36 @@
+# Author: Omid Dabbaghchi Mokri.
+# The scam checker as people meet it: the live page /safety/, the published extension and the published Windows app.
+# Started by hand, or by a push to the branch check-checker (after a change on the server). Nothing is published from here.
+name: Scam checker, live
+on:
+  workflow_dispatch:
+  push:
+    branches: [check-checker]
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { persist-credentials: false }
+      - run: pip install -q playwright==1.49.1 && python -m playwright install --with-deps chromium >/dev/null
+      - run: xvfb-run -a python tests/live_checker.py pics
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - name: The published installer, and its file check against the live checker
+        shell: pwsh
+        run: |
+          $j = Invoke-RestMethod https://entekhab.net/app/windows.json; Invoke-WebRequest $j.url -OutFile setup.exe
+          if ((Get-FileHash setup.exe -Algorithm SHA256).Hash.ToLower() -ne $j.sha256) { throw 'not the file the site names' }; "version $($j.version), hash as published"
+          Start-Process .\setup.exe -ArgumentList '/S' -Wait; $exe = "$env:LOCALAPPDATA\Programs\Entekhab\Entekhab.exe"
+          Set-NetFirewallProfile -All -Enabled True
+          $p = Start-Process $exe -ArgumentList '--fwtest', "$PWD\fw.json" -PassThru; if (-not $p.WaitForExit(200000)) { $p.Kill(); throw 'hung' }
+          Get-Content fw.json; $r = Get-Content fw.json -Raw | ConvertFrom-Json
+          if ($r.eicar -notlike 'bad*') { throw "the test virus was not found: $($r.eicar)" }
+          if ($r.clean -notin 'unknown', 'ok', 'pending') { throw "no answer: $($r.clean)" }
+          $p = Start-Process $exe -ArgumentList '--sectest', "$PWD\sec.json" -PassThru; $p.WaitForExit(400000) | Out-Null
+          $s = Get-Content sec.json -Raw | ConvertFrom-Json; $s.log | Where-Object { $_.what -match 'clean file|programs and downloads' } | ForEach-Object { "$($_.ok) $($_.what) [$($_.got)]" }
