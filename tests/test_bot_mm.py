@@ -138,7 +138,7 @@ js = r"""
 global.window = global; global.document = undefined;
 var fs = require('fs');
 function grab(file) { var src = fs.readFileSync(file, 'utf8'); var m = src.match(/function plainNum\(v\) \{[\s\S]*?\n  \}/); return eval('(' + m[0] + ')'); }
-var a = grab('assets/pro/panels.js'), b = grab('assets/mm/panel.js');
+var a = grab('assets/pro/alert.js'), b = grab('assets/mm/panel.js');
 var vals = [72155.5, 0.0000006, 1.234567e-8, 0.3, 64250, 0.00001234, 1e-16, 2e12, 999999999999.5, 0.1 + 0.2, '12.50', 'x', -5];
 console.log(JSON.stringify(vals.map(function (v) { return [a(v), b(v)]; })));
 """
