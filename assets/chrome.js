@@ -165,22 +165,26 @@
 (function () {
   'use strict';
   /* Android app 1.5.0 and older, two faults of its own that only the site can cure on a phone that has it (Omid Dabbaghchi Mokri):
-     1. a file on entekhab.net is handed to Android, and Android hands it straight back to the app, over and over. The programs are
-        therefore taken from the project's public store, an address the app does not claim, so the phone's browser downloads them;
+     1. a file on entekhab.net is handed to Android, and Android hands it straight back to the app, over and over. The page therefore
+        fetches the newer app itself and saves it with the app's own «Save as» window; the person opens it from the Files app;
      2. it reads a file the page has made (picture, CSV, backup) with fetch('blob:…'), which the page's security rule refuses. */
   var d = document, ua = navigator.userAgent || '';
   var OLD = (function () { var m = ua.match(/EntekhabApp\/(\d+)\.(\d+)/); return !!m && (+m[1] < 1 || (+m[1] === 1 && +m[2] < 6)); })();
-  var STORE = 'https://raw.githubusercontent.com/omidmokri/coinkurd/main';
-  function lang() { try { return localStorage.getItem('ck_lang'); } catch (e) { return ''; } }
-  window.ekStore = OLD ? STORE : '';          // read by the app's update box below
+  function say(o) { var l; try { l = localStorage.getItem('ck_lang'); } catch (e) { } window.alert(o[l] || o[d.documentElement.getAttribute('lang')] || o.fa); }
   if (OLD) {
     d.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (!a || !/^https?:$/.test(a.protocol) || !/^(www\.)?entekhab\.net$/.test(a.hostname) || !/\.(apk|exe|msi|zip|xpi)$/i.test(a.pathname)) return;
-      if (/^\/app\/(windows\/)?[\w.-]+\.(apk|exe)$/.test(a.pathname)) { a.href = STORE + a.pathname; a.removeAttribute('download'); a.removeAttribute('target'); return; }
-      e.preventDefault(); e.stopPropagation();
-      var w = { fa: 'این فایل برای کامپیوتر است. entekhab.net را در مرورگر کامپیوتر باز کنید.', ckb: 'ئەم فایلە بۆ کۆمپیوتەرە. entekhab.net لە وێبگەڕی کۆمپیوتەر بکەرەوە.', en: 'This file is for a computer. Open entekhab.net in the browser of your computer.' };
-      window.alert(w[lang()] || w[d.documentElement.getAttribute('lang')] || w.fa);
+      e.preventDefault(); if (window.__ekApk) return;
+      if (!/^\/app\/[\w.-]+\.apk$/.test(a.pathname)) {
+        return say({ fa: 'این فایل برای کامپیوتر است. entekhab.net را در مرورگر کامپیوتر باز کنید.', ckb: 'ئەم فایلە بۆ کۆمپیوتەرە. entekhab.net لە وێبگەڕی کۆمپیوتەر بکەرەوە.', en: 'This file is for a computer. Open entekhab.net in the browser of your computer.' });
+      }
+      window.__ekApk = 1;
+      fetch(a.pathname).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+        say({ fa: 'نسخهٔ تازه آماده است. در پنجرهٔ بعد «ذخیره» را بزنید، سپس فایل را از برنامهٔ Files، پوشهٔ Downloads، باز کنید تا نصب شود.', ckb: 'وەشانی نوێ ئامادەیە. لە پەنجەرەی داهاتوو «پاشەکەوت» دابگرە، پاشان فایلەکە لە ئەپی Files، بوخچەی Downloads، بکەرەوە تا دابمەزرێت.', en: 'The new version is ready. Press Save in the next window, then open the file from the Files app, folder Downloads, to install it.' });
+        var u = URL.createObjectURL(new Blob([b], { type: 'application/vnd.android.package-archive' })), x = d.createElement('a');
+        x.href = u; x.download = a.pathname.split('/').pop(); d.body.appendChild(x); x.click(); x.remove(); setTimeout(function () { URL.revokeObjectURL(u); window.__ekApk = 0; }, 4000);
+      }).catch(function () { window.__ekApk = 0; say({ fa: 'دریافت نشد؛ اینترنت را ببینید و دوباره بزنید.', ckb: 'وەرنەگیرا؛ ئینتەرنێت بپشکنە و دووبارە لێی بدە.', en: 'The download failed; check your connection and press again.' }); });
     }, true);
     (function () {
       var U = window.URL, F = window.fetch, keep = {}; if (!U || !U.createObjectURL || !F || !window.Response) return;
@@ -564,7 +568,7 @@
       a.innerHTML = '<img src="/assets/icon-126.webp" alt="" width="42" height="42"><p>' + tri('نسخهٔ تازهٔ اپ آماده است', 'وەشانی نوێی ئەپ ئامادەیە', 'App update available', 'b') +
         (re ? tri('نسخهٔ ' + j.version + ' — اول این اپ را حذف کنید، بعد نسخهٔ تازه را نصب کنید', 'وەشانی ' + j.version + ' — سەرەتا ئەم ئەپە بسڕەوە، پاشان وەشانە نوێیەکە دابمەزرێنە', 'Version ' + j.version + ' — remove this app first, then install the new one')
             : tri('نسخهٔ ' + j.version + ' — روی نسخهٔ فعلی نصب می‌شود', 'وەشانی ' + j.version + ' — لەسەر وەشانی ئێستا دادەمەزرێت', 'Version ' + j.version + ' installs over this one')) +
-        '</p><a href="' + (re ? '/app/#android' : (window.ekStore || '') + '/app/' + j.file) + '">' +
+        '</p><a href="' + (re ? '/app/#android' : '/app/' + j.file) + '">' +
         tri('به‌روزرسانی', 'نوێکردنەوە', 'Update') + '</a><button type="button" aria-label="close">' + X('close') + '</button>';
       d.body.appendChild(a); label(chromeLang || cur());
       var bye = function () { ls.set('ek_upd_seen', j.version + '|' + Date.now()); a.remove(); };

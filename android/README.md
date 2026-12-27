@@ -55,8 +55,8 @@ Test on emulators (Android 7 and 13, EICAR test file, a clean file, an app from 
 Author: Omid Dabbaghchi Mokri.
 * **A download link of our own site goes to the phone's browser by name** (`openExternal`, `browser()`). The app owns the
   entekhab.net links (App Links), so without a named browser Android handed the link straight back to the app, over and over:
-  the update button did nothing in any version up to 1.5.0. For those versions the site itself takes the programs from the
-  public repository's address (`OLD` in `assets/chrome.js`). **Keep that part as long as 1.5.0 is in use, and never point a
+  the update button did nothing in any version up to 1.5.0. For those versions the page fetches the newer app and saves it
+  with the app's own «Save as» window (`OLD` in `assets/chrome.js`). **Keep that part as long as 1.5.0 is in use, and never point a
   download inside the app at an address the app claims without naming the browser.**
 * **Files a page makes** (CSV, backup, picture, calendar) are kept in the page for a moment (`HOOK`, `__ekb`): the site's
   security policy refuses `fetch('blob:…')`, so 1.5.0 could not save them. `OLD` in `assets/chrome.js` cures that too.
