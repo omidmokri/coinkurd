@@ -41,7 +41,7 @@ jobs:
           cp /tmp/bo/entekhab-v1.5.0.apk /tmp/o.apk; cp /tmp/bn/entekhab-v1.6.0.apk /tmp/n.apk
       - name: The site for the emulator
         run: |
-          nohup python3 android/files-test-server.py > /tmp/server.log 2>&1 &
+          nohup python3 android/files-test-server.py > /tmp/server.err 2>&1 &
           sleep 3; curl -sk 'https://127.0.0.1:8443/market/?t=1' | grep -c TESTPAGE
       - name: On the emulator
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d  # v2.38.0, by its commit: a moved tag cannot bring other code in
@@ -52,4 +52,4 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: python3 android/files-test.py app/entekhab-v1.5.0.apk /tmp/o.apk /tmp/n.apk ${{ matrix.part }}
+          script: python3 android/files-test.py app/entekhab-v1.5.0.apk /tmp/o.apk /tmp/n.apk ${{ matrix.part }} || (tail -30 /tmp/server.log; exit 1)
