@@ -19,7 +19,13 @@ def ok(c, what, got=""):
 
 
 def get(u):
-    return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 entekhab-ci"}), timeout=60).read()
+    for i in range(4):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 entekhab-ci"}), timeout=60).read()
+        except OSError:                                      # a busy server elsewhere: once more, a little later
+            if i == 3:
+                raise
+            time.sleep(8)
 
 
 def names(u, key=None):
