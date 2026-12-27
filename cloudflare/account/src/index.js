@@ -488,7 +488,8 @@ async function sendMail(env, to, link, lang) {
 }
 
 export default {
-  async scheduled(ev, env, ctx) { ctx.waitUntil(newsRun(S, env).then(r => console.log('newsletter', r))); },
+  async scheduled(ev, env, ctx) { ctx.waitUntil(newsRun(S, env).catch(e => 'broke: ' + String(e && e.message).slice(0, 120))      // how the last round ended stands in al_meta, row 'newsletter'
+    .then(r => env.DB.prepare("INSERT INTO al_meta(k,n,v) VALUES('newsletter',?1,?2) ON CONFLICT(k) DO UPDATE SET n=?1,v=?2").bind(Date.now(), String(r)).run())); },
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (Math.random() < 0.02) ctx.waitUntil(S.sweep(env).then(() => sweepAlerts(env)).catch(() => null));

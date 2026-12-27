@@ -62,7 +62,7 @@ export async function run(S, env) {                  // called by the clock: one
   await env.DB.prepare("DELETE FROM al_meta WHERE (k LIKE 'mail:%' OR k LIKE 'news:%') AND substr(k,6) < ?1").bind(dayOf(Date.now() - 62 * 864e5).slice(0, 7)).run();
   const n = await room(env); if (!n) return 'no room';
   const site = env.SITE_ORIGIN || 'https://entekhab.net', r = await fetch(site + '/data/newsletter.json?t=' + dayOf(Date.now()), { cf: { cacheTtl: 300 } }).catch(() => null), is = r && r.ok ? readIssue(await r.json().catch(() => null)) : null;
-  if (!is) return 'no issue';
+  if (!is) return 'no issue ' + (r ? r.status : 'no answer');
   const rows = (await env.DB.prepare('SELECT id,box,lang,last FROM nl_subs WHERE last<?1 ORDER BY last,created LIMIT ?2').bind(is.id, n).all()).results, go = [];
   for (const x of rows) { const o = await S.open(env, 'news', x.id, x.box).then(JSON.parse).catch(() => null); if (o) go.push([x, o]); }
   if (!go.length) return 'all sent';
