@@ -19,7 +19,28 @@ const WARM_DATA = ['/data/quotes.json', '/data/ticker.json', '/data/indicators.j
   /* Omid's quotes: the line of the day on /me/ and the list on /quotes/ (a language whose file is not there yet is skipped) */
   '/data/quotes/fa.json', '/data/quotes/ckb.json', '/data/quotes/en.json',
   /* the home page asks for the week's posts only when a room opens (index.html beforeRoom): kept here so the archive opens offline too */
-  '/data/meta.json', '/data/post_new.json', '/data/posts_week.json'];
+  '/data/meta.json', '/data/post_new.json', '/data/posts_week.json',
+  /* My space, the live market's first picture, the heatmap, the tools, the academy and the chat's list of places */
+  '/data/market.json', '/data/posts_me.json', '/data/mm.json', '/data/score.json', '/data/last.json', '/data/logos/index.json', '/data/ohlc/index.json',
+  '/data/candles/BTC_1d.json', '/data/candles/BTC_1h.json', '/data/chat/relays.json'];
+/* the scripts and style sheets a page names, in either kind of quotes, wherever they lie on this site (/assets/, /me/, /station/ …;
+   until 2026-12-27 only /assets/ in double quotes was read, and the journal, the board, the station and seven more opened
+   without their scripts). What a script fetches by itself is named here, beside the script that does. */
+const WITH = { '/assets/board/page.js': ['words.js', 'draw.js', 'app.js', 'live.js', 'cloud.js', 'templates.js', 'market.js'] };
+function codeOf(html, page) {
+  const out = [], base = location.origin + page, add = h => {
+    let u; try { u = new URL(h.replace(/&amp;/g, '&'), base); } catch (e) { return; }
+    if (u.origin !== location.origin || !/\.(m?js|css)$/.test(u.pathname) || u.pathname === '/sw.js') return;
+    out.push(u.pathname + u.search);
+    (WITH[u.pathname] || []).forEach(f => out.push(u.pathname.replace(/[^/]+$/, f) + u.search));
+  };
+  for (const x of html.matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)\s*=\s*(["'])([^"'#]+)\1/g)) add(x[2]);
+  for (const x of html.matchAll(/"u":"(\/assets\/[^"#]+)"/g)) add(x[1]);
+  /* the live market's words lie apart by language (scripts/market_words.mjs); the page's own is enough here */
+  const l = (/<html[^>]*\blang=["']?([a-z]+)/.exec(html) || [])[1], w = l && new RegExp('/assets/pro/words-' + l + '\\.js\\?v=\\w+').exec(html);
+  if (w) add(w[0]);
+  return out;
+}
 async function meta(patch) {
   const c = await caches.open(META), r = await c.match(META_KEY);
   let m = {}; try { m = r ? await r.json() : {}; } catch (e) { m = {}; }
@@ -53,10 +74,19 @@ async function warm(force, extra) {
         if (!res.ok || res.type !== 'basic') continue;
         const html = await res.clone().text();
         await pages.put(location.origin + u, res);
-        for (const x of html.matchAll(/(?:(?:src|href)=|"u":)"(\/assets\/[^"#?]+\.(?:js|css))(?:\?[^"]*)?"/g)) subs.add(x[1]);
+        for (const x of codeOf(html, u)) subs.add(x);
       } catch (e) { }
     }
-    for (const u of subs) { try { if (!(await stat.match(location.origin + u))) { const r = await fetch(u); if (r.ok && r.type === 'basic') await stat.put(location.origin + u, r); } } catch (e) { } }
+    /* a file is asked for again when the page names a newer version of it (?v=), so a saved page never meets an older script */
+    const ver = (await meta()).ver || {}, now = {};
+    for (const u of subs) {
+      try {
+        const [f, q] = u.split('?'), k = location.origin + f; now[f] = q || '';
+        if (ver[f] === now[f] && await stat.match(k)) continue;
+        const r = await fetch(u); if (r.ok && r.type === 'basic') await stat.put(k, r); else delete now[f];
+      } catch (e) { delete now[u.split('?')[0]]; }
+    }
+    await meta({ ver: now });
     let gotData = false;
     for (const u of WARM_DATA) { try { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok && r.type === 'basic') { await data.put(location.origin + u, r); gotData = true; } } catch (e) { } }
     await meta(gotData ? { w: Date.now(), t: Date.now() } : { w: Date.now() });
