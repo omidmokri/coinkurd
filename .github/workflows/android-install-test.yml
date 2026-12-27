@@ -41,7 +41,7 @@ jobs:
           profile: ${{ matrix.api == 24 && 'Nexus 5' || 'pixel_6' }}
           ram-size: 4096M
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect ${{ matrix.api != 24 && '-feature -Vulkan' || '' }} -noaudio -no-boot-anim -camera-back none
           script: bash android/install-test.sh app/${{ inputs.old }} app/${{ inputs.new }} /tmp/out-${{ matrix.api }}
       - name: Did the update really go in (an emulator that went offline is no pass)
         run: cat /tmp/out-${{ matrix.api }}/result.txt; grep -q "^update install. Success" /tmp/out-${{ matrix.api }}/result.txt && grep -q "^top activity. net.entekhab.app/" /tmp/out-${{ matrix.api }}/result.txt && grep -q "^crash lines. 0" /tmp/out-${{ matrix.api }}/result.txt
