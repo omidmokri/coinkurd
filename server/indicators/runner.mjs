@@ -464,7 +464,17 @@ function want(s, tf, id, pri = 2, again = false) {                   // pri 2: a
 const DQ = new Map(); let dqBusy = false, dqN = 0;
 const SIG_SYMS = String(process.env.SIG_SYMS || 'BTC,ETH,SOL,BNB,XRP,DOGE,ADA,AVAX,LINK').split(',').map(x => x.trim()).filter(x => MK.SYM_RE.test(x));
 const SIG_IDS = ['kurdistan-roj', 'kurdistan-roj-rsi'];           // the group's other two scripts: long runs from an hour up; on 15 minutes the short run is as good for a signal and always new
-const isFirst = (s, id, tf) => SIG_SYMS.includes(s) && SIG_TFS.includes(tf) && (isDeep(id) || (SIG_IDS.includes(id) && tf !== '15m'));
+// more markets for the group's signals (owner 2026-12-26: gold, UNI, HBAR, ZEC, NEAR, HYPE, ORDI, INJ), read from deep.json: "more":
+// { syms, m15, no }. They are looked at as the first ones are, always after them, so that those get no later. m15: his strategy
+// on 15 minutes too, as far as the server keeps up; no: 'script|market' that is left alone (Omid Dabbaghchi Mokri)
+const SIG_BASE = SIG_SYMS.slice(); DEEP.more = { syms: [], m15: false, no: [] };
+const isMore = s => SIG_SYMS.indexOf(s) >= SIG_BASE.length, sigOff = (s, id, tf) => isMore(s) && (DEEP.more.no.includes(id + '|' + s) || (tf === '15m' && isDeep(id) && !DEEP.more.m15));
+function setMore(m) {
+  const L = (v, ok, n) => (Array.isArray(v) ? [...new Set(v.map(String))].filter(ok).slice(0, n) : []), o = m && typeof m === 'object' ? m : {};
+  DEEP.more = { syms: L(o.syms, x => MK.SYM_RE.test(x) && !SIG_BASE.includes(x), 24), m15: o.m15 === true, no: L(o.no, x => /^[a-z0-9_-]{1,80}\|[A-Z0-9_]{1,24}$/i.test(x), 100) };
+  SIG_SYMS.splice(SIG_BASE.length, SIG_SYMS.length, ...DEEP.more.syms);
+}
+const isFirst = (s, id, tf) => SIG_SYMS.includes(s) && SIG_TFS.includes(tf) && (isDeep(id) || (SIG_IDS.includes(id) && tf !== '15m')) && !sigOff(s, id, tf);
 // A long run takes about 200 seconds, and the group's 9 coins need 27 of them an hour and more: two browsers never caught up,
 // and a 15-minute signal came an hour late (2026-12-25 16:00). Most closed candles bring no trade, so after each one a short
 // look runs first: the same script on the last DEEP.short bars, about 20 seconds. It is never shown and never sent. If its
@@ -567,13 +577,14 @@ async function dqStep() {
       // waited is weighed against the time it takes, so that a day's chart of 20 seconds is not behind many of three minutes; a
       // chart somebody opened and found empty counts five times (Omid Dabbaghchi Mokri, 2026-12-25)
       const quick = q => q.pri >= 3 && runSec(q) <= 60 ? 1 : 0, rank = q => q.pri >= 3 ? wait(q) : (now - q.at) / 1000 / Math.max(10, runSec(q)) * (isNear(q.s) ? 2 : 1) * (q.none ? 5 : 1);
-      l2.sort((a, b) => (b[1].boot | 0) - (a[1].boot | 0) || b[1].pri - a[1].pri || quick(b[1]) - quick(a[1]) || rank(b[1]) - rank(a[1]));
+      l2.sort((a, b) => (b[1].boot | 0) - (a[1].boot | 0) || b[1].pri - a[1].pri || (a[1].pri >= 3 ? isMore(a[1].s) - isMore(b[1].s) : 0) || quick(b[1]) - quick(a[1]) || rank(b[1]) - rank(a[1]));
       // one browser takes every fourth run from the charts open on the site; the other one only when no coin of the group waits
       let pick = ((LN.length === 1 || l.i > 0) && ++dqN % 4 === 0 && l2.find(x => x[1].pri === 2)) || l2[0];
       // the first browser is free again when a quarter of an hour ends, for the short looks of the group's coins
-      if (l.i === 0 && LN.length > 1 && pick[1].pri < 3 && !pick[1].boot) { const left = 900 - (now / 1000) % 900; pick = l2.find(x => x[1].pri >= 3 || runSec(x[1]) * 1.2 < left); if (!pick) continue; }
+      const side = q => q.pri < 3 || (q.pri === 3 && isMore(q.s));
+      if (l.i === 0 && LN.length > 1 && side(pick[1]) && !pick[1].boot) { const left = 900 - (now / 1000) % 900; pick = l2.find(x => !side(x[1]) || runSec(x[1]) * 1.2 < left); if (!pick) continue; }
       // the other one takes what ends before the quarter if there is such a run
-      else if (pick[1].pri < 3 && !pick[1].boot) { const left = 900 - (now / 1000) % 900; pick = l2.find(x => x[1].pri >= 3 || runSec(x[1]) * 1.1 < left) || pick; }
+      else if (side(pick[1]) && !pick[1].boot) { const left = 900 - (now / 1000) % 900; pick = l2.find(x => !side(x[1]) || runSec(x[1]) * 1.1 < left) || pick; }
       const [key, q] = pick;
       l.cur = { s: q.s, tf: q.tf, live: !!q.live, t: now, key, q };
       let r = 0; try { r = await pg.evaluate(([a, b, c, d]) => window.__want ? window.__want(a, b, c, d) : 0, [q.s, q.tf, [q.id], q.pri]); } catch { r = -9; }
@@ -705,15 +716,17 @@ async function warmDeep() {
   const look = async (s, tf, id, again, g) => {
     const e = (await recIdx(s, tf))[id + (again ? DSUF : '')], key = again ? alsoKey(id) : deepKey(), k = s + '|' + tf + '|' + id, need = sigNeed(e, key, k, tf, now); g[1]++;
     if (!need) { g[0]++; return; }
-    if (e && e[0]) late.push(Math.round(now - Math.max(e[0], CHK[k] && CHK[k].a || 0) - 2 * secOf(tf)));
+    // gold: the market was shut when it was last looked at (its night pause, the weekend): again now and then, not every minute
+    if (s.startsWith('FX_')) { const c = CHK[k], a = Math.max(e && e[0] || 0, c && c.a || 0), at = Math.max(e && e[1] || 0, c && c.at || 0); if (a && at >= a + 2 * secOf(tf) + Math.min(secOf(tf), 1800) && now - at < SHUT(tf)) { g[0]++; return; } }
+    if (e && e[0] && !isMore(s)) late.push(Math.round(now - Math.max(e[0], CHK[k] && CHK[k].a || 0) - 2 * secOf(tf)));
     if (need === 's') { const lk = k + (again ? DSUF : ''); const lq = DQ.get(lk); if (!(lq && lq.pri >= 3) && !LN.some(l => l.cur && !l.cur.over && l.cur.key === lk)) wantShort(s, tf, id); return; }   // a long run that waits behind the site's charts does not hold the look back
     if (e && e[2] === key && now - e[1] < 0.6 * secOf(tf)) return;
     want(s, tf, id, 3, again);
   };
-  for (const tf of SIG_TFS) for (const s of SIG_SYMS) for (const id of DEEP_IDS) if (wantable(s, tf)) await look(s, tf, id, false, sig[tf] || (sig[tf] = [0, 0]));
+  for (const tf of SIG_TFS) for (const s of SIG_SYMS) for (const id of DEEP_IDS) if (wantable(s, tf) && !sigOff(s, id, tf)) { const g = tf + (isMore(s) ? ' more' : ''); await look(s, tf, id, false, sig[g] || (sig[g] = [0, 0])); }
   DEEP.sig = sig; DEEP.sigLate = late.length ? Math.max(...late) : 0;
   // the group's other two scripts on the same coins, on 1 hour, 4 hours and the day
-  for (const tf of ['1h', '4h', '1d']) for (const s of SIG_SYMS) for (const id of SIG_IDS) if (isAlso(id) && wantable(s, tf)) await look(s, tf, id, true, sig[tf + ' roj'] || (sig[tf + ' roj'] = [0, 0]));
+  for (const tf of ['1h', '4h', '1d']) for (const s of SIG_SYMS) for (const id of SIG_IDS) if (isAlso(id) && wantable(s, tf) && !sigOff(s, id, tf)) { const g = tf + ' roj' + (isMore(s) ? ' more' : ''); await look(s, tf, id, true, sig[g] || (sig[g] = [0, 0])); }
   // the feed's rows
   const feed = {};
   for (const tf of DEEP.feed.tfs) for (const s of DEEP.feed.syms) for (const id of DEEP.feed.ids) {
@@ -991,6 +1004,7 @@ async function deepCfg() {
     const r = await fetch(DEEP_URL, { signal: AbortSignal.timeout(10000) }); if (!r.ok) return false;
     const j = await r.json(); DEEP.min = n(j.min, 1000, 20000, DEEP.min); DEEP.helpers = n(j.lanes === undefined ? j.helpers : j.lanes, 1, Math.max(1, HELPERS - 2), DEEP.helpers); DEEP.top = n(j.top, 0, 60, DEEP.top); DEEP.ext = n(j.ext, 0, 30000, DEEP.ext); DEEP.ht = n(j.ht, 0, 30000, DEEP.ht); DEEP.rev = n(j.rev, 0, 9999, 0);
     DEEP.live = ls(j.live, DEEP.live); DEEP.also = ls(j.also, DEEP.also).filter(x => !DEEP.live.includes(x)); DEEP.atop = n(j.atop, 0, 30, DEEP.atop); DEEP.mext = n(j.mext, 0, 5000, DEEP.mext); DEEP.renew = j.renew === true; DEEP.short = j.short === 0 ? 0 : n(j.short, 1500, 10000, DEEP.short); DEEP.wide = n(j.wide, 0, 2000, DEEP.wide); DEEP.sht = j.sht === 0 ? 0 : n(j.sht, 1000, 20000, DEEP.sht);
+    setMore(j.more);
     const f = j.feed && typeof j.feed === 'object' ? j.feed : {}, L = (v, ok, m) => (Array.isArray(v) ? [...new Set(v.map(String))].filter(ok).slice(0, m) : []);
     DEEP.feed = { ids: L(f.ids, x => ID_RE.test(x) && !DEEP_IDS.includes(x), 3), tfs: L(f.tfs, x => TFS.includes(x) && secOf(x) >= 14400, 3), syms: L(f.syms, x => MK.SYM_RE.test(x), 40) };
   } catch { }
@@ -1194,7 +1208,7 @@ const api = http.createServer(async (req, res) => {
           let d = null; try { d = all && all[id + DSUF] ? JSON.parse(all[id + DSUF]) : null; } catch { }
           const now = Date.now() / 1000, sec = secOf(tf), n = isLive(id) ? 1 : 2, lb = d ? lastBar(d) : 0, ok = d && ((d.dm | 0) === alsoKey(id) || (d.dm | 0) === alsoKey(id) - 1e8);
           const hot = WARM_SYMS.slice(0, DEEP.atop).includes(s), k = isLive(id) || sec >= 3600 ? n : hot ? 3 : 8;   // 15 minutes: every bar on the two main markets, every two hours on the others
-          if (!ok || lb + k * sec <= now || (isLive(id) && now - (d.r | 0) > Math.max(600, coolOf(tf) / 1000))) if (mayAsk) want(s, tf, id, hot ? 2 : 1, true);
+          if (!ok || (d.dm | 0) !== alsoKey(id) || lb + k * sec <= now || (isLive(id) && now - (d.r | 0) > Math.max(600, coolOf(tf) / 1000))) if (mayAsk) want(s, tf, id, hot ? 2 : 1, true);
           if (ok && lb + n * sec + (isLive(id) ? Math.max(1800, sec) : LATE[tf] || Math.max(7200, sec)) > now) { rec = d; use = id + DSUF; }
         }
         // a newer bar has opened, or the open bar's values are older than the timeframe's cool-down: run it again for this chart
