@@ -93,7 +93,7 @@ with sync_playwright() as pw:
     sw = cx.service_workers[0] if cx.service_workers else cx.wait_for_event("serviceworker", timeout=20000)
     ui = cx.new_page()
     ui.goto(f"chrome-extension://{sw.url.split('/')[2]}/popup.html")
-    ui.evaluate("() => chrome.storage.local.set({ secWant: { guardOn: true } })")
+    ui.evaluate("() => chrome.storage.local.set({ secWant: { guardOn: Date.now() } })")
     ui.evaluate("() => new Promise(r => chrome.runtime.sendMessage({ sec: 'apply' }, r))")
     n = 0
     for _ in range(45):
@@ -110,7 +110,7 @@ with sync_playwright() as pw:
         except Exception:
             pass
         time.sleep(4)
-        t = ui.evaluate("() => chrome.tabs.query({}).then(a => a.map(t => t.url))")
+        t = ui.evaluate("() => chrome.tabs.query({}).then(a => a.map(t => t.url || t.pendingUrl || String()))")
         return any("guard.html" in (x or "") for x in t), t
 
     stop, t = go("plain-page.example")
