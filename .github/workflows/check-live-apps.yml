@@ -9,10 +9,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -q >/dev/null; sudo apt-get install -y -q aapt apksigner libimage-exiftool-perl >/dev/null; python3 live.py
-  update:
+  gone:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy: { fail-fast: false, matrix: { api: [30, 34] } }
+    strategy: { fail-fast: false, matrix: { v: ["1.5.0", "1.6.0"] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -22,10 +22,10 @@ jobs:
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         with:
-          api-level: ${{ matrix.api }}
+          api-level: 34
           arch: x86_64
           target: google_apis
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: python3 -m pip install -q pillow --break-system-packages && python3 update.py
+          script: V=${{ matrix.v }} python3 gone.py
