@@ -35,7 +35,7 @@
 .ms i{font-style:normal;color:var(--o);font-weight:900;font-size:1.3rem}
 .ms h3{margin:6px 0 8px;font-size:1.12rem}
 .ms p{margin:0;line-height:1.95;color:#d4d4cf;font-size:.95rem}
-.ms a{color:var(--o)}
+.ms a,.st-sub a{color:var(--o)}
 .tl{list-style:none;margin:0;padding:0;position:relative}
 .tl:before{content:"";position:absolute;inset-block:6px;inset-inline-start:11px;width:2px;background:linear-gradient(var(--o),rgba(247,147,26,.15))}
 .tl li{position:relative;padding-inline-start:44px;margin:0 0 26px}
@@ -105,6 +105,13 @@
         <a href="https://doi.org/10.5281/zenodo.23794772" target="_blank" rel="noopener">DOI</a>
       </div>
     </div>
+  </section>
+
+  <!-- books of Omid Dabbaghchi Mokri: titles as on their title pages and on his ORCID record -->
+  <section class="st-books" id="books">
+    <h2 data-t="bkT"></h2>
+    <p class="st-sub" data-t="bkS"></p>
+    <div class="ms" id="bk"></div>
   </section>
 
   <section class="st-now">
@@ -186,12 +193,21 @@ Object.assign(I.fa, {
     ['۲ بهمن ۱۳۹۸', 'اولین پست کوین کورد', 'چهارشنبه، ۲ بهمن ۱۳۹۸ (۲۲ ژانویهٔ ۲۰۲۰) کانال آموزشی Coin_Kurd با این پیام شروع شد و از آن روز هر روز و هر ساعت فعال بوده است:', null, 'post'],
     ['۱۳۹۸ تا ۱۴۰۱', 'از کلاس دانشگاه تا هر صفحه‌ای', 'کارگاه‌های پرشماری در دانشگاه کوردستان (سنندج) برگزار شد. وقتی جمع شدن ممکن نبود، کلاس‌ها در چهارچوب قوانین دانشگاه مجازی شدند: Skype، Google Meet، Zoom، Clubhouse، تلگرام و دیسکورد. در همهٔ این سال‌ها، جز روزهای تعطیل، صدا و تصویر چارت را برایتان به‌روز نگه داشتیم.'],
     ['۱۳۹۹ تا ۱۴۰۲', 'خانهٔ موقت', 'در این سال‌ها entekhab.net به صفحهٔ شخصی بنیان‌گذار راه می‌برد: زندگی‌نامه، مقاله‌ها و فهرست منابع کوین کورد.', AR.y01],
-    ['۱۴۰۲', 'کتاب، و بازگشت سایت', 'کتاب «راهنمای تحلیل تکنیکال برای درک بازار رمزارزها» با همکاری دکتر فردین اخلاقیان طاب، رئیس پیشین دانشگاه کردستان، منتشر شد. آذر همان سال سایت با نام «پایگاه تحلیل تکنیکال انتخاب» برگشت: اخبار، آموزش و تحلیل.', AR.y02],
-    ['۱۴۰۵', 'یک سکو، سه زبان، چهار در', 'امروز انتخاب به فارسی، کوردی سورانی و انگلیسی کار می‌کند و از چهار در به آن می‌رسید: سایت، <a href="https://t.me/Kurd_kurdistan_bot" target="_blank" rel="noopener">ربات تلگرام</a>، <a href="/app/">اپلیکیشن اندروید</a> و افزونهٔ کروم و فایرفاکس. دو کتاب دیگر — «درک روند» در ۱۳ جلد و «اطلس سبک‌های معاملاتی و نقاط طلایی» — در دست انتشار است.']
+    ['۱۴۰۲', 'کتاب، و بازگشت سایت', 'کتاب «راهنمای تحلیل تکنیکال برای درک بازار رمز ارزها» با همکاری دکتر فردین اخلاقیان طاب، رئیس پیشین دانشگاه کردستان، منتشر شد. آذر همان سال سایت با نام «پایگاه تحلیل تکنیکال انتخاب» برگشت: اخبار، آموزش و تحلیل.', AR.y02],
+    ['۱۴۰۵', 'یک سکو، سه زبان، چهار در', 'امروز انتخاب به فارسی، کوردی سورانی و انگلیسی کار می‌کند و از چهار در به آن می‌رسید: سایت، <a href="https://t.me/Kurd_kurdistan_bot" target="_blank" rel="noopener">ربات تلگرام</a>، <a href="/app/">اپلیکیشن اندروید</a> و افزونهٔ کروم و فایرفاکس. دو کتاب دیگر — «درک روند» در ۱۳ جلد و «اطلس سبک‌های معاملاتی و نقاط طلایی» — در دست انتشار است. <span>«روژ کردستان» و «ODM» هم نوشته شده‌اند.</span>']
   ],
   firstTr: '',
   fdT: 'پشت این داستان',
-  fd: '<p><b>امید دباغچی مکری</b> — کارشناس ارشد مهندسی کامپیوتر (هوش مصنوعی و رباتیک) از دانشگاه کردستان، بنیان‌گذار آموزشگاه فناوری اطلاعات انتخاب، و نویسندهٔ کتاب «راهنمای تحلیل تکنیکال برای درک بازار رمزارزها» (انتشارات کیان دانش، ۱۴۰۲، ۳۱۵ صفحه). پایان‌نامه‌اش توسعهٔ شاخص قدرت نسبی (RSI) و طراحی استراتژی بر پایهٔ الگوهای پرکاربرد بازار رمزارزها بود. اندیکاتورهای Kurdistani و استراتژی «روژ کردستان» را در TradingView منتشر کرده است.</p>',
+  fd: '<p><b>مهندس امید دباغچی مکری</b> — کارشناس ارشد مهندسی کامپیوتر (هوش مصنوعی و رباتیک) از دانشگاه کردستان، بنیان‌گذار آموزشگاه فناوری اطلاعات انتخاب، و نویسندهٔ کتاب «راهنمای تحلیل تکنیکال برای درک بازار رمز ارزها» (انتشارات کیان دانش، ۱۴۰۲، ۳۱۵ صفحه). پایان‌نامه‌اش توسعهٔ شاخص قدرت نسبی (RSI) و طراحی استراتژی بر پایهٔ الگوهای پرکاربرد بازار رمزارزها بود. اندیکاتورهای Kurdistani و استراتژی «روژ کردستان» را در TradingView منتشر کرده است.</p>',
+  bkT: 'کتاب‌ها',
+  bkS: 'یک کتاب منتشرشده و چهار کتاب تازه که در راه‌اند. این کتاب‌ها در <a href="https://orcid.org/0009-0005-1289-0025" target="_blank" rel="noopener">ORCID</a> هم ثبت شده‌اند.',
+  BK: [
+    ['۰۱', 'روژ کردستان', 'کتاب کامل استراتژی مثلث، تونل و بادی وی، همراه با درک بیت‌کوین. به فارسی، کوردی سورانی و انگلیسی نوشته شده و هنوز منتشر نشده است.'],
+    ['۰۲', 'ODM', 'ذهنیت و ابزار پوزیشن‌گرفتن: از نقشه‌ی معامله تا ژورنال معاملاتی. به فارسی، کوردی سورانی و انگلیسی نوشته شده و هنوز منتشر نشده است.'],
+    ['۰۳', 'مرجع جامع درک روند', 'مبانی، مهندسی، و مرزهای دانستن در پیروی از روند. ۱۳ جلد و ۶۶۶ فصل، به فارسی، کوردی سورانی و انگلیسی؛ در دست انتشار.'],
+    ['۰۴', 'اطلس سبک‌های معاملاتی و نقاط طلایی', 'تشریح ساختاریافتهٔ ۹۰ سبک معاملاتی، شواهد، آزمون و امکان‌سنجی. به فارسی، کوردی سورانی و انگلیسی؛ در دست انتشار.'],
+    ['۰۵', 'راهنمای تحلیل تکنیکال برای درک بازار رمز ارزها', 'با همکاری دکتر فردین اخلاقیان طاب. منتشرشده به فارسی: کیان دانش، تهران، ۱۴۰۲، ۳۱۵ صفحه. شابک <bdi dir="ltr">978-622-5584-45-7</bdi> · <a href="https://doi.org/10.5281/zenodo.23794772" target="_blank" rel="noopener">DOI</a>']
+  ],
   nowT: 'داستان ادامه دارد',
   nowQ: 'رسالت آموزش ما همچنان سر جای خودش است.',
   now: '<p>هر شب از <b>ساعت ۸ به وقت تهران</b> در دیسکورد کوین کورد در خدمت شما هستیم: آموزش بازار، تحلیل زنده و پاسخ به مطالبی که خودتان درخواست می‌کنید. برای هر پرسش یا درخواست ابزار، مستقیم در تلگرام پیام بدهید.</p>',
@@ -234,11 +250,20 @@ Object.assign(I.ckb, {
     ['١٣٩٨ تا ١٤٠١', 'لە پۆلی زانکۆوە تا هەر شاشەیەک', 'چەندین وۆرکشۆپ لە زانکۆی کوردستان (سنە) بەڕێوە چوو. کاتێک کۆبوونەوە نەدەکرا، پۆلەکان لە چوارچێوەی یاساکانی زانکۆدا مەجازی بوون: Skype، Google Meet، Zoom، Clubhouse، تێلێگرام و دیسکۆرد. لە هەموو ئەم ساڵانەدا، جگە لە ڕۆژانی پشوو، دەنگ و وێنەی چارتمان بۆ نوێ کردووەتەوە.'],
     ['١٣٩٩ تا ١٤٠٢', 'ماڵی کاتی', 'لەم ساڵانەدا entekhab.net دەیبردە پەڕەی کەسیی دامەزرێنەر: ژیاننامە، وتارەکان و لیستی سەرچاوەکانی کۆین کورد.', AR.y01],
     ['١٤٠٢', 'کتێب و گەڕانەوەی ماڵپەڕ', 'کتێبی «ڕێنمایی شیکاریی تەکنیکی بۆ تێگەیشتن لە بازاڕی دراوە دیجیتاڵییەکان» بە هاوکاریی دکتۆر فەردین ئەخلاقیان تاب، سەرۆکی پێشووی زانکۆی کوردستان، بڵاو کرایەوە. لە سەرماوەزی هەمان ساڵدا ماڵپەڕەکە بە ناوی «بنکەی شیکاریی تەکنیکیی ئینتیخاب» گەڕایەوە: هەواڵ، فێرکاری و شیکاری.', AR.y02],
-    ['١٤٠٥', 'یەک سەکۆ، سێ زمان، چوار دەرگا', 'ئەمڕۆ ئینتیخاب بە فارسی، کوردیی سۆرانی و ئینگلیزی کار دەکات و لە چوار دەرگاوە دەگەیتە پێی: ماڵپەڕ، <a href="https://t.me/Kurd_kurdistan_bot" target="_blank" rel="noopener">بۆتی تێلێگرام</a>، <a href="/app/">ئەپی ئەندرۆید</a> و پێوەکراوی کرۆم و فایەرفۆکس. دوو کتێبی تر — «تێگەیشتن لە ڕەوت» لە ١٣ بەرگدا و «ئەتڵەسی شێوازەکانی بازرگانی و خاڵە زێڕینەکان» — لە ژێر چاپدان.']
+    ['١٤٠٥', 'یەک سەکۆ، سێ زمان، چوار دەرگا', 'ئەمڕۆ ئینتیخاب بە فارسی، کوردیی سۆرانی و ئینگلیزی کار دەکات و لە چوار دەرگاوە دەگەیتە پێی: ماڵپەڕ، <a href="https://t.me/Kurd_kurdistan_bot" target="_blank" rel="noopener">بۆتی تێلێگرام</a>، <a href="/app/">ئەپی ئەندرۆید</a> و پێوەکراوی کرۆم و فایەرفۆکس. دوو کتێبی تر — «تێگەیشتن لە ڕەوت» لە ١٣ بەرگدا و «ئەتڵەسی شێوازەکانی مامەڵە و خاڵە زێڕینەکان» — لە ژێر چاپدان. <span>«ڕۆژی کوردستان» و «ODM»یش نووسراون.</span>']
   ],
   firstTr: 'بە کوردی: دامەزرێنەرانی کۆین کورد ڕایانگەیاند کە ئەم کەناڵە فێرکارییە بۆ گەشەی داراییی خوێندکارانی زانکۆی کوردستان لەم بارودۆخە ئابوورییە سەختەدا دادەمەزرێنن؛ بە ناوەڕۆکی نوێ و سادە، بازاڕێکی نێودەوڵەتی بە کەمترین مەترسی دەناسێنن، و هەموو وانەکان بێبەرامبەرن — تەنها داوا دەکەن کەناڵەکە بە هاوڕێکانیان بناسێنن.',
   fdT: 'لە پشت ئەم چیرۆکەوە',
-  fd: '<p><b>ئومێد دەباغچی مکری</b> — ماستەر لە ئەندازیاریی کۆمپیوتەر (زیرەکیی دەستکرد و ڕۆبۆتیک) لە زانکۆی کوردستان، دامەزرێنەری فێرگەی تەکنەلۆجیای زانیاریی ئینتیخاب، و نووسەری کتێبی «ڕێنمایی شیکاریی تەکنیکی بۆ تێگەیشتن لە بازاڕی دراوە دیجیتاڵییەکان» (بڵاوکراوەی کیان دانش، ١٤٠٢، ٣١٥ لاپەڕە). نامەی ماستەرەکەی گەشەپێدانی پێوەری هێزی ڕێژەیی (RSI) و دیزاینی ستراتیژی لەسەر بنەمای شێوە باوەکانی بازاڕی دراوە دیجیتاڵییەکان بوو. ئیندیکاتۆرەکانی Kurdistani و ستراتیژیی «ڕۆژی کوردستان»ی لە TradingView بڵاو کردووەتەوە.</p>',
+  fd: '<p><b>ئەندازیار ئومێد دەباغچی مکری</b> — ماستەر لە ئەندازیاریی کۆمپیوتەر (زیرەکیی دەستکرد و ڕۆبۆتیک) لە زانکۆی کوردستان، دامەزرێنەری فێرگەی تەکنەلۆجیای زانیاریی ئینتیخاب، و نووسەری کتێبی «ڕێنمایی شیکاریی تەکنیکی بۆ تێگەیشتن لە بازاڕی دراوە دیجیتاڵییەکان» (بڵاوکراوەی کیان دانش، ١٤٠٢، ٣١٥ لاپەڕە). نامەی ماستەرەکەی گەشەپێدانی پێوەری هێزی ڕێژەیی (RSI) و دیزاینی ستراتیژی لەسەر بنەمای شێوە باوەکانی بازاڕی دراوە دیجیتاڵییەکان بوو. ئیندیکاتۆرەکانی Kurdistani و ستراتیژیی «ڕۆژی کوردستان»ی لە TradingView بڵاو کردووەتەوە.</p>',
+  bkT: 'کتێبەکان',
+  bkS: 'کتێبێکی بڵاوکراوە و چوار کتێبی نوێ کە بە ڕێوەن. ئەم کتێبانە لە <a href="https://orcid.org/0009-0005-1289-0025" target="_blank" rel="noopener">ORCID</a>یش تۆمار کراون.',
+  BK: [
+    ['٠١', 'ڕۆژی کوردستان', 'کتێبی تەواوی ستراتیژیی سێگۆشە، تونێل و بادی ڤی، لەگەڵ تێگەیشتن لە بیتکۆین. بە کوردیی سۆرانی، فارسی و ئینگلیزی نووسراوە و هێشتا بڵاو نەکراوەتەوە.'],
+    ['٠٢', 'ODM', 'زەینیەت و ئامرازی پۆزیشن گرتن: لە نەخشەی مامەڵەوە تا ژورناڵی مامەڵە. بە کوردیی سۆرانی، فارسی و ئینگلیزی نووسراوە و هێشتا بڵاو نەکراوەتەوە.'],
+    ['٠٣', 'سەرچاوەی گشتگیری تێگەیشتن لە ڕەوت', 'بنەماکان، ئەندازیاری، و سنوورەکانی زانین لە شوێنکەوتنی ڕەوتدا. ١٣ بەرگ و ٦٦٦ بەش، بە کوردیی سۆرانی، فارسی و ئینگلیزی؛ لە ژێر چاپدایە.'],
+    ['٠٤', 'ئەتڵەسی شێوازەکانی مامەڵە و خاڵە زێڕینەکان', 'شیکردنەوەیەکی ڕێکخراوی نەوەد شێوازی مامەڵە، بەڵگە، تاقیکردنەوە و توانای جێبەجێکردن. بە کوردیی سۆرانی، فارسی و ئینگلیزی؛ لە ژێر چاپدایە.'],
+    ['٠٥', 'ڕێنمایی شیکاریی تەکنیکی بۆ تێگەیشتن لە بازاڕی دراوە دیجیتاڵییەکان', 'بە هاوکاریی دکتۆر فەردین ئەخلاقیان تاب. بە فارسی بڵاو کراوەتەوە: کیان دانش، تاران، ١٤٠٢، ٣١٥ لاپەڕە. ISBN <bdi dir="ltr">978-622-5584-45-7</bdi> · <a href="https://doi.org/10.5281/zenodo.23794772" target="_blank" rel="noopener">DOI</a>']
+  ],
   nowT: 'چیرۆکەکە بەردەوامە',
   nowQ: 'ئەرکی فێرکردنەکەمان هێشتا لە شوێنی خۆیدایە.',
   now: '<p>هەموو شەوێک لە <b>کاتژمێر ٨ی شەو بە کاتی تاران</b> لە دیسکۆردی کۆین کورد لە خزمەتتاندا دەبین: فێرکردنی بازاڕ، شیکاریی زیندوو و وەڵامدانەوە بەو بابەتانەی خۆتان داوای دەکەن. بۆ هەر پرسیار یان داواکارییەکی ئامراز، ڕاستەوخۆ لە تێلێگرام پەیام بنێرە.</p>',
@@ -280,12 +305,21 @@ Object.assign(I.en, {
     ['22 Jan 2020', 'The first Coin Kurd post', 'On Wednesday, 22 January 2020 (2 Bahman 1398), the Coin_Kurd teaching channel began with this message, and has been active every day and every hour since:', null, 'post'],
     ['2020–2022', 'From a university classroom to every screen', 'Many workshops were held at the University of Kurdistan (Sanandaj). When gathering was not possible, classes moved online within the university’s rules: Skype, Google Meet, Zoom, Clubhouse, Telegram and Discord. Through all these years, apart from holidays, we kept the chart’s sound and picture live for you.'],
     ['2020–2023', 'A temporary home', 'In these years entekhab.net led to the founder’s personal page: a biography, articles and the Coin Kurd list of resources.', AR.y01],
-    ['2023', 'A book, and the site returns', '“A Guide to Technical Analysis for Understanding Cryptocurrency Markets”, co-written with Dr Fardin Akhlaghian Tab, former president of the University of Kurdistan, was published. In December the site returned as “Entekhab Technical Analysis Base”: news, lessons and analysis.', AR.y02],
-    ['2026', 'One platform, three languages, four doors', 'Today Entekhab works in Persian, Sorani Kurdish and English, and you reach it through four doors: the website, the <a href="https://t.me/Kurd_kurdistan_bot" target="_blank" rel="noopener">Telegram bot</a>, the <a href="/app/">Android app</a> and the Chrome and Firefox extension. Two more books — “Understanding the Trend” in 13 volumes and the “Atlas of Trading Styles and Golden Points” — are in press.']
+    ['2023', 'A book, and the site returns', '“Technical Analysis Guide for Understanding the Cryptocurrency Market”, co-written with Dr Fardin Akhlaghian Tab, former president of the University of Kurdistan, was published. In December the site returned as “Entekhab Technical Analysis Base”: news, lessons and analysis.', AR.y02],
+    ['2026', 'One platform, three languages, four doors', 'Today Entekhab works in Persian, Sorani Kurdish and English, and you reach it through four doors: the website, the <a href="https://t.me/Kurd_kurdistan_bot" target="_blank" rel="noopener">Telegram bot</a>, the <a href="/app/">Android app</a> and the Chrome and Firefox extension. Two more books — “Understanding the Trend” in 13 volumes and the “Atlas of Trading Styles and Golden Points” — are in press. <span>“Kurdistan Roj” and “ODM” are written too.</span>']
   ],
   firstTr: 'In English: the founders of Coin Kurd announced this teaching channel to help the students of the University of Kurdistan grow financially in a dire economy — introducing a global market with fresh, simple content and the least possible risk, through introductory and specialised stages. All lessons are free; the only ask is to introduce the channel to friends.',
   fdT: 'Behind the story',
-  fd: '<p><b>Omid Dabbaghchi Mokri</b> — MSc in Computer Engineering (Artificial Intelligence and Robotics) from the University of Kurdistan, founder of the Entekhab IT training institute, and author of “A Guide to Technical Analysis for Understanding Cryptocurrency Markets” (Kian Danesh, 2023, 315 pages). His thesis developed the Relative Strength Index (RSI) and designed strategies around the most common patterns of crypto markets. He publishes the Kurdistani indicators and the “Kurdistan Roj” strategy on TradingView.</p>',
+  fd: '<p><b>Omid Dabbaghchi Mokri</b> — MSc in Computer Engineering (Artificial Intelligence and Robotics) from the University of Kurdistan, founder of the Entekhab IT training institute, and author of “Technical Analysis Guide for Understanding the Cryptocurrency Market” (Kian Danesh, 2023, 315 pages). His thesis developed the Relative Strength Index (RSI) and designed strategies around the most common patterns of crypto markets. He publishes the Kurdistani indicators and the “Kurdistan Roj” strategy on TradingView.</p>',
+  bkT: 'Books',
+  bkS: 'One published book and four new ones on the way. They are also listed on <a href="https://orcid.org/0009-0005-1289-0025" target="_blank" rel="noopener">ORCID</a>.',
+  BK: [
+    ['01', 'Kurdistan Roj', 'The Complete Book of the Triangle, Tunnel, and Body V Strategy, with Understanding Bitcoin. Written in Persian, Sorani Kurdish and English; not published yet.'],
+    ['02', 'ODM', 'The Mindset and Tools of Taking a Position: From Trade Plan to Trading Journal. Written in Persian, Sorani Kurdish and English; not published yet.'],
+    ['03', 'Understanding the Trend', 'Foundations, Engineering, and the Limits of Knowledge in Trend Following. 13 volumes and 666 chapters, in Persian, Sorani Kurdish and English; in press.'],
+    ['04', 'Atlas of Trading Styles and Golden Points', 'A Structured Account of Ninety Trading Styles, with Evidence, Testing, and Feasibility. In Persian, Sorani Kurdish and English; in press.'],
+    ['05', 'Technical Analysis Guide for Understanding the Cryptocurrency Market', 'With Dr Fardin Akhlaghian Tab. Published in Persian: Kian Danesh, Tehran, 2023, 315 pages. ISBN <bdi dir="ltr">978-622-5584-45-7</bdi> · <a href="https://doi.org/10.5281/zenodo.23794772" target="_blank" rel="noopener">DOI</a>']
+  ],
   nowT: 'The story continues',
   nowQ: 'Our mission to teach is still where it was.',
   now: '<p>Every night from <b>8 pm Tehran time</b> we are with you on the Coin Kurd Discord: market lessons, live analysis and answers to the topics you ask for. For any question or tool request, message us directly on Telegram.</p>',
@@ -297,7 +331,7 @@ Object.assign(I.en, {
 
 function render() {
   $('#nums').innerHTML = T('NUMS').map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
-  $('#ms').innerHTML = T('MS').map(([n, h, p]) => `<div><i>${n}</i><h3>${h}</h3><p>${p}</p></div>`).join('');
+  for (const [id, k] of [['#ms', 'MS'], ['#bk', 'BK']]) $(id).innerHTML = T(k).map(([n, h, p]) => `<div><i>${n}</i><h3>${h}</h3><p>${p}</p></div>`).join('');
   $('#tl').innerHTML = T('TL').map(([y, h, p, a, kind]) => `<li><span class="yr">${y}</span><h3>${h}</h3><p>${p}</p>`
     + (kind === 'post' ? `<div class="tg" lang="fa">${esc(FIRST)}<small>Coin_Kurd · 2020-01-22</small></div>` + (T('firstTr') ? `<p class="tg-tr">${T('firstTr')}</p>` : '') : '')
     + (a ? `<a class="arc" href="${a}" target="_blank" rel="noopener">${T('arc')}</a>` : '') + `</li>`).join('');
