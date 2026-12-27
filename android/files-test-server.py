@@ -27,7 +27,8 @@ var A = {
 function pick(acc, many) { var i = document.createElement('input'); i.type = 'file'; i.accept = acc; i.multiple = many; i.onchange = function () {
   say('files', [].map.call(i.files, function (f) { return f.name + ':' + f.size; }).join('|')); }; i.oncancel = function () { say('files', 'cancel'); }; i.click(); }
 function media(o) { navigator.mediaDevices.getUserMedia(o).then(function (m) { say('media', 'given ' + m.getTracks().length); m.getTracks().forEach(function (t) { t.stop(); }); }, function (e) { say('media', e.name); }); }
-document.getElementById('b').onclick = function () { say('tap', 1); try { A[s](); } catch (e) { say('error', e); } };
+addEventListener('click', function (e) { if (e.isTrusted) say('click', e.target.tagName + '#' + e.target.id + '.' + e.target.className + ' ' + e.clientX + ',' + e.clientY); }, true);
+var done = 0; document.getElementById('b').onclick = function () { if (done) return; done = 1; say('tap', 1); try { A[s](); } catch (e) { say('error', e); } };
 try { if (s === 'set') localStorage.setItem('ek_keep', 'yes'); say('ready', localStorage.getItem('ek_keep') + ' ' + navigator.userAgent.match(/EntekhabApp\\S*/)); } catch (e) { say('error', e); }
 </script></body></html>''' % CSP
 class H(http.server.BaseHTTPRequestHandler):

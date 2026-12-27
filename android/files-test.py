@@ -41,11 +41,14 @@ def step(s, page='/market/'):
         time.sleep(1)
     else:
         say(False, f'{s}: the page did not open, in front is {front()}, on the screen {[t for t, _ in nodes() if t][:6]}'); return False
-    time.sleep(1.5); adb('logcat', '-c'); sh('input tap 540 1100')
-    for _ in range(8):
-        if said(s, 'tap'): return True
-        time.sleep(.5)
-    say(False, f'{s}: the press did not reach the page'); return False
+    time.sleep(1.5); adb('logcat', '-c')
+    for n in range(5):
+        sh('input tap 540 1100')
+        for _ in range(6):
+            if said(s, 'tap'): return True
+            time.sleep(.4)
+        h = find(r"(?i)^(wait|close app|got it|ok)$", 1); h and tap(h)      # a slow emulator's own window in front
+    say(False, f'{s}: the press did not reach the page; {said(s, "click")} {[t for t, _ in nodes() if t][:8]}'); return False
 def starts(): return [x[31:300] for x in adb('logcat', '-d').splitlines() if ' START u0 ' in x]
 def save(s, name, body):
     sh(f'rm -f /sdcard/Download/{name}')
@@ -91,7 +94,7 @@ def links():   # the app gets the entekhab.net links, as on a phone with the rea
     print('   entekhab.net opens in', sh("cmd package resolve-activity --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d https://entekhab.net/app/x.apk").split()[-1:])
 
 SW = '--disable-webgl --disable-3d-apis --disable-gpu-rasterization --ignore-certificate-errors --use-fake-device-for-media-stream --host-resolver-rules="MAP entekhab.net 10.0.2.2:8443"'
-open('/tmp/wv', 'w').write('_ ' + SW); adb('push', '/tmp/wv', '/data/local/tmp/webview-command-line'); sh('svc power stayon true')
+open('/tmp/wv', 'w').write('_ ' + SW); adb('push', '/tmp/wv', '/data/local/tmp/webview-command-line'); sh('svc power stayon true; wm dismiss-keyguard; settings put global hide_error_dialogs 1; input keyevent 82')
 print(sh('dumpsys webviewupdate').split('Current WebView package')[-1].splitlines()[0])
 sh('rm -f /sdcard/Download/ek-*')
 part = sys.argv[4] if len(sys.argv) > 4 else 'old,new'
