@@ -9,7 +9,7 @@ def policy():
 CSP = policy()
 PAGE = '''<!doctype html><html lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <meta http-equiv="Content-Security-Policy" content="%s"><script src="/assets/chrome.js"></script></head>
-<body style="margin:0"><div id="b" style="position:fixed;inset:0;z-index:2147483647;background:#123;color:#fff;font:40px sans-serif">TESTPAGE</div>
+<body style="margin:0"><div id="b" style="position:fixed;top:0;left:0;width:100%%;height:100%%;z-index:2147483647;background:#123;color:#fff;font:40px sans-serif">TESTPAGE</div>
 <script>
 var s = new URLSearchParams(location.search).get('s'), say = function (k, v) { fetch('/__t?s=' + s + '&k=' + k + '&v=' + encodeURIComponent(String(v))); };
 document.addEventListener('securitypolicyviolation', function (e) { say('csp', e.violatedDirective + ' ' + e.blockedURI); });
