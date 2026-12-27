@@ -6,7 +6,7 @@
 # script saved there since the last start joins in. If the new version does not come up, the old one is put back.
 # Indicator code stays in the vault; nothing here reads or stores it.
 set -Eeuo pipefail
-COMMIT="94c1bddb080360e4b55f12b08d54d9dd9dca6262"
+COMMIT="142775b242f487a6699fc0952aadf99263850462"
 DIR=/opt/entekhab/indicators
 ok()  { echo "[OK] $*"; }
 say() { echo "[..] $*"; }
@@ -21,7 +21,7 @@ cd "$DIR"
 say "1/3 files"
 OLD="$DIR/old-$(date -u +%Y%m%d-%H%M%S)"; mkdir -p "$OLD"; cp -p runner.mjs markets.mjs corefix.mjs "$OLD/"
 get() { curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/indicators/$1" -o "$1.new" || die "$1 did not download"; echo "$2  $1.new" | sha256sum -c --quiet || { rm -f "$1.new"; die "$1 did not match its checksum"; }; }
-get runner.mjs 175e1e6a543a0f755917c7b87285bc4a82239161092946f05c0956fddb3c5834
+get runner.mjs aca492f562bba25d8d45b39afe46e79198241bc3ec81e58fae0e0c4598831757
 get markets.mjs 2e75e14cc76575e7c098227d968d5825cd12de25c0fd238a64fddcb768b1c7c6
 get corefix.mjs f0aa24e3a2ac27542cb4bcc713d637377085c0b788f8e35da5a7b8fb2eff8479
 mv runner.mjs.new runner.mjs; mv markets.mjs.new markets.mjs; mv corefix.mjs.new corefix.mjs
@@ -74,5 +74,5 @@ else
   for q in IR_GFAYAR IR_GFMESGHAL IR_GFLOTUSS; do n=$(curl -fs -m 15 --compressed "$A/scene/kurdistan-roj?s=$q&tf=1d" 2>/dev/null | jq -r '(.x|length)-1' 2>/dev/null || echo 0); [ "${n:-0}" -ge 900 ] 2>/dev/null && ok "gold fund $q: $n days" || echo "[..] gold fund $q: ${n:-0} days so far; the rest is in the queue"; done
   curl -fs -m 10 "$A/state" | jq -r '.deep.fed // {} | to_entries[] | (if .value[0] == .value[1] then "[OK] " else "[..] " end) + "Kurdistan Eagle 2 " + .key + ": " + (.value[0]|tostring) + " of " + (.value[1]|tostring) + " coins are ready"' || true
 fi
-curl -fs -m 10 "$A/state" | jq -c '{main: .warm.ids, listed: .listed, memMB: .mem, checked: .deep.checked, strategy: {helpers: .deep.helpers, waiting: .deep.wait, openBar: .deep.open, bars: .deep.min, last: .deep.last[-3:], why: .deep.why, crash: .deep.crash, peak: .deep.peak, ms: .deep.page.ms, lanes: .deep.page.lanes, notRun: [(.deep.page.errs // [])[] | [.[0], .[1].k]]}}' || true
+curl -fs -m 10 "$A/state" | jq -c '{main: .warm.ids, listed: .listed, memMB: .mem, checked: .deep.checked, strategy: {helpers: .deep.helpers, waiting: .deep.wait, openBar: .deep.open, bars: .deep.min, last: .deep.last[-3:], why: .deep.why, crash: .deep.crash, before: .deep.before, big: .big, peak: .deep.peak, ms: .deep.page.ms, lanes: .deep.page.lanes, notRun: [(.deep.page.errs // [])[] | [.[0], .[1].k]]}}' || true
 echo "=== DONE markets ==="
