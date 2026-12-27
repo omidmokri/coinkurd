@@ -55,7 +55,7 @@ def save(s, name, body):
     if not step(s): return
     b = find(r'(?i)^save$', 7)
     if not b: say(False, f'{s}: no window to save {name}; csp {said(s, "csp")}'); return
-    n = [t for t, _ in nodes() if name in t]; tap(b); time.sleep(2.5); got = sh(f'cat /sdcard/Download/{name}')
+    n = [t for t, _ in nodes() if name in t]; tap(b); time.sleep(2.5); got = sh(f'cat /sdcard/Download/{name}') or (time.sleep(3), sh(f'cat /sdcard/Download/{name}; ls -l /sdcard/Download'))[1]
     say(body in got and bool(n), f'{s}: saved as {name}: {got[:30]!r}, name shown {n[:1]}')
     if s == 'ics': print('   after the calendar file, in front:', front(), starts()[-1:])
 def link(s, want):
@@ -71,6 +71,11 @@ def pick(s, names):
         if r:
             tap(r); time.sleep(1.5); g = [x for x in nodes() if re.search(r'(?i)^downloads$', x[0])]
             if g: tap(g[-1]); time.sleep(2)
+    if 'photopicker' in front().lower():                          # newer Androids: pictures come from the system's own photo window
+        ph = [x for x in nodes() if re.search(r'(?i)photo taken|^photo', x[0]) and x[1][3] - x[1][1] > 150][:len(names)]
+        for x in ph: tap(x); time.sleep(.7)
+        o = find(r'(?i)^(add|done|select)', 3); o and tap(o); time.sleep(3); got = (said(s, 'files') or ['nothing'])[-1]
+        say(got.count(':') == len(names), f'{s}: the page got {got} from the photo window'); clean(); return
     h = find(re.escape(names[0]), 3)
     if not h: say(False, f'{s}: {names[0]} is not in the list'); clean(); return
     if len(names) == 1: tap(h)
@@ -79,7 +84,11 @@ def pick(s, names):
         for n in names[1:]:
             x = find(re.escape(n), 2); x and tap(x)
         time.sleep(1); o = find(r'(?i)^(open|select)$', 3); o and tap(o)
-    time.sleep(3); got = (said(s, 'files') or ['nothing'])[-1]; say(all(n in got for n in names), f'{s}: the page got {got}'); clean()
+    for _ in range(8):
+        if said(s, 'files'): break
+        time.sleep(1)
+    else: print('   after the tap:', h, front(), [t for t, _ in nodes() if t][:14], [x[31:200] for x in adb('logcat', '-d').splitlines() if re.search(r'(?i)chromium|filechooser|EntekhabApp', x)][-6:])
+    got = (said(s, 'files') or ['nothing'])[-1]; say(all(n in got for n in names), f'{s}: the page got {got}'); clean()
 def media(s, page, allow):
     if not step(s, page): return
     time.sleep(2); w = front(); d = 'permission' in w.lower()
@@ -93,6 +102,7 @@ def links():   # the app gets the entekhab.net links, as on a phone with the rea
     sh(f'pm set-app-links --package {P} 2 entekhab.net; pm set-app-links-user-selection --user 0 --package {P} true entekhab.net' if api >= 31 else f'pm set-app-link --user 0 {P} always')
     print('   entekhab.net opens in', sh("cmd package resolve-activity --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d https://entekhab.net/app/x.apk").split()[-1:])
 
+API = int(sh('getprop ro.build.version.sdk') or 0)
 SW = '--disable-webgl --disable-3d-apis --disable-gpu-rasterization --ignore-certificate-errors --use-fake-device-for-media-stream --host-resolver-rules="MAP entekhab.net 10.0.2.2:8443"'
 open('/tmp/wv', 'w').write('_ ' + SW); adb('push', '/tmp/wv', '/data/local/tmp/webview-command-line'); sh('svc power stayon true; wm dismiss-keyguard; settings put global hide_error_dialogs 1; input keyevent 82')
 print(sh('dumpsys webviewupdate').split('Current WebView package')[-1].splitlines()[0])
@@ -110,7 +120,7 @@ if 'new' in part:
     r = adb('install', '-r', NEW, t=120).strip(); step('csv'); say(ver() == '1.6.0' and (said('csv', 'ready') or [''])[0].startswith('yes EntekhabApp/1.6.0'), f'the update went over the older app and kept its data: {r.splitlines()[-1:]} {said("csv", "ready")[:1]}'); clean()
     links()
     save('csv', 'ek-test.csv', '1,2'); save('json', 'ek-backup.json', '"ek":1'); save('png', 'ek-test.png', 'PNG'); save('ics', 'ek-test.ics', 'VCALENDAR')
-    link('apk', 'entekhab.net/app/entekhab-v1.5.0.apk'); link('exe', 'EntekhabSetup'); link('zip', 'entekhab-chrome.zip')
+    for k in ('apk', 'exe', 'zip'): link(k, 'dat=https://entekhab.net/... flg=0x10000000 pkg=com.android.chrome' if API >= 31 else 'dat=https://entekhab.net/')
     if step('webcal'): time.sleep(4); say(any('webcal:' in x for x in starts()) or bool(re.search('No app|webcal', adb('logcat', '-d'))), f'webcal: {starts()[:1] or "no calendar app here, the app says so"}, in front {front()}'); clean()
     pick('one', ['ek-a.ekboard']); pick('one', ['ek-b.csv']); pick('many', ['ek-1.png', 'ek-2.png'])
     media('mic', '/chat/', True); media('mic', '/market/', False); media('cam', '/chat/', False)

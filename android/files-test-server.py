@@ -20,7 +20,7 @@ var A = {
   png: function () { var c = document.createElement('canvas'); c.width = c.height = 8; link(c.toDataURL('image/png'), 'ek-test.png'); },
   ics: function () { link(URL.createObjectURL(new Blob(['BEGIN:VCALENDAR\\nEND:VCALENDAR\\n'], { type: 'text/calendar' })), 'ek-test.ics'); },
   apk: function () { link('/app/entekhab-v1.5.0.apk'); }, exe: function () { link('/app/windows/EntekhabSetup-x64-1.3.0.exe'); },
-  zip: function () { link('/extension/entekhab-chrome.zip'); }, webcal: function () { link('webcal://data.entekhab.net/data/cal/crypto.ics'); },
+  zip: function () { link('/extension/entekhab-chrome-1.12.0.zip'); }, webcal: function () { link('webcal://data.entekhab.net/data/cal/crypto.ics'); },
   one: function () { pick('.csv,.ekboard,application/json', false); }, many: function () { pick('image/*', true); },
   mic: function () { media({ audio: true }); }, cam: function () { media({ video: true }); }
 };
