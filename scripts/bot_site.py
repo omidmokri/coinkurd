@@ -12,7 +12,7 @@ A new feature of the site: one entry in NEW (newest first, at most ten), nothing
 from bot_i18n import pick
 
 SITE = "https://entekhab.net"
-BROWSER = {"/me/"}                                   # pages with a sign-in
+BROWSER = {"me", "mail"}                             # these need a sign-in, which Google refuses inside Telegram's window
 
 
 def M(fa, ckb, kmr, ar, en):
@@ -21,6 +21,12 @@ def M(fa, ckb, kmr, ar, en):
 
 # (page, icon, name, one line)
 P = {
+    "mail": ("/market/", "📧", M("هشدار چارت با ایمیل", "ئاگادارکەرەوەی چارت بە ئیمەیڵ", "Hişyariya grafîkê bi e-nameyê", "تنبيه الرسم عبر البريد", "Chart alerts by e-mail"),
+             M("در پنجرهٔ هشدار، بخش «خبر دادن»، ایمیلت را یک بار با کد تأیید کن تا هشدار با سایت بسته هم برسد. ورود به «فضای من» لازم دارد.",
+               "لە پەنجەرەی ئاگادارکەرەوەدا ئیمەیڵەکەت جارێک بە کۆد پشتڕاست بکەرەوە، تا ئاگادارکەرەوە بە داخراویی ماڵپەڕیش بگات. چوونەژوورەوەی «بۆشاییی من» پێویستە.",
+               "Di pencereya hişyariyê de e-nameya xwe carekê bi kodê piştrast bike; hişyarî gava malper girtî be jî tê. Têketina «Cihê min» pêwîst e.",
+               "في نافذة التنبيه أكّد بريدك مرة واحدة برمز، فيصلك التنبيه والموقع مغلق أيضًا. يلزم الدخول إلى «مساحتي».",
+               "In the alert window, confirm your address once with a code, and the alert reaches you with the site closed too. Needs a sign-in to My space.")),
     "3d": ("/market/", "🧊", M("بازار سه‌بعدی، تار و پود و جان روند", "بازاڕی سێ‌ڕەهەندی، تان و پۆ و گیانی ڕەوت", "Bazara 3D û mûmên nû", "السوق ثلاثي الأبعاد، السدى واللحمة وحياة الاتجاه", "3D market, Warp and Weft, Trend Life"),
            M("منظره‌ی سه‌بعدی با لایه‌هایی که خودت کم و زیاد می‌کنی، و دو نوع نمودار که فقط اینجا هست.", "دیمەنی سێ‌ڕەهەندی بە چینەکانی کە خۆت کەم و زیادیان دەکەیت، و دوو جۆر چارت کە تەنها لێرە هەن.",
              "Dîmena 3D bi qatên ku tu bi xwe eyar dikî, û du cureyên grafîkê yên tenê li vir.", "مشهد ثلاثي الأبعاد بطبقات تضبطها بنفسك، ونوعان من الرسوم لا يوجدان إلا هنا.", "A 3D view whose layers you set yourself, and two chart types found only here.")),
@@ -61,7 +67,7 @@ P = {
                 "Heft lîstikên 3D bi kaseya 21 Bitcoinan û lîstikek fêrkirina bazirganiyê; belaş û bê pereyê rastîn.", "سبع ألعاب ثلاثية الأبعاد بخزنة ٢١ بيتكوين ولعبة لتعلّم التداول؛ مجانية وبلا مال حقيقي.",
                 "Seven 3D games with a 21-bitcoin vault, and a game that teaches trading; free, with no real money.")),
 }
-NEW = ["apps", "keys", "station", "3d", "board", "journal", "floor", "academy", "trader"]     # newest first
+NEW = ["mail", "apps", "keys", "station", "3d", "board", "journal", "floor", "academy", "trader"]     # newest first
 MINE = ["me", "journal", "floor", "board", "notes", "chat"]
 PAGES = {"new": NEW, "mine": MINE, "station": ["station"], "arcade": ["games"]}
 SITE_PATH = {"new": "/", "mine": "/me/", "station": "/station/", "arcade": "/games/"}
@@ -79,7 +85,7 @@ TXT = {
 def button(k, lang):
     path, ic, name, _ = P[k]
     url = SITE + path
-    return {"text": f"{ic} {pick(name, lang)}"[:60], **({"url": url} if path in BROWSER else {"web_app": {"url": url}})}
+    return {"text": f"{ic} {pick(name, lang)}"[:60], **({"url": url} if k in BROWSER else {"web_app": {"url": url}})}
 
 
 def section(key, lang):
