@@ -24,6 +24,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Base64;
 import android.util.TypedValue;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -56,6 +57,11 @@ import org.chromium.support_lib_boundary.WebauthnSwitch;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.DataInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -139,6 +145,7 @@ public class MainActivity extends Activity implements MeshService.Listener {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        if (saved != null) pendingMime = saved.getString("ekMime");
         try {
             version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
         } catch (Exception ignored) { }
@@ -202,6 +209,7 @@ public class MainActivity extends Activity implements MeshService.Listener {
     @Override
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
+        if (pendingBytes != null) out.putString("ekMime", pendingMime);
         if (web != null) web.saveState(out);
     }
 
@@ -236,10 +244,12 @@ public class MainActivity extends Activity implements MeshService.Listener {
             return;
         }
         if (req == REQ_SAVE) {
-            byte[] bytes = pendingBytes;
+            byte[] bytes = pendingBytes != null ? pendingBytes : readKept();
             pendingBytes = null;
-            if (res == RESULT_OK && data != null && data.getData() != null && bytes != null) {
-                writeTo(data.getData(), bytes);
+            kept().delete();
+            if (res == RESULT_OK && data != null && data.getData() != null) {
+                if (bytes != null) writeTo(data.getData(), bytes);
+                else toast("ذخیره نشد؛ دوباره بزنید · Not saved, press it again");
             }
             return;
         }
@@ -818,6 +828,7 @@ public class MainActivity extends Activity implements MeshService.Listener {
     private void askWhereToSave(byte[] bytes, String name, String mime) {
         pendingBytes = bytes;
         pendingMime = mime;
+        try (OutputStream k = new FileOutputStream(kept())) { k.write(bytes); } catch (Exception ignored) { }
         Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
         i.addCategory(Intent.CATEGORY_OPENABLE);
         i.setType(mime);
@@ -830,23 +841,62 @@ public class MainActivity extends Activity implements MeshService.Listener {
         }
     }
 
-    private void writeTo(Uri target, byte[] bytes) {
-        OutputStream os = null;
-        try {
-            os = getContentResolver().openOutputStream(target);
-            if (os == null) throw new IllegalStateException();
-            os.write(bytes);
-            os.flush();
-            toast("ذخیره شد ✓ Saved");
-            if (pendingMime != null && pendingMime.toLowerCase(Locale.ROOT).startsWith("text/calendar")) {   // a calendar file is of use only once the calendar has it
-                try {
-                    startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(target, "text/calendar").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
-                } catch (Exception ignored) { }
+    /** A copy inside the app while the window for choosing the folder is open: Android may close this screen behind it when
+     *  memory runs short, and the person would be left with an empty file. */
+    private File kept() { return new File(getCacheDir(), "saving.tmp"); }
+
+    private byte[] readKept() {
+        File f = kept();
+        if (!f.isFile() || f.length() > 64L << 20) return null;
+        byte[] b = new byte[(int) f.length()];
+        try (DataInputStream in = new DataInputStream(new FileInputStream(f))) { in.readFully(b); return b; } catch (Exception e) { return null; }
+    }
+
+    /** Written beside the screen's own work and read back by its length: right after the window closes some phones refuse the
+     *  first try, or lose it, and the file stays empty. */
+    private void writeTo(final Uri target, final byte[] bytes) {
+        final String mime = pendingMime == null ? "" : pendingMime.toLowerCase(Locale.ROOT);
+        new Thread(new Runnable() {
+            @Override public void run() {
+                boolean done = false;
+                for (int n = 0; n < 5 && !done; n++) {
+                    try {
+                        if (n > 0) Thread.sleep(400L * n);
+                        try (OutputStream os = getContentResolver().openOutputStream(target, n % 2 == 0 ? "w" : "wt")) {
+                            if (os == null) throw new IllegalStateException("no stream");
+                            os.write(bytes);
+                            os.flush();
+                        }
+                        long got = length(target);                    // -1: a place that can be written but not read back
+                        done = got == bytes.length || got < 0;
+                        if (!done) Log.w("EntekhabSave", "try " + n + ": " + got + " of " + bytes.length);
+                    } catch (Exception e) {
+                        Log.w("EntekhabSave", "try " + n + ": " + e);
+                    }
+                }
+                final boolean ok = done;
+                ui.post(new Runnable() { @Override public void run() { saved(ok, target, mime); } });
             }
-        } catch (Exception e) {
-            toast("ذخیره نشد · Could not save");
-        } finally {
-            if (os != null) try { os.close(); } catch (Exception ignored) { }
+        }).start();
+    }
+
+    /** how many bytes the file really holds; -1 when it cannot be read back */
+    private long length(Uri u) {
+        long n = 0;
+        byte[] b = new byte[1 << 16];
+        try (InputStream in = getContentResolver().openInputStream(u)) {
+            for (int k; in != null && (k = in.read(b)) > 0; ) n += k;
+            return in == null ? -1 : n;
+        } catch (Exception e) { return -1; }
+    }
+
+    private void saved(boolean ok, Uri target, String mime) {
+        if (isFinishing()) return;
+        toast(ok ? "ذخیره شد ✓ Saved" : "ذخیره نشد · Could not save");
+        if (ok && mime.startsWith("text/calendar")) {   // a calendar file is of use only once the calendar has it
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(target, "text/calendar").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
+            } catch (Exception ignored) { }
         }
     }
 

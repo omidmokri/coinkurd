@@ -31,7 +31,7 @@ adb push /tmp/clean.pdf /sdcard/Download/clean.pdf
 
 adb shell am start -n $PKG/.GuardActivity
 sleep 6; shot 1-off
-tap_text "روشن کردن محافظ" || { echo "turn-on button not found"; cp "$OUT/ui.xml" "$OUT/ui-fail.xml"; }
+tap_text "روشن کردن و بررسی همین حالا" || { echo "turn-on button not found"; cp "$OUT/ui.xml" "$OUT/ui-fail.xml"; }
 sleep 8; shot 2-on
 for i in $(seq 1 12); do
   adb shell cmd jobscheduler run -f $PKG 7101 >/dev/null 2>&1 || adb shell cmd jobscheduler run -f $PKG 7102 >/dev/null 2>&1
