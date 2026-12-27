@@ -1,0 +1,2444 @@
+{
+ "slug": "2026-12-27-cross-asset-volatility-divergence-equity-volatility-and-bond-yie",
+ "date": "2026-12-27",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-27T10:22:42+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "VIX",
+  "SPX",
+  "DXY",
+  "GOLD"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-24",
+   "close": 3651.5,
+   "chg_1d": 0.91,
+   "chg_1w": -2.23,
+   "chg_1m": 2.52,
+   "chg_1y": -18.96,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-24",
+   "close": 7430.93,
+   "chg_1d": 0.71,
+   "chg_1w": 3.26,
+   "chg_1m": 3.19,
+   "chg_1y": 7.54,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-24",
+   "close": 106.06,
+   "chg_1d": -0.29,
+   "chg_1w": 0.01,
+   "chg_1m": 2.17,
+   "chg_1y": 8.29,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-24",
+   "close": 14.82,
+   "chg_1d": -5.48,
+   "chg_1w": -27.28,
+   "chg_1m": -47.61,
+   "chg_1y": 4.37,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-24",
+   "close": 5.028,
+   "chg_1d": 0.0,
+   "chg_1w": 1.15,
+   "chg_1m": 2.53,
+   "chg_1y": 20.6,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-22",
+   "close": 5.02,
+   "chg_1m": 0.1,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    []
+   ],
+   [
+    [
+     5,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14,
+     15
+    ]
+   ],
+   [
+    [],
+    [
+     16
+    ],
+    [
+     17,
+     18
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     2,
+     3
+    ],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     17
+    ]
+   ],
+   [
+    [],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     19
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn",
+    "p",
+    "tip"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    5
+   ],
+   [
+    6
+   ],
+   [
+    7
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "14.82 ÷ 5.028",
+      "result": "2.9475",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "100000 × (1.5 ÷ 100)",
+      "result": "1500",
+      "given": {
+       "hypothetical portfolio (USD)": 100000.0,
+       "maximum portfolio risk (%)": 1.5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "14.82 ÷ 5.028",
+      "result": "2.9475",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "14.82 ÷ (1 - (47.61 ÷ 100))",
+      "result": "28.2878",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "50000 ÷ 7430.93",
+      "result": "6.7286",
+      "given": {
+       "hypothetical S&P 500 allocation (USD)": 50000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "10 × 3651.5",
+      "result": "36515",
+      "given": {
+       "hypothetical gold position (ounces)": 10.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Cross-Asset Volatility Divergence: Equity Volatility and Bond Yield Disconnect",
+   "dek": "Learn how to analyze cross-asset volatility decoupling between equity option implied volatility and sovereign bond yields using empirical research and quantitative risk models.",
+   "sections": [
+    {
+     "h": "The Holiday Disconnect: Sub-15 VIX vs. 5% US 10-Year Yields",
+     "t": [
+      "On December 24, 2026, the S&P 500 index reached a daily close of 7430.93 points, while the Volatility Index (VIX) fell to 14.82 points following a 1-month decline of -47.61%.",
+      "Sovereign debt markets show the US 10-year yield closed at 5.028% on December 24, 2026. Furthermore, pricing on Kalshi indicates an 87.2% probability of a 25 basis point Federal Reserve rate hike at the January 27, 2027 meeting, with the target funds rate standing at 4.0–4.25%.",
+      "This contrast creates a pronounced cross-asset pricing disconnect. Comparing the equity volatility gauge directly to sovereign benchmark borrowing costs yields a Volatility-to-Yield Ratio of 2.9475.",
+      "When equity option pricing compresses despite high risk-free interest rates, cross-asset traders monitor the spread between expected short-term stock swings and underlying debt yields to identify regime shifts."
+     ]
+    },
+    {
+     "h": "The Economics of Rate Volatility vs. Equity Volatility Decoupling",
+     "t": [
+      "Implied volatility represents the expected volatility of an underlying financial instrument derived from option prices through an option pricing model. The Volatility Index serves as the market measure of volatility derived from S&P 500 index option prices.",
+      "The yield curve illustrates the relationship between yields and time to maturity for debt instruments of equivalent credit quality, such as US Treasury obligations, with US 10-year yields reaching 5.028%.",
+      "Monetary policy transmission mechanics explain why rising interest rates alter asset prices. Evidence demonstrates that expansionary monetary policy increases ex-post stock returns and that monetary exposure directly influences asset ex-ante returns. Conversely, US monetary policy shocks drive a global financial cycle where monetary tightening contracts global credit provision, shrinks international credit flows, and lowers risky asset prices worldwide.",
+      "Macroeconomic uncertainty can also stem from unexpected systemic events. For instance, private banking projections from Syz Group for 2027 outline potential shock scenarios, including an artificial intelligence cyberattack that disables a major central bank payment system for a full business day or a security exploit on Tether stablecoin infrastructure. Additionally, geopolitical friction, such as US statements regarding Iran on December 24, 2026, highlights potential disruptions to global trade."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Stock-Bond Comovement Under Monetary Tightening",
+     "t": [
+      "Financial literature shows that the correlation between equity and bond returns is dynamic and strongly governed by market uncertainty. Empirical research established a negative relationship between option-implied volatility and the future correlation of stock and Treasury bond returns, demonstrating that stock-bond diversification benefits expand significantly during periods of heightened stock market uncertainty.",
+      "Examining the structural drivers of asset correlations, empirical research found that macroeconomic fundamental variables account for very little of the comovement between stock and bond returns. Instead, liquidity proxies play a dominant role in stock-bond return correlations, whereas the variance premium is the critical factor explaining equity return volatility.",
+      "Long-run predictive patterns in asset classes also display systematic behavior. Research showed that predetermined asset price variables predict future returns across common stocks and default-free bonds. Furthermore, empirical research regarding market contagion confirmed the wake-up call hypothesis, where financial markets reprice asset classes based on underlying domestic economic fundamentals during stress events."
+     ]
+    },
+    {
+     "h": "Quantifying Cross-Asset Risk Premia: The VIX-to-Yield Sensitivity Index",
+     "t": [
+      "To measure cross-asset divergence systematically, traders construct quantitative indicators comparing equity option volatility to fixed-income benchmarks. The primary metric is the Volatility-to-Yield Ratio, calculated by dividing the absolute VIX index level by the 10-year Treasury yield percentage.",
+      "In addition to price ratios, volatility modeling incorporates investor sentiment and search volume data. Empirical research on market forecasting demonstrates that sentiment and attention measures, such as financial keyword search volume and message activity on investment platforms, provide measurable predictive power for realized volatility when integrated with financial predictors.",
+      "Traders monitor cross-market spillovers across multiple asset classes, including foreign exchange and precious metals. On December 24, 2026, COMEX gold futures closed at 3651.5 USD per ounce while the US Dollar Index closed at 106.06 points, providing alternative benchmarks to evaluate cross-asset capital flows alongside equity and fixed-income indicators."
+     ]
+    },
+    {
+     "h": "Worked Example: Stress-Testing a Multi-Asset Portfolio on Today's Figures",
+     "t": [
+      "Consider a quantitative risk evaluation for a multi-asset trading account holding an equity allocation and evaluating current cross-asset divergence metrics.",
+      "First, calculate the maximum allowable risk capital in absolute terms. Multiplying the 100,000 USD account by 1.5% yields a maximum acceptable risk budget of 1500 USD.",
+      "Next, compute the current Volatility-to-Yield Ratio using the VIX reading of 14.82 points and the US 10-year yield of 5.028%. Dividing 14.82 by 5.028 gives a baseline ratio of 2.9475.",
+      "To determine how compressed equity volatility is relative to recent history, compute the prior month VIX baseline before its recorded monthly decline of -47.61%.",
+      "Calculate the unit sizing for a hypothetical S&P 500 allocation of 50,000 USD. Dividing the 50,000 USD capital allocation by the December 24, 2026 close of 7430.93 points yields 6.7286 index units.",
+      "Finally, evaluate an auxiliary gold allocation of 10 ounces against the COMEX futures closing price of 3651.5 USD per ounce. Multiplying 10 ounces by 3651.5 USD per ounce yields a position value of 36515 USD."
+     ]
+    },
+    {
+     "h": "Risk-Management Checklist and Common Positioning Traps",
+     "t": [
+      "Trading during periods of extreme cross-asset disconnect requires strict risk protocols. When implied volatility is low while sovereign interest rates remain elevated, option premiums become inexpensive, but market sensitivity to macroeconomic shocks increases.",
+      "The US 10-year yield closed at 5.028% on December 24, 2026.",
+      "Derivatives traders must account for central bank rate hike expectations. Kalshi market odds indicate a 59.4% probability of a 25 basis point rate hike at the March 17, 2027 Fed meeting, reinforcing that interest rate pressure may persist throughout early 2027.",
+      "Monitor digital asset liquidity and stablecoin sentiment as secondary systemic indicators. For example, Solana traded at 60.46 USD on December 27, 2026, down 17.49% over the preceding month, illustrating how liquidity dynamics vary across speculative asset classes during monetary tightening."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the daily Volatility-to-Yield Ratio by dividing VIX by the benchmark 10-year sovereign bond yield.",
+    "Compare short-term implied volatility against long-term historical volatility to detect option mispricing.",
+    "Verify interest rate futures and prediction market probabilities prior to executing directional equity option strategies.",
+    "Calculate maximum portfolio risk budget in absolute currency terms before taking new asset positions.",
+    "Rebalance multi-asset holdings across equities, sovereign bonds, and precious metals when asset correlations change significantly."
+   ],
+   "mistakes": [
+    "Treating low equity implied volatility as a structural decline in market risk while sovereign bond yields remain elevated.",
+    "Selling naked equity call or put options to capture small option premiums without defining maximum drawdown stop losses.",
+    "Relying entirely on single-asset technical indicators without monitoring cross-market liquidity and credit availability.",
+    "Assuming stock and bond price returns maintain a constant negative correlation during sudden monetary policy shocks."
+   ],
+   "terms": [
+    [
+     "Implied Volatility",
+     "The forward-looking metric derived from option prices that reflects market expectations of future underlying asset price swings."
+    ],
+    [
+     "VIX",
+     "The Chicago Board Options Exchange index that measures market expectations of volatility based on S&P 500 option prices."
+    ],
+    [
+     "Yield Curve",
+     "The visual representation showing the relationship between interest rate yields and maturities for comparable debt securities."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "واگرایی نوسانات میان‌دارایی: واگرایی نوسانات سهام و بازده اوراق قرضه",
+   "dek": "بیاموزید چگونه با استفاده از تحقیقات تجربی و مدل‌های ریسک کمی، واگرایی نوسانات میان‌دارایی را بین نوسانات ضمنی اختیار سهام و بازده اوراق قرضه دولتی تحلیل کنید.",
+   "sections": [
+    {
+     "h": "واگرایی تعطیلات: VIX زیر ۱۵ در برابر بازده ۵ درصدی اوراق ۱۰ ساله آمریکا",
+     "t": [
+      "در ۲۴ دسامبر ۲۰۲۶، شاخص S&P 500 به قیمت پایانی روزانه ۷۴۳۰.۹۳ واحد رسید، در حالی که شاخص نوسانات (VIX) به دنبال کاهش ماهانه ۴۷.۶۱- درصدی، تا ۱۴.۸۲ واحد افت کرد.",
+      "بازارهای اوراق بدهی دولتی نشان می‌دهند که بازده اوراق ۱۰ ساله آمریکا در ۲۴ دسامبر ۲۰۲۶ در سطح ۵.۰۲۸% بسته شد. علاوه بر این، قیمت‌گذاری در Kalshi نشان‌دهنده احتمال ۸۷.۲ درصدی افزایش ۲۵ نقطه پایه‌ای نرخ بهره توسط فدرال رزرو در نشست ۲۷ ژانویه ۲۰۲۷ است، در حالی که نرخ بهره هدف فدرال رزرو در محدوده ۴.۰ تا ۴.۲۵% قرار دارد.",
+      "این تضاد، یک واگرایی شدید در قیمت‌گذاری میان‌دارایی ایجاد می‌کند. مقایسه مستقیم معيار نوسانات سهام با هزینه‌های استقراض شاخص دولتی، «نسبت نوسان به بازده» (Volatility-to-Yield Ratio) ۲.۹۴۷۵ را به دست می‌دهد.",
+      "هنگامی که قیمت‌گذاری اختیار سهام علیرغم نرخ‌های بهره بدون ریسک بالا فشرده می‌شود، معامله‌گران میان‌دارایی اسپرد بین نوسانات کوتاه‌مدت پیش‌بینی‌شده سهام و بازده اوراق بدهی پایه‌ای را زیر نظر می‌گیرند تا تغییرات رژیم بازار را شناسایی کنند."
+     ]
+    },
+    {
+     "h": "اقتصاد نوسانات نرخ بهره در برابر واگرایی نوسانات سهام",
+     "t": [
+      "نوسان ضمنی (Implied volatility) نشان‌دهنده نوسان مورد انتظار یک ابزار مالی پایه‌ای است که از طریق مدل قیمت‌گذاری اختیار معامله و از قیمت‌های اختیار استخراج می‌شود. شاخص نوسانات به‌عنوان معیار بازار برای نوسانات حاصل از قیمت‌های اختیار شاخص S&P 500 عمل می‌کند.",
+      "منحنی بازدهی (Yield curve) رابطه بین بازده و زمان تا سررسید را برای ابزارهای بدهی با کیفیت اعتباری یکسان، مانند اوراق خزانه آمریکا نشان می‌دهد، به‌طوری که بازده اوراق ۱۰ ساله آمریکا به ۵.۰۲۸% رسیده است.",
+      "مکانیسم‌های انتقال سیاست پولی توضیح می‌دهند که چرا افزایش نرخ بهره قیمت دارایی‌ها را تغییر می‌دهد. شواهد نشان می‌دهد که سیاست پولی انبساطی، بازدهی پسین (ex-post) سهام را افزایش می‌دهد و قرار گرفتن در معرض سیاست‌های پولی مستقیماً بر بازدهی پیشین (ex-ante) دارایی‌ها تأثیر می‌گذارد. در مقابل، شوک‌های سیاست پولی آمریکا یک چرخه مالی جهانی را هدایت می‌کند که در آن انقباض پولی باعث کاهش اعطای اعتبارات جهانی، کاهش جریان‌های اعتباری بین‌المللی و کاهش قیمت دارایی‌های پرریسک در سراسر جهان می‌شود.",
+      "عدم قطعیت کلان اقتصادی همچنین می‌تواند ناشی از رویدادهای سیستمی غیرمنتظره باشد. به عنوان مثال، پیش‌بینی‌های بانکداری اختصاصی از Syz Group برای سال ۲۰۲۷، سناریوهای شوک محتمل را ترسیم می‌کند، از جمله یک حمله سایبری مبتنی بر هوش مصنوعی که سیستم پرداخت یک بانک مرکزی بزرگ را برای یک روز کاری کامل از کار می‌اندازد یا یک اکسپلویت امنیتی روی زیرساخت استیبل‌کوین Tether. علاوه بر این، اصطکاک‌های ژئوپلیتیکی، مانند بیانیه‌های آمریکا در مورد ایران در ۲۴ دسامبر ۲۰۲۶، اختلالات احتمالی در تجارت جهانی را برجسته می‌کند."
+     ]
+    },
+    {
+     "h": "شواهد تجربی: هم‌حرکتی سهام و اوراق قرضه در شرایط انقباض پولی",
+     "t": [
+      "ادبیات مالی نشان می‌دهد که همبستگی بین بازده سهام و اوراق قرضه پویا است و به شدت تحت تأثیر عدم قطعیت بازار قرار دارد. تحقیقات تجربی یک رابطه منفی بین نوسانات ضمنی اختیار معامله و همبستگی آینده بازده سهام و اوراق خزانه ایجاد کرده است که نشان می‌دهد مزایای تنوع‌بخشی سهام و اوراق قرضه در دوره‌های افزایش عدم قطعیت در بازار سهام به میزان قابل توجهی گسترش می‌یابد.",
+      "با بررسی محرک‌های ساختاری همبستگی دارایی‌ها، تحقیقات تجربی نشان داد که متغیرهای بنيادين کلان اقتصادی سهم بسیار کمی در هم‌حرکتی بین بازده سهام و اوراق قرضه دارند. در عوض، متغیرهای جایگزین نقدشوندگی نقش غالب را در همبستگی بازده سهام و اوراق قرضه ایفا می‌کنند، در حالی که پرمیوم واریانس عامل کلیدی توضیح‌دهنده نوسانات بازده سهام است.",
+      "الگوهای پیش‌بینی بلندمدت در طبقات دارایی نیز رفتار سیستماتیک را نشان می‌دهند. تحقیقات نشان داد که متغیرهای پیش‌تعیین‌شده قیمت دارایی، بازدهی آتی را در میان سهام عادی و اوراق قرضه بدون ریسک نکول پیش‌بینی می‌کنند. علاوه بر این، تحقیقات تجربی در مورد سرایت بازار، فرضیه زنگ هشدار (wake-up call hypothesis) را تأیید کرد، جایی که بازارهای مالی طبقات دارایی را بر اساس متغیرهای بنيادين اقتصادی داخلی در طول رویدادهای پرفشار مجدداً قیمت‌گذاری می‌کنند."
+     ]
+    },
+    {
+     "h": "کمی‌سازی پرمیوم ریسک میان‌دارایی: شاخص حساسیت VIX به بازده",
+     "t": [
+      "برای اندازه‌گیری سیستماتیک واگرایی میان‌دارایی، معامله‌گران نشانگرهای کمی ایجاد می‌کنند که نوسانات اختیار سهام را با شاخص‌های درآمد ثابت مقایسه می‌کند. معیار اصلی «نسبت نوسان به بازده» است که از تقسیم سطح مطلق شاخص VIX بر درصد بازده اوراق ۱۰ ساله خزانه محاسبه می‌شود.",
+      "علاوه بر نسبت‌های قیمت، مدل‌سازی نوسانات شامل داده‌های سنتیمنت سرمایه‌گذاران و حجم جستجو می‌شود. تحقیقات تجربی در مورد پیش‌بینی بازار نشان می‌دهد که معیارهای سنتیمنت و توجه، مانند حجم جستجوی کلمات کلیدی مالی و فعالیت پیام‌ها در پلتفرم‌های سرمایه‌گذاری، هنگام ترکیب با پیش‌بینی‌کننده‌های مالی، قدرت پیش‌بینی قابل اندازه‌گیری را برای نوسانات تحقق‌یافته فراهم می‌کنند.",
+      "معامله‌گران سرایت بین‌بازاری (spillover) را در چندین طبقه دارایی، از جمله ارزهای خارجی و فلزات گرانبها زیر نظر دارند. در ۲۴ دسامبر ۲۰۲۶، معاملات آتی طلای COMEX در قیمت ۳۶۵۱.۵ دلار در هر اونس بسته شد در حالی که شاخص دلار آمریکا در ۱۰۶.۰۶ واحد بسته شد، که بنچمارک‌های جایگزینی را برای ارزیابی جریان‌های سرمایه میان‌دارایی در کنار شاخص‌های سهام و درآمد ثابت ارائه می‌دهد."
+     ]
+    },
+    {
+     "h": "نمونه عملی: آزمون فشار (Stress-Test) یک سبد چنددارایی بر اساس آمارهای امروز",
+     "t": [
+      "ارزیابی ریسک کمی را برای یک حساب معاملاتی چنددارایی که دارای تخصیص سهام است و معیارهای فعلی واگرایی میان‌دارایی را ارزیابی می‌کند، در نظر بگیرید.",
+      "ابتدا، حداکثر سرمایه در معرض ریسک مجاز را به صورت مطلق محاسبه کنید. ضرب حساب ۱۰۰,۰۰۰ دلاری در ۱.۵%، حداکثر بودجه ریسک قابل قبول ۱۵۰۰ دلار را به دست می‌دهد.",
+      "سپس، نسبت نوسان به بازده فعلی را با استفاده از عدد VIX یعنی ۱۴.۸۲ واحد و بازده اوراق ۱۰ ساله آمریکا یعنی ۵.۰۲۸% محاسبه کنید. تقسیم ۱۴.۸۲ بر ۵.۰۲۸ نسبت پایه ۲.۹۴۷۵ را به دست می‌دهد.",
+      "برای تعیین میزان فشرده شدن نوسانات سهام نسبت به تاریخچه اخیر، مبنای VIX ماه قبل را قبل از کاهش ثبت شده ماهانه ۴۷.۶۱- درصدی آن محاسبه کنید.",
+      "حجم واحد را برای تخصیص فرضی ۵۰,۰۰۰ دلاری به S&P 500 محاسبه کنید. تقسیم سرمایه ۵۰,۰۰۰ دلاری تخصیص‌یافته بر قیمت پایانی ۲۴ دسامبر ۲۰۲۶ یعنی ۷۴۳۰.۹۳ واحد، ۶.۷۲۸۶ واحد شاخص به دست می‌دهد.",
+      "در نهایت، تخصیص کمکی ۱۰ اونس طلا را در برابر قیمت پایانی معاملات آتی COMEX یعنی ۳۶۵۱.۵ دلار در هر اونس ارزیابی کنید. ضرب ۱۰ اونس در ۳۶۵۱.۵ دلار در هر اونس، ارزش پوزیشن ۳۶۵۱۵ دلار را به دست می‌دهد."
+     ]
+    },
+    {
+     "h": "چک‌لیست مدیریت ریسک و تله‌های رایج پوزیشن‌گیری",
+     "t": [
+      "معامله در دوره‌های واگرایی شدید میان‌دارایی نیازمند پروتکل‌های ریسک سخت‌گیرانه است. زمانی که نوسانات ضمنی پایین است اما نرخ‌های بهره دولتی بالا باقی می‌مانند، پرمیوم اختیار معامله ارزان می‌شود، اما حساسیت بازار به شوک‌های کلان اقتصادی افزایش می‌یابد.",
+      "بازده اوراق ۱۰ ساله آمریکا در ۲۴ دسامبر ۲۰۲۶ در سطح ۵.۰۲۸% بسته شد.",
+      "معامله‌گران مشتقه باید انتظارات مربوط به افزایش نرخ بهره بانک مرکزی را لحاظ کنند. شانس بازار Kalshi نشان‌دهنده احتمال ۵۹.۴ درصدی افزایش ۲۵ نقطه پایه‌ای نرخ بهره در نشست ۱۷ مارس ۲۰۲۷ فدرال رزرو است، که تأکید می‌کند فشار نرخ بهره ممکن است در اوایل سال ۲۰۲۷ ادامه یابد.",
+      "نقدشوندگی دارایی‌های دیجیتال و سنتیمنت استیبل‌کوین‌ها را به عنوان شاخص‌های سیستمی ثانویه زیر نظر بگیرید. به عنوان مثال، Solana در ۲۷ دسامبر ۲۰۲۶ در قیمت ۶۰.۴۶ دلار معامله شد که ۱۷.۴۹% نسبت به ماه قبل کاهش داشت، و این نشان می‌دهد که چگونه دینامیک نقدشوندگی در میان طبقات دارایی‌های گمانه‌زنی در طول انقباض پولی متفاوت است."
+     ]
+    }
+   ],
+   "checklist": [
+    "نسبت روزانه نوسان به بازده را از تقسیم VIX بر بازده اوراق قرضه دولتی ۱۰ ساله بنچمارک محاسبه کنید.",
+    "نوسان ضمنی کوتاه‌مدت را با نوسان تاریخی بلندمدت مقایسه کنید تا قیمت‌گذاری نادرست اختیار معامله را شناسایی کنید.",
+    "قبل از اجرای استراتژی‌های جهتی اختیار سهام، معاملات آتی نرخ بهره و احتمالات بازار پیش‌بینی را تأیید کنید.",
+    "قبل از اتخاذ پوزیشن‌های جدید دارایی، حداکثر بودجه ریسک سبد را به صورت مطلق محاسبه کنید.",
+    "هنگامی که همبستگی دارایی‌ها به طور قابل توجهی تغییر می‌کند، دارایی‌های چنددارایی را میان سهام، اوراق قرضه دولتی و فلزات گرانبها بازتنظیم (Rebalance) کنید."
+   ],
+   "mistakes": [
+    "تلقی نوسانات ضمنی پایین سهام به عنوان کاهش ساختاری ریسک بازار، در حالی که بازده اوراق قرضه دولتی بالا باقی مانده است.",
+    "فروش اختیار معامله خرید (Call) یا فروش (Put) بدون پوشش (Naked) برای کسب پرمیوم‌های کوچک اختیار معامله بدون تعیین حد زیان (Stop-loss) برای حداکثر افت سرمایه (Drawdown).",
+    "اتکای کامل به اندیکاتورهای تکنیکال تک‌دارایی بدون نظارت بر نقدشوندگی بین‌بازاری و دسترسی به اعتبار.",
+    "فرض اینکه بازده قیمت سهام و اوراق قرضه همبستگی منفی ثابت خود را در طول شوک‌های ناگهانی سیاست پولی حفظ می‌کنند."
+   ],
+   "terms": [
+    [
+     "Implied Volatility",
+     "معیار آینده‌نگر استخراج‌شده از قیمت‌های اختیار معامله که منعکس‌کننده انتظارات بازار از نوسانات قیمت دارایی پایه‌ای در آینده است."
+    ],
+    [
+     "VIX",
+     "شاخص بورس اختیار معامله شیکاگو (CBOE) که انتظارات بازار از نوسانات را بر اساس قیمت‌های اختیار معامله شاخص S&P 500 اندازه‌گیری می‌کند."
+    ],
+    [
+     "Yield Curve",
+     "بازنمایی بصری که رابطه بین بازده نرخ بهره و سررسیدها را برای اوراق بدهی قابل مقایسه نشان می‌دهد."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "لێکترابڕانی هەڵبەزودابەزی نێوان سەرمایەکان: جیاوبوونەوەی هەڵبەزودابەزی پشک و قازانجی بەڵگەنامەی قەرز",
+   "dek": "فێربە چۆن ڕاینی جیاوبوونەوەی هەڵبەزودابەزی نێوان سەرمایەکان بکەیت لە نێوان هەڵبەزودابەزی شاراوەی ئۆپشنی پشکەکان و قازانجی بەڵگەنامەی قەرزی حکومی بە بەکارهێنانی توێژینەوەی ئەزموونی و مۆدێلەکانی مەترسی چەندێتی.",
+   "sections": [
+    {
+     "h": "جیاوبوونەوەی کاتی پشووەکان: VIX ی خوار 15 بەرامبەر قازانجی 5%ی 10 ساڵەی ئەمریکا",
+     "t": [
+      "لە کانوونی یەکەمی 24, 2026، پێوەری S&P 500 گەیشتە داخستنی ڕۆژانەی 7430.93 خاڵ، لە کاتێکدا پێوەری هەڵبەزودابەز (VIX) دابەزی بۆ 14.82 خاڵ پاش دابەزینی 1 مانگە بە ڕێژەی -47.61%.",
+      "بازاڕەکانی قەرزی حکومی ئاماژە بەوە دەکەن کە قازانجی 10 ساڵەی ئەمریکا لە کانوونی یەکەمی 24, 2026 لە 5.028% داخرابوو. سەرباری ئەمەش، نرخاندن لەسەر Kalshi ئاماژە بە ئەگەری 87.2% دەکات بۆ بەرزکردنەوەی نرخی سوودی لەلایەن یەدەگی فیدراڵییەوە بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی کانوونی دووەمی 27, 2027، بە ڕێژەی بە ئامانجگیراوی سندوقەکان لە 4.0–4.25%.",
+      "ئەم پێچەوانەییە جیاوبوونەوەیەکی دیاری نرخاندنی نێوان سەرمایەکان دروست دەکات. بەراوردکردنی ڕاستەوخۆی پێوەری هەڵبەزودابەزی پشکەکان بە تێچووی قەرزکردنی پێوەری حکومی، ڕێژەی هەڵبەزودابەز بۆ قازانج بە بڕی 2.9475 دەبەخشێت.",
+      "کاتێک نرخاندنی ئۆپشنی پشکەکان دەپەستێورێت لەگەڵ بوونی نرخی سوودی بەبێ مەترسی بەرز، مامەڵەکارانی نێوان سەرمایەکان چاودێری جیاوازی نێوان گۆڕانکارییە کورتخایەنە چاوەڕوانکراوەکانی پشکەکان و قازانجی قەرزی بنەڕەتی دەکەن بۆ دەستنیشانکردنی گۆڕانکارییەکانی ڕژێم."
+     ]
+    },
+    {
+     "h": "ئابووری هەڵبەزودابەزی نرخی سوود بەرامبەر لێکترابڕانی هەڵبەزودابەزی پشکەکان",
+     "t": [
+      "هەڵبەزودابەزی شاراوە ئاماژەیە بۆ هەڵبەزودابەزی چاوەڕوانکراوی ئامرازێکی دارایی بنەڕەتی کە لە نرخەکانی ئۆپشنەوە ڕامێنراوە لە ڕێگەی مۆدێلی نرخاندنی ئۆپشن. پێوەری هەڵبەزودابەز خزمەت دەکات وەک پێوەری بازاڕ بۆ هەڵبەزودابەز کە لە نرخەکانی ئۆپشنی پێوەری S&P 500 وەرگیراوە.",
+      "کەڤری قازانج پەیوەندی نێوان قازانج و کاتی گەیشتن بە وەعد بۆ ئامرازەکانی قەرز لە هەمان کوالێتی باوەڕپێکراوی نیشان دەدات، وەکو پابەندبوونی گەنجینەی ئەمریکا، کە قازانجی 10 ساڵەی ئەمریکا گەیشتە 5.028%.",
+      "میکانیزمی گواستنەوەی سیاسەتی نەقدی ڕوونی دەکاتەوە کە بۆچی بەرزبوونەوەی نرخی سوود نرخەکانی سەرمایە دەگۆڕێت. بەڵگەکان دەریانخستووە کە سیاسەتی نەقدی فراوانکەر گەڕانەوەی دوایین پشکەکان بەرز دەکاتەوە و بەرکەوتنی نەقدی ڕاستەوخۆ کاریگەری لەسەر گەڕانەوەی پێشوەختەی سەرمایە دەبێت. لە بەرامبەردا، شۆکەکانی سیاسەتی نەقدی ئەمریکا سووڕێکی دارایی جیهانی لێدەکەوێتەوە کە تێیدا توندکردنەوەی نەقدی دابینکردنی قەرزی جیهانی کەم دەکاتەوە، ڕەوتی قەرزی نێودەوڵەتی بچووک دەکاتەوە و نرخەکانی سەرمایەی پڕمەترسی لە سەرانسەری جیهان دادەبەزێنێت.",
+      "ناڕوونی ماکرۆئابووری دەکرێت لە ڕووداوە سیستەمییە چاوەڕواننەکراوەکانیشەوە سەرچاوە بگرێت. بۆ نموونە، پێشبینییەکانی بانکی تایبەتی لە Syz Group بۆ ساڵی 2027 هێڵە گشتییەکانی سیناریۆکانی شۆکی ئەگەری دەخەنە ڕوو، لەوانە هێرشێکی ئەلیکترۆنی زیرەکی دەستکرد کە سیستەمی پێدانی بانکێکی ناوەندی گەورە بۆ یەک ڕۆژی تەواوی کاری لەکار دەخات یان هاوکارییەکی ئاسایشی لەسەر ژێرخانی ستەیبل کۆینی Tether. سەرباری ئەمەش، گرژییە جیۆپۆلیتیکییەکان، وەک لێدوانەکانی ئەمریکا سەبارەت بە ئێران لە کانوونی یەکەمی 24, 2026، تیشک دەخەنە سەر تێکچوونی ئەگەری لە بازرگانی جیهانیدا."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەزموونی: هاوڕێڕەوی پشک و بەڵگەنامەی قەرز لە ژێر توندکردنەوەی نەقدیدا",
+     "t": [
+      "ئەدەبیاتی دارایی دەریخستووە کە هاوبەستەیی نێوان گەڕانەوەی پشک و بەڵگەنامەی قەرز داینامیکییە و بە توندی لەلایەن ناڕوونی بازاڕەوە ئاراستە دەکرێت. توێژینەوەی ئەزموونی پەیوەندییەکی نەرێیی لە نێوان هەڵبەزودابەزی شاراوەی ئۆپشن و هاوبەستەیی داهاتووی گەڕانەوەی پشک و بەڵگەنامەی قەرزی گەنجینە دامەزراندووە، کە دەرسەلمێنێت سوودەکانی هەمەجۆرکردنی پشک و بەڵگەنامەی قەرز بە شێوەیەکی بەرچاو فراوان دەبن لە ماوەکانی بەرزبوونەوەی ناڕوونی بازاڕی پشکدا.",
+      "لە پشکنینی ئاراستەکەرە پێکهاتەیییەکانی هاوبەستەیی سەرمایەکاندا، توێژینەوەی ئەزموونی دەریخست کە گۆڕاوە بنەڕەتییە ماکرۆئابوورییەکان بەشێکی زۆر کەم لە هاوڕێڕەوی نێوان گەڕانەوەی پشک و بەڵگەنامەی قەرز پێکدەهێنن. لە умеستدا، ڕێنیشاندەرەکانی نەقدینە ڕۆڵێکی باڵادەست لە هاوبەستەیی گەڕانەوەی پشک و بەڵگەنامەی قەرزدا دەگێڕن، لە کاتێکدا پریمیۆمی ڤاریانس فاکتەری یەکلاکەرەوەیە بۆ ڕوونکردنەوەی هەڵبەزودابەزی گەڕانەوەی پشکەکان.",
+      "شێوازەکانی پێشبینیپێکەری درێژخایەن لە پۆلەکانی سەرمایەدا ڕەفتاری سیستەمی نیشان دەدەن. توێژینەوەکان دەریانخستووە کە گۆڕاوە دیاریکراوەکانی پێشوەختەی نرخی سەرمایە پێشبینی گەڕانەوەی داهاتوو دەکەن لە سەرانسەری پشکە ئاساییەکان و بەڵگەنامەکانی قەرزی بێ کەموکوڕی. سەرەڕای ئەمەش، توێژینەوەی ئەزموونی سەبارەت بە تەشەنەکردنی بازاڕ فەرزەیی بەئاگاهێنانەوەی پشتڕاستکردەوە، کە تێیدا بازاڕە داراییەکان نرخەکانی پۆلەکانی سەرمایە لەسەر بنەمای بنەما ئابوورییە ناوخۆییەکان لە کاتی ڕووداوەکانی گوشاردا سەرلەنوێ دەنرخێننەوە."
+     ]
+    },
+    {
+     "h": "چەندێتییکردنی پریمیۆمی مەترسی نێوان سەرمایەکان: پێوەری هەستیاری VIX بۆ قازانج",
+     "t": [
+      "بۆ پێوانی جیاوبوونەوەی نێوان سەرمایەکان بە شێوەیەکی سیستەمی، مامەڵەکاران نیشاندەری چەندێتی دروست دەکەن کە هەڵبەزودابەزی ئۆپشنی پشکەکان بە پێوەرەکانی داهاتی جێگیر بەراورد دەکات. پێوەری سەرەکی بریتییە لە ڕێژەی هەڵبەزودابەز بۆ قازانج، کە لە ڕێگەی دابەشکردنی ئاستی ڕەهای پێوەری VIX بەسەر ڕێژەی سەدی قازانجی 10 ساڵەی گەنجینە ئەژمار دەکرێت.",
+      "سەرەڕای ڕێژەکانی نرخ، مۆدێلسازی هەڵبەزودابەز داتا پەیوندییدارەکانی دەروونناسی وەبەرهێنەر و قەبارەی گەڕان لەخۆدەگرێت. توێژینەوەی ئەزموونی لەسەر پێشبینیکردنی بازاڕ دەرسەلمێنێت کە پێوەرەکانی دەروونناسی و سەرنج، وەک قەبارەی گەڕان بۆ وشە کلیلییە داراییەکان و چالاکی پەیامەکان لەسەر سەکۆکانی وەبەرهێنان، دەسەڵاتی پێشبینیکردنی پێوراو بۆ هەڵبەزودابەزی بەدیهاتوو دابین دەکەن کاتێک لەگەڵ پێشبینیکەرە داراییەکاندا یەکدەخرێن.",
+      "مامەڵەکاران چاودێری ڕژانی نێوان بازاڕەکان لە سەرانسەری چەندین پۆلی سەرمایەدا دەکەن، لەوانە دراوی بیانی و کانزا بەنرخەکان. لە کانوونی یەکەمی 24, 2026، گرێبەستە ئایندییەکانی زێڕی COMEX لە 3651.5 USD بۆ هەر ئۆنسەیەک داخران لە کاتێکدا پێوەری دۆلاری ئەمریکی لە 106.06 خاڵ داخرابوو، کە پێوەرگەلی جێگرەوەیان دابین دەکرد بۆ هەڵسەنگاندنی ڕەوتی سەرمایەی نێوان سەرمایەکان لەگەڵ نیشاندەرەکانی پشک و داهاتی جێگیردا."
+     ]
+    },
+    {
+     "h": "نموونەی پرۆسێسکراو: تاقیکردنەوەی گوشاری پۆرتفۆلیۆیەکی فرە سەرمایە لەسەر ژمارەکانی ئەمڕۆ",
+     "t": [
+      "هەڵسەنگاندنی مەترسی چەندێتی لەبەرچاو بگرە بۆ هەژمارێکی مامەڵەکردنی فرە سەرمایە کە دابەشکردنی پشکەکانی ڕاگرتووە و نیشاندەرەکانی جیاوبوونەوەی ئێستای نێوان سەرمایەکان هەڵدەسەنگێنێت.",
+      "یەکەم، ئەژماری زۆرترین سەرمایەی مەترسی ڕێگەپێدراو بکە بە نرخە ڕەهاکان. لێکدانی هەژماری 100,000 USD بە ڕێژەی 1.5% ڕێژەی مەترسی زۆرترین قبوڵکراو بە بڕی 1500 USD بەدەستەوە دەدات.",
+      "دواتر، ڕێژەی ئێستای هەڵبەزودابەز بۆ قازانج ئەژمار بکە بە بەکارهێنانی خوێندنەوەی VIX لە 14.82 خاڵ و قازانجی 10 ساڵەی ئەمریکا لە 5.028%. دابەشکردنی 14.82 بەسەر 5.028 ڕێژەی بنەڕەتی 2.9475 دەبەخشێت.",
+      "بۆ دیاریکردنی ڕێژەی بەستنی هەڵبەزودابەزی پشکەکان بەراورد بە مێژووی دوایی، بنەڕەتی VIXی مانگی پێشوو ئەژمار بکە پێش دابەزینی مانگانەی تۆمارکراوی بە ڕێژەی -47.61%.",
+      "قەبارەی یەکە ئەژمار بکە بۆ دابەشکردنی گریمانەیی S&P 500 بە بڕی 50,000 USD. دابەشکردنی دابەشکردنی سەرمایەی 50,000 USD بەسەر داخرانی کانوونی یەکەمی 24, 2026 لە 7430.93 خاڵ، 6.7286 یەکەی پێوەر بەدەستەوە دەدات.",
+      "لە کۆتاییدا، هەڵسەنگاندن بۆ دابەشکردنی یاریدەدەری زێڕ بکە بە بڕی 10 ئۆنسە بەرامبەر نرخی داخرانی ئایندییەکانی COMEX لە 3651.5 USD بۆ هەر ئۆنسەیەک. لێکدانی 10 ئۆنسە بەسەر 3651.5 USD بۆ هەر ئۆنسەیەک، بەهای پۆزیشنەکە بە بڕی 36515 USD دەبەخشێت."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی بەڕێوەبردنی مەترسی و تەڵە باوەکانی پۆزیشنگرتن",
+     "t": [
+      "مامەڵەکردن لە ماوەکانی جیاوبوونەوەی زۆری نێوان سەرمایەکان پێویستی بە پرۆتۆکۆڵی توندی مەترسی هەیە. کاتێک هەڵبەزودابەزی شاراوە نزمە لە کاتێکدا نرخەکانی سوودی حکومی بە بەرزی دەمێننەوە، پریمیۆمەکانی ئۆپشن هەرزان دەبن، بەڵام هەستیاری بازاڕ بۆ شۆکە ماکرۆئابوورییەکان بەرز دەبێتەوە.",
+      "قازانجی 10 ساڵەی ئەمریکا لە 5.028% لە کانوونی یەکەمی 24, 2026 داخرابوو.",
+      "مامەڵەکارانی داتاشراوەکان دەبێت چاوەڕوانییەکانی بەرزکردنەوەی نرخی سوودی بانکە ناوەندییەکان لەبەرچاو بگرن. ئەگەری بازاڕی Kalshi ئاماژە بە 59.4% دەکات بۆ بەرزکردنەوەی نرخی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی ئازاری 17, 2027ی فیدراڵیدا، کە ئەوە دووپات دەکاتەوە کە گوشاری نرخی سوود دەکرێت لە سەرەتای ساڵی 2027 بەردەوام بێت.",
+      "چاودێری نەقدینەی سەرمایەی دیجیتاڵی و دەروونناسی ستەیبل کۆین بکە وەک نیشاندەری سیستەمی دووەمی. بۆ نموونە، Solana لە 60.46 USD لە کانوونی یەکەمی 27, 2026 مامەڵەی پێوەکرا، کە بە ڕێژەی 17.49% لە ماوەی مانگی ڕابردوودا دابەزیبوو، کە نیشانی دەدات چۆن داینامیکی نەقدینە لە سەرانسەری پۆلەکانی سەرمایەی مەزەندەییدا لە کاتی توندکردنەوەی نەقدیدا دەگۆڕێت."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەژماری ڕێژەی ڕۆژانەی هەڵبەزودابەز بۆ قازانج بکە بە دابەشکردنی VIX بەسەر قازانجی پێوەری 10 ساڵەی بەڵگەنامەی قەرزی حکومی.",
+    "هەڵبەزودابەزی شاراوەی کورتخایەن لەگەڵ هەڵبەزودابەزی مێژوویی درێژخایەن بەراورد بکە بۆ دەستنیشانکردنی هەڵەی نرخاندنی ئۆپشن.",
+    "پشتڕاستکردنەوەی ئایندییەکانی نرخی سوود و ئەگەری بازاڕەکانی پێشبینی بکە پێش جێبەجێکردنی ستراتیجییەکانی ئۆپشنی ئاراستەیی پشکەکان.",
+    "ئەژماری زۆرترین بودجەی مەترسی پۆرتفۆلیۆ بگەڕێنەرەوە بە بڕی دراوی ڕەها پێش وەخستنی پۆزیشنی سەرمایەی نوێ.",
+    "هاوسەنگکردنەوەی داراییەکانی فرە سەرمایە لە سەرانسەری پشکەکان، بەڵگەنامەکانی قەرزی حکومی و کانزا بەنرخەکاندا بکە کاتێک هاوبەستەیی سەرمایەکان بە شێوەیەکی بەرچاو دەگۆڕێت."
+   ],
+   "mistakes": [
+    "مامەڵەکردن لەگەڵ هەڵبەزودابەزی شاراوەی نزمی پشکەکان وەک دابەزینی پێکهاتەیی لە مەترسی بازاڕدا لە کاتێکدا قازانجی بەڵگەنامەی قەرزی حکومی بە بەرزی دەمێنێتەوە.",
+    "فۆڕتکردنی ئۆپشنی کڕین یان فرۆشتنی ڕووتراوی پشکەکان بۆ بەدەستهێنانی پریمیۆمی بچووکی ئۆپشن بەبێ دیاریکردنی وەستانی زیانی زۆرترین دابەزین.",
+    "پشت بەستنی تەواوەتی بە نیشاندەرە تەکنیکییەکانی یەک سەرمایە بەبێ چاودێریکردنی نەقدینەی نێوان بازاڕەکان و بەردەستبوونی قەرز.",
+    "فەرزکردنی ئەوەی کە گەڕانەوەی نرخی پشک و بەڵگەنامەی قەرز هاوبەستەیی نەرێیی نەگۆڕ دەپارێزن لە کاتی شۆکە لەناکاواکانی سیاسەتی نەقدیدا."
+   ],
+   "terms": [
+    [
+     "Implied Volatility",
+     "پێوەری داهاتووبڕوانە کە لە نرخەکانی ئۆپشنەوە وەرگیراوە و ڕەنگدانەوەی چاوەڕوانییەکانی بازاڕە بۆ گۆڕانکارییەکانی داهاتووی نرخی سەرمایەی بنەڕەتی."
+    ],
+    [
+     "VIX",
+     "پێوەری بۆرسەی ئۆپشنی شیکاگۆ کە پێوانی چاوەڕوانییەکانی بازاڕ بۆ هەڵبەزودابەز دەکات لەسەر بنەمای نرخەکانی ئۆپشنی S&P 500."
+    ],
+    [
+     "Yield Curve",
+     "نیشاندانی بینراو کە پەیوەندی نێوان قازانجی نرخی سوود و کاتی گەیشتن بە وەعد بۆ بەڵگەنامەکانی قەرزی بەراوردکراو نیشان دەدات."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7430.93 on 2026-12-24; change over 1 day: 0.71%; change over 1 week: 3.26%; change over 1 month: 3.19%; change over 1 year: 7.54%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-27T10:18:01+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 14.82 on 2026-12-24; change over 1 day: -5.48%; change over 1 week: -27.28%; change over 1 month: -47.61%; change over 1 year: 4.37%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-27T10:18:01+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.028 on 2026-12-24; change over 1 day: 0.0%; change over 1 week: 1.15%; change over 1 month: 2.53%; change over 1 year: 20.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-27T10:18:01+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-27",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 87.2, \"hold\": 10.3, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 59.4, \"hold\": 35.3, \"cut 25bp\": 3.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-27T10:18:21+00:00",
+    "status": 429
+   },
+   "n": 4
+  },
+  {
+   "kind": "ref",
+   "title": "Implied volatility",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Implied_volatility",
+   "date": "2026-11-05",
+   "excerpt": "In financial mathematics, the implied volatility (IV) of an option contract is that value of the volatility of the underlying instrument which, when input in an option pricing model, will return a theoretical value equal to the price of the option. A non-option financial instrument that has embedded optionality, such as an interest rate cap, can also have an implied volatility. Implied volatility, a forward-looking and subjective measure, differs from historical volatility because the latter is calculated from known past returns of a security. Implied volatility is also used as a predictor in models that forecast future realized volatility. To understand where implied volatility stands in terms of the underlying, implied volatility rank is used to understand its implied volatility from a one-year high and low IV.",
+   "checked": {
+    "at": "2026-12-27T10:18:22+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "VIX",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/VIX",
+   "date": "2026-09-10",
+   "excerpt": "VIX is the ticker symbol and popular name for the Chicago Board Options Exchange's CBOE Volatility Index, a popular measure of the stock market's expectation of volatility based on S&P 500 index options. It is calculated and disseminated on a real-time basis by the CBOE, and is often referred to as the fear index or fear gauge.",
+   "checked": {
+    "at": "2026-12-27T10:18:22+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Yield curve",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yield_curve",
+   "date": "2026-12-02",
+   "excerpt": "A yield curve shows the relationship between yields and time to maturity for a set of comparable debt securities. In practice the term usually refers to curves built from a single issuer or market segment so that credit quality and other features are as similar as possible, for example the U.S. Treasury curve for government bonds.",
+   "checked": {
+    "at": "2026-12-27T10:18:22+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "On Stock Market Returns and Monetary Policy",
+   "url": "https://doi.org/10.1111/j.1540-6261.1997.tb04816.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Willem Thorbecke"
+   ],
+   "date": "1997",
+   "cited_by": 1131,
+   "excerpt": "Financial economists have long debated whether monetary policy is neutral. This article addresses this question by examining how stock return data respond to monetary policy shocks. Monetary policy is measured by innovations in the federal funds rate and nonborrowed reserves, by narrative indicators, and by an event study of Federal Reserve policy changes. In every case the evidence indicates that expansionary policy increases ex-post stock returns. Results from estimating a multi-factor model also indicate that exposure to monetary policy increases an asset's ex-ante return.",
+   "checked": {
+    "at": "2026-12-27T10:18:23+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "U.S. Monetary Policy and the Global Financial Cycle",
+   "url": "https://doi.org/10.1093/restud/rdaa019",
+   "publisher": "The Review of Economic Studies",
+   "authors": [
+    "Silvia Miranda‐Agrippino",
+    "Hélène Rey"
+   ],
+   "date": "2020",
+   "cited_by": 1479,
+   "excerpt": "U.S. monetary policy shocks induce comovements in the international financial variables that characterize the “Global Financial Cycle.” A single global factor that explains an important share of the variation of risky asset prices around the world decreases significantly after a U.S. monetary tightening. Monetary contractions in the US lead to significant deleveraging of global financial intermediaries, a decline in the provision of domestic credit globally, strong retrenchments of international credit flows, and tightening of foreign financial conditions. Countries with floating exchange rate regimes are subject to similar financial spillovers.",
+   "checked": {
+    "at": "2026-12-27T10:18:23+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "news",
+   "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
+   "url": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-26",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-26T06:00: An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027. The article's own text: Syz Group’s 10 market scenarios for 2027 include a central bank cyberattack, a UBS move to Miami and weight-loss pills cutting packaged-food demand Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu An artificial intelligence -powered cyberattack on a central bank and UBS moving to Miami are among the 10 potential surprise scenarios Swiss private bank Syz Group imagines for markets in 2027. The lender's annual rundown of \"What if?\" events that could shake financial markets next year ranges from the realistic to the fantastical. Topping the list with a medium probability is an AI-enabled cyberattack taking a major central bank's payments system offline for a full business day, forcing it to inject emergency liquidity into the financial system. \"In 2026, financial regulators became increasingly vocal about the cybersecurity risks posed by artificial intelligence. ... In 2027, these warnings materialize,\" Charles-Henry Monchau, chief investment officer at Syz Group, wrote of the scenario. An alternative possibility involves a hack on Tether 's minting and redemption systems, causing the stablecoin to lose its dollar peg and triggering forced sales of U.S. Treasury bills. Monchau said such an attack…",
+   "checked": {
+    "at": "2026-12-27T10:18:22+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "news",
+   "title": "As Trump again threatens Iran, what are the war’s prospects in 2027?",
+   "url": "https://www.aljazeera.com/news/2026/12/25/as-trump-again-threatens-iran-what-are-the-wars-prospects-in-2027?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-25",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-25T20:12: As Trump again threatens Iran, what are the war’s prospects in 2027?. The article's own text: A likely breakthrough in diplomacy and more negative impacts on global energy trade are some of the predictions. x whatsapp-stroke copylink google Add Al Jazeera on Google info President Donald Trump participates in a call with service members, at the Mar-a-Lago estate in Palm Beach, Florida, December 24, 2026 [Jacquelyn Martin/AP Photo] Published On 25 Dec 2026 25 Dec 2026 United States President Donald Trump has warned that Iran will not be “around too long” if it does not cooperate with Washington. The US leader made the threat during a broadcast on Christmas Eve in which he and First Lady Melania Trump took calls from US service members. “Iran has been decimated,” Trump said, adding that Iran’s navy and air force were destroyed and that the US has the upper hand in the war. “We control the oil in Iran, we control the Hormuz Strait … so they better behave. If they don’t behave, they’re not going to be around too long. Terrible thing to say at Christmas time, but if they don’t behave, they’re not going to be around very long, I can tell you that.” Trump’s warning came just days after his first meeting with new Israeli Prime Minister Gadi Eisenkot. Speaking after their talks at Mar-a-Lago in Florida on Tuesday, Trump reiterated that the US would not allow Iran to acquire a nuclear weapon, but added that there was no “immediate plan” for further action. Iran has not responded…",
+   "checked": {
+    "at": "2026-12-27T10:18:22+00:00",
+    "status": 200
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Stock Market Uncertainty and the Stock-Bond Return Relation",
+   "url": "https://doi.org/10.1017/s0022109000001782",
+   "publisher": "Journal of Financial and Quantitative Analysis",
+   "authors": [
+    "Robert A. Connolly",
+    "Chris T. Stivers",
+    "Licheng Sun"
+   ],
+   "date": "2005",
+   "cited_by": 788,
+   "excerpt": "We examine whether time variation in the comovements of daily stock and Treasury bond returns can be linked to measures of stock market uncertainty, specifically the implied volatility from equity index options and detrended stock turnover. From a forward-looking perspective, we find a negative relation between the uncertainty measures and the future correlation of stock and bond returns. Contemporaneously, we find that bond returns tend to be high (low) relative to stock returns during days when implied volatility increases (decreases) substantially and during days when stock turnover is unexpectedly high (low). Our findings suggest that stock market uncertainty has important cross-market pricing in-fluences and that stock-bond diversification benefits increase with stock market uncertainty.",
+   "checked": {
+    "at": "2026-12-27T10:18:23+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "The Determinants of Stock and Bond Return Comovements",
+   "url": "https://doi.org/10.1093/rfs/hhq014",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Lieven Baele",
+    "Geert Bekaert",
+    "Koen Inghelbrecht"
+   ],
+   "date": "2010",
+   "cited_by": 583,
+   "excerpt": "We study the economic sources of stock-bond return comovements and their time variation using a dynamic factor model. We identify the economic factors employing a semi structural regime-switching model for state variables such as interest rates, inflation, the output gap, and cash flow growth. We also view risk aversion, uncertainty about inflation and output, and liquidity proxies as additional potential factors. We find that macroeconomic fundamentals contribute little to explaining stock and bond return correlations but that other factors, especially liquidity proxies, play a more important role. The macro factors are still important in fitting bond return volatility, whereas the “variance premium” is critical in explaining stock return volatility. However, the factor model primarily fails in fitting covariances.",
+   "checked": {
+    "at": "2026-12-27T10:18:23+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Predicting returns in the stock and bond markets",
+   "url": "https://doi.org/10.1016/0304-405x(86)90070-x",
+   "publisher": "Journal of Financial Economics",
+   "authors": [
+    "Donald B. Keim",
+    "Robert F. Stambaugh"
+   ],
+   "date": "1986",
+   "cited_by": 1936,
+   "excerpt": "Several predetermined variables that reflect levels of bond and stock prices appear to predict returns on common stocks of firms of various sizes, long-term bonds of various default risks, and default-free bonds of various maturities. The returns on small-firm stocks and low-grade bonds are more highly correlated in January than in the rest of the year with previous levels of asset prices, especially prices of small-firm stocks. Seasonality is found in several conditional risk measures, but such seasonality is unlikely to explain, and in some cases is opposite to, the seasonal found in mean returns.",
+   "checked": {
+    "at": "2026-12-27T10:18:23+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "The Global Crisis and Equity Market Contagion",
+   "url": "https://doi.org/10.1111/jofi.12203",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Geert Bekaert",
+    "Michael Ehrmann",
+    "Marcel Fratzscher"
+   ],
+   "date": "2014",
+   "cited_by": 1029,
+   "excerpt": "We analyze the transmission of the 2007 to 2009 financial crisis to 415 country‐industry equity portfolios. We use a factor model to predict crisis returns, defining unexplained increases in factor loadings and residual correlations as indicative of contagion. While we find evidence of contagion from the United States and the global financial sector, the effects are small. By contrast, there has been substantial contagion from domestic markets to individual domestic portfolios, with its severity inversely related to the quality of countries’ economic fundamentals. This confirms the “wake‐up call” hypothesis, with markets focusing more on country‐specific characteristics during the crisis.",
+   "checked": {
+    "at": "2026-12-27T10:18:23+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "The impact of sentiment and attention measures on stock market volatility",
+   "url": "https://doi.org/10.1016/j.ijforecast.2019.05.010",
+   "publisher": "International Journal of Forecasting",
+   "authors": [
+    "Francesco Audrino",
+    "Fabio Sigrist",
+    "Daniele Ballinari"
+   ],
+   "date": "2019",
+   "cited_by": 436,
+   "excerpt": "We analyze the impact of sentiment and attention variables on the stock market volatility by using a novel and extensive dataset that combines social media, news articles, information consumption, and search engine data. We apply a state-of-the-art sentiment classification technique in order to investigate the question of whether sentiment and attention measures contain additional predictive power for realized volatility when controlling for a wide range of economic and financial predictors. Using a penalized regression framework, we identify the most relevant variables to be investors’ attention, as measured by the number of Google searches on financial keywords (e.g. “financial market” and “stock market”), and the daily volume of company-specific short messages posted on StockTwits. In addition, our study shows that attention and sentiment variables are able to improve volatility forecasts significantly, although the magnitudes of the improvements are relatively small from an economic point of view.",
+   "checked": {
+    "at": "2026-12-27T10:18:23+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3651.5 on 2026-12-24; change over 1 day: 0.91%; change over 1 week: -2.23%; change over 1 month: 2.52%; change over 1 year: -18.96%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-27T10:18:00+00:00",
+    "status": 200
+   },
+   "n": 17
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.06 on 2026-12-24; change over 1 day: -0.29%; change over 1 week: 0.01%; change over 1 month: 2.17%; change over 1 year: 8.29%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-27T10:18:01+00:00",
+    "status": 200
+   },
+   "n": 18
+  },
+  {
+   "kind": "news",
+   "title": "Solana co-founder predicts no Fed pivot in 2027, maintains $1 trillion stablecoin forecast",
+   "url": "https://crypto.news/solana-co-founder-anatoly-yakovenko-2027-predictions/",
+   "publisher": "crypto.news",
+   "date": "2026-12-27",
+   "excerpt": "Headline published by crypto.news on 2026-12-27T09:47: Solana co-founder predicts no Fed pivot in 2027, maintains $1 trillion stablecoin forecast. The article's own text: Solana co-founder Anatoly Yakovenko predicts no Fed pivot in 2027, maintains his $1 trillion stablecoin outlook and lowers his humanoid robot forecast. Solana co-founder Anatoly Yakovenko has released his predictions for 2027, maintaining his $1 trillion stablecoin market forecast while anticipating no monetary policy reversal from the Federal Reserve and limited breakthroughs in several emerging technologies. In a December 27 post on X , Yakovenko outlined five predictions covering monetary policy, quantum computing, nuclear fusion, artificial intelligence and humanoid robot shipments. The latest forecasts follow a similar list he published on December 27, 2025, when he predicted that stablecoins would exceed $1 trillion, AI would solve a Millennium Prize Problem and humanoid robot shipments would reach 100,000 units in 2026. Meanwhile, Solana (SOL) was trading at $60.46 on December 27, up 0.63% over the past 24 hours and 1.3% over the previous week. Despite the recent gains, SOL remained down 17.49% over the past month, with a market capitalization of $36.08 billion and daily trading volume of around $877.3 million. Although stablecoins did not initially appear among Yakovenko’s five predictions for 2027, the Solana co-founder subsequently indicated that his previous outlook remained in place. “Those carry forward. $1t stables loading…” Yakovenko wrote in response to a…",
+   "checked": {
+    "at": "2026-12-27T10:18:22+00:00",
+    "status": 200
+   },
+   "n": 19
+  }
+ ],
+ "words": 1094,
+ "read_min": 5,
+ "check": {
+  "supported": 26,
+  "partial": 10,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 2
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ],
+     [
+      "2026-12-22",
+      5.011
+     ],
+     [
+      "2026-12-23",
+      5.028
+     ],
+     [
+      "2026-12-24",
+      5.028
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ],
+     [
+      "2026-12-22",
+      17.35
+     ],
+     [
+      "2026-12-23",
+      15.68
+     ],
+     [
+      "2026-12-24",
+      14.82
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ],
+     [
+      "2026-12-22",
+      7318.07
+     ],
+     [
+      "2026-12-23",
+      7378.44
+     ],
+     [
+      "2026-12-24",
+      7430.93
+     ]
+    ]
+   }
+  ]
+ }
+}
