@@ -202,7 +202,10 @@
   /* clickjacking protection: GitHub Pages cannot send X-Frame-Options / frame-ancestors */
   /* one exception: the site's own TV page (/tv/) shows site pages in a frame of its own */
   var TVF = false; try { TVF = window.top !== window.self && window.top.location.origin === location.origin && /^\/tv\//.test(window.top.location.pathname); } catch (e) { }
+  /* …and Telegram in a browser (web.telegram.org) shows the bot's pages in a frame: only when it is itself the frame's only parent (Omid Dabbaghchi Mokri) */
+  var TGF = false; try { var ao = location.ancestorOrigins; TGF = window.parent === window.top && window.top !== window.self && (ao ? ao.length === 1 && ao[0] === 'https://web.telegram.org' : /^https:\/\/web\.telegram\.org\//.test(d.referrer)); } catch (e) { }
   if (TVF) de.classList.add('ek-tvf');
+  else if (TGF) de.classList.add('ek-tgf');
   else if (window.top !== window.self) { try { window.top.location.href = location.href; } catch (e) { d.body && (d.body.style.display = 'none'); } }
   /* inside one of the apps (Android, Windows, or the iPhone/desktop web app): no "get the app" prompts */
   var UA = navigator.userAgent || '', APP = /EntekhabApp|EntekhabWin/i.test(UA) || navigator.standalone === true || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches);

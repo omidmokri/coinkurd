@@ -22,11 +22,11 @@ const WARM_DATA = ['/data/quotes.json', '/data/ticker.json', '/data/indicators.j
   '/data/meta.json', '/data/post_new.json', '/data/posts_week.json',
   /* My space, the live market's first picture, the heatmap, the tools, the academy and the chat's list of places */
   '/data/market.json', '/data/posts_me.json', '/data/mm.json', '/data/score.json', '/data/last.json', '/data/logos/index.json', '/data/ohlc/index.json',
-  '/data/candles/BTC_1d.json', '/data/candles/BTC_1h.json', '/data/chat/relays.json'];
+  '/data/candles/BTC_1d.json', '/data/candles/BTC_1h.json', '/data/chat/relays.json', '/encyclopedia/index.json', '/encyclopedia/meta.json'];
 /* the scripts and style sheets a page names, in either kind of quotes, wherever they lie on this site (/assets/, /me/, /station/ …;
    until 2026-12-27 only /assets/ in double quotes was read, and the journal, the board, the station and seven more opened
    without their scripts). What a script fetches by itself is named here, beside the script that does. */
-const WITH = { '/assets/board/page.js': ['words.js', 'draw.js', 'app.js', 'live.js', 'cloud.js', 'templates.js', 'market.js'] };
+const WITH = { '/assets/board/page.js': ['words.js', 'draw.js', 'app.js', 'live.js', 'cloud.js', 'templates.js', 'market.js', 'pdf.js'] };
 function codeOf(html, page) {
   const out = [], base = location.origin + page, add = h => {
     let u; try { u = new URL(h.replace(/&amp;/g, '&'), base); } catch (e) { return; }
@@ -120,10 +120,11 @@ self.addEventListener('fetch', e => {
   if (u.origin !== location.origin) return;
   const key = u.origin + u.pathname;                       // ignore ?v= cache-busters so the store stays small
   if (req.mode === 'navigate') { e.respondWith(netFirst(req, PAGES, key, 240, e)); return; }
-  if (u.pathname.startsWith('/data/') && u.pathname.endsWith('.json')) { e.respondWith(netFirst(req, DATA, key, 60, e)); return; }
+  if (/^\/(data|encyclopedia|academy)\//.test(u.pathname) && u.pathname.endsWith('.json')) { e.respondWith(netFirst(req, DATA, key, 60, e)); return; }
   if (/\.(m?js|css|webmanifest)$/.test(u.pathname)) { e.respondWith(netFirst(req, STATIC, key, 500, e)); return; }
+  /* ignoreSearch: the text fonts are kept on install under their address with ?v= */
   if (/\.(webp|png|jpg|jpeg|svg|ico|woff2?)$/.test(u.pathname)) {
-    e.respondWith(caches.open(STATIC).then(c => c.match(key).then(m => m || fetch(req).then(res => { if (res.ok && res.type === 'basic') c.put(key, res.clone()); return res; }))));
+    e.respondWith(caches.open(STATIC).then(c => c.match(key, { ignoreSearch: true }).then(m => m || fetch(req).then(res => { if (res.ok && res.type === 'basic') c.put(key, res.clone()); return res; }))));
   }
 });
 
