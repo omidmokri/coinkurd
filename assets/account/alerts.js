@@ -67,15 +67,18 @@
       if (!any) return; LG.sort(function (x, y) { return y.t - x.t; }); wr(KA, AL); wr('ek_pro_alert_log', LG.slice(0, 200)); try { dispatchEvent(new Event('ek-alerts')); } catch (e) { }
     });
   }
-  /* the page rang an alert: told at once, or kept and told when the network is back (within a day) */
+  /* the page rang an alert: told at once, or kept and told when the network is back (within a day). An alert that rings before the
+     server has heard of it (true the moment it was made, or just changed) carries its own condition along, which is told first */
   function report(a, e) {
     if (!signed() || !dest(a)) return; var S = sent(), q = rd(KQ, []); if (!Array.isArray(q)) q = [];
-    q.push({ u: me(), aid: a.id, g: a.from || a.at, s: e.s, t: e.t, p: e.p }); wr(KQ, q.slice(-60)); if (S.m[a.id] || !a.on) sync(); else soon(50);
+    var x = { u: me(), aid: a.id, g: a.from || a.at, s: e.s, t: e.t, p: e.p }, W = self.ekAlerts.words, w = W && String(S.m[a.id] || '').indexOf(keyOf(a)) !== 0 ? W(a) : null;
+    if (w) x.put = { a: w.a || a, d: dest(a), ct: w.ct, sn: w.sn, nm: a.nm, msg: a.msg };
+    q.push(x); wr(KQ, q.slice(-60)); if (S.m[a.id] || !a.on) sync(); else soon(50);
   }
   function flush() {
     var u = me(), q = rd(KQ, []); if (!Array.isArray(q)) q = []; var mine = q.filter(function (x) { return x && x.u === u && Date.now() - x.t < 864e5; }); if (!mine.length) { if (q.length) wr(KQ, null); return Promise.resolve(); }
-    var b = mine.slice(0, 20);
-    return call('POST', '/report', { ev: b.map(function (x) { return { aid: x.aid, g: x.g, s: x.s, t: x.t, p: x.p }; }) }, true).then(function () {
+    var b = mine.slice(0, 20), put = {}; b.forEach(function (x) { if (x.put) put[x.aid] = x.put; }); put = Object.keys(put).map(function (k) { return put[k]; });
+    return (put.length ? call('POST', '/rules', { put: put, del: [] }) : Promise.resolve()).then(function () { return call('POST', '/report', { ev: b.map(function (x) { return { aid: x.aid, g: x.g, s: x.s, t: x.t, p: x.p }; }) }, true); }).then(function () {
       var n = rd(KQ, []); wr(KQ, (Array.isArray(n) ? n : []).filter(function (x) { return !b.some(function (y) { return y.aid === x.aid && y.s === x.s && y.g === x.g; }); })); tell('fired'); if (mine.length > 20) return flush();
     });
   }
