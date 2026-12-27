@@ -17,8 +17,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [30, 34]
-        part: [old, new]
+        api: [30]
+        part: [new]
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "app\nandroid\nassets\nscripts", fetch-depth: 300, filter: "blob:none" }

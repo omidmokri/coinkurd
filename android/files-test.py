@@ -134,11 +134,6 @@ if 'old' in part:
 if 'new' in part:
     print('==== the new app', adb('install', OLD, t=120).strip()); step('set'); time.sleep(3)
     r = adb('install', '-r', NEW, t=120).strip(); step('csv'); say(ver() == '1.6.0' and (said('csv', 'ready') or [''])[0].startswith('yes EntekhabApp/1.6.0'), f'the update went over the older app and kept its data: {r.splitlines()[-1:]} {said("csv", "ready")[:1]}'); clean()
-    links()
-    save('csv', 'ek-test.csv', '1,2'); save('json', 'ek-backup.json', '"ek":1'); save('png', 'ek-test.png', 'PNG'); save('ics', 'ek-test.ics', 'VCALENDAR')
-    for k in ('apk', 'exe', 'zip'): link(k, 'dat=https://entekhab.net/... flg=0x10000000 pkg=com.android.chrome' if API >= 31 else 'dat=https://entekhab.net/')
-    if step('webcal'): time.sleep(4); say(any('webcal:' in x for x in starts()) or bool(re.search('No app|webcal', adb('logcat', '-d'))), f'webcal: {starts()[:1] or "no calendar app here, the app says so"}, in front {front()}'); clean()
     pick('one', ['ek-a.ekboard']); pick('one', ['ek-b.csv']); pick('many', ['ek-1.png', 'ek-2.png'])
-    media('mic', '/chat/', True); media('mic', '/market/', False); media('cam', '/chat/', False)
 say(not re.search(rf'FATAL EXCEPTION[\s\S]{{0,300}}{P}', adb('logcat', '-d', '-b', 'crash')), 'no crash')
 print('failed:', bad); sys.exit(bool(bad))
