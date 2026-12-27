@@ -341,6 +341,22 @@ def match(x, sc):
     return best
 
 
+def moved_target(tr, sc):
+    """Roj's pattern engine measures its targets anew after a pullback and says so on the chart («↺ PB» after this very break). Gives the
+    target that was reached, as the chart writes it («✓ TP2 …»), only when nothing newer broke since and the exit price really is past it"""
+    m = re.search(r"TP(\d)", str((tr or {}).get("xc") or ""))
+    if not m or not tr.get("xt"):
+        return None
+    L = [(q.get("x") or 0, re.sub("[\u200e\u200f\u2066-\u2069]", "", str(q.get("tx") or "")).strip()) for q in (sc or {}).get("L") or []]
+    if not any(x == tr["et"] and "شکست" in tx for x, tx in L) or any(tr["et"] < x <= tr["xt"] and re.match(r"^[▲▼] \S", tx) and "شکست" in tx for x, tx in L):
+        return None
+    if not any(tr["et"] <= x <= tr["xt"] and tx.startswith("↺ PB") for x, tx in L):
+        return None
+    v = [float(g.group(1)) for _, tx in L for g in [re.match(rf"^✓ TP{m.group(1)}\s+([\d.]*\d)", tx)] if g]
+    up = tr["q"] > 0
+    return v[0] if len(v) == 1 and near(v[0], tr["xp"], 0.02) and (tr["xp"] >= v[0] * (1 - 5e-4) if up else tr["xp"] <= v[0] * (1 + 5e-4)) else None
+
+
 def written(e, sc, et=0, sec=0):
     """the names an indicator writes at the right of its levels, only when its entry line is this very trade's:
     «📍 / 🚦 / ▲» at the entry, then «💰 TP3 …», «💯2», «🛑 …» on the same candle; the place of the name is the level. A pattern's «📍» is the edge that broke,
@@ -449,6 +465,8 @@ def levels(x, tr, sc):
                                     (t["xt"] == tr["xt"] and str(t.get("xi")) > str(tr.get("xi"))))) / total)
     if x["kind"] == "exit" and not o.get("left") or not op:
         o["now"] = None
+    if x["kind"] == "exit" and x["ind"] == ROJ:
+        o["anew"] = moved_target(tr, sc)
     o["rr"] = abs(o["tps"][-1] - e) / abs(e - o["stop"]) if o["tps"] and o["stop"] else None
     return o
 
@@ -607,6 +625,9 @@ def words(x, tr=None, lv=None, entry=None, cur=None):
         if f:
             L.append(f"📍 <b>چرا؟</b> {f}")
             K.append(k)
+            if lv and lv.get("anew"):
+                L.append(f"↺ هدف: <b>{num(lv['anew'])}</b>؛ اندیکاتور بعد از پول‌بک هدف‌ها رو از نو اندازه گرفته.")
+                K.append(f"ئامانج: {num(lv['anew'])}؛ ئیندیکاتۆرەکە دوای گەڕانەوەی نرخ ئامانجەکانی لە نوێ پێواوە.")
         e = (lv or {}).get("entry") or entry
         if e:
             v = pct(x, e)

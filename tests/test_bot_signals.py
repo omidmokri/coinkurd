@@ -264,6 +264,16 @@ ok([B.fits_gold(gd(gx, 10)), B.fits_gold(gd(gx + 14400, 11)), B.fits_gold(gd(gx 
 B.requests.get = rg
 w = B.words(dict(B.events(B.ROJ, B.GOLD, "4h", {"x": [t1, 60, 240], "TR": [T(t1, "MKL", 5)]}, t1 + 9 * H)[0]), None, None)
 ok("طلا" in w and "XAU/USD" in w and "Dukascopy" in w and "USDT" not in w and "s=FX_XAUUSD" in w, "gold's words name the ounce and the source")
+# ---- Roj's targets measured anew after a pullback (ADA 15m, Dec 26 and 27, 2026: the numbers its chart shows)
+tA = {"et": 1798319700, "ep": 0.1263, "q": -1590.4, "ei": "MKS", "ec": "▼ ▱ tunnel", "xt": 1798332300, "xp": 0.1261, "xi": "MKSx", "xc": "TP2 🎯", "pl": 0.117372}
+lA = [{"x": 1798319700, "y": 0.1278, "tx": "▼ ▱ تونل\nشکست تونل"}, {"x": 1798322400, "y": 0.1275, "tx": "↺ PB\nپول‌بک"},
+      {"x": 1798357500, "y": 0.126758, "tx": "✓ TP1  0.1268"}, {"x": 1798357500, "y": 0.126198, "tx": "✓ TP2  0.1262  · ریسک‌فری"}]
+scA = {"x": [1798319700, 60] + [15] * 14, "TR": [tA], "L": lA}
+xA = next(x for x in B.events(B.ROJ, "ADA", "15m", scA, 1798333260) if x["kind"] == "exit")
+w = B.words(xA, tA, B.levels(xA, tA, scA)); sent.append((w,))
+ok("هدف: <b>0.1262</b>" in w and "از نو" in w and "0.1261" in w, "the target that was reached, as the chart writes it after the pullback")
+for name, L_ in (("no pullback", [lA[0]] + lA[2:]), ("a newer break", lA + [{"x": 1798330000, "y": 0.127, "tx": "▲ ▱ تونل\nشکست تونل"}]), ("another trade's break", lA[1:]), ("a target the price did not reach", lA[:3] + [{"x": 1, "y": 0.1253, "tx": "✓ TP2  0.1253"}])):
+    ok("از نو" not in B.words(xA, tA, B.levels(xA, tA, dict(scA, L=L_))), "not said: " + name)
 # ---- the direction of every line
 for w in (q[0] for q in sent):
     for q in vis(w).split("\n"):
