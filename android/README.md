@@ -9,7 +9,8 @@ Users download it from [entekhab.net/app](https://entekhab.net/app/).
   browser or in its own app (Telegram, YouTube, X…). `http://entekhab.net` is upgraded to HTTPS.
 - `intent:`, `javascript:`, `file:`, `content:` and other schemes are refused at top level.
 - No JavaScript bridge (`addJavascriptInterface` is never used).
-- No file/content URL access, no geolocation, camera or microphone, no mixed content, no cleartext.
+- No file/content URL access, no geolocation or camera, no mixed content, no cleartext. The microphone only on `/chat/` and
+  `/board/` (1.6.0), after Android asked the person.
 - TLS errors are never bypassed (`onReceivedSslError` is not overridden, so the load is cancelled).
 - Remote debugging off, third-party cookies off, Safe Browsing on, backups off, tap-jacking filter on.
 - Downloads (JSON backup, PNG/WebM exports) are saved with the system "Save as" dialog (Storage Access Framework).
@@ -48,6 +49,23 @@ notification; `GuardActivity.java` lists it with Uninstall / Delete buttons. Ope
 
 Test on emulators (Android 7 and 13, EICAR test file, a clean file, an app from outside a store):
 `.github/workflows/android-guard-test.yml` with `guard-test.sh`.
+
+## Files, links and the microphone — version 1.6.0
+
+Author: Omid Dabbaghchi Mokri.
+* **A download link of our own site goes to the phone's browser by name** (`openExternal`, `browser()`). The app owns the
+  entekhab.net links (App Links), so without a named browser Android handed the link straight back to the app, over and over:
+  the update button did nothing in any version up to 1.5.0. For those versions the site itself takes the programs from the
+  public repository's address (`OLD` in `assets/chrome.js`). **Keep that part as long as 1.5.0 is in use, and never point a
+  download inside the app at an address the app claims without naming the browser.**
+* **Files a page makes** (CSV, backup, picture, calendar) are kept in the page for a moment (`HOOK`, `__ekb`): the site's
+  security policy refuses `fetch('blob:…')`, so 1.5.0 could not save them. `OLD` in `assets/chrome.js` cures that too.
+* **Choosing files**: real types and several at once (`chooser`, `picked`); an ending Android does not know opens all files.
+* `webcal:` links open the calendar; a saved `.ics` file is offered to it.
+* **Microphone** (`voicePage`, `onPermissionRequest`): the chat's voice messages and the voice of a class on the board.
+
+Test: `.github/workflows/android-files-test.yml` (branch `check-files…`, or by hand), Android 11 and 14, the published app and
+the one in the branch, on the real site with this copy's `assets/chrome.js`; and `android-update-link-test.yml` with the published app alone.
 
 ## Passkeys — version 1.5.0
 
