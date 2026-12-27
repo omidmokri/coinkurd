@@ -29,6 +29,8 @@ namespace Entekhab
             // nearby (Bluetooth) chat (Mesh.cs) — Omid Dabbaghchi Mokri
             ["meshMsg"] = new[] { "نامەی تایبەتی نوێ لە نزیکەوە", "پیام خصوصی تازه از نزدیک", "رسالة خاصة جديدة من قريب", "New private message nearby", "Peyameke nû ya taybet ji nêzîk" },
             ["meshMsgBody"] = new[] { "بۆ خوێندنەوە چاتەکە بکەرەوە", "برای خواندن، چت را باز کنید", "افتح الدردشة للقراءة", "Open the chat to read it", "Ji bo xwendinê sohbetê veke" },
+            // the microphone, on the chat's and the board's page (MainForm.cs)
+            ["askMic"] = new[] { "ماڵپەڕی ئینتیخاب دەیەوێت مایکرۆفۆنەکەت بەکاربهێنێت، بۆ نامەی دەنگی یان تۆمارکردنی دەنگی وانە. تا داخستنی بەرنامەکە ڕێگەی پێ بدرێت؟", "سایت انتخاب می‌خواهد از میکروفون استفاده کند، برای پیام صوتی یا ضبط صدای کلاس. تا بسته شدن برنامه اجازه می‌دهید؟", "يريد موقع انتخاب استخدام الميكروفون لرسالة صوتية أو لتسجيل صوت الدرس. هل تسمح بذلك حتى إغلاق البرنامج؟", "The Entekhab site wants to use your microphone, for a voice message or the voice of a recorded class. Allow it until you close the app?", "Malpera Entekhab dixwaze mîkrofona te bi kar bîne, ji bo peyama dengî an tomarkirina dengê dersê. Heta girtina bernameyê destûr didî?" },
             // the security window (SecurityForm.cs): its menu name and the questions Windows asks before a change; the rest is in security/words.js — Omid Dabbaghchi Mokri
             ["secMenu"] = new[] { "ئاسایشی ئەم کۆمپیوتەرە…", "امنیت این رایانه…", "أمان هذا الحاسوب…", "Security of this computer…", "Ewlehiya vê komputerê…" },
             ["secTitle"] = new[] { "ئینتیخاب — ئاسایشی کۆمپیوتەر", "انتخاب — امنیت رایانه", "انتخاب — أمان الحاسوب", "Entekhab — computer security", "Entekhab — ewlehiya komputerê" },

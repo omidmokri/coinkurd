@@ -7,7 +7,7 @@ Users download it from [entekhab.net/app](https://entekhab.net/app/#windows).
   .NET Framework 4.8, which Windows already has — so the whole download is about 1 MB.
 - **Only entekhab.net** opens inside the window (HTTPS only); Telegram, YouTube, X and every other link open in the
   person's own browser or app. No JavaScript bridge into Windows, no developer tools, no camera and no
-  location; the microphone only on `/chat/` and `/board/` (a voice message, a recorded class) after the window asked (1.4.0). Site data stays in `%LOCALAPPDATA%\Entekhab` and survives updates.
+  location; the microphone only on `/chat/` and `/board/` (a voice message, a recorded class) after the app asked, until it is closed (1.4.0). Site data stays in `%LOCALAPPDATA%\Entekhab` and survives updates.
 - **Tray:** the live bitcoin price in the tray icon's tooltip; Open, Home, Reload, Check for updates, Exit — in the
   language chosen on the site (Kurdish, Persian, Arabic or English).
 - **Updates:** the app reads `/app/windows.json` and shows a notification when a newer installer is published.

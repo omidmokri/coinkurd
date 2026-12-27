@@ -43,6 +43,7 @@ namespace Entekhab
         readonly string dataDir = TestData ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Entekhab");
         readonly List<string> external = new List<string>();
         readonly List<string> micLog = new List<string>();
+        bool micOk;                                   // the person allowed the microphone; until the app is closed
         string lastSiteUrl, updateUrl, trayPrice = "";
         bool offlineShown, firstLoadDone, testing;
 
@@ -146,12 +147,28 @@ namespace Entekhab
             c.PermissionRequested += (o, e) =>
             {
                 // a window that cannot listen, film or locate is the safer default. The one exception: the microphone on the chat's
-                // and the board's page (a voice message, the voice of a recorded class), and there the question of the window (allow or block) decides
+                // and the board's page (a voice message, the voice of a recorded class), after the app asked the person once
                 switch (e.PermissionKind)
                 {
                     case CoreWebView2PermissionKind.Microphone:
-                        e.State = FromSite(e.Uri) && VoicePage(c.Source) ? CoreWebView2PermissionState.Default : CoreWebView2PermissionState.Deny;
+                        e.SavesInProfile = false;          // a saved answer would count for the whole site, and nobody would be asked again
+                        bool here = FromSite(e.Uri) && VoicePage(c.Source);
+                        e.State = here && (micOk || testing) ? CoreWebView2PermissionState.Allow : CoreWebView2PermissionState.Deny;
                         if (testing) micLog.Add(new Uri(c.Source).AbsolutePath + " " + e.State);
+                        else if (here && !micOk)
+                        {
+                            var wait = e.GetDeferral();
+                            BeginInvoke(new Action(() =>
+                            {
+                                try
+                                {
+                                    micOk = MessageBox.Show(this, S.Get("askMic"), "Entekhab", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2,
+                                        S.Rtl ? MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign : (MessageBoxOptions)0) == DialogResult.Yes && VoicePage(c.Source);
+                                    if (micOk) e.State = CoreWebView2PermissionState.Allow;
+                                }
+                                finally { wait.Complete(); }
+                            }));
+                        }
                         break;
                     case CoreWebView2PermissionKind.Camera:
                     case CoreWebView2PermissionKind.Geolocation:
@@ -160,6 +177,8 @@ namespace Entekhab
                 }
             };
 
+            // versions before 1.4.0 left a lasting «no» for the whole site behind; it would silence the question above
+            try { await c.Profile.SetPermissionStateAsync(CoreWebView2PermissionKind.Microphone, "https://entekhab.net", CoreWebView2PermissionState.Default); } catch { }
             if (MeshTestRoot != null) { await MeshTest(c); return; }
             if (selftest != null)
             {
@@ -581,9 +600,9 @@ namespace Entekhab
             }
             catch (Exception ex) { external.Add("capture failed: " + ex.Message); }
             c.Navigate(Site + "chat/"); await Task.Delay(9000);
-            await c.ExecuteScriptAsync("navigator.mediaDevices.getUserMedia({audio:true}).catch(function(){}); 1");   // the chat: the person is asked
+            await c.ExecuteScriptAsync("navigator.mediaDevices.getUserMedia({audio:true}).catch(function(){}); 1");   // the chat: a second request after a refusal elsewhere still gets here
             await Task.Delay(3000);
-            bool mic = micLog.Contains("/ Deny") && micLog.Contains("/chat/ Default") && micLog.Count == 2 && external.Any(u => u.StartsWith("webcal://"))
+            bool mic = micLog.Contains("/ Deny") && micLog.Contains("/chat/ Allow") && micLog.Count == 2 && external.Any(u => u.StartsWith("webcal://"))
                        && VoicePage("https://entekhab.net/board/") && !VoicePage("https://entekhab.net/board/x") && !VoicePage("https://a.entekhab.net/chat/") && !VoicePage("https://entekhab.net.evil.com/chat/");
             bool ok = mic && info.Contains("entekhab.net") && info.Contains("EntekhabWin/") && external.Any(u => u.StartsWith("https://t.me/"))
                       && !c.Source.Contains("example.com") && size > 10_000;
