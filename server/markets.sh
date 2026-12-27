@@ -6,7 +6,7 @@
 # script saved there since the last start joins in. If the new version does not come up, the old one is put back.
 # Indicator code stays in the vault; nothing here reads or stores it.
 set -Eeuo pipefail
-COMMIT="142775b242f487a6699fc0952aadf99263850462"
+COMMIT="d3cf47bf006bd2379ed3baa7d21dfb5e012015d9"
 DIR=/opt/entekhab/indicators
 ok()  { echo "[OK] $*"; }
 say() { echo "[..] $*"; }
@@ -21,7 +21,7 @@ cd "$DIR"
 say "1/3 files"
 OLD="$DIR/old-$(date -u +%Y%m%d-%H%M%S)"; mkdir -p "$OLD"; cp -p runner.mjs markets.mjs corefix.mjs "$OLD/"
 get() { curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/indicators/$1" -o "$1.new" || die "$1 did not download"; echo "$2  $1.new" | sha256sum -c --quiet || { rm -f "$1.new"; die "$1 did not match its checksum"; }; }
-get runner.mjs aca492f562bba25d8d45b39afe46e79198241bc3ec81e58fae0e0c4598831757
+get runner.mjs da506106c4ff75cc0c2cf3447a35240c64d17c1fc812ddb6c26b66d79f25db05
 get markets.mjs 2e75e14cc76575e7c098227d968d5825cd12de25c0fd238a64fddcb768b1c7c6
 get corefix.mjs f0aa24e3a2ac27542cb4bcc713d637377085c0b788f8e35da5a7b8fb2eff8479
 mv runner.mjs.new runner.mjs; mv markets.mjs.new markets.mjs; mv corefix.mjs.new corefix.mjs
@@ -55,12 +55,12 @@ MAIN="kurdistani-mokri-strategy kurdistan-roj kurdistan-omid-d-mokri kurdistan-r
 state() { curl -fs -m 15 "$A/state" 2>/dev/null; }
 H=""; L="$MAIN"
 for _ in $(seq 1 60); do
-  K=$(state | jq -r '.deep.good // {} | keys[]' 2>/dev/null || true); [ -z "$K" ] || H="$K"; L=""
+  K=$(state | jq -r '.deep.boots // {} | keys[]' 2>/dev/null || true); [ -z "$K" ] || H="$K"; L=""
   for id in $MAIN; do grep -qx -- "$id" <<<"$H" || L="$L $id"; done
   [ -z "$L" ] && break; sleep 15
 done
-for id in $MAIN; do case " $L " in *" $id "*) echo "[!!] $id: no finished long run yet";; *) ok "$id: finished a new long run";; esac; done
-G=$(wc -w <<<"$H")
+for id in $MAIN; do case " $L " in *" $id "*) echo "[!!] $id on BTC 1h: not finished yet; the site keeps its last full result";; *) ok "$id on BTC 1h: finished a new long run";; esac; done
+G=$(state | jq -r '.deep.good // {} | length' 2>/dev/null || echo 1); G=${G:-1}
 if [ "$G" = 0 ]; then                             # not one long run finished: the version before this one comes back. A slow one that works stays
   state | jq -c '{mem, deep: (.deep | {good, wait, why, crash, last, active: [.page.active[]? | [.k, .left, .run]], slots: .page.slots, ms: .page.ms, notRun: [(.page.errs // [])[] | [.[0], .[1].k]]}), want: .want.r}' || true
   echo "[!!] putting back $OLD"; cp -p "$OLD/runner.mjs" "$OLD/markets.mjs" "$OLD/corefix.mjs" .; up && echo "[!!] the older version is running again" || echo "[!!] the older version did not start"
