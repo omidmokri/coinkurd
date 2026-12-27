@@ -1,0 +1,11 @@
+name: The download page and every file, live (read only)
+# Author: Omid Dabbaghchi Mokri.
+on: { push: { branches: ["check-live-apps"] } }
+permissions: { contents: read }
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q >/dev/null; sudo apt-get install -y -q aapt apksigner libimage-exiftool-perl >/dev/null; python3 live.py
