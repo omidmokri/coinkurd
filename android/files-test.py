@@ -29,6 +29,10 @@ def find(rx, tries=5):
         time.sleep(1)
     print('   not on the screen:', rx, '|', [t for t, _ in last if t][:25], flush=True)
 def tap(h, long=False): x, y = (h[1][0] + h[1][2]) // 2, (h[1][1] + h[1][3]) // 2; sh(f'input swipe {x} {y} {x} {y} 900' if long else f'input tap {x} {y}')
+def touch(x, y, hold=.12):   # Android 11: «input tap» has no finger in it and the file window waits for one, so the emulator's own touch screen is pressed
+    if API >= 31: return sh(f'input swipe {x} {y} {x} {y} 900' if hold > .5 else f'input tap {x} {y}')
+    adb('emu', 'event', 'mouse', str(x), str(y), '0', '1'); time.sleep(hold); adb('emu', 'event', 'mouse', str(x), str(y), '0', '0')
+def mid(h): return (h[1][0] + h[1][2]) // 2, (h[1][1] + h[1][3]) // 2
 def clean():
     for _ in range(3):
         if P in front(): return
@@ -83,13 +87,11 @@ def pick(s, names):
     h = find('^' + re.escape(names[0]), 3)
     if not h: say(False, f'{s}: {names[0]} is not in the list'); clean(); return
     if len(names) == 1:
-        tap(h); time.sleep(2)
-        if 'documentsui' in front():                               # Android 11's window: the picture of the file, not its name
-            print('   the window still stands: the picture above the name'); sh(f'input tap {(h[1][0] + h[1][2]) // 2} {h[1][1] - 160}')
+        touch(*mid(h)); time.sleep(2)
     else:
-        tap(h, True); time.sleep(1)
+        touch(*mid(h), .9); time.sleep(1)
         for n in names[1:]:
-            x = find('^' + re.escape(n), 2); x and tap(x)
+            x = find('^' + re.escape(n), 2); x and touch(*mid(x))
         time.sleep(1); o = find(r'(?i)^(open|select)$', 3) or find(r'(?i)open|select', 1); o and tap(o)
     for _ in range(8):
         if said(s, 'files'): break
