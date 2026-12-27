@@ -323,6 +323,21 @@ S = {
                 "kmr": "Pine Script li ser grafîka Binance ya zindî bixebitîne û biceribîne; skaner, Smart Money û pêşbîniya Kronos.",
                 "ar": "شغّل Pine Script مباشرة على رسم باينانس واختبره رجعيًا؛ ماسح وسمارت موني وتوقعات Kronos.",
                 "en": "Run and back-test Pine Script live on a Binance chart; screener, Smart Money and Kronos forecasts."}),
+    # the site's own places (scripts/bot_site.py), Omid Dabbaghchi Mokri
+    "new": ("🆕", {"fa": "تازه‌های سایت", "ckb": "نوێیەکانی ماڵپەڕ", "kmr": "Nûyên malperê", "ar": "جديد الموقع", "en": "New on the site"},
+            {"fa": "هرچه این روزها به سایت اضافه شده، هر کدام با یک دکمه.", "ckb": "هەرچی ئەم ڕۆژانە بۆ ماڵپەڕ زیاد کراوە، هەریەکە بە دوگمەیەک.",
+             "kmr": "Her tiştê ku van rojan li malperê zêde bûye, her yek bi bişkokekê.", "ar": "كل ما أُضيف إلى الموقع هذه الأيام، لكلٍّ زرّ.",
+             "en": "Everything the site got lately, one button each."}),
+    "mine": ("👤", {"fa": "فضای من", "ckb": "بۆشاییی من", "kmr": "Cihê min", "ar": "مساحتي", "en": "My space"},
+             {"fa": "واچ‌لیست، ژورنال، تخته، یادداشت و چت سایت.", "ckb": "لیستی چاودێری، ژۆرناڵ، تەختە، تێبینی و چاتی ماڵپەڕ.",
+              "kmr": "Lîsteya çavdêriyê, rojnivîsk, texte, têbînî û çata malperê.", "ar": "قائمة المتابعة والسجل والسبورة والملاحظات ودردشة الموقع.",
+              "en": "Watchlist, journal, board, notes and the site's chat."}),
+    "station": ("🌕", {"fa": "جهان انتخاب", "ckb": "جیهانی ئینتیخاب", "kmr": "Cîhana Entekhab", "ar": "عالم انتخاب", "en": "Entekhab world"},
+                {"fa": "پایگاهی روی ماه که خودت روشنش می‌کنی.", "ckb": "بنکەیەک لەسەر مانگ کە خۆت دایدەگیرسێنیت.", "kmr": "Binkeyek li ser Heyvê ku tu bi xwe vêdixî.",
+                 "ar": "قاعدة على القمر تضيئها بنفسك.", "en": "A base on the Moon that you light up."}),
+    "arcade": ("🎮", {"fa": "بازی‌های بیت‌کوین", "ckb": "یارییەکانی بیتکۆین", "kmr": "Lîstikên Bitcoinê", "ar": "ألعاب البيتكوين", "en": "Bitcoin games"},
+               {"fa": "هفت بازی سه‌بعدی و یک بازی آموزشی ترید.", "ckb": "حەوت یاریی سێ‌ڕەهەندی و یارییەکی فێرکاریی ترەید.", "kmr": "Heft lîstikên 3D û lîstikek fêrkirina bazirganiyê.",
+                "ar": "سبع ألعاب ثلاثية الأبعاد ولعبة لتعلّم التداول.", "en": "Seven 3D games and one that teaches trading."}),
     "battle": ("⚔️", {"fa": "نبرد من", "ckb": "شەڕی من", "kmr": "Şerê min", "ar": "معركتي", "en": "My Battle"},
                {"fa": "بازار زندهٔ بیت‌کوین به شکل یک جبههٔ سه‌بعدی روی سایت.", "ckb": "بازاڕی زیندووی بیتکۆین وەک بەرەیەکی سێ‌ڕەهەندی لەسەر ماڵپەڕ.",
                 "kmr": "Bazara zindî ya Bitcoin wek eniyeke sêalî li ser malperê.", "ar": "سوق البيتكوين الحي على شكل جبهة ثلاثية الأبعاد على الموقع.",
@@ -449,11 +464,11 @@ GROUPS = {
     # (data opens from analysis and games from «more», so the home screen stays at six rows)
     "g_analysis": ["g_data", "pro", "mmap", "analysis", "coin", "cmp", "ind", "brain", "council", "lab", "studio", "tools"],
     "g_data": ["obs", "deriv", "flows", "chain", "cycle", "whales", "world"],
-    "g_games": ["predict", "paper", "battle"],
+    "g_games": ["station", "arcade", "predict", "paper", "battle"],
     "g_opps": ["opps", "movers", "dca", "follow", "score"],
     "g_news": ["today", "podcast", "album", "class", "news", "narr", "events", "week", "posts", "track"],
     "g_reality": ["truth", "stratlab", "regime", "anomaly", "friction", "oppcost", "trackrec", "ledger", "hype2", "silent", "corr", "sentim"],
-    "g_more": ["g_games", "pages", "lang", "apps", "learn", "enc", "proxy", "outage", "ref"],
+    "g_more": ["new", "mine", "g_games", "pages", "lang", "apps", "learn", "enc", "proxy", "outage", "ref"],
 }
 PARENT = {k: HOME for k in HOME_ITEMS}
 for g, items in GROUPS.items():
