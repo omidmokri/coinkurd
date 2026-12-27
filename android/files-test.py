@@ -34,7 +34,7 @@ def clean():
         if P in front(): return
         sh('input keyevent KEYCODE_BACK'); time.sleep(1)
 def step(s, page='/market/'):
-    open(SAID, 'w').close(); sh(f'am force-stop {P}'); time.sleep(.5)
+    open(SAID, 'w').close(); sh(f'am force-stop {P}; am force-stop com.android.chrome; am force-stop com.google.android.documentsui; am force-stop com.android.documentsui; input keyevent KEYCODE_HOME'); time.sleep(.5)
     sh(f"am start -n {P}/.MainActivity -a android.intent.action.VIEW -d 'https://entekhab.net{page}?t=1&s={s}'")
     for _ in range(25):
         if said(s, 'ready'): break
@@ -103,7 +103,7 @@ if 'old' in part:
     say(ver() == '1.5.0', f'version {ver()}')
     save('csv', 'ek-test.csv', '1,2'); save('json', 'ek-backup.json', '"ek":1'); save('png', 'ek-test.png', 'PNG')
     link('apk', 'raw.githubusercontent.com'); link('exe', 'raw.githubusercontent.com')
-    if step('zip'): time.sleep(2); h = find(r'کامپیوتر|computer', 3); say(bool(h) and not starts(), f'zip: the app says {h and h[0][:60]}'); clean()
+    if step('zip'): time.sleep(2); h = find(r'کامپیوتر|computer', 3); say(bool(h) and not starts(), f'zip: the app says {h and h[0][:60]}, in front {front()}, {said("zip", "error")} {starts()[:2]}'); clean()
     sh(f'pm uninstall {P}')
 if 'new' in part:
     print('==== the new app', adb('install', OLD, t=120).strip()); step('set'); time.sleep(3)
