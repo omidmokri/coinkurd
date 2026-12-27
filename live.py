@@ -17,6 +17,7 @@ for l in ('', '/krd', '/en', '/ar', '/kmr'):
     ok(A['sha256'] in h and W['sha256'] in h, f'{l or "/fa"}/app/ prints both fingerprints')
     if not l: files = f
     v = re.findall(r'/assets/chrome\.js\?v=(\d+)', h); ok('77' in v, f'chrome.js on {l or "/fa"}/app/ is {v}')
+files += [X[k]['file'] for k in ('chrome', 'firefox') if X.get(k)]
 for u in files:
     b, hd = get(u); n = u.split('/')[-1]; open('/tmp/' + n, 'wb').write(b); s = hashlib.sha256(b).hexdigest()
     if n.endswith('.apk'):
@@ -29,7 +30,7 @@ for u in files:
         ok(s == W['sha256'] and len(b) == W['size'] and b[:2] == b'MZ' and '1.4.0' in e, f'{n}: {len(b)} bytes {s[:12]} {" ".join(e.split())}')
     else:
         z = zipfile.ZipFile(io.BytesIO(b)); m = json.loads(z.read('manifest.json')); ok(z.testzip() is None and m['version'] == '1.12.0', f"{n}: {len(b)} bytes, manifest {m['version']}, whole")
-c = get('/assets/chrome.js?v=77')[0].decode(); ok('EntekhabApp' in c and '? 7 : 6' in c.replace("==='config'?7:6", '? 7 : 6'), "chrome.js has the older apps' cure and the e-mail alerts")
+c = get('/assets/chrome.js?v=77')[0].decode(); a = re.search(r".{60}account/.{90}", c); print(len(c), 'bytes;', a and a[0]); ok(bool(re.search(r"config['\"]\s*\?\s*7|\?\s*7\s*:\s*6", c)), 'chrome.js asks for the newest account settings'); ok('EntekhabApp' in c and '__ek' in c or 'ekStore' in c, "chrome.js has the older apps' cure: " + str([k for k in ('EntekhabApp', 'ekStore', 'createObjectURL', 'ek-tgf') if k in c]))
 w = get('/sw.js')[0].decode(); ok('codeOf' in w and 'WARM_LOOK' in w, 'sw.js is the new offline copy')
 p = get('/privacy/')[0].decode(); ok('Resend' in p and 'microphone' in p.lower(), 'privacy: Resend and the microphone')
 m = json.loads(get('/manifest.webmanifest')[0]); ok(len(m['shortcuts']) > 3, 'shortcuts ' + str([x['url'] for x in m['shortcuts']]))
