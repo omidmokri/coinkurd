@@ -1,0 +1,55 @@
+name: Android app, files, links and microphone (emulator)
+
+# Author: Omid Dabbaghchi Mokri.
+# Saves and chooses files, presses the site's download links and asks for the microphone inside the published app and the one in
+# this branch (built with a throwaway key). Runs on its own branch or by hand.
+on:
+  push: { branches: ["check-files*"] }
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 34]
+        part: [old, new]
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "app\nandroid\nassets\nscripts", fetch-depth: 300, filter: "blob:none" }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Build both versions with a throwaway key
+        if: matrix.part == 'new'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 android-framework-res
+          keytool -genkeypair -keystore /tmp/test.p12 -storetype PKCS12 -storepass testpass -keypass testpass -alias entekhab \
+            -keyalg RSA -keysize 2048 -validity 2 -dname "CN=entekhab test"
+          C=$(git log --format=%h -S'android:versionName="1.5.0"' -- android/AndroidManifest.xml | tail -1)
+          mkdir /tmp/old; git archive "$C" android | tar -x -C /tmp/old
+          export KEYSTORE=/tmp/test.p12 KS_PASS=testpass
+          OUT=/tmp/bo bash /tmp/old/android/build.sh; OUT=/tmp/bn bash android/build.sh
+          cp /tmp/bo/entekhab-v1.5.0.apk /tmp/o.apk; cp /tmp/bn/entekhab-v1.6.0.apk /tmp/n.apk
+      - name: The site for the emulator
+        run: |
+          nohup python3 android/files-test-server.py > /tmp/server.log 2>&1 &
+          sleep 3; curl -sk 'https://127.0.0.1:8443/market/?t=1' | grep -c TESTPAGE
+      - name: On the emulator
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d  # v2.38.0, by its commit: a moved tag cannot bring other code in
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: python3 android/files-test.py app/entekhab-v1.5.0.apk /tmp/o.apk /tmp/n.apk ${{ matrix.part }}
