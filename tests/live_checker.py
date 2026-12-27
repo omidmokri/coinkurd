@@ -81,6 +81,7 @@ with sync_playwright() as pw:
     d = next(r for r, _, f in os.walk(d) if "manifest.json" in f)
     m = json.load(open(d + "/manifest.json"))                # a machine cannot press the browser's own permission window: given beforehand
     m["permissions"] += [x for x in m.pop("optional_permissions", []) if x not in m["permissions"]]
+    m["permissions"].append("tabs")                          # only so that this test can read where the tab ended up
     json.dump(m, open(d + "/manifest.json", "w"))
 
     class S(http.server.BaseHTTPRequestHandler):
