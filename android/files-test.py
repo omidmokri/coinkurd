@@ -55,9 +55,11 @@ def save(s, name, body):
     if not step(s): return
     b = find(r'(?i)^save$', 7)
     if not b: say(False, f'{s}: no window to save {name}; csp {said(s, "csp")}'); return
-    n = [t for t, _ in nodes() if name in t]; tap(b); time.sleep(2.5); got = sh(f'cat /sdcard/Download/{name}') or (time.sleep(3), sh(f'cat /sdcard/Download/{name}; ls -l /sdcard/Download'))[1]
+    n = [t for t, _ in nodes() if name in t]; tap(b); time.sleep(2.5)
+    if 'documentsui' in front(): print('   the window still stands: Save again'); b = find(r'(?i)^save$', 2); b and tap(b); time.sleep(2)
+    got = sh(f'cat /sdcard/Download/{name}') or (time.sleep(3), sh(f'cat /sdcard/Download/{name}; ls -l /sdcard/Download'))[1]
     say(body in got and bool(n), f'{s}: saved as {name}: {got[:30]!r}, name shown {n[:1]}')
-    if body not in got: print('   in the folder:', got[-400:], front(), [t for t, _ in nodes() if t][:14], [x[31:230] for x in adb('logcat', '-d').splitlines() if re.search(r'(?i)DocumentsUI|MediaProvider|SecurityException|Toast', x)][-8:])
+    if body not in got: print('   in the folder:', repr(got[-300:]), front(), [t for t, _ in nodes() if t][:14], [x[31:230] for x in adb('logcat', '-d').splitlines() if re.search(r'(?i)DocumentsUI|MediaProvider|SecurityException|Toast', x)][-8:])
     if s == 'ics': print('   after the calendar file, in front:', front(), starts()[-1:])
 def link(s, want):
     if not step(s): return
@@ -79,7 +81,10 @@ def pick(s, names):
         say(got.count(':') == len(names), f'{s}: the page got {got} from the photo window'); clean(); return
     h = find('^' + re.escape(names[0]), 3)
     if not h: say(False, f'{s}: {names[0]} is not in the list'); clean(); return
-    if len(names) == 1: tap(h)
+    if len(names) == 1:
+        tap(h); time.sleep(2)
+        if 'documentsui' in front():                               # Android 11's window: the picture of the file, not its name
+            print('   the window still stands: the picture above the name'); sh(f'input tap {(h[1][0] + h[1][2]) // 2} {h[1][1] - 160}')
     else:
         tap(h, True); time.sleep(1)
         for n in names[1:]:
