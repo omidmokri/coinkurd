@@ -23,7 +23,7 @@ let bad = 0;
 const one = async u => {
   const q = await cx.newPage(), miss = new Set(), err = [];
   q.on('requestfailed', r => { const x = r.url(); if (x.startsWith(B)) miss.add(x.slice(B.length).split('?')[0]); }); q.on('pageerror', e => err.push(String(e).slice(0, 120)));
-  let s; try { await q.goto(B + u, { waitUntil: 'load', timeout: 30000 }); await q.waitForTimeout(5000); s = await q.evaluate(() => ({ off: /offline/.test(document.title) || !!document.querySelector('meta[name=ek-offline-page]'), t: document.title.slice(0, 50), e404: /404/.test(document.title), n: document.body.innerText.length, bar: document.documentElement.classList.contains('ek-offline') })); } catch (e) { s = { fail: String(e).slice(0, 100) }; }
+  let s; try { await q.goto(B + u, { waitUntil: 'load', timeout: 30000 }); await q.waitForTimeout(5000); s = await q.evaluate(() => ({ off: /آفلاین/.test(document.title) || !!document.querySelector('meta[name=ek-offline-page]'), t: document.title.slice(0, 50), e404: /404/.test(document.title), n: document.body.innerText.length, bar: document.documentElement.classList.contains('ek-offline') })); } catch (e) { s = { fail: String(e).slice(0, 100) }; }
   const code = [...miss].filter(x => /\.(m?js|css)$/.test(x)), ok = !s.fail && s.n > 300 && !s.off && !s.e404 && !code.length && !err.length; if (!ok) bad++;
   console.log(ok ? 'ok  ' : 'LOOK', u, JSON.stringify(s), code.length ? 'code missing: ' + code.join(' ') : '', miss.size - code.length ? 'files missing: ' + [...miss].filter(x => !code.includes(x)).slice(0, 8).join(' ') : '', err.length ? 'errors: ' + [...new Set(err)].join(' | ') : '');
   await q.close();
