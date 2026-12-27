@@ -52,6 +52,7 @@ def step(s, page='/market/'):
             if said(s, 'tap'): return True
             time.sleep(.4)
         h = find(r"(?i)^(wait|close app|got it|ok)$", 1); h and tap(h)      # a slow emulator's own window in front
+    print('   in front', front(), 'app alive', sh(f'pidof {P}').strip(), *[x[6:260] for x in adb('logcat', '-d', '-b', 'all').splitlines() if re.search(r'(am_|wm_)(proc_died|kill|crash|anr|finish_activity|pause_activity|set_resumed|on_top_resumed)|Force (stop|finish)|has died|HOME', x)][-14:], sep='\n     ')
     say(False, f'{s}: the press did not reach the page; {said(s, "click")} {[t for t, _ in nodes() if t][:8]}'); return False
 def starts(): return [x[31:300] for x in adb('logcat', '-d').splitlines() if ' START u0 ' in x and 'from uid 2000' not in x]
 def save(s, name, body):
