@@ -57,6 +57,7 @@ def save(s, name, body):
     if not b: say(False, f'{s}: no window to save {name}; csp {said(s, "csp")}'); return
     n = [t for t, _ in nodes() if name in t]; tap(b); time.sleep(2.5); got = sh(f'cat /sdcard/Download/{name}') or (time.sleep(3), sh(f'cat /sdcard/Download/{name}; ls -l /sdcard/Download'))[1]
     say(body in got and bool(n), f'{s}: saved as {name}: {got[:30]!r}, name shown {n[:1]}')
+    if body not in got: print('   in the folder:', got[-400:], front(), [t for t, _ in nodes() if t][:14], [x[31:230] for x in adb('logcat', '-d').splitlines() if re.search(r'(?i)DocumentsUI|MediaProvider|SecurityException|Toast', x)][-8:])
     if s == 'ics': print('   after the calendar file, in front:', front(), starts()[-1:])
 def link(s, want):
     if not step(s): return
@@ -66,7 +67,7 @@ def pick(s, names):
     for n in names: sh(f'echo {n} > /sdcard/Download/{n}'); sh(f'am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/{n}')
     if not step(s): return
     time.sleep(2); print('  ', starts()[:2])
-    if not find(re.escape(names[0]), 1):
+    if not find('^' + re.escape(names[0]), 1):
         r = find(r'(?i)show roots|navigate|menu', 2)
         if r:
             tap(r); time.sleep(1.5); g = [x for x in nodes() if re.search(r'(?i)^downloads$', x[0])]
@@ -76,14 +77,14 @@ def pick(s, names):
         for x in ph: tap(x); time.sleep(.7)
         o = find(r'(?i)^(add|done|select)', 3); o and tap(o); time.sleep(3); got = (said(s, 'files') or ['nothing'])[-1]
         say(got.count(':') == len(names), f'{s}: the page got {got} from the photo window'); clean(); return
-    h = find(re.escape(names[0]), 3)
+    h = find('^' + re.escape(names[0]), 3)
     if not h: say(False, f'{s}: {names[0]} is not in the list'); clean(); return
     if len(names) == 1: tap(h)
     else:
         tap(h, True); time.sleep(1)
         for n in names[1:]:
-            x = find(re.escape(n), 2); x and tap(x)
-        time.sleep(1); o = find(r'(?i)^(open|select)$', 3); o and tap(o)
+            x = find('^' + re.escape(n), 2); x and tap(x)
+        time.sleep(1); o = find(r'(?i)^(open|select)$', 3) or find(r'(?i)open|select', 1); o and tap(o)
     for _ in range(8):
         if said(s, 'files'): break
         time.sleep(1)
