@@ -7,6 +7,7 @@ name: Android release install test (emulator)
 on:
   workflow_dispatch:
     inputs:
+      api: { description: "Android versions", default: "[24, 33, 34]" }
       old:
         description: "previous APK in app/"
         default: "entekhab-v1.2.0.apk"
@@ -24,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [24, 33, 34]
+        api: ${{ fromJSON(inputs.api) }}
     steps:
       - uses: actions/checkout@v4
       - name: Enable KVM
