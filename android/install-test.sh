@@ -4,6 +4,8 @@
 set -u
 OLD=$1; NEW=$2; OUT=$3; PKG=net.entekhab.app; mkdir -p "$OUT"; R="$OUT/result.txt"
 ADB=$(command -v adb); adb() { timeout 120 "$ADB" "$@"; }  # a dead emulator must not hang the job
+# the home page's 3D brings a software-drawn emulator down (with the published app too), so its WebView goes without it
+echo "_ --disable-webgl --disable-3d-apis --disable-gpu-rasterization" > /tmp/wv; adb push /tmp/wv /data/local/tmp/webview-command-line > /dev/null
 adb install "$OLD" > "$OUT/install-old.txt" 2>&1; echo "old install: $(tail -1 "$OUT/install-old.txt")" >> "$R"
 adb shell dumpsys package $PKG | grep -m2 "versionName\|versionCode" >> "$R"
 timeout 40 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 8

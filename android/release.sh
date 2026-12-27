@@ -22,6 +22,8 @@ if code <= app['versionCode']:
 data = open(apk, 'rb').read(); shutil.copyfile(apk, 'app/' + os.path.basename(apk))
 app.update(version=name, versionCode=code, file=os.path.basename(apk), size=len(data),
            sha256=hashlib.sha256(data).hexdigest(), date=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d'))
+for p in re.findall(r'<uses-permission[^>]*android:name="([^"]+)"', m):        # the list on the site never falls behind the app
+    if not any(x.split(' ')[0] == p for x in app['permissions']): app['permissions'].append(p); print('new permission:', p)
 json.dump(app, open('app/app.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); open('app/app.json', 'a').write('\n')
 print('ready in app/:', app['file'], app['version'], app['size'], app['sha256'])
 PY

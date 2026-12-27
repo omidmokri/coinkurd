@@ -102,7 +102,7 @@ for i, lang in enumerate(LANGS):
     p = out[-1] if out else {}
     tx, kb = p.get("text", ""), p.get("reply_markup") or {}
     rows = kb.get("inline_keyboard", []) if isinstance(kb, dict) else []
-    check(PRO.L("title", lang) in tx and "Traceback" not in tx and len(tx) <= 4096, "section text renders (title, under 4096)")
+    check(PRO.L("title", lang) in tx and "Traceback" not in tx and len(tx) <= 4096, f"{lang}: section text renders (title, under 4096): {len(tx)}")
     check("CPI" in tx or "تورم" in tx or "هەڵئاوسان" in tx or "التضخم" in tx, "section shows the next high-impact event")
     own = "https://entekhab.net/market/" + {"fa": "", "ckb": "krd/", "kmr": "krd/kmr/", "ar": "ar/", "en": "en/"}[lang]
     check(rows[:1] == [[{"text": PRO.L("b_tg", lang), "web_app": {"url": own}}]], "first row: open inside Telegram (Web App)")
@@ -230,7 +230,7 @@ import subprocess  # noqa: E402
 
 js = r"""
 global.window = global; global.document = undefined;
-var src = require('fs').readFileSync('assets/pro/panels.js', 'utf8');
+var src = require('fs').readFileSync('assets/pro/alert.js', 'utf8');
 var m = src.match(/function plainNum\(v\) \{[\s\S]*?\n  \}/);
 eval(m[0]);
 console.log(JSON.stringify([72155.5, 0.0000006, 1.234567e-8, 0.3, 64250, 0.00001234].map(plainNum)));
@@ -245,10 +245,10 @@ for v, num in zip(vals, [72155.5, 0.0000006, 1.234567e-8, 0.3, 64250, 0.00001234
     got = PRO.parse_link("a_X1_" + v.replace(".", "d"))
     check(got and abs(got[1] - num) <= num * 1e-12, f"bot reads the site's {v} back exactly")
 
-# 9b) the site's ODM link (P.botOdmLink in panels.js) is one the bot reads, and keeps the stop and exits when it must cut
+# 9b) the site's ODM link (P.botOdmLink in alert.js) is one the bot reads, and keeps the stop and exits when it must cut
 js = r"""
 global.window = global; global.document = undefined;
-var src = require('fs').readFileSync('assets/pro/panels.js', 'utf8');
+var src = require('fs').readFileSync('assets/pro/alert.js', 'utf8');
 eval(src.match(/function plainNum\(v\) \{[\s\S]*?\n  \}/)[0]);
 var BOT = 'test_bot', P = { inst: function (s) { return s === 'IRT' ? { kind: 'ir' } : { kind: 'usdt' }; } };
 eval(src.match(/P\.botOdmLink = function[\s\S]*?\n  \};/)[0]);
@@ -277,7 +277,7 @@ check(nones == [None, None, None], "no ODM link for a toman symbol, a lower-case
 
 # 10) every toman asset the site can send is one the bot knows and can price
 import re  # noqa: E402
-src = open(os.path.join(ROOT, "assets", "pro", "panels.js"), encoding="utf-8").read()
+src = open(os.path.join(ROOT, "assets", "pro", "alert.js"), encoding="utf-8").read()
 m = re.search(r"var BOT_IR = \{([^}]*)\}", src)
 site_keys = re.findall(r":\s*'([A-Z0-9_]+)'", m.group(1)) if m else []
 check(len(site_keys) >= 9, f"site's toman assets read: {site_keys}")

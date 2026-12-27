@@ -164,6 +164,39 @@
 })();
 (function () {
   'use strict';
+  /* Android app 1.5.0 and older, two faults of its own that only the site can cure on a phone that has it (Omid Dabbaghchi Mokri):
+     1. a file on entekhab.net is handed to Android, and Android hands it straight back to the app, over and over. The page therefore
+        fetches the newer app itself and saves it with the app's own «Save as» window; the person opens it from the Files app;
+     2. it reads a file the page has made (picture, CSV, backup) with fetch('blob:…'), which the page's security rule refuses. */
+  var d = document, ua = navigator.userAgent || '';
+  var OLD = (function () { var m = ua.match(/EntekhabApp\/(\d+)\.(\d+)/); return !!m && (+m[1] < 1 || (+m[1] === 1 && +m[2] < 6)); })();
+  function say(o) { var l; try { l = localStorage.getItem('ck_lang'); } catch (e) { } window.alert(o[l] || o[d.documentElement.getAttribute('lang')] || o.fa); }
+  if (OLD) {
+    d.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || !/^https?:$/.test(a.protocol) || !/^(www\.)?entekhab\.net$/.test(a.hostname) || !/\.(apk|exe|msi|zip|xpi)$/i.test(a.pathname)) return;
+      e.preventDefault(); if (window.__ekApk) return;
+      if (!/^\/app\/[\w.-]+\.apk$/.test(a.pathname)) {
+        return say({ fa: 'این فایل برای کامپیوتر است. entekhab.net را در مرورگر کامپیوتر باز کنید.', ckb: 'ئەم فایلە بۆ کۆمپیوتەرە. entekhab.net لە وێبگەڕی کۆمپیوتەر بکەرەوە.', en: 'This file is for a computer. Open entekhab.net in the browser of your computer.' });
+      }
+      window.__ekApk = 1;
+      fetch(a.pathname).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+        say({ fa: 'نسخهٔ تازه آماده است. در پنجرهٔ بعد «ذخیره» را بزنید، سپس فایل را از برنامهٔ Files، پوشهٔ Downloads، باز کنید تا نصب شود.', ckb: 'وەشانی نوێ ئامادەیە. لە پەنجەرەی داهاتوو «پاشەکەوت» دابگرە، پاشان فایلەکە لە ئەپی Files، بوخچەی Downloads، بکەرەوە تا دابمەزرێت.', en: 'The new version is ready. Press Save in the next window, then open the file from the Files app, folder Downloads, to install it.' });
+        var u = URL.createObjectURL(new Blob([b], { type: 'application/vnd.android.package-archive' })), x = d.createElement('a');
+        x.href = u; x.download = a.pathname.split('/').pop(); d.body.appendChild(x); x.click(); x.remove(); setTimeout(function () { URL.revokeObjectURL(u); window.__ekApk = 0; }, 4000);
+      }).catch(function () { window.__ekApk = 0; say({ fa: 'دریافت نشد؛ اینترنت را ببینید و دوباره بزنید.', ckb: 'وەرنەگیرا؛ ئینتەرنێت بپشکنە و دووبارە لێی بدە.', en: 'The download failed; check your connection and press again.' }); });
+    }, true);
+    (function () {
+      var U = window.URL, F = window.fetch, keep = {}; if (!U || !U.createObjectURL || !F || !window.Response) return;
+      var mk = U.createObjectURL, rm = U.revokeObjectURL;
+      U.createObjectURL = function (o) { var u = mk.apply(U, arguments); if (o instanceof Blob) keep[u] = o; return u; };
+      U.revokeObjectURL = function (u) { rm.apply(U, arguments); if (keep[u]) setTimeout(function () { delete keep[u]; }, 60000); };
+      window.fetch = function (x) { var b = typeof x === 'string' && keep[x]; return b ? Promise.resolve(new Response(b)) : F.apply(window, arguments); };
+    })();
+  }
+})();
+(function () {
+  'use strict';
   var d = document, de = d.documentElement, H = d.getElementById('ekh'), F = d.getElementById('ekf'), B = d.getElementById('ekb');
   if (!H) return;
   var ls = {
@@ -173,7 +206,10 @@
   /* clickjacking protection: GitHub Pages cannot send X-Frame-Options / frame-ancestors */
   /* one exception: the site's own TV page (/tv/) shows site pages in a frame of its own */
   var TVF = false; try { TVF = window.top !== window.self && window.top.location.origin === location.origin && /^\/tv\//.test(window.top.location.pathname); } catch (e) { }
+  /* …and Telegram in a browser (web.telegram.org) shows the bot's pages in a frame: only when it is itself the frame's only parent (Omid Dabbaghchi Mokri) */
+  var TGF = false; try { var ao = location.ancestorOrigins; TGF = window.parent === window.top && window.top !== window.self && (ao ? ao.length === 1 && ao[0] === 'https://web.telegram.org' : /^https:\/\/web\.telegram\.org\//.test(d.referrer)); } catch (e) { }
   if (TVF) de.classList.add('ek-tvf');
+  else if (TGF) de.classList.add('ek-tgf');
   else if (window.top !== window.self) { try { window.top.location.href = location.href; } catch (e) { d.body && (d.body.style.display = 'none'); } }
   /* inside one of the apps (Android, Windows, or the iPhone/desktop web app): no "get the app" prompts */
   var UA = navigator.userAgent || '', APP = /EntekhabApp|EntekhabWin/i.test(UA) || navigator.standalone === true || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches);

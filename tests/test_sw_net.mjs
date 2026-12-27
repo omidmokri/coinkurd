@@ -22,4 +22,10 @@ const U = 'https://entekhab.net/data/posts.json?v=1';
   w.net(async () => { throw new TypeError('offline'); }); const o = await w.get(U + '2'); ok('offline: the saved copy', (await o.res.text()) === '{"a":1}'); }
 { const w = worker({ putFails: true }); w.net(async () => w.basic(new Response('{"a":2}'))); const g = await w.get(U);
   ok('a full disk does not spoil the answer', g.res.ok && (await g.res.text()) === '{"a":2}', g.res.status); await g.later(); }
+/* what a page names is what gets saved */
+{ const c = vm.createContext({ self: { addEventListener() {}, location: new URL('https://entekhab.net/sw.js') }, location: new URL('https://entekhab.net/sw.js'), URL }); vm.runInContext(src + ';this.codeOf=codeOf;this.WITH=WITH', c);
+  const h = `<html lang="ckb"><link rel='stylesheet' href='/assets/board/board.css?v=9'><link rel="icon" href="/favicon.ico"><script src='/assets/board/page.js?v=9' defer></script><script src="app.js?v=6"></script><script src="https://s3.tradingview.com/tv.js"></script><script>x={"ckb":"/assets/pro/words-ckb.js?v=ab12","fa":"/assets/pro/words-fa.js?v=cd"}</script><script type="application/json">[{"u":"/assets/nx.js?v=3"}]</script>`;
+  const l = c.codeOf(h, '/encyclopedia/');
+  ok('single quotes, relative, by language, and the files a script brings', ['/assets/board/board.css?v=9', '/assets/board/page.js?v=9', '/assets/board/app.js?v=9', '/encyclopedia/app.js?v=6', '/assets/pro/words-ckb.js?v=ab12', '/assets/nx.js?v=3'].every(x => l.includes(x)) && !l.some(x => /tradingview|words-fa|ico/.test(x)), l.join(' '));
+  for (const [k, v] of Object.entries(c.WITH)) for (const f of v) ok('the board has ' + f, fs.existsSync(new URL('..' + k.replace(/[^/]+$/, f), import.meta.url))); }
 console.log(bad ? bad + ' FAILED' : 'ALL PASSED'); process.exit(bad ? 1 : 0);

@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="net.entekhab.app"
-    android:versionCode="8"
-    android:versionName="1.5.0"
+    android:versionCode="9"
+    android:versionName="1.6.0"
     android:installLocation="auto">
 
     <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="34" />
 
     <!-- The app shows https://entekhab.net -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- A voice message in the chat and the voice of a class recorded on the board (1.6.0, Author: Omid Dabbaghchi Mokri):
+         asked only when the person presses that button, and given to those two pages alone. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <!-- Phone guard (off until the user turns it on; Author: Omid Dabbaghchi Mokri):
          see the installed apps, run the check every 15 minutes and after a restart, read files only with the user's
          "All files access" / storage permission, and show one notification when something harmful is found. -->

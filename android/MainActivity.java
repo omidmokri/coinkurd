@@ -7,9 +7,11 @@ import android.app.Activity;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothManager;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.location.LocationManager;
 import android.provider.Settings;
 import android.content.ActivityNotFoundException;
+import android.content.ClipData;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
@@ -22,6 +24,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Base64;
 import android.util.TypedValue;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -30,6 +33,7 @@ import android.webkit.ConsoleMessage;
 import android.webkit.CookieManager;
 import android.webkit.DownloadListener;
 import android.webkit.GeolocationPermissions;
+import android.webkit.MimeTypeMap;
 import android.webkit.PermissionRequest;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
@@ -53,9 +57,15 @@ import org.chromium.support_lib_boundary.WebauthnSwitch;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.DataInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.nio.charset.Charset;
@@ -70,7 +80,8 @@ import java.util.Locale;
  *  - Only https://entekhab.net (and its subdomains) is ever loaded inside the app.
  *    Every other link opens in the user's browser / the matching app (Telegram, YouTube…).
  *  - No JavaScript bridge (addJavascriptInterface is never used), no file:// or content://
- *    access, no geolocation, camera or microphone, no mixed content, no cleartext traffic.
+ *    access, no geolocation or camera, no mixed content, no cleartext traffic. The microphone only on the chat's and the
+ *    board's page, for a voice message or a recorded class, after Android asked the person (version 1.6.0).
  *  - TLS errors are never bypassed (onReceivedSslError is not overridden → the load is cancelled).
  *  - Remote debugging is off; third-party cookies are off; Safe Browsing is on (manifest).
  *  - The nearby (Bluetooth) chat talks to the page through one message port given only to https://entekhab.net
@@ -83,6 +94,7 @@ public class MainActivity extends Activity implements MeshService.Listener {
     private static final int REQ_SAVE = 42;
     private static final int REQ_BT = 43;
     private static final int REQ_BT_ON = 44;
+    private static final int REQ_MIC = 45;
     private static final int BG = 0xFF0A0A0A;
     private static final int ACCENT = 0xFFF7931A;
     private static final int MUTED = 0xFF9A948C;
@@ -96,7 +108,12 @@ public class MainActivity extends Activity implements MeshService.Listener {
         "var c=HTMLAnchorElement.prototype.click;" +
         "HTMLAnchorElement.prototype.click=function(){m(this);return c.apply(this,arguments)};" +
         "document.addEventListener('click',function(e){var t=e.target;" +
-        "m(t&&t.closest?t.closest('a[download]'):null)},true)})();";
+        "m(t&&t.closest?t.closest('a[download]'):null)},true);" +
+        // the files a page makes itself (backup, CSV, picture): kept at hand for a moment, because the page's own security
+        // policy does not let anybody fetch() them, and most pages let go of them after a second or two
+        "var U=URL,co=U.createObjectURL,ro=U.revokeObjectURL,B=window.__ekb=new Map();" +
+        "U.createObjectURL=function(b){var u=co.call(U,b);try{if(b instanceof Blob)B.set(u,b)}catch(e){}return u};" +
+        "U.revokeObjectURL=function(u){setTimeout(function(){B.delete(u)},15000);return ro.call(U,u)}})();";
 
     private final Handler ui = new Handler(Looper.getMainLooper());
 
@@ -110,6 +127,8 @@ public class MainActivity extends Activity implements MeshService.Listener {
     private ValueCallback<Uri[]> fileCb;
 
     private byte[] pendingBytes;
+    private String pendingMime;
+    private PermissionRequest micAsk;                    // the page's wish for the microphone while Android asks the person
     private String lastUrl = HOME;
     private String failedUrl;
     private String version = "1";
@@ -126,6 +145,7 @@ public class MainActivity extends Activity implements MeshService.Listener {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        if (saved != null) pendingMime = saved.getString("ekMime");
         try {
             version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
         } catch (Exception ignored) { }
@@ -189,6 +209,7 @@ public class MainActivity extends Activity implements MeshService.Listener {
     @Override
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
+        if (pendingBytes != null) out.putString("ekMime", pendingMime);
         if (web != null) web.saveState(out);
     }
 
@@ -213,7 +234,7 @@ public class MainActivity extends Activity implements MeshService.Listener {
     protected void onActivityResult(int req, int res, Intent data) {
         if (req == REQ_FILE) {
             if (fileCb != null) {
-                fileCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data));
+                fileCb.onReceiveValue(picked(res, data));
                 fileCb = null;
             }
             return;
@@ -223,10 +244,12 @@ public class MainActivity extends Activity implements MeshService.Listener {
             return;
         }
         if (req == REQ_SAVE) {
-            byte[] bytes = pendingBytes;
+            byte[] bytes = pendingBytes != null ? pendingBytes : readKept();
             pendingBytes = null;
-            if (res == RESULT_OK && data != null && data.getData() != null && bytes != null) {
-                writeTo(data.getData(), bytes);
+            kept().delete();
+            if (res == RESULT_OK && data != null && data.getData() != null) {
+                if (bytes != null) writeTo(data.getData(), bytes);
+                else toast("ذخیره نشد؛ دوباره بزنید · Not saved, press it again");
             }
             return;
         }
@@ -315,6 +338,13 @@ public class MainActivity extends Activity implements MeshService.Listener {
         return u.toString();
     }
 
+    /** a voice message in the chat, the voice of a class recorded on the board: the only two places that may ask for the microphone */
+    private static boolean voicePage(String url) {
+        Uri u = url == null ? null : Uri.parse(url);
+        return u != null && "https".equals(u.getScheme()) && "entekhab.net".equals(u.getHost())
+            && u.getPath() != null && u.getPath().matches("(/[a-z-]{2,8}){0,2}/(chat|board)/(index\\.html)?");
+    }
+
     /** @return true when the WebView must NOT load the URL itself. */
     private boolean route(Uri u) {
         String sc = u.getScheme() == null ? "" : u.getScheme().toLowerCase(Locale.ROOT);
@@ -327,7 +357,7 @@ public class MainActivity extends Activity implements MeshService.Listener {
             web.loadUrl(u.buildUpon().scheme("https").build().toString());
             return true;
         }
-        if (sc.equals("https") || sc.equals("http") || sc.equals("mailto") || sc.equals("tg")) {
+        if (sc.equals("https") || sc.equals("http") || sc.equals("mailto") || sc.equals("tg") || sc.equals("webcal")) {
             openExternal(u);
         }
         // intent:, javascript:, file:, content:, data:, blob: … are refused at top level.
@@ -338,11 +368,30 @@ public class MainActivity extends Activity implements MeshService.Listener {
         Intent i = new Intent(Intent.ACTION_VIEW, u);
         i.addCategory(Intent.CATEGORY_BROWSABLE);
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        if (inApp(u) && ("https".equals(u.getScheme()) || "http".equals(u.getScheme()))) {
+            // entekhab.net links belong to this app: without a named browser Android would bring a download straight back here
+            String b = browser();
+            if (b != null) i.setPackage(b);
+        }
         try {
             startActivity(i);
         } catch (ActivityNotFoundException e) {
             toast("برنامه‌ای برای باز کردن این پیوند پیدا نشد · No app can open this link");
         }
+    }
+
+    /** the phone's own browser: the default one, else the first that is installed */
+    private String browser() {
+        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.example.com/")).addCategory(Intent.CATEGORY_BROWSABLE);
+        PackageManager pm = getPackageManager();
+        try {
+            ResolveInfo r = pm.resolveActivity(i, PackageManager.MATCH_DEFAULT_ONLY);
+            List<ResolveInfo> all = pm.queryIntentActivities(i, Build.VERSION.SDK_INT >= 23 ? PackageManager.MATCH_ALL : 0);
+            for (ResolveInfo x : all)
+                if (r != null && x.activityInfo.packageName.equals(r.activityInfo.packageName)) return r.activityInfo.packageName;
+            for (ResolveInfo x : all) if (!getPackageName().equals(x.activityInfo.packageName)) return x.activityInfo.packageName;
+        } catch (Exception ignored) { }
+        return null;
     }
 
     private void reveal() {
@@ -388,6 +437,8 @@ public class MainActivity extends Activity implements MeshService.Listener {
 
         @Override
         public void onPageCommitVisible(WebView v, String url) {
+            Uri u = Uri.parse(url);
+            if ("https".equals(u.getScheme()) && inApp(u)) v.evaluateJavascript(HOOK, null);
             reveal();
         }
 
@@ -464,7 +515,7 @@ public class MainActivity extends Activity implements MeshService.Listener {
             if (fileCb != null) fileCb.onReceiveValue(null);
             fileCb = cb;
             try {
-                startActivityForResult(params.createIntent(), REQ_FILE);
+                startActivityForResult(chooser(params), REQ_FILE);
             } catch (ActivityNotFoundException e) {
                 fileCb = null;
                 cb.onReceiveValue(null);
@@ -472,9 +523,28 @@ public class MainActivity extends Activity implements MeshService.Listener {
             return true;
         }
 
+        /** The microphone, on the chat's and the board's page only, after Android asked the person. Camera, MIDI and the rest: never. */
         @Override
         public void onPermissionRequest(PermissionRequest request) {
-            request.deny();                                  // camera / microphone / MIDI: never
+            String[] want = request.getResources();
+            boolean mic = want.length == 1 && PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(want[0]);
+            if (!mic || web == null || !voicePage(web.getUrl()) || request.getOrigin() == null
+                || !"https".equals(request.getOrigin().getScheme()) || !"entekhab.net".equals(request.getOrigin().getHost())) {
+                request.deny();
+                return;
+            }
+            if (Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                request.grant(new String[] { PermissionRequest.RESOURCE_AUDIO_CAPTURE });
+                return;
+            }
+            if (micAsk != null) micAsk.deny();
+            micAsk = request;
+            requestPermissions(new String[] { Manifest.permission.RECORD_AUDIO }, REQ_MIC);
+        }
+
+        @Override
+        public void onPermissionRequestCanceled(PermissionRequest request) {
+            if (micAsk == request) micAsk = null;
         }
 
         @Override
@@ -600,6 +670,50 @@ public class MainActivity extends Activity implements MeshService.Listener {
         offline.setVisibility(View.GONE);
     }
 
+    // ───────────────────────────────────────────────────────────── choosing files for the page
+
+    /** The system's own picker. A page may name kinds of files by their endings (.csv, .ekboard); Android only knows types,
+     *  and a type made of an ending shows an empty list. So the types it knows are named, and anything else opens all files. */
+    private static Intent chooser(WebChromeClient.FileChooserParams p) {
+        Set<String> types = new LinkedHashSet<>();
+        boolean any = false;
+        String[] acc = p.getAcceptTypes();
+        for (String group : acc == null ? new String[0] : acc) {
+            for (String a : String.valueOf(group).split(",")) {
+                String t = a.trim().toLowerCase(Locale.ROOT);
+                if (t.isEmpty()) continue;
+                if (t.matches("[a-z0-9.+*-]+/[a-z0-9.+*-]+")) { types.add(t); continue; }
+                String m = t.startsWith(".") ? MimeTypeMap.getSingleton().getMimeTypeFromExtension(t.substring(1)) : null;
+                if (m == null) any = true; else types.add(m);
+            }
+        }
+        // phones give .csv, .json and .md files many different types: a list that hides the person's own file is worse than a long one
+        for (String t : types) if (!t.startsWith("image/") && !t.startsWith("video/") && !t.startsWith("audio/") && !t.equals("application/pdf")) any = true;
+        Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+        i.addCategory(Intent.CATEGORY_OPENABLE);
+        if (any || types.isEmpty()) {
+            i.setType("*/*");
+        } else if (types.size() == 1) {
+            i.setType(types.iterator().next());
+        } else {
+            i.setType("*/*");
+            i.putExtra(Intent.EXTRA_MIME_TYPES, types.toArray(new String[0]));
+        }
+        if (p.getMode() == WebChromeClient.FileChooserParams.MODE_OPEN_MULTIPLE) i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+        return i;
+    }
+
+    /** one file, or several */
+    private static Uri[] picked(int res, Intent data) {
+        if (res != RESULT_OK || data == null) return null;
+        List<Uri> out = new ArrayList<>();
+        ClipData c = data.getClipData();
+        for (int i = 0; c != null && i < c.getItemCount(); i++) if (c.getItemAt(i).getUri() != null) out.add(c.getItemAt(i).getUri());
+        if (out.isEmpty() && data.getData() != null) out.add(data.getData());
+        for (int i = out.size() - 1; i >= 0; i--) if (!"content".equals(out.get(i).getScheme())) out.remove(i);   // never a path into this app's own files
+        return out.isEmpty() ? null : out.toArray(new Uri[0]);
+    }
+
     // ───────────────────────────────────────────────────────────── downloads (data:, blob:, http)
 
     private class Downloads implements DownloadListener {
@@ -646,9 +760,10 @@ public class MainActivity extends Activity implements MeshService.Listener {
         if (web == null) return;
         final String id = "d" + System.nanoTime();
         String js = "(function(){var S=window.__ekdl=window.__ekdl||{},k='" + id + "';"
-            + "fetch(" + JSONObject.quote(url) + ").then(function(r){return r.blob()}).then(function(b){"
+            + "var u=" + JSONObject.quote(url) + ",go=function(b){"
             + "var f=new FileReader();f.onload=function(){S[k]=String(f.result)};f.onerror=function(){S[k]='!'};"
-            + "f.readAsDataURL(b)}).catch(function(){S[k]='!'});return 1})()";
+            + "f.readAsDataURL(b)},b=window.__ekb&&window.__ekb.get(u);if(b){go(b);return 1}"
+            + "fetch(u).then(function(r){return r.blob()}).then(go).catch(function(){S[k]='!'});return 1})()";
         web.evaluateJavascript(js, null);
         poll(id, name, 0);
     }
@@ -712,6 +827,8 @@ public class MainActivity extends Activity implements MeshService.Listener {
     /** Storage Access Framework: the user picks the folder, so no storage permission is needed. */
     private void askWhereToSave(byte[] bytes, String name, String mime) {
         pendingBytes = bytes;
+        pendingMime = mime;
+        try (OutputStream k = new FileOutputStream(kept())) { k.write(bytes); } catch (Exception ignored) { }
         Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
         i.addCategory(Intent.CATEGORY_OPENABLE);
         i.setType(mime);
@@ -724,18 +841,62 @@ public class MainActivity extends Activity implements MeshService.Listener {
         }
     }
 
-    private void writeTo(Uri target, byte[] bytes) {
-        OutputStream os = null;
-        try {
-            os = getContentResolver().openOutputStream(target);
-            if (os == null) throw new IllegalStateException();
-            os.write(bytes);
-            os.flush();
-            toast("ذخیره شد ✓ Saved");
-        } catch (Exception e) {
-            toast("ذخیره نشد · Could not save");
-        } finally {
-            if (os != null) try { os.close(); } catch (Exception ignored) { }
+    /** A copy inside the app while the window for choosing the folder is open: Android may close this screen behind it when
+     *  memory runs short, and the person would be left with an empty file. */
+    private File kept() { return new File(getCacheDir(), "saving.tmp"); }
+
+    private byte[] readKept() {
+        File f = kept();
+        if (!f.isFile() || f.length() > 64L << 20) return null;
+        byte[] b = new byte[(int) f.length()];
+        try (DataInputStream in = new DataInputStream(new FileInputStream(f))) { in.readFully(b); return b; } catch (Exception e) { return null; }
+    }
+
+    /** Written beside the screen's own work and read back by its length: right after the window closes some phones refuse the
+     *  first try, or lose it, and the file stays empty. */
+    private void writeTo(final Uri target, final byte[] bytes) {
+        final String mime = pendingMime == null ? "" : pendingMime.toLowerCase(Locale.ROOT);
+        new Thread(new Runnable() {
+            @Override public void run() {
+                boolean done = false;
+                for (int n = 0; n < 5 && !done; n++) {
+                    try {
+                        if (n > 0) Thread.sleep(400L * n);
+                        try (OutputStream os = getContentResolver().openOutputStream(target, n % 2 == 0 ? "w" : "wt")) {
+                            if (os == null) throw new IllegalStateException("no stream");
+                            os.write(bytes);
+                            os.flush();
+                        }
+                        long got = length(target);                    // -1: a place that can be written but not read back
+                        done = got == bytes.length || got < 0;
+                        if (!done) Log.w("EntekhabSave", "try " + n + ": " + got + " of " + bytes.length);
+                    } catch (Exception e) {
+                        Log.w("EntekhabSave", "try " + n + ": " + e);
+                    }
+                }
+                final boolean ok = done;
+                ui.post(new Runnable() { @Override public void run() { saved(ok, target, mime); } });
+            }
+        }).start();
+    }
+
+    /** how many bytes the file really holds; -1 when it cannot be read back */
+    private long length(Uri u) {
+        long n = 0;
+        byte[] b = new byte[1 << 16];
+        try (InputStream in = getContentResolver().openInputStream(u)) {
+            for (int k; in != null && (k = in.read(b)) > 0; ) n += k;
+            return in == null ? -1 : n;
+        } catch (Exception e) { return -1; }
+    }
+
+    private void saved(boolean ok, Uri target, String mime) {
+        if (isFinishing()) return;
+        toast(ok ? "ذخیره شد ✓ Saved" : "ذخیره نشد · Could not save");
+        if (ok && mime.startsWith("text/calendar")) {   // a calendar file is of use only once the calendar has it
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(target, "text/calendar").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
+            } catch (Exception ignored) { }
         }
     }
 
@@ -761,7 +922,7 @@ public class MainActivity extends Activity implements MeshService.Listener {
         String m = mime == null ? "" : mime.toLowerCase(Locale.ROOT);
         String ext = m.contains("json") ? "json" : m.contains("png") ? "png" : m.contains("jpeg") ? "jpg"
             : m.contains("webm") ? "webm" : m.contains("mp4") ? "mp4" : m.contains("csv") ? "csv"
-            : m.contains("svg") ? "svg" : m.contains("pdf") ? "pdf" : m.startsWith("text/") ? "txt" : "bin";
+            : m.contains("calendar") ? "ics" : m.contains("svg") ? "svg" : m.contains("pdf") ? "pdf" : m.startsWith("text/") ? "txt" : "bin";
         return "entekhab-" + new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(new Date()) + "." + ext;
     }
 
@@ -882,6 +1043,15 @@ public class MainActivity extends Activity implements MeshService.Listener {
 
     @Override
     public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
+        if (req == REQ_MIC) {
+            PermissionRequest ask = micAsk;
+            micAsk = null;
+            if (ask == null) return;
+            if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED && web != null && voicePage(web.getUrl()))
+                ask.grant(new String[] { PermissionRequest.RESOURCE_AUDIO_CAPTURE });
+            else ask.deny();
+            return;
+        }
         if (req != REQ_BT) { super.onRequestPermissionsResult(req, perms, res); return; }
         if (meshPerms()) meshOn(); else toPage(meshState());
     }

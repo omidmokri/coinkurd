@@ -55,6 +55,7 @@ import bot_econ as EC  # noqa: E402  (economic calendar: group heads-up/result i
 import econ_src as ES  # noqa: E402
 import bot_mm as MMB  # noqa: E402
 import bot_pages as PGB  # noqa: E402  (every page of the site, from the site menu)
+import bot_site as STB  # noqa: E402
 import bot_syncwatch as SY  # noqa: E402  (is the site's data still being saved?)
 import bot_world as WLB  # noqa: E402  (/world/: live world counters and the post studio)  (the market map: /heatmap/, /bubbles/, /money-flow/, /liquidity/, /etf/)
 import bot_obs as OBS  # noqa: E402  (the Observatory: /charts/ — liquidation heatmap and map)
@@ -637,6 +638,7 @@ SECTIONS = {
     "mmap": (lambda lang: MMB.section(lang, D.load), "/heatmap/"),   # the market map: heatmap, bubbles, money flow, liquidity, ETFs
     "obs": (lambda lang: OBS.section(lang, D.load), "/charts/"),
     "world": (lambda lang: WLB.section(lang, D.load), "/world/"),
+    **{k: ((lambda k: lambda lang: STB.section(k, lang))(k), STB.SITE_PATH[k]) for k in STB.PAGES},   # what is new, my space, the moon base, the games
     "pages": (lambda lang: PGB.section(lang), "/"),                 # every page of the site, built from chrome.NAV     # «جهان زنده»: live world counters, Bitcoin from the chain, post studio      # the Observatory: derivatives, options, on-chain and cycle charts
 }
 LAB = {"mc", "mem", "vol", "opt", "xex", "dev", "macro", "dna"}
@@ -872,6 +874,8 @@ def _render(s, uid, key, page=0):
                                           [wa("b_sc_file", "file"),   # + the firewall of the apps (Omid Dabbaghchi Mokri, 2026-12-22)
                                            {"text": t("b_sc_fw", lang), "web_app": {"url": D.SITE + "/safety/#fw"}}],
                                           [{"text": t("b_sc_pw", lang), "web_app": {"url": D.SITE + "/safety/passwords/"}}]]   # the KeePassXC guide
+        if key in STB.PAGES:                            # the site's own places: their pages, in place of «more» (Omid Dabbaghchi Mokri)
+            kb["inline_keyboard"][0:1] = STB.open_rows(key, lang)
         if key == "pages":                              # one Web App button per page, above the standard navigation
             kb["inline_keyboard"][0:0] = PGB.open_rows(lang)
         if key == "world":                              # the page with its post studio inside Telegram, and in the browser

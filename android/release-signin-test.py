@@ -37,14 +37,15 @@ def first(): return (re.search(r'firstInstallTime=(.*)', sh(f'dumpsys package {P
 # the runner has no graphics card and the emulator dies on the site's 3D background: 3D off in the WebView, all else as on a phone
 sh("echo '_ --disable-webgl --disable-3d-apis --disable-gpu-rasterization' > /data/local/tmp/webview-command-line")
 print(adb('shell', 'dumpsys webviewupdate').split('Current WebView package')[-1].splitlines()[0])
-print(adb('install', OLD, t=120).strip()); v, f = ver(), first(); say(v == '1.4.1', f'older version installed: {v}')
+vof = lambda f: re.search(r'v([\d.]+)\.apk', f)[1]
+print(adb('install', OLD, t=120).strip()); v, f = ver(), first(); say(v == vof(OLD), f'older version installed: {v}')
 sh('svc power stayon true'); me()
 u = find(r'installs over this one|App update|1\.5\.0', 2, False); say(bool(u), f'the site offers the update inside {v}: {u and u[0]}')
 if u and (x := find(r'^close$', 1, False)): tap(x)
 o = find(BTN % 'Google|گوگل'); say(bool(o), f'before, sign-in buttons show: {o and o[0]}')
 n = [t for t, b in nodes() if re.search('passkey', t, re.I)]; print('before, words about passkeys:', n[:4])
 
-r = adb('install', '-r', NEW, t=120).strip(); say('Success' in r and ver() == '1.5.0' and first() == f, f'update over it: {r.splitlines()[-1:]} now {ver()}, first installed {first()}')
+r = adb('install', '-r', NEW, t=120).strip(); say('Success' in r and ver() == vof(NEW) and first() == f, f'update over it: {r.splitlines()[-1:]} now {ver()}, first installed {first()}')
 time.sleep(3); print('App Links:', sh(f'pm verify-app-links --re-verify {P}'), end=''); time.sleep(15); print(sh(f'pm get-app-links {P}'))
 me()
 for name, want in (('Google|گوگل', 'google'), ('GitHub|گیت.?هاب', 'github')):

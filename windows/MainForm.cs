@@ -42,6 +42,8 @@ namespace Entekhab
         public static string TestData;
         readonly string dataDir = TestData ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Entekhab");
         readonly List<string> external = new List<string>();
+        readonly List<string> micLog = new List<string>();
+        bool micOk;                                   // the person allowed the microphone; until the app is closed
         string lastSiteUrl, updateUrl, trayPrice = "";
         bool offlineShown, firstLoadDone, testing;
 
@@ -120,7 +122,8 @@ namespace Entekhab
                 Close();
                 return;
             }
-            var env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(dataDir, "WebView2"));
+            var env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(dataDir, "WebView2"),
+                selftest != null ? new CoreWebView2EnvironmentOptions("--use-fake-device-for-media-stream") : null);   // the test machine has no microphone
             await web.EnsureCoreWebView2Async(env);
             var c = web.CoreWebView2;
             c.Settings.UserAgent = c.Settings.UserAgent + " EntekhabWin/" + Program.Version;
@@ -143,10 +146,30 @@ namespace Entekhab
             c.ProcessFailed += (o, e) => { try { c.Reload(); } catch { } };
             c.PermissionRequested += (o, e) =>
             {
-                // the site needs none of these; a window that cannot listen, film or locate is the safer default
+                // a window that cannot listen, film or locate is the safer default. The one exception: the microphone on the chat's
+                // and the board's page (a voice message, the voice of a recorded class), after the app asked the person once
                 switch (e.PermissionKind)
                 {
                     case CoreWebView2PermissionKind.Microphone:
+                        e.SavesInProfile = false;          // a saved answer would count for the whole site, and nobody would be asked again
+                        bool here = FromSite(e.Uri) && VoicePage(c.Source);
+                        e.State = here && (micOk || testing) ? CoreWebView2PermissionState.Allow : CoreWebView2PermissionState.Deny;
+                        if (testing) micLog.Add(new Uri(c.Source).AbsolutePath + " " + e.State);
+                        else if (here && !micOk)
+                        {
+                            var wait = e.GetDeferral();
+                            BeginInvoke(new Action(() =>
+                            {
+                                try
+                                {
+                                    micOk = MessageBox.Show(this, S.Get("askMic"), "Entekhab", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2,
+                                        S.Rtl ? MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign : (MessageBoxOptions)0) == DialogResult.Yes && VoicePage(c.Source);
+                                    if (micOk) e.State = CoreWebView2PermissionState.Allow;
+                                }
+                                finally { wait.Complete(); }
+                            }));
+                        }
+                        break;
                     case CoreWebView2PermissionKind.Camera:
                     case CoreWebView2PermissionKind.Geolocation:
                     case CoreWebView2PermissionKind.OtherSensors:
@@ -154,6 +177,8 @@ namespace Entekhab
                 }
             };
 
+            // versions before 1.4.0 left a lasting «no» for the whole site behind; it would silence the question above
+            try { await c.Profile.SetPermissionStateAsync(CoreWebView2PermissionKind.Microphone, "https://entekhab.net", CoreWebView2PermissionState.Default); } catch { }
             if (MeshTestRoot != null) { await MeshTest(c); return; }
             if (selftest != null)
             {
@@ -177,6 +202,9 @@ namespace Entekhab
             var h = u.Host.ToLowerInvariant();
             return h == "entekhab.net" || h.EndsWith(".entekhab.net");
         }
+
+        /// <summary>the chat and the board: the only two pages that may ask for the microphone (Omid Dabbaghchi Mokri)</summary>
+        public static bool VoicePage(string url) => FromSite(url) && Uri.TryCreate(url, UriKind.Absolute, out var u) && Regex.IsMatch(u.AbsolutePath, "^(/[a-z-]{2,8}){0,2}/(chat|board)/(index\\.html)?$");
 
         void OnNavigationStarting(object sender, CoreWebView2NavigationStartingEventArgs e)
         {
@@ -204,7 +232,7 @@ namespace Entekhab
         {
             if (!Uri.TryCreate(url, UriKind.Absolute, out var u)) return;
             if (u.Scheme == Uri.UriSchemeHttp && IsSite(url)) { u = new Uri("https://" + u.Host + u.PathAndQuery + u.Fragment); }
-            var ok = new[] { "https", "http", "tg", "mailto" };
+            var ok = new[] { "https", "http", "tg", "mailto", "webcal" };      // webcal: the person's own calendar subscribes to the site's
             if (Array.IndexOf(ok, u.Scheme) < 0) return;              // javascript:, file:, ms-… and the like never leave the window
             external.Add(u.AbsoluteUri);
             if (testing) return;
@@ -560,6 +588,9 @@ namespace Entekhab
             await c.ExecuteScriptAsync("window.open('https://t.me/Coin_Kurd','_blank'); 1");      // must open outside
             await c.ExecuteScriptAsync("setTimeout(function(){location.href='https://example.com/'},10); 1");   // must be refused
             await Task.Delay(2500);
+            await c.ExecuteScriptAsync("setTimeout(function(){location.href='webcal://data.entekhab.net/data/cal/crypto.ics'},10); 1");   // the person's calendar
+            await c.ExecuteScriptAsync("navigator.mediaDevices.getUserMedia({audio:true}).catch(function(){}); 1");   // the home page: refused without a question
+            await Task.Delay(2500);
             var info = await c.ExecuteScriptAsync("JSON.stringify({title:document.title,href:location.href,ua:navigator.userAgent,links:document.links.length,lang:document.documentElement.lang,dir:document.documentElement.dir})");
             long size = 0;
             try
@@ -568,7 +599,12 @@ namespace Entekhab
                 size = new FileInfo(selftest).Length;
             }
             catch (Exception ex) { external.Add("capture failed: " + ex.Message); }
-            bool ok = info.Contains("entekhab.net") && info.Contains("EntekhabWin/") && external.Any(u => u.StartsWith("https://t.me/"))
+            c.Navigate(Site + "chat/"); await Task.Delay(9000);
+            await c.ExecuteScriptAsync("navigator.mediaDevices.getUserMedia({audio:true}).catch(function(){}); 1");   // the chat: a second request after a refusal elsewhere still gets here
+            await Task.Delay(3000);
+            bool mic = micLog.Contains("/ Deny") && micLog.Contains("/chat/ Allow") && micLog.Count == 2 && external.Any(u => u.StartsWith("webcal://"))
+                       && VoicePage("https://entekhab.net/board/") && !VoicePage("https://entekhab.net/board/x") && !VoicePage("https://a.entekhab.net/chat/") && !VoicePage("https://entekhab.net.evil.com/chat/");
+            bool ok = mic && info.Contains("entekhab.net") && info.Contains("EntekhabWin/") && external.Any(u => u.StartsWith("https://t.me/"))
                       && !c.Source.Contains("example.com") && size > 10_000;
             Report(info, ok, size);
             ExitCode = ok ? 0 : 1;
@@ -587,6 +623,7 @@ namespace Entekhab
               .Append(",\"source\":\"").Append(J(web.CoreWebView2?.Source ?? "")).Append('"')
               .Append(",\"png_bytes\":").Append(png)
               .Append(",\"opened_outside\":[").Append(string.Join(",", external.Select(u => "\"" + J(u) + "\""))).Append(']')
+              .Append(",\"microphone\":\"").Append(J(string.Join(", ", micLog))).Append('"')
               .Append(",\"page\":\"").Append(J(info)).Append("\"}");
             try { File.WriteAllText(Path.ChangeExtension(selftest, ".json"), sb.ToString(), new UTF8Encoding(false)); } catch { }
         }
