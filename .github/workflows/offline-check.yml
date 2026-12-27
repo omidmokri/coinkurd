@@ -21,3 +21,13 @@ jobs:
         run: |
           LOCAL="/sw.js /assets/chrome.js" nohup python3 android/files-test-server.py > /tmp/server.err 2>&1 &
           sleep 3; curl -sk https://127.0.0.1:8443/sw.js | cmp - sw.js && HERE=1 node tests/offline_live.mjs https://entekhab.net "${{ matrix.lang }}"
+
+  # the bot's pages inside Telegram's web version
+  telegram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "tests\nscripts\nassets" }
+      - run: npm i --no-save --silent playwright@1.49.1 && npx playwright install --with-deps chromium firefox > /dev/null 2>&1
+      - run: node tests/tg_frame_live.mjs
