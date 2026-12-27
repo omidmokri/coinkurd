@@ -113,8 +113,15 @@ if 'old' in part:
     print('==== the published app', adb('install', PUB, t=120).strip()); sh(f'pm verify-app-links --re-verify {P}'); time.sleep(8); links()
     say(ver() == '1.5.0', f'version {ver()}')
     save('csv', 'ek-test.csv', '1,2'); save('json', 'ek-backup.json', '"ek":1'); save('png', 'ek-test.png', 'PNG')
-    link('apk', 'raw.githubusercontent.com'); link('exe', 'raw.githubusercontent.com')
-    if step('zip'): time.sleep(2); h = find(r'کامپیوتر|computer', 3); say(bool(h) and not starts(), f'zip: the app says {h and h[0][:60]}, in front {front()}, {said("zip", "error")} {starts()[:2]}'); clean()
+    if step('apk'):                                                # the update: a word, the «Save as» window, a whole file
+        sh('rm -f /sdcard/Download/entekhab-v*'); h = find(r'نسخهٔ تازه|new version', 10); o = find(r'(?i)^(ok|تأیید|باشه)$', 3); o and tap(o); b = find(r'(?i)^save$', 10); b and tap(b)
+        want = __import__('hashlib').sha256(open(PUB, 'rb').read()).hexdigest(); got = ''
+        for _ in range(12):
+            time.sleep(1); got = sh('sha256sum /sdcard/Download/entekhab-v1.5.0.apk').split(' ')[0]
+            if got == want: break
+        say(got == want, f'apk: said {h and h[0][:40]}, saved whole: {got[:12]} {want[:12]}, came back {sum(P + "/.MainActivity" in x for x in starts())} times'); clean()
+    for k in ('exe', 'zip'):
+      if step(k): time.sleep(2); h = find(r'کامپیوتر|computer', 3); say(bool(h) and not starts(), f'{k}: the app says {h and h[0][:60]}, in front {front()}, {said("zip", "error")} {starts()[:2]}'); clean()
     sh(f'pm uninstall {P}')
 if 'new' in part:
     print('==== the new app', adb('install', OLD, t=120).strip()); step('set'); time.sleep(3)
