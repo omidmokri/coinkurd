@@ -27,7 +27,7 @@ def one(k):
         return k, r.headers.get("etag") if r.status_code == 200 else None, r.json() if r.status_code == 200 else None
     except Exception: return k, None, None
 t0 = time.time(); ev = []
-while time.time() - t0 < 1:
+while time.time() - t0 < 31 * 60:
     now = time.time()
     for k, e, sc in ThreadPoolExecutor(6).map(one, K):
         if not e or e == run.get(k): continue
