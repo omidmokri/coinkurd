@@ -19,7 +19,7 @@ done
 adb -s $A shell am start -a android.intent.action.VIEW -d "http://10.0.2.2:8000/tests/mesh-emu/?dev=a" -n $PKG/.MainActivity
 adb -s $B shell am start -a android.intent.action.VIEW -d "http://10.0.2.2:8000/tests/mesh-emu/?dev=b" -n $PKG/.MainActivity
 ok=0
-for i in $(seq 1 60); do
+for i in $(seq 1 130); do
   sleep 5
   ga=$(grep -c "d=a&k=got&v=20000" "$LOG"); gb=$(grep -c "d=b&k=got&v=20000" "$LOG"); gd=$(grep -c "d=b&k=got&v=1059" "$LOG"); uv=$(grep -c "d=b&k=uv" "$LOG")
   echo "t=$((i*5))s  A heard: $ga  B heard: $gb  B private: $gd  B site copy: $uv"

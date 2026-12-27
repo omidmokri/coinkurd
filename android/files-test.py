@@ -58,8 +58,9 @@ def save(s, name, body):
     n = [t for t, _ in nodes() if name in t]; tap(b); time.sleep(2.5)
     if 'documentsui' in front(): print('   the window still stands: Save again'); b = find(r'(?i)^save$', 2); b and tap(b); time.sleep(2)
     got = sh(f'cat /sdcard/Download/{name}') or (time.sleep(3), sh(f'cat /sdcard/Download/{name}; ls -l /sdcard/Download'))[1]
+    for x in adb('logcat', '-d', '-s', 'EntekhabSave').splitlines()[1:]: print('   ', x[31:200])
     say(body in got and bool(n), f'{s}: saved as {name}: {got[:30]!r}, name shown {n[:1]}')
-    if body not in got: print('   in the folder:', repr(got[-300:]), front(), [t for t, _ in nodes() if t][:14], [x[31:230] for x in adb('logcat', '-d').splitlines() if re.search(r'(?i)DocumentsUI|MediaProvider|SecurityException|Toast', x)][-8:])
+    if body not in got: print('   in the folder:', repr(got[-300:]), front(), [t for t, _ in nodes() if t][:14], [x[31:230] for x in adb('logcat', '-d').splitlines() if re.search(r'EntekhabSave|FATAL|am_kill|Force stopping', x)][-8:])
     if s == 'ics': print('   after the calendar file, in front:', front(), starts()[-1:])
 def link(s, want):
     if not step(s): return
@@ -93,7 +94,9 @@ def pick(s, names):
     for _ in range(8):
         if said(s, 'files'): break
         time.sleep(1)
-    else: print('   after the tap:', h, front(), [t for t, _ in nodes() if t][:14], [x[31:200] for x in adb('logcat', '-d').splitlines() if re.search(r'(?i)chromium|filechooser|EntekhabApp', x)][-6:])
+    else:
+        subprocess.run("adb exec-out screencap -p > /tmp/s.png && convert /tmp/s.png -resize 360x -quality 50 /tmp/s.jpg && echo SHOT $(base64 -w0 /tmp/s.jpg)", shell=True, timeout=40)
+        print('   after the tap:', h, front(), [t for t, _ in nodes() if t][:14], [x[31:200] for x in adb('logcat', '-d').splitlines() if re.search(r'(?i)chromium|filechooser|EntekhabApp', x)][-6:])
     got = (said(s, 'files') or ['nothing'])[-1]; say(all(n in got for n in names), f'{s}: the page got {got}'); clean()
 def media(s, page, allow):
     if not step(s, page): return
