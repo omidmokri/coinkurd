@@ -35,11 +35,12 @@ def clean():
         sh('input keyevent KEYCODE_BACK'); time.sleep(1)
 def step(s, page='/market/'):
     open(SAID, 'w').close(); sh(f'am force-stop {P}'); time.sleep(.5)
-    sh(f"am start -n {P}/.MainActivity -a android.intent.action.VIEW -d 'https://entekhab.net{page}?t=1\\&s={s}'")
+    sh(f"am start -n {P}/.MainActivity -a android.intent.action.VIEW -d 'https://entekhab.net{page}?t=1&s={s}'")
     for _ in range(25):
         if said(s, 'ready'): break
         time.sleep(1)
-    else: say(False, f'{s}: the page did not open, in front is {front()}'); return False
+    else:
+        say(False, f'{s}: the page did not open, in front is {front()}, on the screen {[t for t, _ in nodes() if t][:6]}'); return False
     time.sleep(1.5); adb('logcat', '-c'); sh('input tap 540 1100')
     for _ in range(8):
         if said(s, 'tap'): return True

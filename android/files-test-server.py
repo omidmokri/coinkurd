@@ -32,7 +32,7 @@ try { if (s === 'set') localStorage.setItem('ek_keep', 'yes'); say('ready', loca
 </script></body></html>''' % CSP
 class H(http.server.BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
-    def log_message(self, *a): pass
+    def log_message(self, *a): open("/tmp/server.log", "a").write(self.path[:120] + "\n")
     def do_GET(self):
         p, _, q = self.path.partition('?')
         if p == '/__t': open('/tmp/said.txt', 'a').write(q + '\n'); return self.out(b'1', 'text/plain')
