@@ -27,6 +27,9 @@ const WARM_DATA = ['/data/quotes.json', '/data/ticker.json', '/data/indicators.j
    until 2026-12-27 only /assets/ in double quotes was read, and the journal, the board, the station and seven more opened
    without their scripts). What a script fetches by itself is named here, beside the script that does. */
 const WITH = { '/assets/board/page.js': ['words.js', 'draw.js', 'app.js', 'live.js', 'cloud.js', 'templates.js', 'market.js', 'pdf.js'] };
+/* the letters of the headings and the marks at the foot of every page */
+const WARM_LOOK = ['/assets/fonts/SpaceGrotesk-500.woff2', '/assets/fonts/SpaceGrotesk-700.woff2', '/assets/fonts/Vazirmatn-Black.woff2',
+  '/assets/coin-front.webp', '/assets/coin-back.webp', '/assets/apple-touch-icon.png'].concat(['telegram', 'youtube', 'x', 'instagram', 'facebook'].map(n => '/assets/brands/' + n + '.svg'));
 function codeOf(html, page) {
   const out = [], base = location.origin + page, add = h => {
     let u; try { u = new URL(h.replace(/&amp;/g, '&'), base); } catch (e) { return; }
@@ -66,7 +69,7 @@ async function warm(force, extra) {
   if (sd || (!force && m.w && Date.now() - m.w < 30 * 60 * 1000)) return;
   const list = WARM_PAGES.concat((extra || []).filter(u => typeof u === 'string' && /^\/[a-z0-9\/_-]{0,80}\/$/i.test(u) && !u.includes('//'))).filter((u, i, a) => a.indexOf(u) === i).slice(0, 150);
   warming = (async () => {
-    const pages = await caches.open(PAGES), data = await caches.open(DATA), stat = await caches.open(STATIC), subs = new Set();
+    const pages = await caches.open(PAGES), data = await caches.open(DATA), stat = await caches.open(STATIC), subs = new Set(WARM_LOOK);
     for (const u of list) {
       if (!(await roomy())) break;
       try {
