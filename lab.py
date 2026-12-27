@@ -6,6 +6,20 @@ os.makedirs("out", exist_ok=True); f = lambda t: time.strftime("%m-%d %H:%M", ti
 S = requests.Session(); S.headers.update(B.UA)
 sc = B.scene("kurdistan-roj", "ADA", "15m")
 for q in sc["TR"][-3:]: print({k: v for k, v in q.items() if not isinstance(v, (list, dict))})
+last = B.times(sc["x"]); import re
+print("DR", json.dumps(sc, ensure_ascii=False).count("TP"))
+def walk(o, path=""):
+    if isinstance(o, dict):
+        t = " ".join(str(v) for v in o.values() if isinstance(v, str))
+        if re.search(r"TP|هدف|Target", t): print(path, json.dumps(o, ensure_ascii=False)[:420])
+        else: [walk(v, path + "/" + k) for k, v in o.items()]
+    elif isinstance(o, list):
+        if any(isinstance(v, str) and re.search(r"TP|هدف", v) for v in o): print(path, json.dumps(o, ensure_ascii=False)[:420])
+        else: [walk(v, path + f"/{i}") for i, v in enumerate(o)]
+walk({k: v for k, v in sc.items() if k != "x"})
+for x in B.events("kurdistan-roj", "ADA", "15m", sc, time.time()):
+    if x["at"] > 1798300000: print("EV", {k: v for k, v in x.items() if isinstance(v, (str, int, float))}, B.levels(sc, x) if hasattr(B, "levels") else "")
+sys.stdout.flush()
 D = type("D", (), {"d": {"new": [], "sent": {}, "on": {}}})(); K = [k for k in B.Scan(D).keys if k[2] in ("15m", "1h")]; run, seen = {}, {}
 def one(k):
     try:
@@ -13,7 +27,7 @@ def one(k):
         return k, r.headers.get("etag") if r.status_code == 200 else None, r.json() if r.status_code == 200 else None
     except Exception: return k, None, None
 t0 = time.time(); ev = []
-while time.time() - t0 < 33 * 60:
+while time.time() - t0 < 1:
     now = time.time()
     for k, e, sc in ThreadPoolExecutor(6).map(one, K):
         if not e or e == run.get(k): continue
