@@ -49,7 +49,7 @@ def step(s, page='/market/'):
             time.sleep(.4)
         h = find(r"(?i)^(wait|close app|got it|ok)$", 1); h and tap(h)      # a slow emulator's own window in front
     say(False, f'{s}: the press did not reach the page; {said(s, "click")} {[t for t, _ in nodes() if t][:8]}'); return False
-def starts(): return [x[31:300] for x in adb('logcat', '-d').splitlines() if ' START u0 ' in x]
+def starts(): return [x[31:300] for x in adb('logcat', '-d').splitlines() if ' START u0 ' in x and 'from uid 2000' not in x]
 def save(s, name, body):
     sh(f'rm -f /sdcard/Download/{name}')
     if not step(s): return
