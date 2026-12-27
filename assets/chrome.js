@@ -164,6 +164,35 @@
 })();
 (function () {
   'use strict';
+  /* Android app 1.5.0 and older, two faults of its own that only the site can cure on a phone that has it (Omid Dabbaghchi Mokri):
+     1. a file on entekhab.net is handed to Android, and Android hands it straight back to the app, over and over. The programs are
+        therefore taken from the project's public store, an address the app does not claim, so the phone's browser downloads them;
+     2. it reads a file the page has made (picture, CSV, backup) with fetch('blob:…'), which the page's security rule refuses. */
+  var d = document, ua = navigator.userAgent || '';
+  var OLD = (function () { var m = ua.match(/EntekhabApp\/(\d+)\.(\d+)/); return !!m && (+m[1] < 1 || (+m[1] === 1 && +m[2] < 6)); })();
+  var STORE = 'https://raw.githubusercontent.com/omidmokri/coinkurd/main';
+  function lang() { try { return localStorage.getItem('ck_lang'); } catch (e) { return ''; } }
+  window.ekStore = OLD ? STORE : '';          // read by the app's update box below
+  if (OLD) {
+    d.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || !/^https?:$/.test(a.protocol) || !/^(www\.)?entekhab\.net$/.test(a.hostname) || !/\.(apk|exe|msi|zip|xpi)$/i.test(a.pathname)) return;
+      if (/^\/app\/(windows\/)?[\w.-]+\.(apk|exe)$/.test(a.pathname)) { a.href = STORE + a.pathname; a.removeAttribute('download'); a.removeAttribute('target'); return; }
+      e.preventDefault(); e.stopPropagation();
+      var w = { fa: 'این فایل برای کامپیوتر است. entekhab.net را در مرورگر کامپیوتر باز کنید.', ckb: 'ئەم فایلە بۆ کۆمپیوتەرە. entekhab.net لە وێبگەڕی کۆمپیوتەر بکەرەوە.', en: 'This file is for a computer. Open entekhab.net in the browser of your computer.' };
+      window.alert(w[lang()] || w[d.documentElement.getAttribute('lang')] || w.fa);
+    }, true);
+    (function () {
+      var U = window.URL, F = window.fetch, keep = {}; if (!U || !U.createObjectURL || !F || !window.Response) return;
+      var mk = U.createObjectURL, rm = U.revokeObjectURL;
+      U.createObjectURL = function (o) { var u = mk.apply(U, arguments); if (o instanceof Blob) keep[u] = o; return u; };
+      U.revokeObjectURL = function (u) { rm.apply(U, arguments); if (keep[u]) setTimeout(function () { delete keep[u]; }, 60000); };
+      window.fetch = function (x) { var b = typeof x === 'string' && keep[x]; return b ? Promise.resolve(new Response(b)) : F.apply(window, arguments); };
+    })();
+  }
+})();
+(function () {
+  'use strict';
   var d = document, de = d.documentElement, H = d.getElementById('ekh'), F = d.getElementById('ekf'), B = d.getElementById('ekb');
   if (!H) return;
   var ls = {
@@ -178,29 +207,6 @@
   /* inside one of the apps (Android, Windows, or the iPhone/desktop web app): no "get the app" prompts */
   var UA = navigator.userAgent || '', APP = /EntekhabApp|EntekhabWin/i.test(UA) || navigator.standalone === true || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   if (APP) de.classList.add('ek-app');
-  /* Android app 1.5.0 and older, two faults of its own that only the site can cure on a phone that has it (Omid Dabbaghchi Mokri):
-     1. a file on entekhab.net is handed to Android, and Android hands it straight back to the app, over and over. The programs are
-        therefore taken from the project's public store, an address the app does not claim, so the phone's browser downloads them;
-     2. it reads a file the page has made (picture, CSV, backup) with fetch('blob:…'), which the page's security rule refuses. */
-  var OLD = (function () { var m = UA.match(/EntekhabApp\/(\d+)\.(\d+)/); return !!m && (+m[1] < 1 || (+m[1] === 1 && +m[2] < 6)); })();
-  var STORE = 'https://raw.githubusercontent.com/omidmokri/coinkurd/main';
-  if (OLD) {
-    d.addEventListener('click', function (e) {
-      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-      if (!a || !/^https?:$/.test(a.protocol) || !/^(www\.)?entekhab\.net$/.test(a.hostname) || !/\.(apk|exe|msi|zip|xpi)$/i.test(a.pathname)) return;
-      if (/^\/app\/(windows\/)?[\w.-]+\.(apk|exe)$/.test(a.pathname)) { a.href = STORE + a.pathname; a.removeAttribute('download'); a.removeAttribute('target'); return; }
-      e.preventDefault(); e.stopPropagation();
-      var w = { fa: 'این فایل برای کامپیوتر است. entekhab.net را در مرورگر کامپیوتر باز کنید.', ckb: 'ئەم فایلە بۆ کۆمپیوتەرە. entekhab.net لە وێبگەڕی کۆمپیوتەر بکەرەوە.', en: 'This file is for a computer. Open entekhab.net in the browser of your computer.' };
-      window.alert(w[ls.get('ck_lang')] || w[de.getAttribute('lang')] || w.fa);
-    }, true);
-    (function () {
-      var U = window.URL, F = window.fetch, keep = {}; if (!U || !U.createObjectURL || !F || !window.Response) return;
-      var mk = U.createObjectURL, rm = U.revokeObjectURL;
-      U.createObjectURL = function (o) { var u = mk.apply(U, arguments); if (o instanceof Blob) keep[u] = o; return u; };
-      U.revokeObjectURL = function (u) { rm.apply(U, arguments); if (keep[u]) setTimeout(function () { delete keep[u]; }, 60000); };
-      window.fetch = function (x) { var b = typeof x === 'string' && keep[x]; return b ? Promise.resolve(new Response(b)) : F.apply(window, arguments); };
-    })();
-  }
   var X = function (n) { var m = { close: '<path d="M6 6l12 12M18 6 6 18"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/>', swords: '<path d="M3 3h4l10 10"/><path d="m14.5 15.5 2.5 2.5"/><path d="M21 3h-4L7 13"/><path d="m9.5 15.5-2.5 2.5"/><path d="m5 15 4 4"/><path d="m19 15-4 4"/><path d="m3.5 20.5 2-2"/><path d="m20.5 20.5-2-2"/>', down: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>' }; return '<svg class="ek-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + m[n] + '</svg>'; };
   var tri = function (fa, ckb, en, tag, cls) { tag = tag || 'span'; return '<' + tag + ' class="ek-i' + (cls ? ' ' + cls : '') + '" data-fa="' + fa + '" data-ckb="' + ckb + '" data-en="' + en + '">' + fa + '</' + tag + '>'; };
 
@@ -555,7 +561,7 @@
       a.innerHTML = '<img src="/assets/icon-126.webp" alt="" width="42" height="42"><p>' + tri('نسخهٔ تازهٔ اپ آماده است', 'وەشانی نوێی ئەپ ئامادەیە', 'App update available', 'b') +
         (re ? tri('نسخهٔ ' + j.version + ' — اول این اپ را حذف کنید، بعد نسخهٔ تازه را نصب کنید', 'وەشانی ' + j.version + ' — سەرەتا ئەم ئەپە بسڕەوە، پاشان وەشانە نوێیەکە دابمەزرێنە', 'Version ' + j.version + ' — remove this app first, then install the new one')
             : tri('نسخهٔ ' + j.version + ' — روی نسخهٔ فعلی نصب می‌شود', 'وەشانی ' + j.version + ' — لەسەر وەشانی ئێستا دادەمەزرێت', 'Version ' + j.version + ' installs over this one')) +
-        '</p><a href="' + (re ? '/app/#android' : (OLD ? STORE : '') + '/app/' + j.file) + '">' +
+        '</p><a href="' + (re ? '/app/#android' : (window.ekStore || '') + '/app/' + j.file) + '">' +
         tri('به‌روزرسانی', 'نوێکردنەوە', 'Update') + '</a><button type="button" aria-label="close">' + X('close') + '</button>';
       d.body.appendChild(a); label(chromeLang || cur());
       var bye = function () { ls.set('ek_upd_seen', j.version + '|' + Date.now()); a.remove(); };
