@@ -73,7 +73,7 @@
     /* the visitor's own places: the inbox in «فضای من» and the confirmed e-mail (assets/account/alerts.js). Off until ticked */
     var X = window.ekAlerts, bx = null, em = null, want = { ib: z.ib === 1, em: z.em === 1 }, FL = null;
     if (X) {
-      bx = row('ib', false, 'al_nBox', ''); em = row('em', false, 'al_nMail', '');
+      bx = row('ib', false, 'al_nBox', ''); em = row('em', false, 'al_nMail', ''); if (!(window.EK_ACCT && EK_ACCT.mail)) { em.style.display = 'none'; want.em = false; }
       ['ib', 'em'].forEach(function (n) { $('[name=' + n + ']', el).addEventListener('change', function () { want[n] = this.checked; if (o.on) o.on(); places(); }); });
       var priv = h('<p class="al-where al-np"></p>'); el.appendChild(priv); priv.textContent = T('al_nPriv'); places(); if (X.signed()) X.info().then(places, places);
       var un = X.on(function (w) { if (!el.isConnected) { if (el._was) un(); return; } if (w === 'info') places(); }); setTimeout(function () { el._was = 1; }, 3000);

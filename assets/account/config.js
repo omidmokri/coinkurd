@@ -2,4 +2,5 @@
    sent anywhere, and the site works from the browser's own storage exactly as before.
    Switch on (after the Worker in cloudflare/account is deployed): api: 'https://api.entekhab.net' */
 self.EK_ACCT = { api: 'https://api.entekhab.net', v: 1,
-  alerts: false };   /* the chart's alerts to «فضای من» and e-mail (alerts.js): true once the account service on the server knows /v1/alerts. Omid Dabbaghchi Mokri */
+  alerts: true,      /* the chart's alerts to «فضای من» (alerts.js), on since 2026-12-27. Omid Dabbaghchi Mokri */
+  mail: false };     /* the same alerts by e-mail: nothing on the pages speaks of it before the mail service is there */

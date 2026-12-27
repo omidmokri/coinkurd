@@ -21,7 +21,7 @@ export async function account({ mail = true } = {}) {
   const ask = async r => { const a = await worker.fetch(r, env, ctx); await Promise.all(wait.splice(0)); return a; };
   /* a page's request → the answer of the service; person.sid is the cookie the browser would hold */
   async function route(page, who, o = {}) {
-    await page.route('**/assets/account/config.js*', r => r.fulfill({ contentType: 'application/javascript', body: "self.EK_ACCT={api:'https://api.entekhab.net',v:1,alerts:true};" }));      /* checked switched on, whatever the site stands at */
+    await page.route('**/assets/account/config.js*', r => r.fulfill({ contentType: 'application/javascript', body: 'self.EK_ACCT={api:"https://api.entekhab.net",v:1,alerts:true,mail:' + (o.mail !== false) + '};' }));      /* checked switched on, whatever the site stands at */
     await page.route('https://api.entekhab.net/**', async r => {
       const q = r.request(), u = new URL(q.url()), cors = { 'access-control-allow-origin': new URL(page.url()).origin, 'access-control-allow-credentials': 'true', 'access-control-allow-headers': 'content-type,x-ek-csrf', 'access-control-allow-methods': 'GET,POST,PUT,DELETE' };
       calls.push(q.method() + ' ' + u.pathname); if (o.cut && o.cut()) return r.abort(); if (q.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
