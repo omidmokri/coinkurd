@@ -1,13 +1,22 @@
+# Author: Omid Dabbaghchi Mokri.
 name: Forecast article
 
-# One article a day in topic 108315 of @Coin_Kurd_Group (owner, 2026-12-14): an event of the coming year that the
-# prediction markets price above 50%, about 2850 characters, title, emoji, four hashtags and the social links;
-# never the same subject twice (scripts/bot_forecast.py). It has its own run, so translations and the other
-# channel posts never hold it back; the bot's own key (COIN_KURD_API_KEY) comes first.
+# One article a day in topic 108315 of @Coin_Kurd_Group (owner, 2026-12-14; its subjects since 2026-12-28 are only the
+# world's economy, politics and society): something the prediction markets price above 50%, about 2850 characters,
+# title, emoji, four hashtags, the social links and its card as one message; never the same subject twice
+# (scripts/bot_forecast.py). It has its own run, so translations and the other channel posts never hold it back;
+# the bot's own key (COIN_KURD_API_KEY) comes first.
 on:
   schedule:
     - cron: "7 9 * * *"        # 12:37 Tehran
-    - cron: "7 12 * * *"       # a second chance; it does nothing when the day's article is out
+    - cron: "37 11,14,17 * * *"
+    - cron: "11 21,22 * * *"   # the end of the day: a missed article is told to the admins
+  # GitHub starts this repository's schedules hours late (the 09:07 one came between 14:56 and 18:51 in December
+  # 2026), so the run also follows every finished site build. Its first job reads the state only and ends at once
+  # unless it is after 09:00 UTC and today's article is not out; a failed try is made again after 50 minutes.
+  workflow_run:
+    workflows: ["Site pages (light rebuild)"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       dry:
@@ -22,16 +31,44 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  post:
+  due:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.due.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/forecast_post.py
+          sparse-checkout-cone-mode: false
+      - id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY: ${{ inputs.dry }}
+        run: |
+          if [ "$DRY" = "1" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; echo "dry run"; exit 0; fi
+          gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/contents/forecast.json?ref=refbot-state" > /tmp/forecast.json
+          python3 - <<'PY'
+          import os, sys, datetime as dt
+          sys.path.insert(0, "scripts")
+          import forecast_post as P
+          what = P.due(P.load("/tmp/forecast.json"), dt.datetime.now(dt.timezone.utc))
+          print("due:", what or "nothing")
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"go={'1' if what else '0'}\n")
+          PY
+
+  post:
+    needs: due
+    if: needs.due.outputs.go == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: |
           pip install requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools
-          python scripts/infocard.py --check || echo "::warning::Persian text shaping is broken; the article goes out without its card"
+          python scripts/infocard.py --check || echo "::warning::Persian text shaping is broken; no card can be made, so nothing is posted"
       - name: Load state branch
         run: |
           git config --global user.name  "Omid Dabbaghchi Mokri"
@@ -48,7 +85,8 @@ jobs:
           GROUP: "@Coin_Kurd_Group"
           FORECAST_TOPIC: "108315"
           FC_STATE: state/forecast.json
-          MAIN_WORKTREE: mainwt
+          MAIN_WORKTREE: mainwt     # the card is put online from here
+          ADMIN_IDS: ${{ vars.ADMIN_IDS }}
           STATE_PATH: /tmp/unused/referrals.json
           PUBLIC_PATH: /tmp/unused/leaderboard.json
           COIN_KURD_API_KEY: ${{ secrets.COIN_KURD_API_KEY }}
@@ -103,8 +141,9 @@ jobs:
           git add forecast.json
           git diff --cached --quiet && exit 0
           git commit -q -m "forecast state $(date -u +'%Y-%m-%d %H:%M UTC')"
-          for i in 1 2 3 4 5; do
+          for i in 1 2 3 4 5 6 7 8 9 10; do
             git push -q origin HEAD:refbot-state && exit 0
             git pull -q --rebase -X theirs origin refbot-state
             sleep 10
           done
+          echo "::error::the forecast state was not saved"; exit 1
