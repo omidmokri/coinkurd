@@ -451,6 +451,9 @@
     });
     return out.join('\n');
   }
+  /* a box whose border has no colour (na) has no border on TradingView; Omid's own scripts say na where they want none. A blue
+     frame was drawn there instead (Omid Dabbaghchi Mokri, 2026-12-28) */
+  function bdr(g) { return g && g.x && /^our_/.test(g.x.id || '') ? '#00000000' : BLUE; }
   function box(C, b, pass) {
     var lft = lOf(C.g, b.l), rgt = lOf(C.g, b.r); if (lft == null || rgt == null) return;
     var x1 = C.X(lft), x2 = C.X(rgt), y1 = C.Y(b.t), y2 = C.Y(b.b); if (x1 == null || x2 == null || y1 == null || y2 == null) return;
@@ -459,7 +462,7 @@
     var ctx = C.ctx, X0 = Math.min(x1, x2), Y0 = Math.min(y1, y2), Wd = Math.abs(x2 - x1), Hd = Math.abs(y2 - y1);
     if (pass === 1) { var bg = rgba(b.bg || '#2962ff33'); if (bg) { ctx.fillStyle = bg; ctx.fillRect(X0, Y0, Wd, Hd); } return; }
     var bw = num(b.bw) ? b.bw : 1;
-    if (bw > 0) { ctx.strokeStyle = rgba(b.bc || BLUE) || CLEAR; ctx.lineWidth = bw; ctx.setLineDash(dash(b.bs, bw)); ctx.strokeRect(X0, Y0, Wd, Hd); ctx.setLineDash([]); }
+    if (bw > 0) { ctx.strokeStyle = rgba(b.bc || bdr(C.g)) || CLEAR; ctx.lineWidth = bw; ctx.setLineDash(dash(b.bs, bw)); ctx.strokeRect(X0, Y0, Wd, Hd); ctx.setLineDash([]); }
     if (!b.tx) return;
     var ts = String(b.ts || 'auto'), font = fontOf(ts === 'auto' ? 'normal' : ts, b.ff, b.fm);
     if (/^\d+$/.test(ts)) font = font.replace(/\d+px/, ts + 'px');
@@ -877,7 +880,7 @@
         var idx = {}; bars.forEach(function (b, i) { idx[b.t] = i; }); g.L = g.ts.map(function (t) { return idx[t] != null ? idx[t] : null; });
         return g;
       },
-      lOf: lOf, rgba: rgba, dash: dash, label: label, box: box, trades: trades, shapes: shapes, colAt: colAt, hid: hid, tableEl: tableEl, halo: haloData, onPane: onPane, BLUE: BLUE
+      lOf: lOf, rgba: rgba, dash: dash, label: label, box: box, trades: trades, shapes: shapes, colAt: colAt, hid: hid, tableEl: tableEl, halo: haloData, onPane: onPane, BLUE: BLUE, bdr: bdr
     },
     render: function (rec, bars) { return render(rec.pine, bars); },
     legend: function (rec, i) { return legend(rec.pine, i); },

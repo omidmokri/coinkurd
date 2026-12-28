@@ -216,9 +216,27 @@
   }
   var q0 = 0; function soon() { if (q0) return; q0 = requestAnimationFrame(function () { q0 = 0; sync(); }); }
   function hide() { if (!D) return; if (D.at) { D.at = 0; D.pro.classList.remove('mk-wait'); } if (!D.dock.hidden || !D.bar.hidden) { D.dock.hidden = D.bar.hidden = true; D.pro.classList.remove('mk-on', 'mk-half'); D.sig = ''; bye(); } }
+  /* the strategy is on the chart but this market's result is not made yet: the column stands there all the same and says so. It
+     was gone until then, on most coins below 4 hours (Omid Dabbaghchi Mokri, 2026-12-28) */
+  var SAY = { calc: 'oursCalc', none: 'oursNoScene', own: 'oursOwn', err: 'oursFail' };
+  function waiting() {
+    var a = A() && A().active && A().active(); if (!a || !a.cfg || !a.series || S.on === false || mob()) return false;
+    var x = (a.cfg.inds || []).filter(function (v) { return v.id === P.Mokri.pid && !v.off; })[0], r = x && a.series[x.u];
+    if (!r || !SAY[r.pend] || !mount()) return false;
+    var side = D.body.querySelector('.pm-side'); if (S.on == null && D.body.clientWidth - (side && side.offsetWidth || 0) - 42 - 300 < 560) return false;
+    var lg = P.Mokri.lang(x.pn && x.pn.ov), rtl = lg !== 'kmr' && lg !== 'en', w = W[lg] || W.fa, t = A().T(SAY[r.pend]), sig = ['w', r.pend, a.cfg.sym, a.cfg.tf, lg, t].join('|');
+    if (D.at) { D.at = 0; D.pro.classList.remove('mk-wait'); }
+    if (sig === D.sig) return true; D.sig = sig; D.sc = D.sc0 = D.m = D.o = null; D.q = { cell: a, r: r }; bye();
+    if (D.dock.parentNode !== D.body) D.body.insertBefore(D.dock, side);
+    D.dock.className = 'mk mk-dock tall'; D.dock.setAttribute('dir', rtl ? 'rtl' : 'ltr'); D.dock.setAttribute('lang', lg === 'kmr' ? 'ku' : lg); D.dock.setAttribute('aria-label', w.dash); D.dock.style.order = '';
+    D.dock.innerHTML = '<header class="mk-hd"><div class="mk-id"><b>KURDISTANI MOKRI</b><span dir="ltr">' + esc(a.cfg.sym + ' · ' + a.cfg.tf) + '</span></div><button type="button" class="mk-b" data-ma="fold" aria-label="' + esc(w.fold) + '" title="' + esc(w.fold) + '">' + chev(false) + '</button></header>' +
+      '<div class="mk-sc"><div class="mk-hero no"><div class="mk-sw">' + sun('', 0) + '</div><div class="mk-vd" role="status"><div class="mk-why"><span>' + esc(t) + '</span></div></div></div></div>';
+    D.dock.hidden = false; D.bar.hidden = true; D.pro.classList.add('mk-on'); D.pro.classList.remove('mk-half'); return true;
+  }
   function sync() {
     var q = null; try { q = rec(); } catch (e) { }
     if (!q) {
+      if (waiting()) return;
       /* another market or timeframe is on its way: the column keeps its place, empty, so the chart does not jump twice; the old figures are never shown for the new market */
       if (coming() && D && (!D.dock.hidden || !D.bar.hidden) && D.pro.contains(D.dock)) { if (!D.at) { D.at = Date.now(); bye(); D.pro.classList.add('mk-wait'); } if (Date.now() - D.at < 9000) { setTimeout(soon, 400); return; } }
       hide(); return;

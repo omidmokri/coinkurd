@@ -244,7 +244,7 @@
     if (sc.B && !ds.b) sc.B.forEach(function (b) {
       if (b.l > tp) return; var r = boxAt(b); if (!r) return; var bw = num(b.bw) ? b.bw : 1, q;
       if (bw > 0) {
-        ctx.strokeStyle = k.rgba(b.bc || k.BLUE) || 'rgba(0,0,0,0)'; ctx.lineWidth = bw; ctx.setLineDash(k.dash(b.bs, bw));
+        ctx.strokeStyle = k.rgba(b.bc || k.bdr(g)) || 'rgba(0,0,0,0)'; ctx.lineWidth = bw; ctx.setLineDash(k.dash(b.bs, bw));
         [[r[0], r[1], r[2], r[1], r[5]], [r[0], r[3], r[2], r[3], r[7]], [r[0], r[1], r[0], r[3], r[4]], [r[2], r[1], r[2], r[3], r[6]]].forEach(function (e) { if (e[4]) return; q = seg(e[0], e[1], 0, e[2], e[3], 0); if (!q) return; ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); ctx.lineTo(q[1][0], q[1][1]); ctx.stroke(); });
         ctx.setLineDash([]);
       }
