@@ -1,0 +1,2404 @@
+{
+ "slug": "2026-12-28-geopolitical-shocks-and-implied-volatility-disconnect",
+ "date": "2026-12-28",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-28T22:42:57+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "VIX",
+  "BRENT",
+  "GOLD",
+  "US10Y",
+  "SPX"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-24",
+   "close": 3646.7,
+   "chg_1d": 0.78,
+   "chg_1w": -2.35,
+   "chg_1m": 2.38,
+   "chg_1y": -19.06,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-24",
+   "close": 7430.93,
+   "chg_1d": 0.71,
+   "chg_1w": 3.26,
+   "chg_1m": 3.19,
+   "chg_1y": 7.54,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-24",
+   "close": 14.82,
+   "chg_1d": -5.48,
+   "chg_1w": -27.28,
+   "chg_1m": -47.61,
+   "chg_1y": 4.37,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-24",
+   "close": 5.028,
+   "chg_1d": 0.0,
+   "chg_1w": 1.15,
+   "chg_1m": 2.53,
+   "chg_1y": 20.6,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-24",
+   "close": 90.8,
+   "chg_1d": 0.17,
+   "chg_1w": 1.27,
+   "chg_1m": -0.66,
+   "chg_1y": 45.56,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-24",
+   "close": 5.04,
+   "chg_1m": 0.13,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     6
+    ],
+    [
+     1
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     5,
+     12
+    ],
+    [
+     4
+    ],
+    [
+     13
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     5
+    ],
+    [
+     5
+    ],
+    [
+     5
+    ],
+    [],
+    [
+     3
+    ]
+   ],
+   [
+    [],
+    [
+     8,
+     9
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   []
+  ],
+  "mistakes": [],
+  "terms": [
+   [
+    6
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     {
+      "expr": "14.82 ÷ (1 - 27.28 ÷ 100)",
+      "result": "20.38",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "500 × 90.80",
+      "result": "45400.00",
+      "given": {
+       "oil position size (barrels)": 500.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "90.80 × (1 - 5 ÷ 100)",
+      "result": "86.26",
+      "given": {
+       "stop loss distance (%)": 5.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "500 × (90.80 - 86.26)",
+      "result": "2270.00",
+      "given": {
+       "oil position size (barrels)": 500.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "2270 ÷ 100000 × 100",
+      "result": "2.27",
+      "given": {
+       "account capital (USD)": 100000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "(20.38 - 14.82) ÷ 14.82 × 100",
+      "result": "37.52",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Geopolitical Shocks and Implied Volatility Disconnect",
+   "dek": "Learn how implied volatility behaves during military crises and how to calculate cross-asset risk across energy and interest rate markets.",
+   "sections": [
+    {
+     "h": "The 2026 Year-End Paradox: Escalating Geopolitics vs. Plunging Implied Volatility",
+     "t": [
+      "On December 28, 2026, the United States military executed precision air strikes targeting a shipyard and a military facility in Havana, Cuba.",
+      "This military action followed months of fuel blockades, economic sanctions, and the January 3 attack on Venezuela in which United States forces abducted President Nicolas Maduro.",
+      "Concurrently, United States policy shifted to tighten export restrictions on China without presidential signature, causing technology equity declines where the Nasdaq dropped 0.6 percent, the S&P 500 dropped 0.3 percent, and the Dow Jones Industrial Average fell 0.2 percent at the market open.",
+      "Defense equities including Lockheed Martin, Northrop Grumman, and RTX recorded price gains during the session.",
+      "The CBOE Volatility Index closed at 14.82 on December 24, 2026, representing a 27.28% decline over one week and a 47.61% decline over one month.",
+      "Reconstructing the previous week's implied volatility benchmark demonstrates that options markets rapidly reduced equity risk pricing down from a level of 20.38.",
+      "Meanwhile, Brent crude oil traded at 90.8 USD per barrel and the United States 10-year Treasury yield stood at 5.028 percent."
+     ]
+    },
+    {
+     "h": "Disentangling Risk vs. Uncertainty: Why VIX Does Not Always Spike in Military Crises",
+     "t": [
+      "The CBOE Volatility Index, known by its ticker VIX, measures the stock market's expectation of volatility derived from S&P 500 index option prices.",
+      "VIX reflects expected volatility derived from S&P 500 index options.",
+      "Economic analysts noted that direct military strikes on Cuba carry a muted economic fallout for United States markets because of the isolation of Cuba from the global economy.",
+      "Consequently, option time decay reduces option premiums daily.",
+      "When systematic option sellers supply liquidity while institutional hedging demand remains low, implied volatility drops even if geopolitical uncertainty is high."
+     ]
+    },
+    {
+     "h": "What the Academic Evidence Shows: Geopolitical Risk (GPR) and Volatility Regimes",
+     "t": [
+      "Academic research by Dario Caldara and Matteo Iacoviello established the Geopolitical Risk (GPR) index to quantify adverse geopolitical events, showing that elevated geopolitical risk leads to lower investment and employment.",
+      "Dario Caldara and Matteo Iacoviello decomposed geopolitical risk into threats and acts components, showing that the adverse effects of geopolitical risk are mostly driven by the threat of adverse geopolitical events.",
+      "A study examined the geopolitical risk premium in the commodity futures market.",
+      "The authors found that commodity futures contracts with low geopolitical risk exposure generate 9.05% higher annual risk-adjusted returns than high-risk contracts due to explicit hedging demand from risk-averse investors.",
+      "Research established that United States monetary policy shocks drive a single global factor governing risky asset prices worldwide.",
+      "United States monetary contractions cause deleveraging among global financial intermediaries, triggering retrenchments of international credit flows, with countries with floating exchange rate regimes subject to similar financial spillovers.",
+      "Research on corn futures prices showed that real-time announcement of USDA reports increased price jump frequency, imposing execution risk on high-frequency traders while presenting minimal impact on long-term position holders."
+     ]
+    },
+    {
+     "h": "Cross-Asset Transmission: Oil Supply Shocks, Rate Expectations, and Tail-Risk Premia",
+     "t": [
+      "The CBOE Volatility Index closed at 14.82.",
+      "Brent crude oil traded at 90.8 USD per barrel while the strike on Cuba rattled the natural-gas market.",
+      "The United States 10-year Treasury yield stood at 5.028 percent.",
+      "On Kalshi prediction markets, the probability of a 25 basis point Federal Reserve interest rate hike at the January 27, 2027 meeting stands at 87.2%, alongside a 10.3% probability of an interest rate hold.",
+      "For the March 17, 2027 meeting, market probabilities indicate a 60.0% odds of a 25 basis point hike, a 34.6% odds of a hold, and a 4.4% odds of a 25 basis point rate cut.",
+      "Public criticism of Federal Reserve rate policy highlights friction over rate hikes."
+     ]
+    },
+    {
+     "h": "Practical Application: Structuring Cross-Asset Hedges with Today's VIX (14.82) and Brent ($90.80)",
+     "t": [
+      "The market price of Brent crude oil is 90.8 USD per barrel.",
+      "The nominal market value of the position equals 45,400.00 USD.",
+      "Establishing a protective stop-loss distance of 5 percent below the purchase price sets the exit price level at 86.26 USD per barrel.",
+      "The total dollar capital exposed to market downside risk under this parameter equals 2,270.00 USD.",
+      "Evaluating this dollar risk relative to the 100,000 USD portfolio reveals that the position exposes 2.27 percent of total portfolio equity to risk.",
+      "The current level of equity option market volatility (VIX) is 14.82."
+     ]
+    },
+    {
+     "h": "Risk Management Checklist and Critical Errors to Avoid When Volatility Is Suppressed",
+     "t": [
+      "Calculate total trade risk as a percentage of overall account capital rather than sizing positions based solely on current option margin requirements.",
+      "Failing to distinguish between geopolitical threats and physical military acts, missing the primary threat-driven risk premium phase."
+     ]
+    }
+   ],
+   "checklist": [
+    "Determine maximum account risk percentages prior to entering directional positions during geopolitical announcements."
+   ],
+   "mistakes": [],
+   "terms": [
+    [
+     "CBOE Volatility Index (VIX)",
+     "A popular market index measuring the stock market's expectation of volatility calculated from S&P 500 index options."
+    ],
+    [
+     "Geopolitical Risk (GPR) Index",
+     "A news-based statistical metric that tallies media coverage of adverse geopolitical tensions and military threats."
+    ],
+    [
+     "Global Financial Cycle",
+     "A co-movement pattern across global financial variables and asset prices driven largely by United States monetary policy shocks."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "شوک‌های ژئوپلیتیک و گسست نوسان‌پذیری ضمنی",
+   "dek": "بیاموزید نوسان‌پذیری ضمنی در طول بحران‌های نظامی چگونه رفتار می‌کند و چگونه نوسان‌پذیری ریسک بین‌دارایی را در بازارهای انرژی و نرخ بهره محاسبه کنید.",
+   "sections": [
+    {
+     "h": "پارادوکس پایان سال 2026: تشدید ژئوپلیتیک در برابر سقوط نوسان‌پذیری ضمنی",
+     "t": [
+      "در 28 دسامبر 2026، ارتش ایالات متحده حملات هوایی دقیقی را با هدف قرار دادن یک کشتی‌سازی و یک مرکز نظامی در هاوانا، کوبا اجرا کرد.",
+      "این اقدام نظامی پس از ماه‌ها محاصره سوخت، تحریم‌های اقتصادی و حمله 3 ژانویه به ونزوئلا انجام شد که در آن نیروهای ایالات متحده، رئیس‌جمهور نیکلاس مادورو را ربودند.",
+      "هم‌زمان، سیاست ایالات متحده به سمت تشدید محدودیت‌های صادراتی علیه چین بدون امضای رئیس‌جمهور تغییر کرد که باعث افت سهام فناوری شد؛ به‌طوری‌که در گشایش بازار، Nasdaq حدود 0.6 درصد، S&P 500 حدود 0.3 درصد و Dow Jones Industrial Average حدود 0.2 درصد کاهش یافتند.",
+      "سهام دفاعی از جمله Lockheed Martin، Northrop Grumman و RTX در طول این جلسه معاملات رشد قیمت را ثبت کردند.",
+      "شاخص نوسان‌پذیری CBOE در 24 دسامبر 2026 در سطح 14.82 بسته شد که نشان‌دهنده 27.28% کاهش طی یک هفته و 47.61% کاهش طی یک ماه است.",
+      "بازسازی معیار نوسان‌پذیری ضمنی هفته قبل نشان می‌دهد که بازارهای اختیار معامله سریعاً قیمت‌گذاری ریسک سهام را از سطح 20.38 کاهش داده‌اند.",
+      "در همین حال، نفت خام Brent در 90.8 دلار معامله شد و نرخ بازدهی سند خزانه 10 ساله ایالات متحده در سطح 5.028 درصد قرار گرفت."
+     ]
+    },
+    {
+     "h": "تفکیک ریسک در برابر عدم قطعیت: چرا VIX همواره در بحران‌های نظامی جهش نمی‌کند؟",
+     "t": [
+      "شاخص نوسان‌پذیری CBOE که با نماد VIX شناخته می‌شود، انتظار بازار سهام از نوسان‌پذیری را که از قیمت‌های اختیار معامله شاخص S&P 500 مشتق شده، اندازه‌گیری می‌کند.",
+      "شاخص VIX منعکس‌کننده نوسان‌پذیری متوقعی است که از اختیار معاملات شاخص S&P 500 به دست می‌آید.",
+      "تحلیلگران اقتصادی خاطرنشان کردند که حملات نظامی مستقیم به کوبا به دلیل انزوای کوبا از اقتصاد جهانی، پیامد اقتصادی کم‌رمقی برای بازارهای ایالات متحده دارد.",
+      "در نتیجه، زوال زمانی اختیار معامله (time decay) روزانه از پریمیوم اختیار معامله می‌کاهد.",
+      "هنگامی که فروشندگان سیستمی اختیار معامله نقدینگی را تأمین می‌کنند در حالی که تقاضای پوشش ریسک (hedging) نهادی پایین باقی می‌ماند، نوسان‌پذیری ضمنی کاهش می‌یابد حتی اگر عدم قطعیت ژئوپلیتیک بالا باشد."
+     ]
+    },
+    {
+     "h": "شواهد آکادمیک چه نشان می‌دهند: ریسک ژئوپلیتیک (GPR) و رژیم‌های نوسان‌پذیری",
+     "t": [
+      "تحقیقات آکادمیک توسط Dario Caldara و Matteo Iacoviello شاخص ریسک ژئوپلیتیک (GPR) را برای کمی‌سازی رویدادهای نامطلوب ژئوپلیتیک ایجاد کرد و نشان داد که ریسک ژئوپلیتیک بالا منجر به سرمایه‌گذاری و اشتغال کمتر می‌شود.",
+      "Dario Caldara و Matteo Iacoviello ریسک ژئوپلیتیک را به دو مؤلفه تهدیدها و اقدامات تجزیه کردند و نشان دادند که اثرات نامطلوب ریسک ژئوپلیتیک عمدتاً ناشی از تهدیدِ رویدادهای نامطلوب ژئوپلیتیک است.",
+      "یک مطالعه، پریمیوم ریسک ژئوپلیتیک را در بازار آتی کالا مورد بررسی قرار داد.",
+      "نویسندگان دریافتند که قراردادهای آتی کالا با مواجهه کم با ریسک ژئوپلیتیک، به دلیل تقاضای صریح پوشش ریسک از سوی سرمایه‌گذاران ریسک‌گریز، 9.05% بازده سالانه تعدیل‌شده بر اساس ریسک بالاتری نسبت به قراردادهای پرریسک ایجاد می‌کنند.",
+      "پژوهش‌ها ثابت کردند که شوک‌های سیاست پولی ایالات متحده، عامل جهانی واحدی را هدایت می‌کند که بر قیمت دارایی‌های پرریسک در سراسر جهان حاکم است.",
+      "انقباض‌های پولی ایالات متحده باعث اهرم‌زدایی (deleveraging) در میان واسطه‌های مالی جهانی شده و موجب عقب‌نشینی جریان‌های اعتباری بین‌المللی می‌شود، به‌طوری‌که کشورهایی با رژیم‌های نرخ ارز شناور نیز مشمول سرریزی‌های مالی مشابهی می‌شوند.",
+      "پژوهش بر روی قیمت‌های آتی ذرت نشان داد که اعلام واقعی و به‌هنگام گزارش‌های USDA فرکانس جهش قیمت را افزایش داده و ریسک اجرا را بر معامله‌گران الگوریتمی فرکانس‌بالا تحمیل می‌کند، در حالی که حداقل تأثیر را بر دارندگان موقعیت‌های بلندمدت دارد."
+     ]
+    },
+    {
+     "h": "انتقال بین‌دارایی: شوک‌های عرضه نفت، انتظارات نرخ بهره و پریمیوم ریسک دم‌دراز (Tail-Risk)",
+     "t": [
+      "شاخص نوسان‌پذیری CBOE در 14.82 بسته شد.",
+      "نفت خام Brent در 90.8 دلار معامله شد در حالی که حمله به کوبا بازار گاز طبیعی را متلاطم کرد.",
+      "نرخ بازدهی سند خزانه 10 ساله ایالات متحده در 5.028 درصد ایستاد.",
+      "در بازارهای پیش‌بینی Kalshi، احتمال افزایش 25 نقطه پایه‌ای نرخ بهره توسط فدرال رزرو در نشست 27 ژانویه 2027 برابر با 87.2% است، در کنار احتمال 10.3% برای عدم تغییر نرخ بهره.",
+      "برای نشست 17 مارس 2027، احتمالات بازار نشان‌دهنده 60.0% شانس برای افزایش 25 نقطه پایه‌ای، 34.6% شانس برای عدم تغییر، و 4.4% شانس برای کاهش 25 نقطه پایه‌ای نرخ بهره است.",
+      "انتقادات عمومی از سیاست نرخ بهره فدرال رزرو، اصطکاک‌ها بر سر افزایش نرخ بهره را برجسته می‌کند."
+     ]
+    },
+    {
+     "h": "کاربرد عملی: ساختاردهی پوشش‌های بین‌دارایی با VIX فعلی (14.82) و Brent ($90.80)",
+     "t": [
+      "قیمت بازار نفت خام Brent برابر 90.8 دلار به ازای هر بشکه است.",
+      "ارزش اسمی بازار این موقعیت معاملاتی برابر با 45,400.00 دلار است.",
+      "تعیین فاصله حد ضرر (stop-loss) حمایتی در 5 درصد پایین‌تر از قیمت خرید، سطح قیمت خروج را روی 86.26 دلار به ازای هر بشکه قرار می‌دهد.",
+      "کل سرمایه دلاری در معرض ریسک نزولی بازار تحت این پارامتر برابر با 2,270.00 دلار است.",
+      "ارزیابی این ریسک دلاری نسبت به سبد دارایی 100,000 دلاری نشان می‌دهد که این موقعیت معاملاتی 2.27 درصد از کل ارزش سبد را در معرض ریسک قرار می‌دهد.",
+      "سطح فعلی نوسان‌پذیری بازار اختیار معامله سهام (VIX) برابر با 14.82 است."
+     ]
+    },
+    {
+     "h": "چک‌لیست مدیریت ریسک و خطاهای بحرانی که باید هنگام سرکوب نوسان‌پذیری از آن‌ها اجتناب کرد",
+     "t": [
+      "کل ریسک معامله را به عنوان درصدی از کل سرمایه حساب محاسبه کنید، نه اینکه حجم موقعیت‌ها را صرفاً بر اساس الزامات مارجین فعلی اختیار معامله تعیین کنید.",
+      "عدم تفکیک بین تهدیدهای ژئوپلیتیک و اقدامات نظامی واقعی، که باعث از دست رفتن فاز اصلی پریمیوم ریسک مبتنی بر تهدید می‌شود."
+     ]
+    }
+   ],
+   "checklist": [
+    "تعیین حداکثر درصدهای ریسک حساب قبل از ورود به موقعیت‌های جهتی در طول اعلامیه‌های ژئوپلیتیک."
+   ],
+   "mistakes": [],
+   "terms": [
+    [
+     "CBOE Volatility Index (VIX)",
+     "یک شاخص محبوب بازار که انتظار بازار سهام از نوسان‌پذیری را بر اساس اختیار معاملات شاخص S&P 500 محاسبه می‌کند."
+    ],
+    [
+     "Geopolitical Risk (GPR) Index",
+     "یک معیار آماری مبتنی بر اخبار که پوشش رسانه‌ای تنش‌های نامطلوب ژئوپلیتیک و تهدیدهای نظامی را شمارش می‌کند."
+    ],
+    [
+     "Global Financial Cycle",
+     "یک الگوی هم‌حرکتی در میان متغیرهای مالی جهانی و قیمت دارایی‌ها که عمدتاً توسط شوک‌های سیاست پولی ایالات متحده هدایت می‌شود."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شۆکە جیۆپۆلەتیکییەکان و دابڕانی هەڵبەزودابەزی شاراوە",
+   "dek": "فێربە چۆن هەڵبەزودابەزی شاراوە لە کاتی تەنگژە سەربازییەکاندا دەجووڵێتەوە و چۆن مەترسیی نێوان داراییەکان لە سەرانسەری بازاڕەکانی وزە و ڕێژەی سووددا دەژمێردرێت.",
+   "sections": [
+    {
+     "h": "پارادۆکسی کۆتایی ساڵی 2026: هەڵکشانی جیۆپۆلەتیک لە بەرامبەر دابەزینی توندی هەڵبەزودابەزی شاراوە",
+     "t": [
+      "لە 28ی کانوونی یەکەمی 2026، سوپای ئەمریکا هێرشی ئاسمانیی وردی کردە سەر کارگەیەکی کەشتیسازی و بنکەیەکی سەربازی لە هاڤانا لە کوبا.",
+      "ئەم کردەوە سەربازییە دوای مانگانێک لە گەمارۆی سووتەمەنی، سزای ئابووری، و هێرشەکەی 3ی کانوونی دووەم بۆ سەر ڤەنزوێلا هات کە تێیدا هێزەکانی ئەمریکا سەرۆک Nicolas Maduroیان دەستگیر کرد.",
+      "هاوکات، سیاسەتی ئەمریکا گۆڕدرا بەرەو توندکردنەوەی سنووردارکردنی هەناردەکردن بۆ چین بەبێ واژۆی سەرۆکایەتی، ئەمەش بووە هۆی دابەزینی پشکەکانی تەکنەلۆجیا بە جۆرێک کە لە کاتی کردنەوەی بازاڕدا Nasdaq بە ڕێژەی 0.6%، S&P 500 بە ڕێژەی 0.3%، و Dow Jones Industrial Average بە ڕێژەی 0.2% دابەزین.",
+      "پشکەکانی بەرگری لەوانە Lockheed Martin، Northrop Grumman، و RTX لە ماوەی دانیشتنەکەدا بەرزبوونەوەی نرخیان تۆمار کرد.",
+      "پێوەری هەڵبەزودابەزی CBOE لە 24ی کانوونی یەکەمی 2026 لەسەر 14.82 داخرایەوە، کە دابەزینی 27.28% لە ماوەی یەک هەفتەدا و دابەزینی 47.61% لە ماوەی یەک مانگدا نیشان دەدات.",
+      "دووبارە بنیاتنانەوەی پێوەری هەڵبەزودابەزی شاراوەی هەفتەی پێشوو دەری دەخات کە بازاڕەکانی ئۆپشن بە خێرایی نرخی مەترسیی پشکیان لە ئاستی 20.38 دابەزاندووە.",
+      "لەم نێوەندەدا، نەوتی خاوی Brent بە 90.8 USD بۆ هەر بەرمیلێک مامەڵەی پێوە دەکرا و قازانجی 10 ساڵەی گەنجینەی ئەمریکا لەسەر 5.028% وەستا."
+     ]
+    },
+    {
+     "h": "جیاکردنەوەی مەترسی لە نادڵنیایی: بۆچی VIX هەمیشە لە تەنگژە سەربازییەکاندا بەرز نابێتەوە",
+     "t": [
+      "پێوەری هەڵبەزودابەزی CBOE، کە بە هێمای VIX ناسراوە، پێشبینیی بازاڕی پشک بۆ هەڵبەزودابەز دەپێوێت کە لە نرخی ئۆپشنەکانی پێوەری S&P 500 وەرگیراوە.",
+      "VIX هەڵبەزودابەزی چاوەڕوانکراو نیشان دەدات کە لە ئۆپشنەکانی پێوەری S&P 500 وەردەگیرێت.",
+      "شیکارە ئابوورییەکان ئاماژەیان بەوە کردووە کە هێرشە سەربازییە ڕاستەوخۆکان بۆ سەر کوبا دەرئەنجامێکی ئابووریی کزیان بۆ بازاڕەکانی ئەمریکا هەیە بەهۆی دابڕانی کوبا لە ئابووریی جیهانی.",
+      "لە ئەنجامدا، سووتانی کاتیی ئۆپشن ڕۆژانە پریمیۆمی ئۆپشن کەم دەکاتەوە.",
+      "کاتێک فرۆشیارانی سیستماتیکی ئۆپشن نەقدینە دابین دەکەن لە کاتێکدا داخوازی دامەزراوەیی بۆ هێجکردن بە کەمی دەمێنێتەوە، هەڵبەزودابەزی شاراوە دادەبەزێت تەنانەت ئەگەر نادڵنیایی جیۆپۆلەتیکیش بەرز بێت."
+     ]
+    },
+    {
+     "h": "بەڵگە ئەکادیمییەکان چی دەردەخەن: مەترسیی جیۆپۆلەتیکی (GPR) و ڕژێمەکانی هەڵبەزودابەز",
+     "t": [
+      "توێژینەوەی ئەکادیمی لەلایەن Dario Caldara و Matteo Iacoviello پێوەری مەترسیی جیۆپۆلەتیکی (GPR)ی دامەزراند بۆ ژماردنی ڕووداوە جیۆپۆلەتیکییە نەرێنییەکان، و دەریخست کە بەرزبوونەوەی مەترسیی جیۆپۆلەتیکی دەبێتە هۆی کەمبوونەوەی وەبەرهێنان و هەلی کار.",
+      "Dario Caldara و Matteo Iacoviello مەترسیی جیۆپۆلەتیکییان دابەش کرد بۆ پێکهاتەکانی هەڕەشە و کردەوەکان، و نیشانیاندا کە کاریگەرییە نەرێنییەکانی مەترسیی جیۆپۆلەتیکی بەزۆری لەلایەن هەڕەشەی ڕووداوە جیۆپۆلەتیکییە نەرێنییەکانەوە دروست دەبن.",
+      "توێژینەوەیەک پریمیۆمی مەترسیی جیۆپۆلەتیکی لە بازاڕی گرێبەستەکانی داهاتووی کاڵاکاندا پشکنی.",
+      "نووسەران بۆیان دەرکەوت کە گرێبەستەکانی داهاتووی کاڵاکان کە بەرکەوتنی کەمی مەترسیی جیۆپۆلەتیکییان هەیە، ساڵانە بە ڕێژەی 9.05% گەڕانەوەی ڕێکخراو بەپێی مەترسیی بەرزتر بەدەست دەهێنن بەراورد بە گرێبەستە پڕمەترسییەکان، ئەوەش بەهۆی داخوازی ڕوونی هێجکردن لەلایەن ئەو وەبەرهێنەرانەی لە مەترسی دوور دەکەونەوە.",
+      "توێژینەوەکە دەریخست کە شۆکەکانی سیاسەتی نەختینەیی ئەمریکا فاکتەرێکی جیهانیی هاوبەش دروست دەکەن کە حوکمی نرخی داراییە پڕمەترسییەکان لە سەرانسەری جیهاندا دەکات.",
+      "توندکردنەوەی نەختینەیی ئەمریکا دەبێتە هۆی کەمکردنەوەی قەرز لەلایەن نێوەندگیرە داراییە جیهانییەکانەوە، کە دەبێتە هۆی پاشەکشەی ڕەوتەکانی باوەڕپێکراوی نێودەوڵەتی، بە جۆرێک ئەو وڵاتانەی سیستەمی نرخی گۆڕاویان هەیە ڕووبەڕووی دەرهاویشتەی دارایی هاوشێوە دەبنەوە.",
+      "توێژینەوە لەسەر نرخی گرێبەستەکانی داهاتووی گەنمەشامی دەریخست کە ڕاگەیاندنی کاتیی ڕاپۆرتەکانی USDA فریکوێنسی بازدانی نرخی زیاد کردووە، ئەمەش مەترسیی جێبەجێکردنی خستووەتە سەر مامەڵەکارانی فریکوێنسی بەرز لە کاتێکدا کەمترین کاریگەری لەسەر خاوەن پێگەکانی درێژخایەن دروست کردووە."
+     ]
+    },
+    {
+     "h": "گواستنەوەی نێوان داراییەکان: شۆکەکانی دابینکردنی نەوت، چاوەڕوانییەکانی ڕێژەی سوود، و پریمیۆمی مەترسیی کلک",
+     "t": [
+      "پێوەری هەڵبەزودابەزی CBOE لەسەر 14.82 داخرایەوە.",
+      "نەوتی خاوی Brent بە 90.8 USD بۆ هەر بەرمیلێک مامەڵەی پێوە دەکرا لە کاتێکدا هێرشەکەی سەر کوبا بازاڕی گازی سروشتیی هەژاند.",
+      "قازانجی 10 ساڵەی گەنجینەی ئەمریکا لەسەر 5.028% بوو.",
+      "لە بازاڕەکانی پێشبینیی Kalshi، ئەگەری بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لەلایەن یەدەگی فیدراڵییەوە لە کۆبوونەوەی 27ی کانوونی دووەمی 2027 لەسەر 87.2% وەستاوە، هاوکات لەگەڵ ئەگەری 10.3% بۆ هێشتنەوەی ڕێژەی سوود وەک خۆی.",
+      "بۆ کۆبوونەوەی 17ی ئازاری 2027، ئەگەرەکانی بازاڕ ئاماژە بە ئەگەری 60.0% دەکەن بۆ زیادکردنی 25 خاڵی بنەڕەتی، 34.6% بۆ هێشتنەوەی وەک خۆی، و 4.4% بۆ کەمکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی.",
+      "ڕەخنەی گشتی لە سیاسەتی ڕێژەی سوودی یەدەگی فیدراڵی کێشە و ناکۆکییەکان لەسەر بەرزکردنەوەی ڕێژەی سوود دەردەخات."
+     ]
+    },
+    {
+     "h": "بەکارهێنانی کرداری: داڕشتنی هێجی نێوان داراییەکان بە VIXی ئەمڕۆ (14.82) و Brent بە ($90.80)",
+     "t": [
+      "نرخی بازاڕی نەوتی خاوی Brent بریتییە لە 90.8 USD بۆ هەر بەرمیلێک.",
+      "نرخی ناپوختی بازاڕی پێگەکە یەکسانە بە 45,400.00 USD.",
+      "دانانی مەودای پارێزەری stop-loss بە ڕێژەی 5% لە خوار نرخی کڕین، ئاستی نرخی دەرچوون لەسەر 86.26 USD بۆ هەر بەرمیلێک دیاری دەکات.",
+      "کۆی سەرمایەی دۆلاری کە بەرکەوتەی مەترسیی دابەزینی بازاڕە لەژێر ئەم پێوەرەدا یەکسانە بە 2,270.00 USD.",
+      "هەڵسەنگاندنی ئەم مەترسییە دۆلارییە بەراورد بە پۆرتفۆلیۆیەکی 100,000 USD دەری دەخات کە پێگەکە 2.27%ی کۆی سەرمایەی پۆرتفۆلیۆکە دەخاتە بەر مەترسی.",
+      "ئاستی ئێستای هەڵبەزودابەزی بازاڕی ئۆپشنی پشک (VIX) بریتییە لە 14.82."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی بەڕێوەبردنی مەترسی و هەڵە بنەڕەتییەکان کە پێویستە لێیان دوور بکەویتەوە کاتێک هەڵبەزودابەز سەرکوت دەکرێت",
+     "t": [
+      "مەترسیی گشتیی مامەڵە وەک ڕێژەیەکی سەدی لە کۆی سەرمایەی ئەژمارەکە هەژمار بکە لەبری ئەوەی قەبارەی پێگەکان تەنها لەسەر بنەمای داواکارییەکانی مارجینی ئۆپشنی ئێستا دیاری بکەیت.",
+      "شکستهێنان لە جیاکردنەوەی نێوان هەڕەشە جیۆپۆلەتیکییەکان و کردەوە سەربازییە فیزیاییەکان، کە دەبێتە هۆی لەدەستدانی قۆناغی سەرەکیی پریمیۆمی مەترسی کە لەلایەن هەڕەشەوە دروست دەبێت."
+     ]
+    }
+   ],
+   "checklist": [
+    "دیاریکردنی زۆرترین ڕێژەی سەدیی مەترسیی ئەژمار پێش چوونە ناو پێگە ئاراستەییەکان لە کاتی ڕاگەیاندنە جیۆپۆلەتیکییەکاندا."
+   ],
+   "mistakes": [],
+   "terms": [
+    [
+     "CBOE Volatility Index (VIX)",
+     "پێوەرێکی ناسراوی بازاڕە کە چاوەڕوانیی بازاڕی پشک بۆ هەڵبەزودابەز دەپێوێت کە لە ئۆپشنەکانی پێوەری S&P 500ەوە هەژمار دەکرێت."
+    ],
+    [
+     "Geopolitical Risk (GPR) Index",
+     "پێوەرێکی ئاماریی پشتبەستوو بە هەواڵە کە ڕووماڵی میدیایی بۆ گرژییە جیۆپۆلەتیکییە نەرێنییەکان و هەڕەشە سەربازییەکان دەژمێرێت."
+    ],
+    [
+     "Global Financial Cycle",
+     "شێوازێکی جووڵەی هاوبەشە لە سەرانسەری گۆڕاوە داراییە جیهانییەکان و نرخی داراییەکاندا کە بە شێوەیەکی سەرەکی لەلایەن شۆکەکانی سیاسەتی نەختینەیی ئەمریکاوە ئاراستە دەکرێت."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "US markets dip amid geopolitical tensions and Cuba military strike",
+   "url": "https://www.aljazeera.com/economy/2026/12/28/us-markets-dip-amid-geopolitical-tensions-and-cuba-military-strike?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-28",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-28T16:35: US markets dip amid geopolitical tensions and Cuba military strike. The article's own text: Defence stocks outperform as broader market drops; Lockheed Martin, Northrop Grumman, and RTX see slight gains. x whatsapp-stroke copylink google Add Al Jazeera on Google info Markets opened lower on Monday after the US strike on Cuba [Charly Triballeau/AFP] By Andy Hirschfeld Published On 28 Dec 2026 28 Dec 2026 United States markets are kicking off the final trading week of the year under a cloud of geopolitical uncertainty, following US President Donald Trump’s announcement that he will allow legislation tightening export restrictions on China to become law without his signature and a US military strike on Cuba early on Monday. Technology stocks took a beating as Wall Street opened. The tech-heavy Nasdaq tumbled 0.6 percent, while the Dow Jones Industrial Average fell 0.2 percent and the S&P 500 shed 0.3 percent in early trading. In the early hours of Monday, the US military carried out a strike on a shipyard and a military facility in Havana, which Trump claimed was being used to develop an offensive drone and missile programme. The president said “there could be more” US strikes against Cuba in an interview with NBC News on Monday. Despite the military escalation, analysts expect the economic fallout for US markets to be relatively muted. “I don’t expect major economic impacts from the strikes given the isolation of Cuba from the global economy due to decades of US…",
+   "checked": {
+    "at": "2026-12-28T22:26:39+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "How months of oil blockades, rhetoric preceded the US strikes on Cuba",
+   "url": "https://www.aljazeera.com/news/2026/12/28/how-months-of-oil-blockades-rhetoric-preceded-the-us-strikes-on-cuba?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-28",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-28T14:33: How months of oil blockades, rhetoric preceded the US strikes on Cuba. The article's own text: Trump warned Cuba repeatedly in 2026, calling it a ‘failed state’ and hinting at military action throughout the year. x whatsapp-stroke copylink google Add Al Jazeera on Google info View of the damage at the military-industrial complex known as Havana's Shipyard on December 28, 2026, after President Donald Trump said the United States attacked Cuba [AFP] By Imran-Ullah Khan Published On 28 Dec 2026 28 Dec 2026 President Donald Trump has announced “precision” United States military strikes on Cuba – the first direct attack on the communist nation since the Bay of Pigs invasion in 1961. The strikes on what Trump called a “drone and missile” programme in the capital Havana followed nearly a year of ramped-up sanctions and a fuel blockade on the Caribbean island, which plunged the communist nation into darkness. Cuba has suffered from decades of crippling US sanctions and embargoes since the 1959 Cuban Revolution, led by Fidel Castro, that toppled US-backed dictator Fulgencio Batista. Venezuela, Havana’s main regional ally, was attacked on January 3, and its President, Nicolas Maduro, was abducted by US special forces. The strikes early on Monday follow weeks of escalating rhetoric from the Trump administration, calling for regime change in Havana. Just days after the removal of Maduro as Venezuela’s president in January, Trump said that the Cuban government was “ready to fall”,…",
+   "checked": {
+    "at": "2026-12-28T22:26:40+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 14.82 on 2026-12-24; change over 1 day: -5.48%; change over 1 week: -27.28%; change over 1 month: -47.61%; change over 1 year: 4.37%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-28T22:26:18+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.028 on 2026-12-24; change over 1 day: 0.0%; change over 1 week: 1.15%; change over 1 month: 2.53%; change over 1 year: 20.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-28T22:26:19+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 90.8 on 2026-12-24; change over 1 day: 0.17%; change over 1 week: 1.27%; change over 1 month: -0.66%; change over 1 year: 45.56%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-28T22:26:19+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "VIX",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/VIX",
+   "date": "2026-09-10",
+   "excerpt": "VIX is the ticker symbol and popular name for the Chicago Board Options Exchange's CBOE Volatility Index, a popular measure of the stock market's expectation of volatility based on S&P 500 index options. It is calculated and disseminated on a real-time basis by the CBOE, and is often referred to as the fear index or fear gauge.",
+   "checked": {
+    "at": "2026-12-28T22:26:41+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Measuring Geopolitical Risk",
+   "url": "https://doi.org/10.1257/aer.20191823",
+   "publisher": "American Economic Review",
+   "authors": [
+    "Dario Caldara",
+    "Matteo Iacoviello"
+   ],
+   "date": "2022",
+   "cited_by": 5475,
+   "excerpt": "We present a news-based measure of adverse geopolitical events and associated risks. The geopolitical risk (GPR) index spikes around the two world wars, at the beginning of the Korean War, during the Cuban Missile Crisis, and after 9/11. Higher geopolitical risk foreshadows lower investment and employment and is associated with higher disaster probability and larger downside risks. The adverse consequences of the GPR index are driven by both the threat and the realization of adverse geopolitical events. We complement our aggregate measures with industry- and firm-level indicators of geopolitical risk. Investment drops more in industries that are exposed to aggregate geopolitical risk. Higher firm-level geopolitical risk is associated with lower firm-level investment. (JEL C43, E32, F51, F52, G31, H56, N40)",
+   "checked": {
+    "at": "2026-12-28T22:26:41+00:00",
+    "status": 302
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Measuring Geopolitical Risk",
+   "url": "https://doi.org/10.17016/ifdp.2018.1222",
+   "publisher": "International Finance Discussion Paper",
+   "authors": [
+    "Dario Caldara",
+    "Matteo Iacoviello"
+   ],
+   "date": "2018",
+   "cited_by": 951,
+   "excerpt": "We present a monthly indicator of geopolitical risk based on a tally of newspaper articles covering geopolitical tensions, and examine its evolution and effects since 1985. The geopolitical risk (GPR) index spikes around the Gulf War, after 9/11, during the 2003 Iraq invasion, during the 2014 Russia-Ukraine crisis, and after the Paris terrorist attacks. High geopolitical risk leads to a decline in real activity, lower stock returns, and movements in capital flows away from emerging economies and towards advanced economies. When we decompose the index into threats and acts components, the adverse effects of geopolitical risk are mostly driven by the threat of adverse geopolitical events. Extending our index back to 1900, geopolitical risk rose dramatically during the World War I and World War II, was elevated in the early 1980s, and has drifted upward since the beginning of the 21st century.",
+   "checked": {
+    "at": "2026-12-28T22:26:41+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The geopolitical risk premium in the commodity futures market",
+   "url": "https://doi.org/10.1002/fut.22398",
+   "publisher": "Journal of Futures Markets",
+   "authors": [
+    "Daxuan Cheng",
+    "Yin Liao",
+    "Zheyao Pan"
+   ],
+   "date": "2023",
+   "cited_by": 77,
+   "excerpt": "In this study, we investigate the geopolitical risk premium in the commodity futures market. By estimating the exposure of cross‐sectional commodity futures excess returns on a historical geopolitical risk index, we find that commodities with low‐risk betas generate 9.05% higher annual risk‐adjusted returns than those with high‐risk betas. The results indicate that low‐geopolitical‐risk‐related commodity futures contracts require extra compensation by risk‐averse investors due to hedging demand. We also explore the time‐varying characteristics of the geopolitical risk premium: It appears more pronounced during high‐geopolitical‐risk periods and before the year 2000. Finally, we exploit the subcategories of geopolitical risk and find that geopolitical threats better explain the variation of the geopolitical risk premium than do geopolitical acts, making it a main source of the geopolitical risk premium.",
+   "checked": {
+    "at": "2026-12-28T22:26:41+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "U.S. Monetary Policy and the Global Financial Cycle",
+   "url": "https://doi.org/10.1093/restud/rdaa019",
+   "publisher": "The Review of Economic Studies",
+   "authors": [
+    "Silvia Miranda‐Agrippino",
+    "Hélène Rey"
+   ],
+   "date": "2020",
+   "cited_by": 1485,
+   "excerpt": "U.S. monetary policy shocks induce comovements in the international financial variables that characterize the “Global Financial Cycle.” A single global factor that explains an important share of the variation of risky asset prices around the world decreases significantly after a U.S. monetary tightening. Monetary contractions in the US lead to significant deleveraging of global financial intermediaries, a decline in the provision of domestic credit globally, strong retrenchments of international credit flows, and tightening of foreign financial conditions. Countries with floating exchange rate regimes are subject to similar financial spillovers.",
+   "checked": {
+    "at": "2026-12-28T22:26:41+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Are Corn Futures Prices Getting “Jumpy”?",
+   "url": "https://doi.org/10.1002/ajae.12030",
+   "publisher": "American Journal of Agricultural Economics",
+   "authors": [
+    "Anabelle Couleau",
+    "Teresa Serra",
+    "Philip Garcia"
+   ],
+   "date": "2020",
+   "cited_by": 21,
+   "excerpt": "The article sheds light on price jump risk in corn futures prices in the era of electronic trading and after the shift to real‐time announcement of USDA reports. Using intraday prices from 2008 to 2015, we employ a nonparametric test to detect jumps and variance analysis to assess the relative importance of jump risk. Real‐time trading of major USDA reports has substantially increased the frequency and clustering of price jumps, and results in higher market liquidity costs. In contrast, although the presence of jumps on non‐announcement days has doubled recently, their magnitude has declined as have transactions costs during their occurrence. The largest jump risk or execution risk is experienced by high frequency traders due to heightened microstructure noise during price jumps. However, traders holding long‐term market positions are only minimally affected by increased jump risk.",
+   "checked": {
+    "at": "2026-12-28T22:26:41+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "news",
+   "title": "This map shows why the strike on Cuba is rattling the natural-gas market",
+   "url": "https://www.marketwatch.com/story/this-map-shows-why-the-strike-on-cuba-is-rattling-the-natural-gas-market-700f55bd?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-28",
+   "excerpt": "Headline published by MarketWatch on 2026-12-28T19:10: This map shows why the strike on Cuba is rattling the natural-gas market",
+   "checked": {
+    "at": "2026-12-28T22:26:39+00:00",
+    "status": 401
+   },
+   "n": 12
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-28",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 87.2, \"hold\": 10.3, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 60.0, \"hold\": 34.6, \"cut 25bp\": 4.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-28T22:26:39+00:00",
+    "status": 429
+   },
+   "n": 13
+  },
+  {
+   "kind": "news",
+   "title": "Trump calls the Fed America’s biggest enemy. Here’s why — and why he can’t stop rate hikes.",
+   "url": "https://www.marketwatch.com/story/trump-calls-the-fed-americas-biggest-enemy-heres-why-and-why-he-cant-stop-rate-hikes-4ae8f598?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-28",
+   "excerpt": "Headline published by MarketWatch on 2026-12-28T20:59: Trump calls the Fed America’s biggest enemy. Here’s why — and why he can’t stop rate hikes.",
+   "checked": {
+    "at": "2026-12-28T22:26:39+00:00",
+    "status": 401
+   },
+   "n": 14
+  }
+ ],
+ "words": 764,
+ "read_min": 4,
+ "check": {
+  "supported": 22,
+  "partial": 16,
+  "unsupported": 18,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 6,
+  "gemini-3.5-flash": 1,
+  "gemini-3.8-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ],
+     [
+      "2026-12-22",
+      17.35
+     ],
+     [
+      "2026-12-23",
+      15.68
+     ],
+     [
+      "2026-12-24",
+      14.82
+     ]
+    ]
+   },
+   {
+    "id": "BRENT",
+    "name": "Brent crude oil",
+    "unit": "USD/bbl",
+    "source": "Brent crude oil · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+    "pts": [
+     [
+      "2026-06-28",
+      73.15
+     ],
+     [
+      "2026-06-29",
+      72.92
+     ],
+     [
+      "2026-06-30",
+      71.57
+     ],
+     [
+      "2026-07-01",
+      71.8
+     ],
+     [
+      "2026-07-05",
+      71.99
+     ],
+     [
+      "2026-07-06",
+      74.16
+     ],
+     [
+      "2026-07-07",
+      78.02
+     ],
+     [
+      "2026-07-08",
+      76.3
+     ],
+     [
+      "2026-07-09",
+      76.01
+     ],
+     [
+      "2026-07-12",
+      83.3
+     ],
+     [
+      "2026-07-13",
+      84.73
+     ],
+     [
+      "2026-07-14",
+      84.95
+     ],
+     [
+      "2026-07-15",
+      84.23
+     ],
+     [
+      "2026-07-16",
+      88.1
+     ],
+     [
+      "2026-07-19",
+      89.22
+     ],
+     [
+      "2026-07-20",
+      91.01
+     ],
+     [
+      "2026-07-21",
+      94.07
+     ],
+     [
+      "2026-07-22",
+      100.69
+     ],
+     [
+      "2026-07-23",
+      96.78
+     ],
+     [
+      "2026-07-26",
+      88.36
+     ],
+     [
+      "2026-07-27",
+      84.09
+     ],
+     [
+      "2026-07-28",
+      90.74
+     ],
+     [
+      "2026-07-29",
+      89.03
+     ],
+     [
+      "2026-07-30",
+      90.12
+     ],
+     [
+      "2026-08-02",
+      83.77
+     ],
+     [
+      "2026-08-03",
+      79.36
+     ],
+     [
+      "2026-08-04",
+      79.45
+     ],
+     [
+      "2026-08-05",
+      82.49
+     ],
+     [
+      "2026-08-06",
+      83.55
+     ],
+     [
+      "2026-08-09",
+      87.72
+     ],
+     [
+      "2026-08-10",
+      88.91
+     ],
+     [
+      "2026-08-11",
+      88.98
+     ],
+     [
+      "2026-08-12",
+      87.07
+     ],
+     [
+      "2026-08-13",
+      88.52
+     ],
+     [
+      "2026-08-16",
+      90.87
+     ],
+     [
+      "2026-08-17",
+      91.02
+     ],
+     [
+      "2026-08-18",
+      91.62
+     ],
+     [
+      "2026-08-19",
+      93.78
+     ],
+     [
+      "2026-08-20",
+      94.39
+     ],
+     [
+      "2026-08-23",
+      92.17
+     ],
+     [
+      "2026-08-24",
+      88.58
+     ],
+     [
+      "2026-08-25",
+      87.84
+     ],
+     [
+      "2026-08-26",
+      89.7
+     ],
+     [
+      "2026-08-27",
+      89.31
+     ],
+     [
+      "2026-08-30",
+      90.49
+     ],
+     [
+      "2026-08-31",
+      94.65
+     ],
+     [
+      "2026-09-01",
+      95.63
+     ],
+     [
+      "2026-09-02",
+      95.52
+     ],
+     [
+      "2026-09-03",
+      96.28
+     ],
+     [
+      "2026-09-07",
+      97.92
+     ],
+     [
+      "2026-09-08",
+      101.21
+     ],
+     [
+      "2026-09-09",
+      107.63
+     ],
+     [
+      "2026-09-10",
+      104.61
+     ],
+     [
+      "2026-09-13",
+      105.68
+     ],
+     [
+      "2026-09-14",
+      108.75
+     ],
+     [
+      "2026-09-15",
+      105.83
+     ],
+     [
+      "2026-09-16",
+      104.82
+     ],
+     [
+      "2026-09-17",
+      103.87
+     ],
+     [
+      "2026-09-20",
+      100.34
+     ],
+     [
+      "2026-09-21",
+      99.25
+     ],
+     [
+      "2026-09-22",
+      103.08
+     ],
+     [
+      "2026-09-23",
+      106.6
+     ],
+     [
+      "2026-09-24",
+      104.32
+     ],
+     [
+      "2026-09-27",
+      105.28
+     ],
+     [
+      "2026-09-28",
+      102.59
+     ],
+     [
+      "2026-09-29",
+      103.53
+     ],
+     [
+      "2026-09-30",
+      102.31
+     ],
+     [
+      "2026-10-01",
+      102.25
+     ],
+     [
+      "2026-10-04",
+      100.32
+     ],
+     [
+      "2026-10-05",
+      100.58
+     ],
+     [
+      "2026-10-06",
+      100.2
+     ],
+     [
+      "2026-10-07",
+      104.28
+     ],
+     [
+      "2026-10-08",
+      104.72
+     ],
+     [
+      "2026-10-11",
+      106.65
+     ],
+     [
+      "2026-10-12",
+      105.69
+     ],
+     [
+      "2026-10-13",
+      106.06
+     ],
+     [
+      "2026-10-14",
+      105.92
+     ],
+     [
+      "2026-10-15",
+      109.86
+     ],
+     [
+      "2026-10-18",
+      109.55
+     ],
+     [
+      "2026-10-19",
+      108.79
+     ],
+     [
+      "2026-10-20",
+      108.82
+     ],
+     [
+      "2026-10-21",
+      113.17
+     ],
+     [
+      "2026-10-22",
+      116.72
+     ],
+     [
+      "2026-10-25",
+      115.81
+     ],
+     [
+      "2026-10-26",
+      113.88
+     ],
+     [
+      "2026-10-27",
+      115.32
+     ],
+     [
+      "2026-10-28",
+      114.88
+     ],
+     [
+      "2026-10-29",
+      117.64
+     ],
+     [
+      "2026-11-02",
+      104.77
+     ],
+     [
+      "2026-11-03",
+      103.6
+     ],
+     [
+      "2026-11-04",
+      94.62
+     ],
+     [
+      "2026-11-05",
+      98.29
+     ],
+     [
+      "2026-11-06",
+      98.32
+     ],
+     [
+      "2026-11-09",
+      92.57
+     ],
+     [
+      "2026-11-10",
+      91.49
+     ],
+     [
+      "2026-11-11",
+      92.76
+     ],
+     [
+      "2026-11-12",
+      95.82
+     ],
+     [
+      "2026-11-13",
+      95.84
+     ],
+     [
+      "2026-11-16",
+      92.44
+     ],
+     [
+      "2026-11-17",
+      93.14
+     ],
+     [
+      "2026-11-18",
+      91.95
+     ],
+     [
+      "2026-11-19",
+      91.98
+     ],
+     [
+      "2026-11-20",
+      92.57
+     ],
+     [
+      "2026-11-23",
+      89.37
+     ],
+     [
+      "2026-11-24",
+      91.4
+     ],
+     [
+      "2026-11-25",
+      94.61
+     ],
+     [
+      "2026-11-27",
+      95.44
+     ],
+     [
+      "2026-11-30",
+      95.66
+     ],
+     [
+      "2026-12-01",
+      94.79
+     ],
+     [
+      "2026-12-02",
+      95.33
+     ],
+     [
+      "2026-12-03",
+      92.94
+     ],
+     [
+      "2026-12-04",
+      91.63
+     ],
+     [
+      "2026-12-07",
+      89.89
+     ],
+     [
+      "2026-12-08",
+      90.75
+     ],
+     [
+      "2026-12-09",
+      89.7
+     ],
+     [
+      "2026-12-10",
+      90.18
+     ],
+     [
+      "2026-12-11",
+      84.77
+     ],
+     [
+      "2026-12-14",
+      84.78
+     ],
+     [
+      "2026-12-15",
+      83.17
+     ],
+     [
+      "2026-12-16",
+      86.18
+     ],
+     [
+      "2026-12-17",
+      89.66
+     ],
+     [
+      "2026-12-18",
+      90.02
+     ],
+     [
+      "2026-12-21",
+      90.61
+     ],
+     [
+      "2026-12-22",
+      93.9
+     ],
+     [
+      "2026-12-23",
+      90.65
+     ],
+     [
+      "2026-12-24",
+      90.8
+     ]
+    ]
+   },
+   {
+    "id": "GOLD",
+    "name": "Gold (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX gold futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/GC%3DF/",
+    "pts": [
+     [
+      "2026-06-28",
+      4038.9
+     ],
+     [
+      "2026-06-29",
+      4038.5
+     ],
+     [
+      "2026-06-30",
+      4082.4
+     ],
+     [
+      "2026-07-01",
+      4125.7
+     ],
+     [
+      "2026-07-05",
+      4167.5
+     ],
+     [
+      "2026-07-06",
+      4157.4
+     ],
+     [
+      "2026-07-07",
+      4082.4
+     ],
+     [
+      "2026-07-08",
+      4140.8
+     ],
+     [
+      "2026-07-09",
+      4113.7
+     ],
+     [
+      "2026-07-12",
+      4005.7
+     ],
+     [
+      "2026-07-13",
+      4069.7
+     ],
+     [
+      "2026-07-14",
+      4051.8
+     ],
+     [
+      "2026-07-15",
+      3992.1
+     ],
+     [
+      "2026-07-16",
+      4018.8
+     ],
+     [
+      "2026-07-19",
+      4015.9
+     ],
+     [
+      "2026-07-20",
+      4076.4
+     ],
+     [
+      "2026-07-21",
+      4151.9
+     ],
+     [
+      "2026-07-22",
+      4050.2
+     ],
+     [
+      "2026-07-23",
+      4070.8
+     ],
+     [
+      "2026-07-26",
+      4077.0
+     ],
+     [
+      "2026-07-27",
+      4038.7
+     ],
+     [
+      "2026-07-28",
+      4036.3
+     ],
+     [
+      "2026-07-29",
+      4100.1
+     ],
+     [
+      "2026-07-30",
+      4107.0
+     ],
+     [
+      "2026-08-02",
+      4090.5
+     ],
+     [
+      "2026-08-03",
+      4152.6
+     ],
+     [
+      "2026-08-04",
+      4305.2
+     ],
+     [
+      "2026-08-05",
+      4299.6
+     ],
+     [
+      "2026-08-06",
+      4399.7
+     ],
+     [
+      "2026-08-09",
+      4419.7
+     ],
+     [
+      "2026-08-10",
+      4441.1
+     ],
+     [
+      "2026-08-11",
+      4467.5
+     ],
+     [
+      "2026-08-12",
+      4420.4
+     ],
+     [
+      "2026-08-13",
+      4437.3
+     ],
+     [
+      "2026-08-16",
+      4473.7
+     ],
+     [
+      "2026-08-17",
+      4420.6
+     ],
+     [
+      "2026-08-18",
+      4545.3
+     ],
+     [
+      "2026-08-19",
+      4571.4
+     ],
+     [
+      "2026-08-20",
+      4680.6
+     ],
+     [
+      "2026-08-23",
+      4697.8
+     ],
+     [
+      "2026-08-24",
+      4694.5
+     ],
+     [
+      "2026-08-25",
+      4653.3
+     ],
+     [
+      "2026-08-26",
+      4664.0
+     ],
+     [
+      "2026-08-27",
+      4529.9
+     ],
+     [
+      "2026-08-30",
+      4481.5
+     ],
+     [
+      "2026-08-31",
+      4396.4
+     ],
+     [
+      "2026-09-01",
+      4414.6
+     ],
+     [
+      "2026-09-02",
+      4539.9
+     ],
+     [
+      "2026-09-03",
+      4476.6
+     ],
+     [
+      "2026-09-07",
+      4439.0
+     ],
+     [
+      "2026-09-08",
+      4460.7
+     ],
+     [
+      "2026-09-09",
+      4407.3
+     ],
+     [
+      "2026-09-10",
+      4408.9
+     ],
+     [
+      "2026-09-13",
+      4351.9
+     ],
+     [
+      "2026-09-14",
+      4332.8
+     ],
+     [
+      "2026-09-15",
+      4387.5
+     ],
+     [
+      "2026-09-16",
+      4399.7
+     ],
+     [
+      "2026-09-17",
+      4424.9
+     ],
+     [
+      "2026-09-20",
+      4383.9
+     ],
+     [
+      "2026-09-21",
+      4376.4
+     ],
+     [
+      "2026-09-22",
+      4318.4
+     ],
+     [
+      "2026-09-23",
+      4298.0
+     ],
+     [
+      "2026-09-24",
+      4321.2
+     ],
+     [
+      "2026-09-27",
+      4168.4
+     ],
+     [
+      "2026-09-28",
+      4179.7
+     ],
+     [
+      "2026-09-29",
+      4186.7
+     ],
+     [
+      "2026-09-30",
+      4202.3
+     ],
+     [
+      "2026-10-01",
+      4162.3
+     ],
+     [
+      "2026-10-04",
+      4156.8
+     ],
+     [
+      "2026-10-05",
+      4187.1
+     ],
+     [
+      "2026-10-06",
+      4140.7
+     ],
+     [
+      "2026-10-07",
+      4157.0
+     ],
+     [
+      "2026-10-08",
+      4216.3
+     ],
+     [
+      "2026-10-11",
+      4190.6
+     ],
+     [
+      "2026-10-12",
+      4177.3
+     ],
+     [
+      "2026-10-13",
+      4107.9
+     ],
+     [
+      "2026-10-14",
+      4170.1
+     ],
+     [
+      "2026-10-15",
+      4181.1
+     ],
+     [
+      "2026-10-18",
+      4160.1
+     ],
+     [
+      "2026-10-19",
+      4142.6
+     ],
+     [
+      "2026-10-20",
+      4150.0
+     ],
+     [
+      "2026-10-21",
+      4060.4
+     ],
+     [
+      "2026-10-22",
+      4007.9
+     ],
+     [
+      "2026-10-25",
+      4038.4
+     ],
+     [
+      "2026-10-26",
+      4074.6
+     ],
+     [
+      "2026-10-27",
+      4051.6
+     ],
+     [
+      "2026-10-28",
+      4031.4
+     ],
+     [
+      "2026-10-29",
+      3898.9
+     ],
+     [
+      "2026-11-02",
+      3969.6
+     ],
+     [
+      "2026-11-03",
+      3940.4
+     ],
+     [
+      "2026-11-04",
+      4073.0
+     ],
+     [
+      "2026-11-05",
+      4113.5
+     ],
+     [
+      "2026-11-06",
+      4074.9
+     ],
+     [
+      "2026-11-09",
+      4114.5
+     ],
+     [
+      "2026-11-10",
+      4030.2
+     ],
+     [
+      "2026-11-11",
+      4000.5
+     ],
+     [
+      "2026-11-12",
+      3885.3
+     ],
+     [
+      "2026-11-13",
+      3886.3
+     ],
+     [
+      "2026-11-16",
+      3853.0
+     ],
+     [
+      "2026-11-17",
+      3864.2
+     ],
+     [
+      "2026-11-18",
+      3741.9
+     ],
+     [
+      "2026-11-19",
+      3685.5
+     ],
+     [
+      "2026-11-20",
+      3515.4
+     ],
+     [
+      "2026-11-23",
+      3651.4
+     ],
+     [
+      "2026-11-24",
+      3561.9
+     ],
+     [
+      "2026-11-25",
+      3535.8
+     ],
+     [
+      "2026-11-27",
+      3639.6
+     ],
+     [
+      "2026-11-30",
+      3665.8
+     ],
+     [
+      "2026-12-01",
+      3627.7
+     ],
+     [
+      "2026-12-02",
+      3679.5
+     ],
+     [
+      "2026-12-03",
+      3770.9
+     ],
+     [
+      "2026-12-04",
+      3783.3
+     ],
+     [
+      "2026-12-07",
+      3784.8
+     ],
+     [
+      "2026-12-08",
+      3797.1
+     ],
+     [
+      "2026-12-09",
+      3801.8
+     ],
+     [
+      "2026-12-10",
+      3745.8
+     ],
+     [
+      "2026-12-11",
+      3743.7
+     ],
+     [
+      "2026-12-14",
+      3689.6
+     ],
+     [
+      "2026-12-15",
+      3738.1
+     ],
+     [
+      "2026-12-16",
+      3638.8
+     ],
+     [
+      "2026-12-17",
+      3734.6
+     ],
+     [
+      "2026-12-18",
+      3677.9
+     ],
+     [
+      "2026-12-21",
+      3635.9
+     ],
+     [
+      "2026-12-22",
+      3607.3
+     ],
+     [
+      "2026-12-23",
+      3618.6
+     ],
+     [
+      "2026-12-24",
+      3646.7
+     ]
+    ]
+   }
+  ]
+ }
+}
