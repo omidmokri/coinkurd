@@ -238,7 +238,7 @@
     if (!q) {
       if (waiting()) return;
       /* another market or timeframe is on its way: the column keeps its place, empty, so the chart does not jump twice; the old figures are never shown for the new market */
-      if (coming() && D && (!D.dock.hidden || !D.bar.hidden) && D.pro.contains(D.dock)) { if (!D.at) { D.at = Date.now(); bye(); D.pro.classList.add('mk-wait'); } if (Date.now() - D.at < 9000) { setTimeout(soon, 400); return; } }
+      if (coming() && D && D.m && (!D.dock.hidden || !D.bar.hidden) && D.pro.contains(D.dock)) { if (!D.at) { D.at = Date.now(); bye(); D.pro.classList.add('mk-wait'); } if (Date.now() - D.at < 9000) { setTimeout(soon, 400); return; } }
       hide(); return;
     }
     if (!mount()) return;
