@@ -73,7 +73,8 @@ jobs:
         run: |
           git config --global user.name  "Omid Dabbaghchi Mokri"
           git config --global user.email "omidmokri@users.noreply.github.com"
-          git fetch origin refbot-state:refbot-state
+          git fetch -q --depth 50 origin refbot-state:refbot-state
+          git fetch -q --depth 1 origin +refs/heads/main:refs/remotes/origin/main
           git worktree add state refbot-state
           git worktree add --detach mainwt origin/main
       - name: Write and post
