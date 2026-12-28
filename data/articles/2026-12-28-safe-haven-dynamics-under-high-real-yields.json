@@ -1,0 +1,2383 @@
+{
+ "slug": "2026-12-28-safe-haven-dynamics-under-high-real-yields",
+ "date": "2026-12-28",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-28T14:26:34+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "GOLD",
+  "OIL",
+  "US10Y",
+  "DXY",
+  "EURUSD",
+  "BTC"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-24",
+   "close": 3646.7,
+   "chg_1d": 0.78,
+   "chg_1w": -2.35,
+   "chg_1m": 2.38,
+   "chg_1y": -19.06,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-24",
+   "close": 106.06,
+   "chg_1d": -0.29,
+   "chg_1w": 0.01,
+   "chg_1m": 2.17,
+   "chg_1y": 8.29,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-24",
+   "close": 1.0695,
+   "chg_1d": 0.16,
+   "chg_1w": -0.15,
+   "chg_1m": -2.19,
+   "chg_1y": -8.98,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-24",
+   "close": 5.028,
+   "chg_1d": 0.0,
+   "chg_1w": 1.15,
+   "chg_1m": 2.53,
+   "chg_1y": 20.6,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-24",
+   "close": 80.93,
+   "chg_1d": -0.44,
+   "chg_1w": -0.71,
+   "chg_1m": -1.37,
+   "chg_1y": 38.63,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-27",
+   "close": 49282.2,
+   "chg_1d": -0.13,
+   "chg_1w": 6.11,
+   "chg_1m": -17.76,
+   "chg_1y": -43.92,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     8,
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     12,
+     13
+    ]
+   ],
+   [
+    [
+     14,
+     15,
+     16,
+     17
+    ],
+    [
+     18,
+     19,
+     4
+    ],
+    [
+     20
+    ]
+   ],
+   [
+    [],
+    [
+     14,
+     5,
+     17
+    ],
+    [
+     14,
+     5
+    ],
+    [
+     5,
+     17
+    ],
+    [
+     14
+    ],
+    []
+   ],
+   [
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    5
+   ],
+   [
+    6
+   ],
+   [
+    12
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    5
+   ],
+   []
+  ],
+  "terms": [
+   [
+    8,
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "-19.06 - 5.028",
+      "result": "-24.088",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "38.63 - 5.028",
+      "result": "33.602",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3646.7 × 2 ÷ 100",
+      "result": "72.934",
+      "given": {
+       "hypothetical stop loss (%)": 2.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1000 ÷ 72.934",
+      "result": "13.71",
+      "given": {
+       "hypothetical risk allowance (USD)": 1000.0
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Safe Haven Dynamics Under High Real Yields",
+   "dek": "Learn how to evaluate safe-haven assets and quantify yield-adjusted risk premiums when geopolitical escalation intersects with tight central bank monetary policy.",
+   "sections": [
+    {
+     "h": "Geopolitical Shocks vs. High Yields: The Late-2026 Macro Dilemma",
+     "t": [
+      "US military forces conducted a precision strike targeting a drone and missile program at a military facility and naval shipyard in Havana, Cuba, prompting the Federal Aviation Administration to close Cuban airspace to commercial operators. American Airlines subsequently canceled 24 flights between the U.S. and Cuba on Monday. Concurrently, escalating military conflict in the Strait of Hormuz has resulted in the deaths of at least 27 seafarers and spreading oil pollution along the Omani coastline.",
+      "In global benchmark yield markets, the US 10-year yield remains elevated at 5.028%. Kalshi prediction markets indicate an 87.2% probability of a 25 basis point Federal Reserve interest rate hike at the January 27, 2027 meeting, above the current target range of 4.0% to 4.25%.",
+      "Policy uncertainty has increased as President Trump criticized the Federal Reserve, characterizing the central bank as the nation's biggest and most dangerous enemy while demanding lower interest rates to manage national debt approaching $41 trillion. The Federal Reserve projected two additional rate increases in 2027, maintaining a hawkish policy stance against elevated inflation."
+     ]
+    },
+    {
+     "h": "The Dual-Driver Framework: Separating Flight-to-Safety from Real Yield Elasticity",
+     "t": [
+      "Asset pricing theory separates market reactions to geopolitical shocks into two distinct components: the risk aversion premium and the real yield opportunity cost. When geopolitical tension increases, demand for liquid and non-sovereign stores of value rises as market participants seek protection against systemic disruption.",
+      "However, when risk-free real yields are high, holding assets with zero explicit cash flow yields creates an ongoing drag on portfolio performance. The net price elasticity of a potential safe haven depends on whether short-term capital inflows driven by shock aversion exceed the long-term opportunity cost imposed by high sovereign bond yields.",
+      "Compare short-term price momentum against real bond yield levels before taking directional safe-haven positions during crisis events."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Caldara-Iacoviello GPR Spikes and Baur-McDermott Safe-Haven Thresholds",
+     "t": [
+      "The quantitative analysis of geopolitical shocks relies heavily on news-based metrics. Research established that spikes in the Geopolitical Risk (GPR) index predict declines in investment and employment alongside heightened downside risks. Findings also showed that geopolitical threats exert a more significant negative effect on economic activity than realized geopolitical acts.",
+      "In energy and raw materials markets, a study demonstrated that commodity contracts with low exposure to geopolitical risk generate 9.05% higher annual risk-adjusted returns than high-beta contracts, driven by structural hedging demand. This empirical geopolitical risk premium is primarily attributable to threat indicators rather than acts.",
+      "Asset-class responses vary significantly across market regimes. Research found that gold returns correlate positively with absolute changes in geopolitical risk. Conversely, a study documented that gold exhibits a positive correlation with equity markets during high-volatility regimes, weakening its reliable safe-haven status. In digital assets, research noted that Bitcoin functions primarily as a diversifier in developed economies, although it served as a safe haven during specific events such as Brexit."
+     ]
+    },
+    {
+     "h": "Cross-Asset Sensitivity Matrix: Gold, WTI Crude, DXY, and Crypto Responses",
+     "t": [
+      "Current market data illustrates these cross-asset interactions across commodities, foreign exchange, and digital assets. COMEX gold futures closed at $3,646.70 per ounce, while WTI crude oil closed at $80.93 per barrel. In foreign exchange markets, the US Dollar Index (DXY) stood at 106.06, with the EUR/USD exchange rate at 1.0695.",
+      "Digital assets experienced sharp downside volatility during the escalation. Bitcoin fell to an intraday low of $47,644 following news of the Havana strike, after closing at $49,282.20 on December 27. Crypto sell-offs were further influenced by Mt. Gox wallet transfers moving 34,358 BTC worth $1.66 billion.",
+      "Cross-border capital flow dynamics also affect emerging market valuations. A study observed that geopolitical shocks induce capital reallocation from developing countries to advanced capital markets, thereby raising the cost of equity in emerging economies."
+     ]
+    },
+    {
+     "h": "Worked Example: Quantifying Yield-Adjusted Safe-Haven Premium on Today's Market Data",
+     "t": [
+      "To evaluate whether a safe-haven asset compensates for high carrying costs, traders compute the real yield-adjusted asset return.",
+      "The benchmark US 10-year yield is 5.028%. Over a 1-year horizon, COMEX gold futures recorded a return of -19.06%, while WTI crude oil recorded a return of 38.63%.",
+      "Subtracting the 5.028% risk-free rate from gold's -19.06% return yields a net yield-adjusted return of -24.088%.",
+      "Performing the same calculation for WTI crude oil yields a positive net return of 33.602%.",
+      "For risk management, entering a gold position at $3,646.70 per ounce with a hypothetical 2% stop-loss distance equates to a price risk of $72.934 per ounce.",
+      "Dividing the $1,000 USD allowable loss by $72.934 gives a maximum position size of 13.71 ounces."
+     ]
+    },
+    {
+     "h": "Execution Checklist and Critical Risk Mistakes During Geopolitical Spikes",
+     "t": [
+      "Systematic execution requires clear separation between short-term news volatility and long-term monetary fundamentals. Traders must refrain from chasing immediate headline candles when interest rate expectations are shifting rapidly.",
+      "Do not expand leverage during geopolitical headlines without pre-defining yield-adjusted exit thresholds."
+     ]
+    }
+   ],
+   "checklist": [
+    "Measure the yield differential between non-yielding assets and the US 10-year yield of 5.028%.",
+    "Verify Federal Reserve rate hike probabilities on Kalshi prior to placing trades on geopolitical news.",
+    "Evaluate rolling asset correlations against equities to determine whether an asset acts as a true safe haven.",
+    "Adjust position sizing based on fixed dollar account risk and stop-loss percentage distances."
+   ],
+   "mistakes": [
+    "Buying non-yielding assets during geopolitical crises without accounting for high interest rate opportunity costs.",
+    "Sizing trade positions without volatility adjustments during sudden news-driven price gaps."
+   ],
+   "terms": [
+    [
+     "Geopolitical Risk Index (GPR)",
+     "A news-based indicator that measures the frequency of newspaper articles covering adverse geopolitical events and threats."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "پویایی‌های دارایی‌های امن در شرایط بازده حقیقی بالا",
+   "dek": "بیاموزید چگونه دارایی‌های امن را ارزیابی کرده و پریمیوم ریسک تعدیل‌شده با بازده را در هنگام تقاطع تشدید تنش‌های ژئوپلیتیک با سیاست‌های پولی انقباضی بانک مرکزی، اندازه‌گیری کنید.",
+   "sections": [
+    {
+     "h": "شوک‌های ژئوپلیتیک در برابر بازدهی‌های بالا: دوراهی کلان در اواخر 2026",
+     "t": [
+      "نیروهای نظامی ایالات متحده یک حمله دقیق را علیه برنامه پهپادی و موشکی در یک تاسیسات نظامی و کارخانه کشتی‌سازی نیروی دریایی در هاوانا، کوبا انجام دادند که باعث شد Federal Aviation Administration حریم هوایی کوبا را به روی پروازهای تجاری ببندد. در پی آن، American Airlines روز دوشنبه 24 پرواز بین آمریکا و کوبا را لغو کرد. هم‌زمان، تصاعد منازعات نظامی در تنگه هرمز منجر به کشته شدن دست‌کم 27 دریانورد و گسترش آلودگی نفتی در طول خط ساحلی عمان شده است.",
+      "در بازارهای بازده شاخص جهانی، بازده 10 ساله ایالات متحده در سطح بالا و در 5.028% باقی مانده است. بازارهای پیش‌بینی Kalshi احتمال 87.2% را برای افزایش 25 نقطه پایه نرخ بهره توسط Federal Reserve در جلسه 27 ژانویه 2027 نشان می‌دهند که بالاتر از محدوده هدف فعلی 4.0% تا 4.25% است.",
+      "عدم قطعیت در سیاست‌ها افزایش یافته است زیرا پرزیدنت Trump از Federal Reserve انتقاد کرده و این بانک مرکزی را بزرگ‌ترین و خطرناک‌ترین دشمن کشور خوانده و در عین حال خواستار نرخ‌های بهره پایین‌تر برای مدیریت بدهی ملی نزدیک به 41 تریلیون دلار شده است. Federal Reserve دو افزایش نرخ بهره دیگر را برای سال 2027 پیش‌بینی کرده و موضع سایسی هاویک (انقباضی) خود را در برابر تورم بالا حفظ کرده است."
+     ]
+    },
+    {
+     "h": "چارچوب محرک دوگانه: تفکیک فرار به سوی امنیت از کشش بازده حقیقی",
+     "t": [
+      "نظریه قیمت‌گذاری دارایی‌ها، واکنش‌های بازار به شوک‌های ژئوپلیتیک را به دو مولفه مجزا تقسیم می‌کند: پریمیوم ریسک‌گریزی و هزینه فرصت بازده حقیقی. هنگامی که تنش‌های ژئوپلیتیک افزایش می‌یابد، تقاضا برای ذخایر ارزش نقد و غیرحاکمیتی افزایش می‌یابد زیرا فعالان بازار به دنبال حمایت در برابر اختلالات سیستماتیک هستند.",
+      "با این حال، زمانی که بازده حقیقی بدون ریسک بالا باشد، نگهداری دارایی‌های بدون بازده جریان نقدی صریح، یک افت مداوم در عملکرد سبد دارایی ایجاد می‌کند. کشش قیمتی خالص یک دارایی امن محتمل، به این بستگی دارد که آیا ورود سرمایه‌های کوتاه‌مدت ناشی از ریسک‌گریزی از هزینه فرصت بلندمدت تحمیل‌شده توسط بازده بالای اوراق قرضه حاکمیتی پیشی می‌گیرد یا خیر.",
+      "قبل از اتخاذ مواضع جهت‌دار روی دارایی‌های امن در طول رویدادهای بحرانی، مومنتوم قیمتی کوتاه‌مدت را در برابر سطوح بازده حقیقی اوراق قرضه مقایسه کنید."
+     ]
+    },
+    {
+     "h": "شواهد تجربی: جهش‌های GPR کالدارا-یاکویلو و آستانه‌های دارایی امن بور-مک‌درموت",
+     "t": [
+      "تحلیل کمی شوک‌های ژئوپلیتیک تا حد زیادی به معیارهای مبتنی بر اخبار متکی است. تحقیقات نشان داده است که جهش در شاخص ریسک ژئوپلیتیک (GPR) کاهش در سرمایه‌گذاری و اشتغال را در کنار افزایش ریسک‌های نزولی پیش‌بینی می‌کند. یافته‌ها همچنین نشان داد که تهدیدهای ژئوپلیتیک اثر منفی شدیدتری بر فعالیت‌های اقتصادی نسبت به اقدامات ژئوپلیتیک عملی‌شده دارند.",
+      "در بازارهای انرژی و مواد خام، پژوهشی نشان داد که قراردادهای کالایی با مواجهه (اکسپوژر) پایین با ریسک ژئوپلیتیک، به دلیل تقاضای ساختاری پوشش ریسک (هجینگ)، 9.05% بازده سالانه تعدیل‌شده با ریسک بالاتری نسبت به قراردادهای با بتا بالا ایجاد می‌کنند. این پریمیوم ریسک ژئوپلیتیک تجربی عمدتاً ناشی از شاخص‌های تهدید است تا اقدامات عملی.",
+      "واکنش طبقات مختلف دارایی در رژیم‌های مختلف بازار به طور قابل توجهی متفاوت است. تحقیقات نشان داد که بازده طلا همبستگی مثبتی با تغییرات مطلق در ریسک ژئوپلیتیک دارد. برعکس، مطالعه‌ای ثبت کرد که طلا در رژیم‌های با نوسان بالا همبستگی مثبتی با بازارهای سهام نشان می‌دهد که وضعیت آن را به عنوان یک دارایی امن قابل اعتماد تضعیف می‌کند. در دارایی‌های دیجیتال، تحقیقات اشاره کرد که Bitcoin عمدتاً به عنوان یک متنوع‌کننده در اقتصادهای توسعه‌یافته عمل می‌کند، اگرچه در طول رویدادهای خاصی مانند Brexit به عنوان یک دارایی امن عمل کرد."
+     ]
+    },
+    {
+     "h": "ماتریس حساسیت بین‌دارایی: پاسخ‌های طلا، نفت خام WTI، DXY و کریپتو",
+     "t": [
+      "داده‌های فعلی بازار این تعاملات بین‌دارایی را در سراسر کالاها، ارزهای خارجی و دارایی‌های دیجیتال نشان می‌دهد. معاملات آتی طلای COMEX در قیمت 3,646.70 دلار در هر اونس بسته شد، در حالی که نفت خام WTI در قیمت 80.93 دلار در هر بشکه بسته شد. در بازارهای ارز، شاخص دلار آمریکا (DXY) در سطح 106.06 قرار داشت و نرخ مبادله EUR/USD برابر با 1.0695 بود.",
+      "دارایی‌های دیجیتال در طول این تصاعد تنش‌ها دچار نوسانات نزولی شدیدی شدند. Bitcoin پس از بسته‌شدن در قیمت 49,282.20 دلار در 27 دسامبر، در پی اخبار مربوط به حمله هاوانا تا کف قیمتی 47,644 دلار در طول روز سقوط کرد. فروش‌های سنگین کریپتو همچنین تحت تاثیر انتقال‌های کیف پول Mt. Gox قرار گرفت که 34,358 BTC به ارزش 1.66 میلیارد دلار را جابه‌جا کرد.",
+      "پویایی‌های جریان سرمایه فرارزشی نیز بر ارزش‌گذاری بازارهای نوظهور تاثیر می‌گذارد. پژوهشی مشاهده کرد که شوک‌های ژئوپلیتیک باعث بازتخصیص سرمایه از کشورهای در حال توسعه به بازارهای سرمایه پیشرفته می‌شود و در نتیجه هزینه حقوق صاحبان سهام (Cost of Equity) را در اقتصادهای نوظهور افزایش می‌دهد."
+     ]
+    },
+    {
+     "h": "نمونه عملی: کمی‌سازی پریمیوم دارایی امن تعدیل‌شده با بازده بر اساس داده‌های امروز بازار",
+     "t": [
+      "برای ارزیابی اینکه آیا یک دارایی امن هزینه‌های نگهداری (Carrying Costs) بالا را جبران می‌کند یا خیر، معامله‌گران بازده دارایی تعدیل‌شده با بازده حقیقی را محاسبه می‌کنند.",
+      "بازده 10 ساله شاخص ایالات متحده 5.028% است. در یک افق 1 ساله، معاملات آتی طلای COMEX بازده 19.06%- را ثبت کرد، در حالی که نفت خام WTI بازده 38.63% را به ثبت رساند.",
+      "کاهش نرخ بدون ریسک 5.028% از بازده 19.06%- طلا، بازده خالص تعدیل‌شده با بازدهی 24.088%- را به دست می‌دهد.",
+      "انجام همین محاسبات برای نفت خام WTI، بازده خالص مثبت 33.602% را به دست می‌دهد.",
+      "برای مدیریت ریسک، ورود به موقعیت طلا در قیمت 3,646.70 دلار در هر اونس با فاصله حد ضرر (Stop-Loss) فرضاً 2 درصدی، معادل ریسک قیمتی 72.934 دلار در هر اونس است.",
+      "تقسیم ضرر مجاز 1,000 دلار آمریکا بر 72.934 دلار، حداکثر حجم موقعیت (Position Size) برابر با 13.71 اونس را به دست می‌دهد."
+     ]
+    },
+    {
+     "h": "چک‌لیست اجرایی و خطاهای بحرانی ریسک در طول جهش‌های ژئوپلیتیک",
+     "t": [
+      "اجرای سیستماتیک نیازمند تفکیک شفاف بین نوسانات خبری کوتاه‌مدت و بنیادهای پولی بلندمدت است. معامله‌گران باید زمانی که انتظارات نرخ بهره به سرعت در حال تغییر است، از دنبال کردن کندل‌های هیجانی آنی اخبار خودداری کنند.",
+      "اهرم (Leverage) خود را در طول تیترهای خبری ژئوپلیتیک بدون تعیین قبلی آستانه‌های خروج تعدیل‌شده با بازده، افزایش ندهید."
+     ]
+    }
+   ],
+   "checklist": [
+    "دیفرانسیل بازده بین دارایی‌های بدون بازده و بازده 10 ساله 5.028% ایالات متحده را اندازه‌گیری کنید.",
+    "قبل از معامله بر اساس اخبار ژئوپلیتیک، احتمالات افزایش نرخ بهره Federal Reserve را در Kalshi بررسی کنید.",
+    "همبستگی‌های متحرک (Rolling Correlations) دارایی را در برابر سهام ارزیابی کنید تا مشخص شود آیا دارایی به عنوان یک دارایی امن واقعی عمل می‌کند یا خیر.",
+    "حجم موقعیت را بر اساس ریسک حساب به دلار ثابت و فواصل درصدی حد ضرر تعدیل کنید."
+   ],
+   "mistakes": [
+    "خرید دارایی‌های بدون بازده در طول بحران‌های ژئوپلیتیک بدون در نظر گرفتن هزینه‌های فرصت نرخ بهره بالا.",
+    "تعیین حجم موقعیت‌های معاملاتی بدون تعدیل نوسانات در طول گپ‌های قیمتی ناگهانی ناشی از اخبار."
+   ],
+   "terms": [
+    [
+     "Geopolitical Risk Index (GPR)",
+     "یک شاخص مبتنی بر اخبار که فراوانی مقالات روزنامه‌های پوشش‌دهنده رویدادها و تهدیدهای نامطلوب ژئوپلیتیک را اندازه‌گیری می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دیینامیکی پەناگەی ئارام لەژێر قازانجی ڕاستەقینەی بەرزدا",
+   "dek": "فێر ببە چۆن هەڵسەنگاندن بۆ سەرمایەکانی پەناگەی ئارام دەکەیت و پریمیۆمی مەترسیی ڕێکخراو بەپێی قازانج دەپێویت کاتێک پەرەسەندنی جیۆپۆلیتیکی لەگەڵ سێستەمی توندی نەقدیی بانکی ناوەندیدا یەکدەگرێتەوە.",
+   "sections": [
+    {
+     "h": "شۆکە جیۆپۆلیتیکییەکان بەرامبەر قازانجی بەرز: کێشەی گەورەی ماکرۆی کۆتایی 2026",
+     "t": [
+      "هێزە سەربازییەکانی ئەمریکا هێرشێکی وردیان کردە سەر بەرنامەیەکی فڕۆکەی بێفڕۆکەوان و مووشەک لە دامەزراوەیەکی سەربازی و کارگەی دروستکردنی کەشتیی سەربازی لە هاڤانا، کوبا، ئەمەش وای لە ئیدارەی فیدراڵیی فڕۆکەوانی کرد کە ئاسمانی کوبا بەڕووی گەشتە بازرگانییەکاندا دابخات. لە ئەنجامدا کۆمپانیای American Airlines ڕێژەی 24 گەشتی لەنێوان ئەمریکا و کوبا لە ڕۆژی دووشەممەدا هەڵوەشاندەوە. هاوکات، پەرەسەندنی ململانێی سەربازی لە تەنگەی هورمز بووەتە هۆی کوژرانی لانیکەم 27 دەریاوان و بڵاوبوونەوەی پیسبوونی نەوت لە درێژایی هێڵی ساحیلی عوماندا.",
+      "لە بازاڕەکانی قازانجی پێوەری جیهانیدا، قازانجی 10 ساڵەی ئەمریکا لە ئاستی بەرزی 5.028%دا دەمێنێتەوە. بازاڕەکانی پێشبینیی Kalshi ئاماژە بە ئەگەری 87.2% دەکەن بۆ بەرزکردنەوەی ڕێژەی سوودی فیدراڵ ڕیزەرڤ بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027، کە لە سەرووی مەودای ئامانجی ئێستای 4.0% بۆ 4.25%یە.",
+      "ناڕوونیی سیاسەت بەرزبووەتەوە کاتێک سەرۆک ترەمپ ڕەخنەی لە فیدراڵ ڕیزەرڤ گرت و بانکی ناوەندیی وەک گەورەترین و مەترسیدارترین دوژمنی وڵات وەسف کرد، لە هەمان کاتدا داوای کەمکردنەوەی ڕێژەی سوودی کرد بۆ بەڕێوەبردنی قەرزی نیشتمانی کە نزیک دەبێتەوە لە 41 تریلیۆن دۆلار. فیدراڵ ڕیزەرڤ پێشبینی دوو بەرزکردنەوەی تری ڕێژەی سوودی کردووە لە ساڵی 2027دا، و هەڵوێستێکی توندی سیاسەتی پاراستووە دژی هەڵاوسانی بەرز."
+     ]
+    },
+    {
+     "h": "چارچێوەی دوو-ئاژۆکەر: جیاکردنەوەی ڕاکردن بۆ ئاسایش لە نەرمیی قازانجی ڕاستەقینە",
+     "t": [
+      "تیۆریی نرخاندنی سەرمایە پەرچەکردەی بازاڕ بۆ شۆکە جیۆپۆلیتیکییەکان دەکاتە دوو پێکهاتەی جیاوازەوە: پریمیۆمی بەدواکەوتنی مەترسی و تێچووی دەرفەتی قازانجی ڕاستەقینە. کاتێک گرژیی جیۆپۆلیتیکی بەرز دەبێتەوە، داواکاری بۆ شوێنی هەڵگرتنی بەهای نەقدینەیی و نا-سەروەری بەرز دەبێتەوە کاتێک بەشداربووانی بازاڕ بەدوای پاراستندا دەگەڕێن دژی تێکچوونی سیستەمی.",
+      "بەڵام، کاتێک قازانجی ڕاستەقینەی بێ‌مەترسی بەرزە، هەڵگرتنی سەرمایەگەلێک بە قازانجی ڕەوتی نەقدیی ڕوون لەسەر سفر، دەبێتە هۆی کێشەیەکی بەردەوام لەسەر ئاستی جێبەجێکردنی پۆرتفۆلیۆ. نەرمیی پوختی نرخی پەناگەیەکی ئارامی ئەگەری بەستراوە بەوەی ئایا ڕەوتی سەرمایەی کورتخایەن کە بەهۆی بەدواکەوتنی شۆکەوە دروست دەبێت زیاترە لە تێچووی دەرفەتی درێژخایەن کە لەلایەن قازانجی بەرزی سندۆقی سەروەرییەوە دەسەپێنرێت.",
+      "پێش وەرگرتنی ئاراستەی پۆستەکانی پەناگەی ئارام لە کاتی ڕووداوەکانی قەیراندا، زەبروزەنگی نرخی کورتخایەن بەراورد بکە بەرامبەر ئاستەکانی قازانجی سندۆقی ڕاستەقینە."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەزموونی: بەرزبوونەوەکانی GPRی Caldara-Iacoviello و ئاستەکانی پەناگەی ئارامی Baur-McDermott",
+     "t": [
+      "شیکاریی چەندایەتیی شۆکە جیۆپۆلیتیکییەکان پشت بە پێوەرەکانی بنەماداری هەواڵ دەبەستێت. توێژینەوەکان دەریانخستووە کە بەرزبوونەوەی ناپێویست لە پێوەری مەترسیی جیۆپۆلیتیکی (GPR) پێشبینی دابەزین لە وەبەرهێنان و دامەزراندندا دەکات لەگەڵ زیادبوونی مەترسییەکانی دابەزین. هەروەها دەرئەنجامەکان دەریانخست کە هەڕەشە جیۆپۆلیتیکییەکان کاریگەریی نەرێنیی گەورەتریان هەیە لەسەر چالاکیی ئابووری بە بەراورد بە کردەوە جیۆپۆلیتیکییە بەدیهاتووەکان.",
+      "لە بازاڕەکانی وزە و کەرەستە خاوەکاندا، توێژینەوەیەک دەریخست کە گردبەستەکانی کاڵا بە بەرکەوتنی کەم بۆ مەترسیی جیۆپۆلیتیکی، گەڕانەوەی ساڵانەی ڕێکخراو بە مەترسیی 9.05% بەرزتر لە گردبەستەکانی بێتای بەرز بەرهەم دەهێنن، کە بەهۆی داواکاریی حەوتکردنی پێکهاتەیییەوە دەجووڵێت. ئەم پریمیۆمی مەترسییە جیۆپۆلیتیکییە ئەزموونییە بە پلەی یەکەم بۆ نیشاندەرەکانی هەڕەشە دەگەڕێتەوە نەک کردەوەکان.",
+      "پەرچەکردەی پۆلی سەرمایەکان بە شێوەیەکی بەرچاو جیاوازە لەنێوان ڕژێمەکانی بازاڕدا. توێژینەوەکان دەریانخستووە کە گەڕانەوەی زێڕ بە شێوەیەکی ئەرێنی لەگەڵ گۆڕانکارییە ڕەهاییەکانی مەترسیی جیۆپۆلیتیکیدا دەبەسترێتەوە. بە پێچەوانەوە، توێژینەوەیەک بەڵگەنامەی کردووە کە زێڕ پەیوەندییەکی ئەرێنی لەگەڵ بازاڕەکانی پشکدا نیشان دەدات لە کاتی ڕژێمەکانی هەڵبەزودابەزی بەرزدا، کە پێگەی پەناگەی ئارامی باوەڕپێکراوی لاواز دەکات. لە سەرمایە دیجیتاڵییەکاندا، توێژینەوەکان ئاماژەیان بەوە کردووە کە Bitcoin بە پلەی یەکەم وەک هەمەجۆرکەر لە ئابوورییە پێشکەوتووەکاندا کاردەکات، ئەگەرچی وەک پەناگەیەکی ئارام کاری کردووە لە کاتی ڕووداوە دیاریکراوەکانی وەک Brexit."
+     ]
+    },
+    {
+     "h": "ماتریسی هەستیاریی نێوان سەرمایەکان: پەرچەکردنەوەکانی زێڕ، WTI Crude، DXY، و Crypto",
+     "t": [
+      "داتاکانی ئێستای بازاڕ ئەم کارلێکانەی نێوان سەرمایەکان لەنێوان کاڵاکان، ئاڵوگۆڕی دراوی بیانی، و سەرمایە دیجیتاڵییەکاندا ڕوون دەکەنەوە. گرێبەستەکانی داهاتووی زێڕی COMEX لە $3,646.70 بۆ هەر ئۆنسەیەک داخران، لەکاتێکدا نەوتی خاوی WTI لە $80.93 بۆ هەر بەرمیلێک داخرابوو. لە بازاڕەکانی ئاڵوگۆڕی دراوی بیانی، پێوەری دۆلاری ئەمریکی (DXY) لە 106.06 وەستابوو، و نرخەکانی ئاڵوگۆڕی EUR/USD لە 1.0695دا بوو.",
+      "سەرمایە دیجیتاڵییەکان تووشی هەڵبەزودابەزینی زۆری دابەزین بوون لە کاتی پەرەسەندنەکەدا. Bitcoin دابەزی بۆ نزمترین ئاستی ڕۆژانە لە $47,644 بەدوای هەواڵی هێرشەکەی هاڤانا، دوای ئەوەی لە 27ی کانوونی یەکەمدا لە $49,282.20 داخرابوو. فرۆشتنەکانی Crypto زیاتر کاریگەریی گوواستنەوەی جزدانی Mt. Goxیان لەسەر بوو کە 34,358 BTCی بەبڕی $1.66 بیلیۆن گواستەوە.",
+      "دیینامیکی ڕەوتی سەرمایەی بەپەڕینەوە لە سنوورەکان کاریگەری لەسەر نرخاندنی بازاڕە تازەپێگەیشتووەکانیش دەکات. توێژینەوەیەک تێبینی کردووە کە شۆکە جیۆپۆلیتیکییەکان دەبنە هۆی سەرلەنوێ تەرخانکردنەوەی سەرمایە لە وڵاتانی تازەپێگەیشتووەوە بۆ بازاڕەکانی سەرمایەی پێشکەوتوو، بەمەش تێچووی پشک لە ئابوورییە تازەپێگەیشتووەکاندا بەرز دەکەنەوە."
+     ]
+    },
+    {
+     "h": "نموونەی ئەنجامدراو: چەندایەتیکردنی پریمیۆمی پەناگەی ئارامی ڕێکخراو بە قازانج لەسەر داتاکانی ئەمڕۆی بازاڕ",
+     "t": [
+      "بۆ هەڵسەنگاندنی ئەوەی ئایا سەرمایەیەکی پەناگەی ئارام قەرەبووی تێچووی هەڵگرتنی بەرز دەکاتەوە، مامەڵەکاران گەڕانەوەی سەرمایەی ڕێکخراو بە قازانجی ڕاستەقینە دەژمێرن.",
+      "قازانجی پێوەری 10 ساڵەی ئەمریکا 5.028%یە. لە مەودای 1 ساڵدا، گرێبەستەکانی داهاتووی زێڕی COMEX گەڕانەوەی -19.06%یان تۆمارکرد، لەکاتێکدا نەوتی خاوی WTI گەڕانەوەی 38.63%ی تۆمارکرد.",
+      "پاش لێدەرکردنی ڕێژەی بێ‌مەترسیی 5.028% لە گەڕانەوەی -19.06%ی زێڕ، گەڕانەوەی پوختی ڕێکخراو بە قازانجی -24.088% بەدەست دەهێنێت.",
+      "ئەنجامدانی هەمان ژمارەکاری بۆ نەوتی خاوی WTI گەڕانەوەی پوختی ئەرێنیی 33.602% بەدەست دەهێنێت.",
+      "بۆ بەڕێوەبردنی مەترسی، چوونە ناو پۆستێکی زێڕ لە $3,646.70 بۆ هەر ئۆنسەیەک لەگەڵ دووریی گریمانەییی stop-lossی 2% یەکسانە بە مەترسیی نرخی $72.934 بۆ هەر ئۆنسەیەک.",
+      "دابەشکردنی $1,000 USD زیانی ڕێگەپێدراو بەسەر $72.934دا، زۆرترین قەبارەی پۆست بە بڕی 13.71 ئۆنسە دەدات."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی جێبەجێکردن و هەڵە مەترسیدارەکانی مەترسی لە کاتی بەرزبوونەوە جیۆپۆلیتیکییەکاندا",
+     "t": [
+      "جێبەجێکردنی سیستەمی پێویستی بە جیاکردنەوەی ڕوون هەیە لەنێوان هەڵبەزودابەزینی هەواڵی کورتخایەن و بنەما نەقدییە درێژخایەنەکاندا. مامەڵەکاران دەبێت خۆیان بەدوور بگرن لە ڕاوەدوونانی مۆمەکانی هەواڵی دەستبەجێ کاتێک چاوەڕوانییەکانی ڕێژەی سوود بە خێرایی گۆڕانیان بەسەردا دێت.",
+      "لە کاتی هەواڵە جیۆپۆلیتیکییەکاندا لێڤریج فراوان مەکە بێ ئەوەی ئاستەکانی چوونەدەرەوەی ڕێکخراو بە قازانج پێشوەختە دیاری بکەیت."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیی قازانج لەنێوان سەرمایە بێ‌قازانجەکان و قازانجی 10 ساڵەی ئەمریکای 5.028% بپێوە.",
+    "پشکنین بۆ ئەگەرەکانی بەرزکردنەوەی ڕێژەی سوودی فیدراڵ ڕیزەرڤ بکە لەسەر Kalshi پێش ئینجامدانی مامەڵەکان لەسەر هەواڵە جیۆپۆلیتیکییەکان.",
+    "هەڵسەنگاندن بۆ بەستنەوەی سەرمایەی گەڕۆک بکە بەرامبەر پشکەکان بۆ دیاریکردنی ئەوەی ئایا سەرمایەیەک وەک پەناگەیەکی ئارامی ڕاستەقینە ڕەفتار دەکات.",
+    "قەبارەی پۆست ڕێکبکەرەوە بەپێی مەترسیی هەژماری دۆلاری دیاریکراو و دووریی ڕێژەی سەدیی stop-loss."
+   ],
+   "mistakes": [
+    "کڕینی سەرمایە بێ‌قازانجەکان لە کاتی قەیرانە جیۆپۆلیتیکییەکاندا بێ ئەژمارکردنی تێچووی دەرفەتی ڕێژەی سوودی بەرز.",
+    "قەبارەدانان بۆ پۆستەکانی مامەڵە بێ ڕێکخستنی هەڵبەزودابەزین لە کاتی کەلێنەکانی نرخی ناپڕ بەهۆی هەواڵەکانەوە."
+   ],
+   "terms": [
+    [
+     "پێوەری مەترسیی جیۆپۆلیتیکی (GPR)",
+     "نیشاندەرێکی بنەماداری هەواڵە کە فرەییی وتارەکانی ڕۆژنامە دەپێوێت کە ڕووداوە نەرێنییە جیۆپۆلیتیکییەکان و هەڕەشەکان دەپۆشن."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "U.S. closes Cuba airspace to commercial flights after attack",
+   "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-28",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-28T12:25: U.S. closes Cuba airspace to commercial flights after attack. The article's own text: American Airlines operates more flights between the U.S. and Cuba than any U.S. airline. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu The Federal Aviation Administration closed Cuban airspace to commercial flights after the U.S. said it launched a \"precision strike\" there, targeting its drone and missile program. The FAA said the restriction applies to U.S. airlines and operators. American Airlines , which has the most service of any carrier between the U.S. and Cuba, said it canceled 24 flights between the two countries on Monday. American encouraged travelers flying to and from the Caribbean and Latin America today to check their flight's status before going to the airport. \"American is closely monitoring the Cuban airspace closure issued by the FAA and making schedule adjustments as necessary with the safety and security of our customers and team members top of mind,\" American said in a statement. \"We are doing all we can to minimize the impact of this airspace closure on our customers, including working quickly to reroute flights in the air at the time of the closure.\" The airline said flights in the air at the time were rerouted around the closed airspace. American waived fees for…",
+   "checked": {
+    "at": "2026-12-28T14:21:48+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Iran war live: Tehran to boost defence spending, claims to down US drone",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/iran-war-live-tehran-to-boost-defence-spending-claims-to-down-us-drone?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-28",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-28T00:00: Iran war live: Tehran to boost defence spending, claims to down US drone. The article's own text: The explosions come a day after Israeli forces assassinated a Hezbollah commander south of Beirut. play video Video Duration 03 minutes 01 seconds play-arrow 03:01 Strait of Hormuz attacks: Oman faces growing human and environmental costs",
+   "checked": {
+    "at": "2026-12-28T14:21:48+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Sailors killed and oil spills mount as Iran war engulfs Hormuz",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-27",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-27T15:06: Sailors killed and oil spills mount as Iran war engulfs Hormuz. The article's own text: Al Jazeera’s Malik Traina reports from a boat in the Strait of Hormuz as vessels come under attack. At least 27 seafarers have been killed since the US-Israeli war on Iran began. Along Oman’s coastline, authorities are tracking oil spills and pollution from damaged ships. Al Jazeera’s Malik Traina reports from a boat in the Strait of Hormuz as vessels come under attack.",
+   "checked": {
+    "at": "2026-12-28T14:21:48+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Slides Below $48K After US Military Strikes Cuba",
+   "url": "https://news.bitcoin.com/crypto-news/bitcoin-slides-below-48k-after-us-military-strikes-cuba/",
+   "publisher": "Bitcoin.com News",
+   "date": "2026-12-28",
+   "excerpt": "Headline published by Bitcoin.com News on 2026-12-28T09:00: Bitcoin Slides Below $48K After US Military Strikes Cuba. The article's own text: Bitcoin drops to $47,700 after Trump announces U.S. strike on Cuba's drone and missile program. Key Takeaways A U.S. strike destroyed a Havana naval drone site; Trump and Hegseth warned Cuba against retaliation. The news sent BTC down 3.5%+ to $47.7K from ~$50K, dragging down ETH, BNB, and U.S. stock futures. It follows U.S. sanctions hitting crypto and a Raul Castro indictment, as Trump called for a free Cuba. Bitcoin Prices Drop As US Conducts Preemptive Strike On Cuba Bitcoin prices, which had been hovering around $50K, dropped as President Trump disclosed a new attack on a foreign nation. During early Monday hours, Trump announced that the U.S. military had launched a precision strike to eliminate Cuba's drone and missile program. \"We have destroyed the Military Facility and Naval Shipyard in the Port of Havana, which is where the Cuban Regime has been building, assembling, and testing various attack drones, both amphibious and aerial, that could directly threaten the United States,\" Trump wrote on Truth Social. Trump added that the strike had been completely successful, eliminating all offensive weapons. \"If Cuba makes any offensive moves against the U.S., a much more powerful and severe attack will be thrust upon them. We are locked and loaded and ready to go! Cuba cannot be building and storing up powerful weapons without retribution or consequences,\" he concluded. On…",
+   "checked": {
+    "at": "2026-12-28T14:21:49+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.028 on 2026-12-24; change over 1 day: 0.0%; change over 1 week: 1.15%; change over 1 month: 2.53%; change over 1 year: 20.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-28T14:21:07+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-28",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 87.2, \"hold\": 10.3, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 60.0, \"hold\": 34.6, \"cut 25bp\": 4.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-28T14:21:47+00:00",
+    "status": 429
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Trump Blasts Fed as ‘Most Dangerous Enemy,’ Demands Rate Cuts",
+   "url": "https://news.bitcoin.com/finance/trump-blasts-fed-as-most-dangerous-enemy-demands-rate-cuts/",
+   "publisher": "Bitcoin.com News",
+   "date": "2026-12-28",
+   "excerpt": "Headline published by Bitcoin.com News on 2026-12-28T13:00: Trump Blasts Fed as ‘Most Dangerous Enemy,’ Demands Rate Cuts. The article's own text: Trump calls the Fed America's biggest enemy and demands the lowest rates as debt nears $41T. Key Takeaways Trump called the Fed America's biggest enemy over its 4.25% rate, pressuring a pivot as debt nears $41T. He demanded the lowest global rates, warning high rates hurt growth as debt costs top defense spending. After a 0.25% hike, the Fed projects two more in 2027 as Chair Warsh vows to curb elevated inflation. Trump Classifies the Federal Reserve as the Country's 'Most Dangerous Enemy' As the U.S. national debt nearly reaches $41 trillion, a record figure, President Trump is now publicly pressuring the Federal Reserve to pivot and lower rates. On Truth Social, Trump stressed that he now considers the Federal Reserve the nation's \"biggest and most dangerous enemy,\" even over international rivals like China and Russia. Criticizing the Fed's hawkish stance, Trump compared the current 4.25% federal funds rate with those of other countries he considers less creditworthy. \"With Switzerland at ZERO, only because we buy so much from them, and other countries near ZERO, the United States has to seriously look at its going forward Cost Structure,\" Trump declared. For him, this is only possible because the U.S. is currently paying some of these countries' costs. \"We should pay the lowest Interest Rates in the World because almost all of these countries that are paying a lower…",
+   "checked": {
+    "at": "2026-12-28T14:21:48+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Measuring Geopolitical Risk",
+   "url": "https://doi.org/10.1257/aer.20191823",
+   "publisher": "American Economic Review",
+   "authors": [
+    "Dario Caldara",
+    "Matteo Iacoviello"
+   ],
+   "date": "2022",
+   "cited_by": 5475,
+   "excerpt": "We present a news-based measure of adverse geopolitical events and associated risks. The geopolitical risk (GPR) index spikes around the two world wars, at the beginning of the Korean War, during the Cuban Missile Crisis, and after 9/11. Higher geopolitical risk foreshadows lower investment and employment and is associated with higher disaster probability and larger downside risks. The adverse consequences of the GPR index are driven by both the threat and the realization of adverse geopolitical events. We complement our aggregate measures with industry- and firm-level indicators of geopolitical risk. Investment drops more in industries that are exposed to aggregate geopolitical risk. Higher firm-level geopolitical risk is associated with lower firm-level investment. (JEL C43, E32, F51, F52, G31, H56, N40)",
+   "checked": {
+    "at": "2026-12-28T14:21:50+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Measuring Geopolitical Risk",
+   "url": "https://doi.org/10.17016/ifdp.2018.1222",
+   "publisher": "International Finance Discussion Paper",
+   "authors": [
+    "Dario Caldara",
+    "Matteo Iacoviello"
+   ],
+   "date": "2018",
+   "cited_by": 951,
+   "excerpt": "We present a monthly indicator of geopolitical risk based on a tally of newspaper articles covering geopolitical tensions, and examine its evolution and effects since 1985. The geopolitical risk (GPR) index spikes around the Gulf War, after 9/11, during the 2003 Iraq invasion, during the 2014 Russia-Ukraine crisis, and after the Paris terrorist attacks. High geopolitical risk leads to a decline in real activity, lower stock returns, and movements in capital flows away from emerging economies and towards advanced economies. When we decompose the index into threats and acts components, the adverse effects of geopolitical risk are mostly driven by the threat of adverse geopolitical events. Extending our index back to 1900, geopolitical risk rose dramatically during the World War I and World War II, was elevated in the early 1980s, and has drifted upward since the beginning of the 21st century.",
+   "checked": {
+    "at": "2026-12-28T14:21:50+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The geopolitical risk premium in the commodity futures market",
+   "url": "https://doi.org/10.1002/fut.22398",
+   "publisher": "Journal of Futures Markets",
+   "authors": [
+    "Daxuan Cheng",
+    "Yin Liao",
+    "Zheyao Pan"
+   ],
+   "date": "2023",
+   "cited_by": 77,
+   "excerpt": "In this study, we investigate the geopolitical risk premium in the commodity futures market. By estimating the exposure of cross‐sectional commodity futures excess returns on a historical geopolitical risk index, we find that commodities with low‐risk betas generate 9.05% higher annual risk‐adjusted returns than those with high‐risk betas. The results indicate that low‐geopolitical‐risk‐related commodity futures contracts require extra compensation by risk‐averse investors due to hedging demand. We also explore the time‐varying characteristics of the geopolitical risk premium: It appears more pronounced during high‐geopolitical‐risk periods and before the year 2000. Finally, we exploit the subcategories of geopolitical risk and find that geopolitical threats better explain the variation of the geopolitical risk premium than do geopolitical acts, making it a main source of the geopolitical risk premium.",
+   "checked": {
+    "at": "2026-12-28T14:21:50+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Can Bitcoin be a diversifier, hedge or safe haven tool?",
+   "url": "https://doi.org/10.1080/23322039.2019.1593072",
+   "publisher": "Cogent Economics & Finance",
+   "authors": [
+    "Anders Stensås",
+    "Magnus Frostholm Nygaard",
+    "Khine Kyaw"
+   ],
+   "date": "2019",
+   "cited_by": 193,
+   "excerpt": "This paper investigates whether Bitcoin acts as a diversifier, hedge or safe haven tool for investors in major developed and developing markets, as well as for commodities. This paper employs the GARCH Dynamic Conditional Correlation (DCC) model. The sample covers seven developed and six developing countries, five regional indices and 10 commodity series. The results show that Bitcoin acts as a hedge for investors in most of the developing countries such as Brazil, Russia, India and South Korea, but only as a diversifier for investors in developed countries and for commodities. Moreover, Bitcoin acts as a diversifier for all the 10 commodities studied here. During the US election in 2016, Brexit referendum in 2016, and the burst of Chinese market bubble in 2015, Bitcoin acted as a safe haven asset for both the US and non-US investors. Understanding the role of Bitcoin is important for financial market participants who seek protection against market turmoil and downward movements. Furthermore, our findings would be of interests to regulators and governments to engage in more discussion of the role of Bitcoin in financial markets. This paper contributes to the ongoing debate on the usefulness of Bitcoin for investments. Furthermore, it distinguishes the benefits of Bitcoin as a diversifier, hedge and safe haven to investors in the developed versus developing markets.",
+   "checked": {
+    "at": "2026-12-28T14:21:50+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "The diminishing lustre: Gold's market volatility and the fading safe haven effect",
+   "url": "https://doi.org/10.1016/j.gfj.2025.101145",
+   "publisher": "Global Finance Journal",
+   "authors": [
+    "Hussain Faraj",
+    "David G. McMillan",
+    "Mariam Alsabah"
+   ],
+   "date": "2025",
+   "cited_by": 38,
+   "excerpt": "For decades, gold has been considered as the most safe haven of assets in times of markets turmoil. However, this role has appears to have waned in recent years. This study aims to assess gold market behaviour over the past 37 years and examine the role of gold (and other precious metals) during periods of equity and bond market stress. Notably, we investigate whether gold lost its appeal as a safe haven asset due to its own market instability. Change point analysis, rolling mean, GARCH and DCC-GARCH approaches demonstrate that the gold market exhibits two distinct periods characterised by differing market movements, with a stable era followed by an unstable (highly volatile) era. Gold plays an insignificant role during the latter unstable period. Moreover, it exhibits a positive correlation in most high volatility periods with the S&P 500, again, especially during this latter period. This implies that gold is losing (or lost) its safe haven role during market stress and as the gold market encounters higher volatility periods, we anticipate a more positive correlation with the stock market in times of extreme stock market conditions. The outcomes challenge the prevailing definition of a gold safe haven, question the assumption of the stabilising role gold may offer to mitigate losses, and have important implications for investors seeking shelter in times of market stress.",
+   "checked": {
+    "at": "2026-12-28T14:21:50+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Geopolitical risk, economic policy uncertainty and asset returns in Chinese financial markets",
+   "url": "https://doi.org/10.1108/cfri-08-2020-0115",
+   "publisher": "China Finance Review International",
+   "authors": [
+    "Thomas Chi-Nan Chiang"
+   ],
+   "date": "2021",
+   "cited_by": 160,
+   "excerpt": "Purpose This paper investigates the impact of a change in economic policy uncertainty (ΔEPUt) and the absolute value of a change in geopolitical risk (|ΔGPRt|) on the returns of stocks, bonds and gold in the Chinese market. Design/methodology/approach The paper uses Engle's (2009) dynamic conditional correlation (DCC) model and Chiang's (1988) rolling correlation model to generate correlations of asset returns over time and analyzes their responses to (ΔEPUt) and |ΔGPRt|. Findings Evidence shows that stock-bond return correlations are negatively correlated to ΔEPUt , whereas stock-gold return correlations are positively related to the |ΔGPRt|, but negatively correlated with ΔEPUt. This study finds evidence that stock returns are adversely related to the risk/uncertainty measured by downside risk, ΔEPUt and |ΔGPRt| , whereas the bond return is positively related to a rise in ΔEPUt ; the gold return is positively correlated with a heightened |ΔGPRt| . Research limitations/implications The findings are based entirely on the data for China's asset markets; further research may expand this analysis to other emerging markets, depending on the availability of GPR indices. Practical implications Evidence suggests that the performance of the Chinese market differs from advanced markets. This study shows that gold is a safe haven and can be viewed as an asset to hedge against policy…",
+   "checked": {
+    "at": "2026-12-28T14:21:50+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3646.7 on 2026-12-24; change over 1 day: 0.78%; change over 1 week: -2.35%; change over 1 month: 2.38%; change over 1 year: -19.06%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-28T14:21:06+00:00",
+    "status": 200
+   },
+   "n": 14
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.06 on 2026-12-24; change over 1 day: -0.29%; change over 1 week: 0.01%; change over 1 month: 2.17%; change over 1 year: 8.29%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-28T14:21:06+00:00",
+    "status": 200
+   },
+   "n": 15
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-24",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0695 on 2026-12-24; change over 1 day: 0.16%; change over 1 week: -0.15%; change over 1 month: -2.19%; change over 1 year: -8.98%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-28T14:21:06+00:00",
+    "status": 200
+   },
+   "n": 16
+  },
+  {
+   "kind": "data",
+   "title": "WTI crude oil — WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-24",
+   "excerpt": "WTI crude oil (USD/bbl), source WTI crude oil · Yahoo Finance: daily close 80.93 on 2026-12-24; change over 1 day: -0.44%; change over 1 week: -0.71%; change over 1 month: -1.37%; change over 1 year: 38.63%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-28T14:21:07+00:00",
+    "status": 200
+   },
+   "n": 17
+  },
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-27",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 49282.2 on 2026-12-27; change over 1 day: -0.13%; change over 1 week: 6.11%; change over 1 month: -17.76%; change over 1 year: -43.92%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-28T14:21:07+00:00",
+    "status": 202
+   },
+   "n": 18
+  },
+  {
+   "kind": "news",
+   "title": "Cuba strike clouds $50K BTC price outlook: Three things to know in Bitcoin this week",
+   "url": "https://cointelegraph.com/markets/cuba-strike-btc-price-three-things-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "publisher": "Cointelegraph",
+   "date": "2026-12-28",
+   "excerpt": "Headline published by Cointelegraph on 2026-12-28T10:36: Cuba strike clouds $50K BTC price outlook: Three things to know in Bitcoin this week. The article's own text: Bitcoin fell amid US strikes on Cuba as traders awaited the Federal Reserve’s December meeting minutes and weighed fresh Mt. Gox transfers. − 3.15% TRX $0.2833 − 1.31% LINK $7.44 − 5.32% ZEC $781.45 − 3.20% ADA $0.1226 − 2.77% XRP $0.7624 − 4.97% ETH $1,535.45 − 3.52% BTC $48,393.86 − 2.76% XMR $386.79 − 0.59% BNB $457.22 − 2.67% XLM $0.1095 − 4.95% SOL $58.82 − 2.52% HYPE $68.42 − 1.45% Written by William Suberg , staff writer Edited by Yohan Yun , staff editor Written by William Suberg , staff writer Edited by Yohan Yun , staff editor Cuba strike clouds $50K BTC price outlook: Three things to know in Bitcoin this week Markets Published Dec 28, 2026 Bitcoin retreated from two-week highs as traders weighed US military strikes on Cuba and the transfer of $1.66 billion in Bitcoin from Mt. Gox-linked wallets. Bitcoin ( BTC ) heads into the end of 2026 struggling to reclaim $50,000 as US strikes on Cuba inject fresh geopolitical uncertainty into financial markets. Bitcoin fell nearly 2.5% in a reversal that began hours before Sunday’s weekly candle close. Despite the decline, Bitcoin closed the week at $49,250 on Bitstamp, up 6.1%. Data from TradingView showed an intraday low of $47,644 on Monday as crypto markets reacted to news of US military action against Cuba. Separately, wallets linked to defunct crypto exchange Mt. Gox transferred about 34,358 BTC worth $1.66 billion on…",
+   "checked": {
+    "at": "2026-12-28T14:21:49+00:00",
+    "status": 200
+   },
+   "n": 19
+  },
+  {
+   "kind": "paper",
+   "title": "Geopolitical risk and the cost of capital in emerging economies",
+   "url": "https://doi.org/10.1016/j.ememar.2024.101149",
+   "publisher": "Emerging Markets Review",
+   "authors": [
+    "Richard W. Carney",
+    "Sadok El Ghoul",
+    "Omrane Guedhami"
+   ],
+   "date": "2024",
+   "cited_by": 95,
+   "excerpt": "We posit that geopolitical events that elevate investor risk prompt equity investors to shift capital from emerging markets to safer mature markets, raising the cost of equity capital for firms in emerging economies. Using a sample of 55,900 observations spanning 19 economies from 1987 to 2018, we find that higher geopolitical risk increases the cost of equity capital, on average. We further find that this effect is moderated by country-level institutional context (constraints on the executive branch of government and regulatory arrangements) and firm-level factors (cross-listing in the U.S. and foreign sales).",
+   "checked": {
+    "at": "2026-12-28T14:21:50+00:00",
+    "status": 302
+   },
+   "n": 20
+  }
+ ],
+ "words": 844,
+ "read_min": 4,
+ "check": {
+  "supported": 23,
+  "partial": 4,
+  "unsupported": 3,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "GOLD",
+    "name": "Gold (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX gold futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/GC%3DF/",
+    "pts": [
+     [
+      "2026-06-28",
+      4038.9
+     ],
+     [
+      "2026-06-29",
+      4038.5
+     ],
+     [
+      "2026-06-30",
+      4082.4
+     ],
+     [
+      "2026-07-01",
+      4125.7
+     ],
+     [
+      "2026-07-05",
+      4167.5
+     ],
+     [
+      "2026-07-06",
+      4157.4
+     ],
+     [
+      "2026-07-07",
+      4082.4
+     ],
+     [
+      "2026-07-08",
+      4140.8
+     ],
+     [
+      "2026-07-09",
+      4113.7
+     ],
+     [
+      "2026-07-12",
+      4005.7
+     ],
+     [
+      "2026-07-13",
+      4069.7
+     ],
+     [
+      "2026-07-14",
+      4051.8
+     ],
+     [
+      "2026-07-15",
+      3992.1
+     ],
+     [
+      "2026-07-16",
+      4018.8
+     ],
+     [
+      "2026-07-19",
+      4015.9
+     ],
+     [
+      "2026-07-20",
+      4076.4
+     ],
+     [
+      "2026-07-21",
+      4151.9
+     ],
+     [
+      "2026-07-22",
+      4050.2
+     ],
+     [
+      "2026-07-23",
+      4070.8
+     ],
+     [
+      "2026-07-26",
+      4077.0
+     ],
+     [
+      "2026-07-27",
+      4038.7
+     ],
+     [
+      "2026-07-28",
+      4036.3
+     ],
+     [
+      "2026-07-29",
+      4100.1
+     ],
+     [
+      "2026-07-30",
+      4107.0
+     ],
+     [
+      "2026-08-02",
+      4090.5
+     ],
+     [
+      "2026-08-03",
+      4152.6
+     ],
+     [
+      "2026-08-04",
+      4305.2
+     ],
+     [
+      "2026-08-05",
+      4299.6
+     ],
+     [
+      "2026-08-06",
+      4399.7
+     ],
+     [
+      "2026-08-09",
+      4419.7
+     ],
+     [
+      "2026-08-10",
+      4441.1
+     ],
+     [
+      "2026-08-11",
+      4467.5
+     ],
+     [
+      "2026-08-12",
+      4420.4
+     ],
+     [
+      "2026-08-13",
+      4437.3
+     ],
+     [
+      "2026-08-16",
+      4473.7
+     ],
+     [
+      "2026-08-17",
+      4420.6
+     ],
+     [
+      "2026-08-18",
+      4545.3
+     ],
+     [
+      "2026-08-19",
+      4571.4
+     ],
+     [
+      "2026-08-20",
+      4680.6
+     ],
+     [
+      "2026-08-23",
+      4697.8
+     ],
+     [
+      "2026-08-24",
+      4694.5
+     ],
+     [
+      "2026-08-25",
+      4653.3
+     ],
+     [
+      "2026-08-26",
+      4664.0
+     ],
+     [
+      "2026-08-27",
+      4529.9
+     ],
+     [
+      "2026-08-30",
+      4481.5
+     ],
+     [
+      "2026-08-31",
+      4396.4
+     ],
+     [
+      "2026-09-01",
+      4414.6
+     ],
+     [
+      "2026-09-02",
+      4539.9
+     ],
+     [
+      "2026-09-03",
+      4476.6
+     ],
+     [
+      "2026-09-07",
+      4439.0
+     ],
+     [
+      "2026-09-08",
+      4460.7
+     ],
+     [
+      "2026-09-09",
+      4407.3
+     ],
+     [
+      "2026-09-10",
+      4408.9
+     ],
+     [
+      "2026-09-13",
+      4351.9
+     ],
+     [
+      "2026-09-14",
+      4332.8
+     ],
+     [
+      "2026-09-15",
+      4387.5
+     ],
+     [
+      "2026-09-16",
+      4399.7
+     ],
+     [
+      "2026-09-17",
+      4424.9
+     ],
+     [
+      "2026-09-20",
+      4383.9
+     ],
+     [
+      "2026-09-21",
+      4376.4
+     ],
+     [
+      "2026-09-22",
+      4318.4
+     ],
+     [
+      "2026-09-23",
+      4298.0
+     ],
+     [
+      "2026-09-24",
+      4321.2
+     ],
+     [
+      "2026-09-27",
+      4168.4
+     ],
+     [
+      "2026-09-28",
+      4179.7
+     ],
+     [
+      "2026-09-29",
+      4186.7
+     ],
+     [
+      "2026-09-30",
+      4202.3
+     ],
+     [
+      "2026-10-01",
+      4162.3
+     ],
+     [
+      "2026-10-04",
+      4156.8
+     ],
+     [
+      "2026-10-05",
+      4187.1
+     ],
+     [
+      "2026-10-06",
+      4140.7
+     ],
+     [
+      "2026-10-07",
+      4157.0
+     ],
+     [
+      "2026-10-08",
+      4216.3
+     ],
+     [
+      "2026-10-11",
+      4190.6
+     ],
+     [
+      "2026-10-12",
+      4177.3
+     ],
+     [
+      "2026-10-13",
+      4107.9
+     ],
+     [
+      "2026-10-14",
+      4170.1
+     ],
+     [
+      "2026-10-15",
+      4181.1
+     ],
+     [
+      "2026-10-18",
+      4160.1
+     ],
+     [
+      "2026-10-19",
+      4142.6
+     ],
+     [
+      "2026-10-20",
+      4150.0
+     ],
+     [
+      "2026-10-21",
+      4060.4
+     ],
+     [
+      "2026-10-22",
+      4007.9
+     ],
+     [
+      "2026-10-25",
+      4038.4
+     ],
+     [
+      "2026-10-26",
+      4074.6
+     ],
+     [
+      "2026-10-27",
+      4051.6
+     ],
+     [
+      "2026-10-28",
+      4031.4
+     ],
+     [
+      "2026-10-29",
+      3898.9
+     ],
+     [
+      "2026-11-02",
+      3969.6
+     ],
+     [
+      "2026-11-03",
+      3940.4
+     ],
+     [
+      "2026-11-04",
+      4073.0
+     ],
+     [
+      "2026-11-05",
+      4113.5
+     ],
+     [
+      "2026-11-06",
+      4074.9
+     ],
+     [
+      "2026-11-09",
+      4114.5
+     ],
+     [
+      "2026-11-10",
+      4030.2
+     ],
+     [
+      "2026-11-11",
+      4000.5
+     ],
+     [
+      "2026-11-12",
+      3885.3
+     ],
+     [
+      "2026-11-13",
+      3886.3
+     ],
+     [
+      "2026-11-16",
+      3853.0
+     ],
+     [
+      "2026-11-17",
+      3864.2
+     ],
+     [
+      "2026-11-18",
+      3741.9
+     ],
+     [
+      "2026-11-19",
+      3685.5
+     ],
+     [
+      "2026-11-20",
+      3515.4
+     ],
+     [
+      "2026-11-23",
+      3651.4
+     ],
+     [
+      "2026-11-24",
+      3561.9
+     ],
+     [
+      "2026-11-25",
+      3535.8
+     ],
+     [
+      "2026-11-27",
+      3639.6
+     ],
+     [
+      "2026-11-30",
+      3665.8
+     ],
+     [
+      "2026-12-01",
+      3627.7
+     ],
+     [
+      "2026-12-02",
+      3679.5
+     ],
+     [
+      "2026-12-03",
+      3770.9
+     ],
+     [
+      "2026-12-04",
+      3783.3
+     ],
+     [
+      "2026-12-07",
+      3784.8
+     ],
+     [
+      "2026-12-08",
+      3797.1
+     ],
+     [
+      "2026-12-09",
+      3801.8
+     ],
+     [
+      "2026-12-10",
+      3745.8
+     ],
+     [
+      "2026-12-11",
+      3743.7
+     ],
+     [
+      "2026-12-14",
+      3689.6
+     ],
+     [
+      "2026-12-15",
+      3738.1
+     ],
+     [
+      "2026-12-16",
+      3638.8
+     ],
+     [
+      "2026-12-17",
+      3734.6
+     ],
+     [
+      "2026-12-18",
+      3677.9
+     ],
+     [
+      "2026-12-21",
+      3635.9
+     ],
+     [
+      "2026-12-22",
+      3607.3
+     ],
+     [
+      "2026-12-23",
+      3618.6
+     ],
+     [
+      "2026-12-24",
+      3646.7
+     ]
+    ]
+   },
+   {
+    "id": "OIL",
+    "name": "WTI oil",
+    "unit": "USD/bbl",
+    "source": "FRED DCOILWTICO",
+    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "pts": [
+     [
+      "2026-06-28",
+      70.75
+     ],
+     [
+      "2026-06-29",
+      69.5
+     ],
+     [
+      "2026-06-30",
+      68.58
+     ],
+     [
+      "2026-07-01",
+      68.69
+     ],
+     [
+      "2026-07-05",
+      68.55
+     ],
+     [
+      "2026-07-06",
+      70.44
+     ],
+     [
+      "2026-07-07",
+      73.52
+     ],
+     [
+      "2026-07-08",
+      72.08
+     ],
+     [
+      "2026-07-09",
+      71.41
+     ],
+     [
+      "2026-07-12",
+      78.14
+     ],
+     [
+      "2026-07-13",
+      79.34
+     ],
+     [
+      "2026-07-14",
+      79.6
+     ],
+     [
+      "2026-07-15",
+      78.95
+     ],
+     [
+      "2026-07-16",
+      82.49
+     ],
+     [
+      "2026-07-19",
+      83.23
+     ],
+     [
+      "2026-07-20",
+      84.91
+     ],
+     [
+      "2026-07-21",
+      86.83
+     ],
+     [
+      "2026-07-22",
+      92.19
+     ],
+     [
+      "2026-07-23",
+      89.31
+     ],
+     [
+      "2026-07-26",
+      82.61
+     ],
+     [
+      "2026-07-27",
+      79.26
+     ],
+     [
+      "2026-07-28",
+      84.46
+     ],
+     [
+      "2026-07-29",
+      83.59
+     ],
+     [
+      "2026-07-30",
+      84.67
+     ],
+     [
+      "2026-08-02",
+      80.34
+     ],
+     [
+      "2026-08-03",
+      75.77
+     ],
+     [
+      "2026-08-04",
+      75.22
+     ],
+     [
+      "2026-08-05",
+      77.29
+     ],
+     [
+      "2026-08-06",
+      78.18
+     ],
+     [
+      "2026-08-09",
+      82.13
+     ],
+     [
+      "2026-08-10",
+      83.2
+     ],
+     [
+      "2026-08-11",
+      83.27
+     ],
+     [
+      "2026-08-12",
+      81.25
+     ],
+     [
+      "2026-08-13",
+      82.4
+     ],
+     [
+      "2026-08-16",
+      84.5
+     ],
+     [
+      "2026-08-17",
+      84.94
+     ],
+     [
+      "2026-08-18",
+      85.83
+     ],
+     [
+      "2026-08-19",
+      87.83
+     ],
+     [
+      "2026-08-20",
+      87.06
+     ],
+     [
+      "2026-08-23",
+      85.01
+     ],
+     [
+      "2026-08-24",
+      82.36
+     ],
+     [
+      "2026-08-25",
+      82.23
+     ],
+     [
+      "2026-08-26",
+      83.53
+     ],
+     [
+      "2026-08-27",
+      83.4
+     ],
+     [
+      "2026-08-30",
+      85.76
+     ],
+     [
+      "2026-08-31",
+      90.22
+     ],
+     [
+      "2026-09-01",
+      91.01
+     ],
+     [
+      "2026-09-02",
+      91.3
+     ],
+     [
+      "2026-09-03",
+      91.48
+     ],
+     [
+      "2026-09-07",
+      93.03
+     ],
+     [
+      "2026-09-08",
+      96.05
+     ],
+     [
+      "2026-09-09",
+      102.48
+     ],
+     [
+      "2026-09-10",
+      100.05
+     ],
+     [
+      "2026-09-13",
+      101.39
+     ],
+     [
+      "2026-09-14",
+      105.83
+     ],
+     [
+      "2026-09-15",
+      102.43
+     ],
+     [
+      "2026-09-16",
+      101.91
+     ],
+     [
+      "2026-09-17",
+      100.3
+     ],
+     [
+      "2026-09-20",
+      95.78
+     ],
+     [
+      "2026-09-21",
+      94.59
+     ],
+     [
+      "2026-09-22",
+      92.16
+     ],
+     [
+      "2026-09-23",
+      94.61
+     ],
+     [
+      "2026-09-24",
+      92.41
+     ],
+     [
+      "2026-09-27",
+      92.6
+     ],
+     [
+      "2026-09-28",
+      89.38
+     ],
+     [
+      "2026-09-29",
+      90.42
+     ],
+     [
+      "2026-09-30",
+      92.87
+     ],
+     [
+      "2026-10-01",
+      91.11
+     ],
+     [
+      "2026-10-04",
+      89.43
+     ],
+     [
+      "2026-10-05",
+      89.44
+     ],
+     [
+      "2026-10-06",
+      88.28
+     ],
+     [
+      "2026-10-07",
+      91.49
+     ],
+     [
+      "2026-10-08",
+      91.85
+     ],
+     [
+      "2026-10-11",
+      93.74
+     ],
+     [
+      "2026-10-12",
+      94.14
+     ],
+     [
+      "2026-10-13",
+      95.09
+     ],
+     [
+      "2026-10-14",
+      97.97
+     ],
+     [
+      "2026-10-15",
+      101.41
+     ],
+     [
+      "2026-10-18",
+      103.66
+     ],
+     [
+      "2026-10-19",
+      101.79
+     ],
+     [
+      "2026-10-20",
+      97.15
+     ],
+     [
+      "2026-10-21",
+      99.47
+     ],
+     [
+      "2026-10-22",
+      103.27
+     ],
+     [
+      "2026-10-25",
+      101.76
+     ],
+     [
+      "2026-10-26",
+      99.9
+     ],
+     [
+      "2026-10-27",
+      102.78
+     ],
+     [
+      "2026-10-28",
+      102.0
+     ],
+     [
+      "2026-10-29",
+      104.12
+     ],
+     [
+      "2026-11-02",
+      96.46
+     ],
+     [
+      "2026-11-03",
+      96.09
+     ],
+     [
+      "2026-11-04",
+      88.12
+     ],
+     [
+      "2026-11-05",
+      90.52
+     ],
+     [
+      "2026-11-06",
+      90.83
+     ],
+     [
+      "2026-11-09",
+      86.85
+     ],
+     [
+      "2026-11-10",
+      86.04
+     ],
+     [
+      "2026-11-11",
+      86.53
+     ],
+     [
+      "2026-11-12",
+      88.74
+     ],
+     [
+      "2026-11-13",
+      88.56
+     ],
+     [
+      "2026-11-16",
+      85.72
+     ],
+     [
+      "2026-11-17",
+      86.01
+     ],
+     [
+      "2026-11-18",
+      83.26
+     ],
+     [
+      "2026-11-19",
+      83.21
+     ],
+     [
+      "2026-11-20",
+      83.98
+     ],
+     [
+      "2026-11-23",
+      80.17
+     ],
+     [
+      "2026-11-24",
+      82.05
+     ],
+     [
+      "2026-11-25",
+      83.68
+     ],
+     [
+      "2026-11-27",
+      83.08
+     ],
+     [
+      "2026-11-30",
+      82.4
+     ],
+     [
+      "2026-12-01",
+      86.41
+     ],
+     [
+      "2026-12-02",
+      86.99
+     ],
+     [
+      "2026-12-03",
+      84.36
+     ],
+     [
+      "2026-12-04",
+      83.15
+     ],
+     [
+      "2026-12-07",
+      81.59
+     ],
+     [
+      "2026-12-08",
+      82.29
+     ],
+     [
+      "2026-12-09",
+      82.01
+     ],
+     [
+      "2026-12-10",
+      81.91
+     ],
+     [
+      "2026-12-11",
+      77.2
+     ],
+     [
+      "2026-12-14",
+      77.52
+     ],
+     [
+      "2026-12-15",
+      76.08
+     ],
+     [
+      "2026-12-16",
+      78.34
+     ],
+     [
+      "2026-12-17",
+      81.51
+     ],
+     [
+      "2026-12-18",
+      81.25
+     ],
+     [
+      "2026-12-21",
+      81.94
+     ],
+     [
+      "2026-12-22",
+      84.34
+     ],
+     [
+      "2026-12-23",
+      81.29
+     ],
+     [
+      "2026-12-24",
+      80.93
+     ]
+    ]
+   },
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ],
+     [
+      "2026-12-22",
+      5.011
+     ],
+     [
+      "2026-12-23",
+      5.028
+     ],
+     [
+      "2026-12-24",
+      5.028
+     ]
+    ]
+   }
+  ]
+ }
+}
