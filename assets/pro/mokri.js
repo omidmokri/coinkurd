@@ -18,6 +18,7 @@
   /* the sentences, numbers taken out (#): Sorani, Kurmanji, the strategy's own English */
   var W = {
     'فعلاً وارد نشو': ['جارێ مەچۆ ناوەوە', 'Niha nekeve bazarê', 'No entry for now'],
+    'منتظر پله‌ی خرید': ['چاوەڕێی پلەی کڕین', 'Li benda gava kirînê', 'Waiting for the buy step'],
     'منتظر خط Mokri': ['چاوەڕێی هێڵی Mokri', 'Li benda xeta Mokri', 'Waiting for a line'],
     'هنوز خطی نزدیک قیمت نیست': ['هێشتا هیچ هێڵێک لە نرخ نزیک نییە', 'Hîn xetek nêzîkî bihayê tune ye', 'No line near price yet'],
     'ربات خاموش است': ['ڕۆبۆت کوژاوەیە', 'Bot girtî ye', 'The bot is off'],
