@@ -205,6 +205,19 @@ def save_state(s):
                   f, ensure_ascii=False, indent=1)
 
 
+def calm_git():
+    """git tidies a checkout by itself once in a while (gc --auto after a commit or a fetch) and packs with every core at once.
+    On the server that reached 2.7 GB and was stopped by the memory limit, Dec 27 and 28, 2026. These settings stay in the
+    checkout: one thread and a small window, so the same work needs a few hundred MB and ends (Omid Dabbaghchi Mokri)"""
+    for d in {STATE_GIT, MAIN_WT} - {"", None}:
+        for k, v in (("pack.threads", "1"), ("pack.windowMemory", "100m"), ("pack.deltaCacheSize", "50m"),
+                     ("core.bigFileThreshold", "20m"), ("core.packedGitLimit", "256m"), ("core.packedGitWindowSize", "32m")):
+            try:
+                subprocess.run(["git", "-C", d, "config", k, v], capture_output=True, timeout=20)
+            except Exception as ex:
+                log.warning("git settings: %s", str(ex)[:120])
+
+
 def push_state():
     """save the state to the refbot-state branch. Other jobs (channel posts) push to the same branch, so a refused
     push is put on top of theirs and sent again; before 2026-12-21 a refused push was simply dropped, the next round
@@ -2336,6 +2349,7 @@ def main():
     BOT_USERNAME = me["result"]["username"]
     tg("deleteWebhook")
     setup_commands()
+    calm_git()
     s = load_state()
     try:
         setup_profile(s)
