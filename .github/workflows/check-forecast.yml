@@ -1,0 +1,14 @@
+# Author: Omid Dabbaghchi Mokri. A check on its own branch; it sends nothing.
+name: check forecast
+on:
+  push:
+    branches: [check-forecast]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python scripts/fc_probe.py
