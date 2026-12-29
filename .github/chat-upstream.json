@@ -1,5 +1,5 @@
 {
- "head": "18cfe41e06418dd5aec1818c29a17c765a8dd5de",
+ "head": "0bfab455b20cd2d191aa467a541b027ed29f8a90",
  "ported": "9ccd59d1166ea1b5149c7c51a30f1030b8bbef3f",
  "to_port": [
   "bitchat/App/LocationChannelsModel.swift",
@@ -13,6 +13,7 @@
   "bitchat/Nostr/NostrRelayConnection.swift",
   "bitchat/Nostr/NostrRelayInboundRouter.swift",
   "bitchat/Nostr/NostrRelayManager+ConnectionLifecycle.swift",
+  "bitchat/Nostr/NostrRelayManager+GiftWrapSendPools.swift",
   "bitchat/Nostr/NostrRelayManager+InboundPipeline.swift",
   "bitchat/Nostr/NostrRelayManager+SubscriptionsAndSends.swift",
   "bitchat/Nostr/NostrRelayManager.swift",
@@ -23,9 +24,12 @@
   "bitchat/Services/NoiseEncryptionService.swift",
   "bitchat/Services/NostrFollowsStore.swift",
   "bitchat/Services/NostrPeerRouteStore.swift",
+  "bitchat/Services/NostrProcessedEventStore.swift",
   "bitchat/Services/NostrProfileStore.swift",
   "bitchat/Services/NostrTransport.swift",
+  "bitchat/ViewModels/ChatNostrCoordinator.swift",
   "bitchat/ViewModels/GeohashSubscriptionManager.swift",
+  "bitchat/ViewModels/NostrInboundPipeline.swift",
   "bitchat/Views/Globe/GeohashPickerView.swift",
   "bitchatTests/ChatNostrCoordinatorContextTests.swift",
   "bitchatTests/GeohashParticipantTrackerTests.swift",
