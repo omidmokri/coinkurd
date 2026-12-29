@@ -1,0 +1,2239 @@
+{
+ "slug": "2026-12-29-treasury-auction-tails-and-sovereign-bond-yield-mechanics",
+ "date": "2026-12-29",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-29T20:18:22+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY",
+  "GOLD",
+  "SPX"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-28",
+   "close": 3603.1,
+   "chg_1d": -1.2,
+   "chg_1w": -2.03,
+   "chg_1m": 1.9,
+   "chg_1y": -19.98,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-28",
+   "close": 7418.97,
+   "chg_1d": -0.16,
+   "chg_1w": 1.61,
+   "chg_1m": 3.29,
+   "chg_1y": 7.02,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-28",
+   "close": 106.4,
+   "chg_1d": 0.32,
+   "chg_1w": 0.1,
+   "chg_1m": 2.63,
+   "chg_1y": 8.59,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-28",
+   "close": 5.036,
+   "chg_1d": 0.16,
+   "chg_1w": 1.14,
+   "chg_1m": 3.88,
+   "chg_1y": 21.76,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-24",
+   "close": 5.04,
+   "chg_1m": 0.13,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     5
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [],
+    [
+     7,
+     8,
+     9
+    ],
+    [
+     10
+    ],
+    []
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    [
+     10
+    ],
+    [],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     2,
+     11
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [
+    10
+   ],
+   []
+  ],
+  "mistakes": [
+   [
+    5
+   ],
+   [
+    5
+   ],
+   [
+    2
+   ]
+  ],
+  "terms": [
+   [],
+   [],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "5.064 - 5.036",
+      "result": "0.028",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "86.1 + 1.5",
+      "result": "87.6",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account size (USD)": 100000.0,
+       "risk allocation (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "106.4 × 0.32 ÷ 100",
+      "result": "0.34048",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Treasury Auction Tails and Sovereign Bond Yield Mechanics",
+   "dek": "Learn how primary dealer absorption and Treasury auction bid metrics signal yield shifts to optimize multi-asset risk management across currency and equity markets.",
+   "sections": [
+    {
+     "h": "Context: Rising 10-Year Yields and Soft Sovereign Bond Auction Demand",
+     "t": [
+      "Sovereign bond markets are facing upward yield pressures driven by stubborn inflation indicators. On December 28, 2026, the benchmark 10-year US Treasury yield closed at 5.036%. On Tuesday, December 29, 2026, yield pressures escalated as the 10-year Treasury yield rose to 5.064%, advancing by more than 2 basis points while market participants awaited the release of Federal Reserve meeting minutes.",
+      "Yield increases were observed across the maturity curve. The 30-year Treasury bond yield added more than 2 basis points to reach 5.459%, while the 2-year Treasury note yield gained less than 1 basis point to reach 4.866%. Weak demand in U.S. Treasury auctions is currently leading global bond markets lower.",
+      "Fundamental economic data continues to reinforce tighter monetary expectations. November PCE inflation registered at 3.8%, exceeding the forecasted 3.7%, while core PCE accelerated to 3.4% from 3.3%. At its final meeting of the year, the Federal Reserve raised its benchmark overnight lending rate to a range of 4.0%–4.25% and indicated that at least two additional rate hikes will follow in 2027."
+     ]
+    },
+    {
+     "h": "The Mechanism: Bid-to-Cover Ratios, Auction Tails, and Primary Dealer Absorption",
+     "t": [
+      "United States Treasury securities are debt instruments issued by the United States Department of the Treasury to fund government operations, with management executed by the Bureau of the Fiscal Service since 2012 when it succeeded the Bureau of the Public Debt.",
+      "During a Treasury auction, institutional investors submit competitive and non-competitive bids. The primary evaluation metric for auction health is the bid-to-cover ratio, calculated as the total dollar value of bids received divided by the total dollar value of issued securities. A lower bid-to-cover ratio signals weak end-user demand.",
+      "Another critical metric is the auction tail, which measures the gap between the highest accepted yield at the auction (the stop-out yield) and the pre-auction yield trading in the secondary when-issued market. A positive auction tail occurs when the auction yield exceeds the when-issued yield, demonstrating that buyers demanded a price concession before accepting the issued debt.",
+      "When end-investor appetite is insufficient, primary dealers are contractually obligated to absorb the remaining debt balance. To offset their increased risk exposure, primary dealers frequently sell benchmark debt or treasury futures in the secondary market, which exerts immediate upward pressure on market yields."
+     ]
+    },
+    {
+     "h": "Academic Evidence: Supply Dynamics and Bond Price Impact",
+     "t": [
+      "Research by Lou, Yan, and Zhang (2013) demonstrates that secondary market prices of Treasury securities decrease significantly in the days preceding scheduled auctions and experience a short-term recovery shortly after the auction settles. This empirical pattern occurs despite public advance announcements of auction dates and issuance volumes.",
+      "Lou, Yan, and Zhang (2013) establish that this pre-auction price concession stems directly from primary dealers' limited risk-bearing capacity and imperfect capital mobility among institutional end-investors. The authors estimate this structural friction creates a hidden issuance cost of 9 to 18 basis points of the auction size for the issuing authority.",
+      "To analyze long-term yield drivers, Campbell and Ammer (1993) applied a vector autoregressive model to postwar U.S. financial data. Their empirical findings revealed that excess returns on 10-year government bonds are predominantly driven by structural changes in future inflation expectations, whereas real interest rate shifts primarily influence short-term nominal rates and the slope of the yield curve."
+     ]
+    },
+    {
+     "h": "Step-by-Step Trader Framework: Interpreting Treasury Auction Results for FX and Multi-Asset Spillovers",
+     "t": [
+      "Step 1: Quantify the auction tail by comparing the final auction stop-out yield against the pre-auction when-issued rate five minutes before bidding closes. A tail exceeding 1 basis point indicates dealer balance sheet congestion.",
+      "Step 2: Check cross-asset market signals across major benchmarks. On December 28, 2026, the US dollar index closed at 106.4, the S&P 500 closed at 7418.97, and COMEX gold futures closed at 3603.1. Evaluating currency and equity movements alongside yields confirms whether dollar strength is driven by rate differentials or broader risk aversion.",
+      "Step 3: Monitor policy rate probabilities via prediction markets. Kalshi market data for the Federal Reserve target range of 4.0%–4.25% indicates an 86.1% probability of a 25 basis point hike at the January 27, 2027 meeting, alongside an 11.4% probability of a hold and a 1.5% probability of a larger hike. For the March 17, 2027 meeting, probabilities reflect a 61.6% chance of a 25 basis point hike, a 34.0% chance of a hold, and a 3.4% chance of a rate cut.",
+      "Step 4: Adjust risk allocations prior to treasury announcements to account for temporary liquidity shifts and potential volatility spikes in secondary bond markets."
+     ]
+    },
+    {
+     "h": "Worked Example: Quantifying Yield Changes and Sizing Multi-Asset Risk",
+     "t": [
+      "Subtracting the 2026-12-28 close of 5.036% from the 2026-12-29 yield of 5.064% yields an advance of 0.028 percentage points in the 10-year Treasury yield.",
+      "Combining the Kalshi market-implied probability of a 25 basis point hike (86.1%) with the probability of a hike greater than 25 basis points (1.5%) for the 2027-01-27 meeting yields a total rate increase probability of 87.6%.",
+      "For a hypothetical account balance of 100000 USD with a maximum risk allocation of 1%, the monetary risk limit per transaction equals 1000 USD.",
+      "Multiplying the US dollar index close of 106.4 by its 1-day change of 0.32% yields a daily index shift of 0.34048 points."
+     ]
+    },
+    {
+     "h": "Risks and Execution Pitfalls: Confusing Monetary Policy Shocks with Auction Concession Tails",
+     "t": [
+      "A primary execution mistake is misinterpreting temporary auction concession tails as permanent shifts in monetary policy. As documented by Lou, Yan, and Zhang (2013), yields often experience temporary pre-auction concessions due to dealer capacity constraints rather than fundamental economic re-pricings.",
+      "Traders must avoid relying on political headlines regarding central bank independence without cross-referencing hard economic indicators such as core PCE inflation metrics and official Federal Reserve communications."
+     ]
+    }
+   ],
+   "checklist": [
+    "Compare auction stop-out yields against when-issued yields to identify positive auction tails.",
+    "Evaluate bid-to-cover ratios relative to historical auction averages.",
+    "Cross-reference auction tail signals with prediction market odds on Kalshi prior to major Fed announcements.",
+    "Adjust position sizing based on risk limits before Treasury yield auction releases."
+   ],
+   "mistakes": [
+    "Assuming an auction tail always signals a fundamental shift in Fed policy rather than primary dealer inventory absorption bottlenecks.",
+    "Neglecting the secondary market price recovery pattern.",
+    "Not checking underlying inflation metrics like PCE figures."
+   ],
+   "terms": [
+    [
+     "Auction Tail",
+     "The positive yield gap between the highest accepted auction yield and the pre-auction when-issued yield."
+    ],
+    [
+     "Bid-to-Cover Ratio",
+     "The total dollar volume of bids received divided by the total dollar volume of securities sold in an auction."
+    ],
+    [
+     "Primary Dealer",
+     "A financial institution authorized to trade directly with the central bank and participate in government debt auctions."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "دم حراج اوراق خزانه‌داری و مکانیسم بازدهی اوراق قرضه دولتی",
+   "dek": "بیاموزید که چگونه جذب معامله‌گران اولیه و معیارهای پیشنهادات حراج خزانه‌داری، تغییرات بازدهی را برای بهینه‌سازی مدیریت ریسک چنددارایی در بازارهای ارز و سهام سیگنال‌دهی می‌کنند.",
+   "sections": [
+    {
+     "h": "زمینه: افزایش بازدهی ۱۰ ساله و تقاضای ضعیف در حراج اوراق قرضه دولتی",
+     "t": [
+      "بازارهای اوراق قرضه دولتی تحت تأثیر شاخص‌های تورمی سرسخت، با فشارهای صعودی بازدهی مواجه هستند. در ۲۸ دسامبر ۲۰۲۶، بازدهی شاخص ۱۰ ساله اوراق خزانه‌داری آمریکا در ۵.۰۳۶% بسته شد. در روز سه‌شنبه، ۲۹ دسامبر ۲۰۲۶، فشارهای بازدهی تشدید شد زیرا بازدهی اوراق ۱۰ ساله خزانه‌داری بیش از ۲ نقطه پایه افزایش یافت و به ۵.۰۶۴% رسید، در حالی که فعالان بازار منتظر انتشار صورت‌جلسه نشست Federal Reserve بودند.",
+      "افزایش بازدهی در سراسر منحنی سررسید مشاهده شد. بازدهی اوراق ۳۰ ساله خزانه‌داری با بیش از ۲ نقطه پایه افزایش به ۵.۴۵۹% رسید، در حالی که بازدهی اوراق ۲ ساله خزانه‌داری با کمتر از ۱ نقطه پایه افزایش به ۴.۸۶۶% رسید. تقاضای ضعیف در حراج‌های اوراق خزانه‌داری آمریکا در حال حاضر بازارهای جهانی اوراق قرضه را به سمت پایین هدایت می‌کند.",
+      "داده‌های بنیادی اقتصادی همچنان انتظارات تشدید سیاست‌های پولی را تقویت می‌کنند. تورم PCE ماه نوامبر ۳.۸% ثبت شد که از پیش‌بینی ۳.۷% فراتر رفت، در حالی که PCE هسته از ۳.۳% به ۳.۴% شتاب گرفت. در آخرین نشست سال، Federal Reserve نرخ بهره وام‌دهی شبانه شاخص خود را به محدوده ۴.۰%–۴.۲۵% افزایش داد و اشاره کرد که حداقل دو افزایش نرخ بهره دیگر در سال ۲۰۲۷ دنبال خواهد شد."
+     ]
+    },
+    {
+     "h": "مکانیسم: نسبت پیشنهاد به پوشش، دم حراج و جذب معامله‌گران اولیه",
+     "t": [
+      "اوراق بهادار خزانه‌داری ایالات متحده، ابزارهای بدهی منتشرشده توسط Department of the Treasury ایالات متحده برای تأمین مالی عملیات دولت هستند و مدیریت آن‌ها از سال ۲۰۱۲، زمانی که جانشین Bureau of the Public Debt شد، توسط Bureau of the Fiscal Service انجام می‌شود.",
+      "در طول حراج خزانه‌داری، سرمایه‌گذاران نهادی پیشنهادهای رقابتی و غیررقابتی ارائه می‌دهند. معیار اصلی ارزیابی سلامت حراج، نسبت پیشنهاد به پوشش (bid-to-cover ratio) است که از تقسیم ارزش دلاری کل پیشنهادهای دریافتی بر ارزش دلاری کل اوراق بهادار منتشرشده محاسبه می‌شود. نسبت پایین‌تر پیشنهاد به پوشش، نشان‌دهنده تقاضای ضعیف سرمایه‌گذاران نهایی است.",
+      "معیار حیاتی دیگر «دم حراج» (auction tail) است که فاصله بین بالاترین بازدهی پذیرفته‌شده در حراج (بازدهی stop-out) و بازدهی قبل از حراج در بازار ثانویه پیش‌فروش (when-issued) را اندازه‌گیری می‌کند. دم حراج مثبت زمانی رخ می‌دهد که بازدهی حراج از بازدهی بازار پیش‌فروش فراتر رود، که نشان می‌دهد خریداران قبل از پذیرش بدهی منتشرشده، خواستار تخفیف قیمتی شده‌اند.",
+      "هنگامی که اشتیاق سرمایه‌گذاران نهایی کافی نباشد، معامله‌گران اولیه (primary dealers) طبق قرارداد موظف به جذب مابقی بدهی هستند. برای پوشش ریسک ایجادشده، معامله‌گران اولیه مکرراً اقدام به فروش اوراق بدهی شاخص یا قراردادهای آتی خزانه‌داری در بازار ثانویه می‌کنند که این امر فشار صعودی آنی بر بازدهی بازار وارد می‌کند."
+     ]
+    },
+    {
+     "h": "شواهد آکادمیک: دینامیک عرضه و تأثیر آن بر قیمت اوراق قرضه",
+     "t": [
+      "پژوهش‌های Lou، Yan و Zhang (2013) نشان می‌دهد که قیمت اوراق بهادار خزانه‌داری در بازار ثانویه در روزهای قبل از حراج‌های برنامه‌ریزی‌شده به طور قابل‌توجهی کاهش می‌یابد و اندکی پس از تسویه حراج، بازیافت کوتاه‌مدتی را تجربه می‌کند. این الگوی تجربی علیرغم اعلام‌های عمومی قبلی درباره تاریخ حراج و حجم انتشار رخ می‌دهد.",
+      "Lou، Yan و Zhang (2013) اثبات می‌کنند که این تخفیف قیمتی قبل از حراج، مستقیماً از ظرفیت محدود پذیرش ریسک معامله‌گران اولیه و جابه‌جایی ناقص سرمایه در میان سرمایه‌گذاران نهادی نهایی ناشی می‌شود. نویسندگان برآورد می‌کنند که این اصطکاک ساختاری، هزینه انتشار پنهانی معادل ۹ تا ۱۸ نقطه پایه از حجم حراج را برای نهاد صادرکننده ایجاد می‌کند.",
+      "برای تحلیل محرک‌های بلندمدت بازدهی، Campbell و Ammer (1993) یک مدل خودرگرسیون برداری را بر داده‌های مالی پس از جنگ ایالات متحده اعمال کردند. یافته‌های تجربی آن‌ها نشان داد که بازده اضافی اوراق قرضه ۱۰ ساله دولتی عمدتاً تحت تأثیر تغییرات ساختاری در انتظارات تورمی آینده است، در حالی که تغییرات نرخ بهره واقعی عمدتاً بر نرخ‌های اسمی کوتاه‌مدت و شیب منحنی بازدهی تأثیر می‌گذارد."
+     ]
+    },
+    {
+     "h": "چارچوب گام‌به‌گام معامله‌گر: تفسیر نتایج حراج خزانه‌داری برای سرایت به FX و چنددارایی",
+     "t": [
+      "گام ۱: دم حراج را با مقایسه بازدهی نهایی stop-out حراج در برابر نرخ پیش‌فروش (when-issued) پنج دقیقه قبل از بسته شدن پیشنهادها کمّی کنید. حراجی با دم بیش از ۱ نقطه پایه نشان‌دهنده ترافیک و تزاحم در ترازنامه معامله‌گران اولیه است.",
+      "گام ۲: سیگنال‌های بازار چنددارایی را در شاخص‌های اصلی بررسی کنید. در ۲۸ دسامبر ۲۰۲۶، شاخص دلار آمریکا در ۱۰۶.۴، شاخص S&P 500 در ۷۴۱۸.۹۷ و قراردادهای آتی طلای COMEX در ۳۶۰۳.۱ بسته شدند. ارزیابی حرکات ارز و سهام در کنار بازدهی تایید می‌کند که آیا قدرت دلار ناشی از دیفرانسیل نرخ بهره است یا اجتناب از ریسک گسترده‌تر.",
+      "گام ۳: احتمالات نرخ سیاست‌گذاری را از طریق بازارهای پیش‌بینی زیر نظر بگیرید. داده‌های بازار Kalshi برای محدوده هدف ۴.۰%–۴.۲۵% Federal Reserve نشان‌دهنده احتمال ۸۶.۱% برای افزایش ۲۵ نقطه پایه‌ای در نشست ۲۷ ژانویه ۲۰۲۷، به همراه احتمال ۱۱.۴% برای عدم تغییر و احتمال ۱.۵% برای افزایش بزرگتر است. برای نشست ۱۷ مارس ۲۰۲۷، احتمالات نشان‌دهنده شانس ۶۱.۶% برای افزایش ۲۵ نقطه پایه‌ای، شانس ۳۴.۰% برای عدم تغییر و شانس ۳.۴% برای کاهش نرخ بهره است.",
+      "گام ۴: تخصیص ریسک را قبل از اطلاعیه‌های خزانه‌داری تنظیم کنید تا تغییرات موقت نقدینگی و جهش‌های احتمالی نوسانات در بازارهای ثانویه اوراق قرضه را لحاظ کنید."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: کمّی‌سازی تغییرات بازدهی و تعیین اندازه ریسک چنددارایی",
+     "t": [
+      "تفریق قیمت پایانی ۲۰۲۶-۱۲-۲۸ با ۵.۰۳۶% از بازدهی ۲۰۲۶-۱۲-۲۹ با ۵.۰۶۴%، افزایشی معادل ۰.۰۲۸ واحد درصد را در بازدهی اوراق ۱۰ ساله خزانه‌داری نشان می‌دهد.",
+      "ترکیب احتمال ضمنی بازار Kalshi برای افزایش ۲۵ نقطه پایه‌ای (۸۶.۱%) با احتمال افزایش بیش از ۲۵ نقطه پایه (۱.۵%) برای نشست ۲۰۲۷-۰۱-۲۷، احتمال کل افزایش نرخ بهره را به ۸۷.۶% می‌رساند.",
+      "برای یک حساب فرض‌شده با موجودی 100000 USD و حداکثر تخصیص ریسک 1%، حد ریسک پولی در هر معامله معادل 1000 USD است.",
+      "ضرب قیمت پایانی شاخص دلار آمریکا یعنی ۱۰۶.۴ در تغییر ۱ روزه آن یعنی ۰.۳۲%، تغییر روزانه شاخص به میزان ۰.۳۴۰۴۸ نقطه را به دست می‌دهد."
+     ]
+    },
+    {
+     "h": "ریسک‌ها و تله‌های اجرایی: اشتباه گرفتن شوک‌های سیاست پولی با دم‌های تخفیف حراج",
+     "t": [
+      "یک اشتباه اصلی در اجرا، تفسیر نادرست دم‌های موقت تخفیف حراج به عنوان تغییرات دائمی در سیاست پولی است. همان‌طور که توسط Lou، Yan و Zhang (2013) مستند شده است، بازدهی‌ها اغلب به دلیل محدودیت‌های ظرفیت معامله‌گران اولیه دچار تخفیف‌های موقت قبل از حراج می‌شوند تا قیمت‌گذاری مجدد بر اساس مولفه‌های بنیادی اقتصادی.",
+      "معامله‌گران باید از اتکا به تیترهای خبری سیاسی درباره استقلال بانک مرکزی بدون بررسی تقاطعی با شاخص‌های سخت اقتصادی مانند آمار تورم هسته PCE و ارتباطات رسمی Federal Reserve خودداری کنند."
+     ]
+    }
+   ],
+   "checklist": [
+    "مقایسه بازدهی stop-out حراج با بازدهی پیش‌فروش (when-issued) برای شناسایی دم‌های مثبت حراج.",
+    "ارزیابی نسبت‌های پیشنهاد به پوشش نسبت به میانگین‌های تاریخی حراج.",
+    "بررسی تقاطعی سیگنال‌های دم حراج با احتمالات بازار پیش‌بینی در Kalshi قبل از اطلاعیه‌های مهم Fed.",
+    "تنظیم اندازه موقعیت بر اساس حدود ریسک قبل از انتشار حراج بازدهی اوراق خزانه‌داری."
+   ],
+   "mistakes": [
+    "فرض بر اینکه دم حراج همواره سیگنال‌دهنده تغییر بنیادی در سیاست Fed است، به جای اینکه گلوگاه جذب موجودی توسط معامله‌گران اولیه باشد.",
+    "غفلت از الگوی بازیافت قیمت در بازار ثانویه.",
+    "عدم بررسی شاخص‌های تورم زیربنایی مانند ارقام PCE."
+   ],
+   "terms": [
+    [
+     "Auction Tail (دم حراج)",
+     "شکاف بازدهی مثبت بین بالاترین بازدهی پذیرفته‌شده در حراج و بازدهی بازار پیش‌فروش (when-issued) قبل از حراج."
+    ],
+    [
+     "Bid-to-Cover Ratio (نسبت پیشنهاد به پوشش)",
+     "حجم کل دلاری پیشنهادهای دریافتی تقسیم بر حجم کل دلاری اوراق بهادار فروخته‌شده در حراج."
+    ],
+    [
+     "Primary Dealer (معامله‌گر اولیه)",
+     "یک نهاد مالی مجاز برای معامله مستقیم با بانک مرکزی و مشارکت در حراج‌های بدهی دولتی."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کوپیکەکانی مەزادکردنی گەنجینە و میوانیکزمی قازانجی بەندە سەروەرەکان",
+   "dek": "فێربە چۆن هەڵمژینی فرۆشیارانی سەرەتایی و پێوەرەکانی پێشنیاری مەزادی گەنجینە ئاماژە بە گۆڕانکارییەکانی قازانج دەکەن بۆ باشترکردنی بەڕێوەبردنی مەترسیی فرە-پشک لە سەرانسەری بازاڕەکانی دراو و پشکەکاندا.",
+   "sections": [
+    {
+     "h": "سیاق: بەرزبوونەوەی قازانجی 10 ساڵە و لاوازیی داواکاری بۆ مەزادی بەندی سەروەر",
+     "t": [
+      "بازاڕەکانی بەندی سەروەر ڕووبەڕووی گوشاری بەرزبوونەوەی قازانج بوونەتەوە کە بەهۆی نیشاندەرە بەردەوامەکانی هەڵاوسانەوە دروست بووە. لە کانوونی یەکەمی 28, 2026، قازانجی پێوەری 10 ساڵەی گەنجینەی ئەمریکا لە 5.036% داخرا. لە سێشەممە، کانوونی یەکەمی 29, 2026، گوشارەکانی سەر قازانج زیادیان کرد کاتێک قازانجی 10 ساڵەی گەنجینە بەرزبووەوە بۆ 5.064%، کە زیاتر لە 2 خاڵی بنەڕەتی زیادی کرد لەکاتێکدا بەشداربووانی بازاڕ چاوەڕێی بڵاوبوونەوەی پرۆتۆکۆڵی کۆبوونەوەی ئەنجومەنی یەدەگی فیدراڵی بوون.",
+      "زیادبوونی قازانج لە سەرانسەری کەوانەی پێگەیشتندا بینرا. قازانجی بەندی 30 ساڵەی گەنجینە زیاتر لە 2 خاڵی بنەڕەتی زیادی کرد و گەیشتە 5.459%، لەکاتێکدا قازانجی بەندی 2 ساڵەی گەنجینە کەمتر لە 1 خاڵی بنەڕەتی زیادی کرد و گەیشتە 4.866%. داواکاری لاواز لە مەزادەکانی گەنجینەی ئەمریکا لە ئێستادا بازاڕەکانی بەندی جیهانی بەرەو نزمبوونەوە دەبات.",
+      "داتاکانی بنەڕەتی ئابووری بەردەوامن لە بەهێزکردنی چاوەڕوانییەکانی سیاسەتی نەقدی توندتر. هەڵاوسانی PCEی تشرینی دووەم لە 3.8% تۆمارکرا، کە زیاتر بوو لە 3.7%ی خەمڵێنراو، لەکاتێکدا PCEی بنەڕەتی لە 3.3%ەوە خێراتر بوو بۆ 3.4%. لە دوایین کۆبوونەوەی ساڵدا، ئەنجومەنی یەدەگی فیدراڵی ڕێژەی سوودی شەوانەی پێوەری خۆی بەرزکردەوە بۆ مەودای 4.0%–4.25% و ئاماژەی بەوەدا کە لانی کەم دوو بەرزکردنەوەی دیکەی ڕێژەی سوود لە 2027دا بەدوای خۆیدا دەهێنێت."
+     ]
+    },
+    {
+     "h": "میوانیکزمەکە: ڕێژەی پێشنیار بۆ داپۆشین، کوپیکەکانی مەزاد، و هەڵمژینی فرۆشیارانی سەرەتایی",
+     "t": [
+      "پەڕەکانی دارایی گەنجینەی ویلایەتە یەکگرتووەکان ئامرازی قەرزن کە لەلایەن وەزارەتی گەنجینەی ویلایەتە یەکگرتووەکانەوە دەردەکرێن بۆ دابینکردنی دارایی کارەکانی حکومەت، کە بەڕێوەبردنی لە ساڵی 2012ەوە لەلایەن فەرمانگەی خزمەتگوزاری داراییەوە ئەنجام دەدرێت کاتێک شوێنی فەرمانگەی قەرزی گشتی گرتەوە.",
+      "لە کاتی مەزادی گەنجینەدا، وەبەرهێنەرە دامەزراوەییەکان پێشنیاری کێبڕکێکارانە و ناکێبڕکێکارانە پێشکەش دەکەن. پێوەری سەرەکی هەڵسەنگاندن بۆ تەندروستی مەزادەکە ڕێژەی پێشنیار بۆ داپۆشینە، کە هەژمار دەکرێت بە دابەشکردنی کۆی بەهای دۆلاری پێشنیارە وەرگیراوەکان بەسەر کۆی بەهای دۆلاری پەڕە داراییە دەرچووەکان. ڕێژەیەکی نزمی پێشنیار بۆ داپۆشین ئاماژەیە بۆ داواکاری لاوازی بەکارهێنەری کۆتایی.",
+      "پێوەرێکی دیکەی گرنگ کوپیکی مەزادەیە (auction tail)، کە پێوانی بۆشایی نێوان بەرزترین قازانجی پەسەندکراو لە مەزادەکەدا (قازانجی یەکلاکردنەوە) و قازانجی پێش مەزادەکە دەکات کە لە بازاڕی لاوەکی کاتی دەرچووندا مامەڵەی پێوە دەکرێت. کوپیکی ئەرێنی مەزاد کاتێک ڕوودەدات کە قازانجی مەزادەکە زیاتر بێت لە قازانجی کاتی دەرچوون، کە سەلمێنەری ئەوەیە خاوەن کڕیاران داوای دابەزاندنی نرخیان کردووە پێش پەسەندکردنی قەرزە دەرچووەکە.",
+      "کاتێک ئارەزووی وەبەرهێنەری کۆتایی بەس نەبێت، فرۆشیارە سەرەتاییەکان بەپێی بەڵێننامە پابەندن بە هەڵمژینی پاشماوەی هاوسەنگی قەرزەکە. بۆ قەرەبووکردنەوەی زۆربوونی مەترسییەکانیان، فرۆشیارە سەرەتاییەکان زۆرجار بەندی پێوەر یان گرێبەستەکانی داهاتووی گەنجینە لە بازاڕی لاوەکیدا دەفرۆشن، کە ئەمەش گوشاری ڕاستەوخۆی بەرزبوونەوە دەخاتە سەر قازانجەکانی بازاڕ."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئەکادیمی: دینامیکی دابینکردن و کاریگەری لەسەر نرخی بەند",
+     "t": [
+      "تۆژینەوەی Lou, Yan, و Zhang (2013) نیشانی دەدات کە نرخەکانی بازاڕی لاوەکی بۆ پەڕەکانی دارایی گەنجینە بە شێوەیەکی بەرچاو دادەبەزن لە ڕۆژانی پێش مەزادە دیاریکراوەکاندا و بە شێوەیەکی کاتی چاکبوونەوەیەکی کورتخایەن بەخۆیانەوە دەبینن دەستبەجێ دوای یەکلاکردنەوەی مەزادەکە. ئەم شێوازە ئەزموونییە ڕوودەدات سەرڕای ڕاگەیاندنی پێشوەختەی گشتی بۆ بەرواری مەزادەکان و قەبارەی دەرچوون.",
+      "Lou, Yan, و Zhang (2013) دەیسەلمێنن کە ئەم داژۆتنی نرخەی پێش مەزاد بە ڕاستەوخۆ لە توانای سنوورداری هەڵگرتنی مەترسی لەلایەن فرۆشیارە سەرەتاییەکان و جووڵەی ناتەواوی سەرمایە لە نێوان وەبەرهێنەرانی کۆتایی دامەزراوەییەوە سەرچاوە دەگرێت. نووسەران دەخەمڵێنن کە ئەم لێکخشاندنە پێکهاتەییە تێچوویەکی شاراوەی دەرچوون کە 9 تا 18 خاڵی بنەڕەتییە لە قەبارەی مەزادەکە بۆ دەسەڵاتی دەرکەر دروست دەکات.",
+      "بۆ شیکردنەوەی ئاژۆکەرەکانی قازانجی درێژخایەن، Campbell و Ammer (1993) مۆدێلی گەڕانەوەی خۆیی ئاڕاستەبڕیان بڕیاردا لەسەر داتاکانی دارایی ئەمریکای دوای جەنگ. دۆزینەوە ئەزموونییەکانیان دەریخست کە گەڕانەوەی زیادە لەسەر بەندە 10 ساڵەیییەکانی حکومەت بەشێوەیەکی سەرەکی بەهۆی گۆڕانکارییە پێکهاتەیییەکان لە چاوەڕوانییەکانی هەڵاوسانی داهاتوودا دەئاژوورێن، لەکاتێکدا گۆڕانکارییەکانی ڕێژەی سوودی ڕاستەقینە بەپلەی سەرەکی کاریگەری لەسەر ڕێژە ناوەکییە کورتخایەنەکان و لێژیی کەوانەی قازانج دادەنێن."
+     ]
+    },
+    {
+     "h": "چارچێوەی هەنگاو بە هەنگاوی مامەڵەکار: ڕاڤەکردنی ئەنجامەکانی مەزادی گەنجینە بۆ کاریگەرییە لاوەکییەکان لەسەر FX و فرە-پشک",
+     "t": [
+      "هەنگاوی 1: بڕی کوپیکی مەزاد دیاری بکە بە بەراوردکردنی کۆتایی قازانجی یەکلاکردنەوەی مەزاد لە بەرامبەر ڕێژەی کاتی دەرچوونی پێش مەزاد لە پێنج خولەک پێش داخرانی پێشنیارەکان. کوپێک کە زیاتر بێت لە 1 خاڵی بنەڕەتی ئاماژەیە بۆ قەرەباڵغیی هاوسەنگنامەی فرۆشیار.",
+      "هەنگاوی 2: ئاماژەکانی بازاڕی فرە-پشک لە سەرانسەری پێوەرە سەرەکییەکاندا بپشکنە. لە کانوونی یەکەمی 28, 2026، پێوەری دۆلاری ئەمریکی لە 106.4 داخرا، S&P 500 لە 7418.97 داخرا، و گرێبەستەکانی داهاتووی زێڕی COMEX لە 3603.1 داخرا. هەڵسەنگاندنی جووڵەی دراو و پشکەکان لەگەڵ قازانجەکاندا پشتڕاستی دەکاتەوە کە ئایا بەهێزبوونی دۆلار بەهۆی جیاوازیی ڕێژەی سوودەوەیە یان دوورکەوتنەوەی بەربڵاوتر لە مەترسی.",
+      "هەنگاوی 3: چاودێری ئەگەری ڕێژەی سیاسەت بکە لە ڕێگەی بازاڕەکانی پێشبینییەوە. داتاکانی بازاڕی Kalshi بۆ مەودای ئامانجی ئەنجومەنی یەدەگی فیدراڵی لە 4.0%–4.25% ئاماژە بە ئەگەری 86.1% دەکەن بۆ بەرزکردنەوەی 25 خاڵی بنەڕەتی لە کۆبوونەوەی کانوونی دووەمی 27, 2027، لەگەڵ ئەگەری 11.4% بۆ هێشتنەوە و ئەگەری 1.5% بۆ بەرزکردنەوەی گەورەتر. بۆ کۆبوونەوەی ئاداری 17, 2027، ئەگەرەکان ڕەنگدانەوەی هەلی 61.6% بۆ بەرزکردنەوەی 25 خاڵی بنەڕەتی، هەلی 34.0% بۆ هێشتنەوە، و هەلی 3.4% بۆ کەمکردنەوەی ڕێژەی سوود دەکەن.",
+      "هەنگاوی 4: دابەشکردنی مەترسییەکان پەیڕەو بکە پێش ڕاگەیاندنەکانی گەنجینە بۆ لەبەرچاوگرتنی گۆڕانکارییە کاتییەکانی نەقدینە و بەرزبوونەوەی شیاوی هەڵبەزودابەز لە بازاڕە لاوەکییەکانی بەنددا."
+     ]
+    },
+    {
+     "h": "نموونەی ڕوونکراوە: بڕیاری گۆڕانکارییەکانی قازانج و دیاریکردنی قەبارەی مەترسیی فرە-پشک",
+     "t": [
+      "پاش لێدەرکردنی داخرانی 2026-12-28 کە 5.036% بوو لە قازانجی 2026-12-29 کە 5.064% بوو، پێشڕەوییەک بە بڕی 0.028 خاڵی سەدی لە قازانجی 10 ساڵەی گەنجینەدا بەدەست دەهێنێت.",
+      "کۆکردنەوەی ئەگەری شاراوەی بازاڕی Kalshi بۆ بەرزکردنەوەی 25 خاڵی بنەڕەتی (86.1%) لەگەڵ ئەگەری بەرزکردنەوەی زیاتر لە 25 خاڵی بنەڕەتی (1.5%) بۆ کۆبوونەوەی 2027-01-27، ئەگەری کۆی زیادبوونی ڕێژەی سوود بە بڕی 87.6% بەدەست دەهێنێت.",
+      "بۆ هاوسەنگیی تاقیکاریی ژمێرەیەک لە بڕی 100000 USD لەگەڵ ئەوپەڕی دابەشکردنی مەترسی لە 1%، سنووری مەترسیی نەقدی بۆ هەر مامەڵەیەک یەکسانە بە 1000 USD.",
+      "زیادکردنی داخرانی پێوەری دۆلاری ئەمریکی 106.4 بەسەر گۆڕانکاری 1 ڕۆژەی لە 0.32% گۆڕانکاریی ڕۆژانەی پێوەرەکە بە بڕی 0.34048 خاڵ بەدەست دەهێنێت."
+     ]
+    },
+    {
+     "h": "مەترسییەکان و هەڵەکانی جێبەجێکردن: تێکەڵکردنی شۆکەکانی سیاسەتی نەقدی لەگەڵ کوپیکەکانی داژۆتنی مەزاد",
+     "t": [
+      "هەڵەیەکی سەرەکی جێبەجێکردن بریتییە لە ڕاڤەکردنی هەڵەی کوپیکەکانی داژۆتنی کاتی مەزاد وەک گۆڕانکاریی بەردەوام لە سیاسەتی نەقدیدا. وەک لەلایەن Lou, Yan, و Zhang (2013) بەڵگەدار کراوە، قازانجەکان زۆرجار تووشی داژۆتنی پێش مەزاد دەبن بەهۆی سنوورداربوونی توانای فرۆشیارەوە نەەک بەهۆی دەستکاریکردنی بنەڕەتی نرخەکانی ئابووری.",
+      "مامەڵەکاران دەبێت خۆیان بەدوور بگرن لە پشتبەستن بە سەردێڕە سیاسییەکان سەبارەت بە سەربەخۆیی بانکە ناوەندییەکان بەبێ بەراوردکردن لەگەڵ نیشاندەرە ئابوورییە ڕەقەکان وەک پێوەرەکانی هەڵاوسانی PCEی بنەڕەتی و ڕاگەیەندراوە فەرمییەکانی ئەنجومەنی یەدەگی فیدراڵی."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەراوردی قازانجی یەکلاکردنەوەی مەزاد بکە لە بەرامبەر قازانجەکانی کاتی دەرچوون بۆ دەستنیشانکردنی کوپیکەکانی ئەرێنی مەزاد.",
+    "هەڵسەنگاندن بۆ ڕێژەکانی پێشنیار بۆ داپۆشین بکە بە بەراورد بە تێکڕای مێژووی مەزادەکان.",
+    "ئاماژەکانی کوپیکی مەزاد بەراورد بکە لەگەڵ شانی شانسەکانی بازاڕی پێشبینی لەسەر Kalshi پێش ڕاگەیاندنە سەرەکییەکانی فیدراڵی.",
+    "قەبارەی هەڵوێستەکان ڕێکبخە لەسەر بنەمای سنووری مەترسی پێش بڵاوبوونەوەی مەزادەکانی قازانجی گەنجینە."
+   ],
+   "mistakes": [
+    "داڕشتنی گریمانە کە کوپیکی مەزاد بەردەوام ئاماژەیە بۆ گۆڕانکاریی بنەڕەتی لە سیاسەتی فیدراڵیدا لەباتی کەندوبەندەکانی هەڵمژینی کۆگای فرۆشیارانی سەرەتایی.",
+    "پشتگوێخستنی شێوازی چاکبوونەوەی نرخی بازاڕی لاوەکی.",
+    "نەپشکنینی نیشاندەرەکانی هەڵاوسانی ژێرخانی وەک ژمارەکانی PCE."
+   ],
+   "terms": [
+    [
+     "Auction Tail",
+     "بۆشایی قازانجی ئەرێنی لە نێوان بەرزترین قازانجی پەسەندکراوی مەزاد و قازانجی کاتی دەرچوونی پێش مەزاد."
+    ],
+    [
+     "Bid-to-Cover Ratio",
+     "کۆی قەبارەی دۆلاری پێشنیارە وەرگیراوەکان دابەشکراو بەسەر کۆی قەبارەی دۆلاری پەڕە داراییە فرۆشراوەکان لە مەزادێکدا."
+    ],
+    [
+     "Primary Dealer",
+     "دامەزراوەیەکی دارایی ڕێگەپێدراو بۆ مامەڵەکردنی ڕاستەوخۆ لەگەڵ بانکی ناوەندی و بەشداریکردن لە مەزادەکانی قەرزی حکومەت."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-28",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.036 on 2026-12-28; change over 1 day: 0.16%; change over 1 week: 1.14%; change over 1 month: 3.88%; change over 1 year: 21.76%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-29T20:05:44+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Treasury yields rise as investors await Fed Minutes",
+   "url": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-29",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-29T09:23: Treasury yields rise as investors await Fed Minutes. The article's own text: Treasury yields rose Tuesday as investors awaited the release of the Federal Reserve's December meeting minutes on Wednesday. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Treasury yields rose on Tuesday as investors awaited the release of the Federal Reserve's December meeting minutes on Wednesday. The benchmark 10-year Treasury note yield gained more than 2 basis points, advancing to 5.064%. The 30-year Treasury bond yield also added more than 2 basis points to 5.459%, while the 2-year Treasury note yield was less than 1 basis point higher at 4.866%. One basis point is equal to 0.01%. Yields and prices move in opposite directions. Last week's November PCE inflation came in at 3.8%, above the 3.7% forecast, while core PCE accelerated to 3.4% from 3.3%, which will keep the focus on tighter Federal Reserve monetary policy. On Wednesday, markets will watch for the release of minutes from the Fed's December meeting to assess how much rates could increase by in 2027. At its final meeting of the year, the central bank hiked its benchmark fed funds overnight lending rate to 4.0%–4.25% to try to bring inflation closer to its 2% target. The Fed indicated that at least two more hikes will follow in 2027.…",
+   "checked": {
+    "at": "2026-12-29T20:06:05+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "How weak U.S. Treasury auctions are leading global bond markets lower",
+   "url": "https://www.marketwatch.com/story/how-weak-u-s-treasury-auctions-are-leading-global-bond-markets-lower-7288639a?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-29",
+   "excerpt": "Headline published by MarketWatch on 2026-12-29T12:36: How weak U.S. Treasury auctions are leading global bond markets lower",
+   "checked": {
+    "at": "2026-12-29T20:06:04+00:00",
+    "status": 401
+   },
+   "n": 3
+  },
+  {
+   "kind": "ref",
+   "title": "United States Treasury security",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/United_States_Treasury_security",
+   "date": "2026-12-20",
+   "excerpt": "United States Treasury securities, also called Treasuries or Treasurys, are government debt instruments issued by the United States Department of the Treasury to finance government spending as a supplement to taxation. Since 2012, the U.S. government debt has been managed by the Bureau of the Fiscal Service, succeeding the Bureau of the Public Debt.",
+   "checked": {
+    "at": "2026-12-29T20:06:05+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "paper",
+   "title": "Anticipated and Repeated Shocks in Liquid Markets",
+   "url": "https://doi.org/10.1093/rfs/hht034",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Dong Lou",
+    "Hongjun Yan",
+    "Jinfan Zhang"
+   ],
+   "date": "2013",
+   "cited_by": 228,
+   "excerpt": "We show that Treasury security prices in the secondary market decrease significantly in the few days before Treasury auctions and recover shortly thereafter, even though the time and amount of each auction are announced in advance. These results are linked to dealers' limited risk-bearing capacity and end-investors' imperfect capital mobility, highlighting the important role of frictions even in very liquid financial markets. Our results imply a hidden issuance cost to the U.S. Department of the Treasury, estimated to be 9 to 18 bps of the auction size, or over half a billion dollars for the issuance size in 2007.",
+   "checked": {
+    "at": "2026-12-29T20:06:06+00:00",
+    "status": 302
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "What Moves the Stock and Bond Markets? A Variance Decomposition for Long-Term Asset Returns",
+   "url": "https://doi.org/10.1111/j.1540-6261.1993.tb04700.x",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "John Y. Campbell",
+    "John Matthew Ammer"
+   ],
+   "date": "1993",
+   "cited_by": 1172,
+   "excerpt": "This paper uses a vector autoregressive model to decompose excess stock and 10-year bond returns into changes in expectations of future stock dividends, inflation, short-term real interest rates, and excess stock and bond returns. In monthly postwar U.S. data, stock and bond returns are driven largely by news about future excess stock returns and inflation, respectively. Real interest rates have little impact on returns, although they do affect the short-term nominal interest rate and the slope of the term structure. These findings help to explain the low correlation between excess stock and bond returns.",
+   "checked": {
+    "at": "2026-12-29T20:06:06+00:00",
+    "status": 302
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-28",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3603.1 on 2026-12-28; change over 1 day: -1.2%; change over 1 week: -2.03%; change over 1 month: 1.9%; change over 1 year: -19.98%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-29T20:05:42+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-28",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7418.97 on 2026-12-28; change over 1 day: -0.16%; change over 1 week: 1.61%; change over 1 month: 3.29%; change over 1 year: 7.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-29T20:05:43+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-28",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.4 on 2026-12-28; change over 1 day: 0.32%; change over 1 week: 0.1%; change over 1 month: 2.63%; change over 1 year: 8.59%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-29T20:05:43+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-29",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 86.1, \"hold\": 11.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 61.6, \"hold\": 34.0, \"cut 25bp\": 3.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-29T20:06:04+00:00",
+    "status": 429
+   },
+   "n": 10
+  },
+  {
+   "kind": "news",
+   "title": "Trump calls the Fed America’s biggest enemy. Here’s why — and why he can’t stop rate hikes.",
+   "url": "https://www.marketwatch.com/story/trump-calls-the-fed-americas-biggest-enemy-heres-why-and-why-he-cant-stop-rate-hikes-4ae8f598?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-28",
+   "excerpt": "Headline published by MarketWatch on 2026-12-28T20:59: Trump calls the Fed America’s biggest enemy. Here’s why — and why he can’t stop rate hikes.",
+   "checked": {
+    "at": "2026-12-29T20:06:05+00:00",
+    "status": 401
+   },
+   "n": 11
+  }
+ ],
+ "words": 1018,
+ "read_min": 5,
+ "check": {
+  "supported": 25,
+  "partial": 5,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 0
+ },
+ "models": {
+  "gemini-3.6-flash": 7,
+  "gemini-3.5-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ],
+     [
+      "2026-12-22",
+      5.011
+     ],
+     [
+      "2026-12-23",
+      5.028
+     ],
+     [
+      "2026-12-24",
+      5.028
+     ],
+     [
+      "2026-12-28",
+      5.036
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ],
+     [
+      "2026-12-22",
+      106.11
+     ],
+     [
+      "2026-12-23",
+      106.37
+     ],
+     [
+      "2026-12-24",
+      106.06
+     ],
+     [
+      "2026-12-28",
+      106.4
+     ]
+    ]
+   },
+   {
+    "id": "GOLD",
+    "name": "Gold (ounce)",
+    "unit": "USD/oz",
+    "source": "COMEX gold futures · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/GC%3DF/",
+    "pts": [
+     [
+      "2026-06-29",
+      4038.5
+     ],
+     [
+      "2026-06-30",
+      4082.4
+     ],
+     [
+      "2026-07-01",
+      4125.7
+     ],
+     [
+      "2026-07-05",
+      4167.5
+     ],
+     [
+      "2026-07-06",
+      4157.4
+     ],
+     [
+      "2026-07-07",
+      4082.4
+     ],
+     [
+      "2026-07-08",
+      4140.8
+     ],
+     [
+      "2026-07-09",
+      4113.7
+     ],
+     [
+      "2026-07-12",
+      4005.7
+     ],
+     [
+      "2026-07-13",
+      4069.7
+     ],
+     [
+      "2026-07-14",
+      4051.8
+     ],
+     [
+      "2026-07-15",
+      3992.1
+     ],
+     [
+      "2026-07-16",
+      4018.8
+     ],
+     [
+      "2026-07-19",
+      4015.9
+     ],
+     [
+      "2026-07-20",
+      4076.4
+     ],
+     [
+      "2026-07-21",
+      4151.9
+     ],
+     [
+      "2026-07-22",
+      4050.2
+     ],
+     [
+      "2026-07-23",
+      4070.8
+     ],
+     [
+      "2026-07-26",
+      4077.0
+     ],
+     [
+      "2026-07-27",
+      4038.7
+     ],
+     [
+      "2026-07-28",
+      4036.3
+     ],
+     [
+      "2026-07-29",
+      4100.1
+     ],
+     [
+      "2026-07-30",
+      4107.0
+     ],
+     [
+      "2026-08-02",
+      4090.5
+     ],
+     [
+      "2026-08-03",
+      4152.6
+     ],
+     [
+      "2026-08-04",
+      4305.2
+     ],
+     [
+      "2026-08-05",
+      4299.6
+     ],
+     [
+      "2026-08-06",
+      4399.7
+     ],
+     [
+      "2026-08-09",
+      4419.7
+     ],
+     [
+      "2026-08-10",
+      4441.1
+     ],
+     [
+      "2026-08-11",
+      4467.5
+     ],
+     [
+      "2026-08-12",
+      4420.4
+     ],
+     [
+      "2026-08-13",
+      4437.3
+     ],
+     [
+      "2026-08-16",
+      4473.7
+     ],
+     [
+      "2026-08-17",
+      4420.6
+     ],
+     [
+      "2026-08-18",
+      4545.3
+     ],
+     [
+      "2026-08-19",
+      4571.4
+     ],
+     [
+      "2026-08-20",
+      4680.6
+     ],
+     [
+      "2026-08-23",
+      4697.8
+     ],
+     [
+      "2026-08-24",
+      4694.5
+     ],
+     [
+      "2026-08-25",
+      4653.3
+     ],
+     [
+      "2026-08-26",
+      4664.0
+     ],
+     [
+      "2026-08-27",
+      4529.9
+     ],
+     [
+      "2026-08-30",
+      4481.5
+     ],
+     [
+      "2026-08-31",
+      4396.4
+     ],
+     [
+      "2026-09-01",
+      4414.6
+     ],
+     [
+      "2026-09-02",
+      4539.9
+     ],
+     [
+      "2026-09-03",
+      4476.6
+     ],
+     [
+      "2026-09-07",
+      4439.0
+     ],
+     [
+      "2026-09-08",
+      4460.7
+     ],
+     [
+      "2026-09-09",
+      4407.3
+     ],
+     [
+      "2026-09-10",
+      4408.9
+     ],
+     [
+      "2026-09-13",
+      4351.9
+     ],
+     [
+      "2026-09-14",
+      4332.8
+     ],
+     [
+      "2026-09-15",
+      4387.5
+     ],
+     [
+      "2026-09-16",
+      4399.7
+     ],
+     [
+      "2026-09-17",
+      4424.9
+     ],
+     [
+      "2026-09-20",
+      4383.9
+     ],
+     [
+      "2026-09-21",
+      4376.4
+     ],
+     [
+      "2026-09-22",
+      4318.4
+     ],
+     [
+      "2026-09-23",
+      4298.0
+     ],
+     [
+      "2026-09-24",
+      4321.2
+     ],
+     [
+      "2026-09-27",
+      4168.4
+     ],
+     [
+      "2026-09-28",
+      4179.7
+     ],
+     [
+      "2026-09-29",
+      4186.7
+     ],
+     [
+      "2026-09-30",
+      4202.3
+     ],
+     [
+      "2026-10-01",
+      4162.3
+     ],
+     [
+      "2026-10-04",
+      4156.8
+     ],
+     [
+      "2026-10-05",
+      4187.1
+     ],
+     [
+      "2026-10-06",
+      4140.7
+     ],
+     [
+      "2026-10-07",
+      4157.0
+     ],
+     [
+      "2026-10-08",
+      4216.3
+     ],
+     [
+      "2026-10-11",
+      4190.6
+     ],
+     [
+      "2026-10-12",
+      4177.3
+     ],
+     [
+      "2026-10-13",
+      4107.9
+     ],
+     [
+      "2026-10-14",
+      4170.1
+     ],
+     [
+      "2026-10-15",
+      4181.1
+     ],
+     [
+      "2026-10-18",
+      4160.1
+     ],
+     [
+      "2026-10-19",
+      4142.6
+     ],
+     [
+      "2026-10-20",
+      4150.0
+     ],
+     [
+      "2026-10-21",
+      4060.4
+     ],
+     [
+      "2026-10-22",
+      4007.9
+     ],
+     [
+      "2026-10-25",
+      4038.4
+     ],
+     [
+      "2026-10-26",
+      4074.6
+     ],
+     [
+      "2026-10-27",
+      4051.6
+     ],
+     [
+      "2026-10-28",
+      4031.4
+     ],
+     [
+      "2026-10-29",
+      3898.9
+     ],
+     [
+      "2026-11-02",
+      3969.6
+     ],
+     [
+      "2026-11-03",
+      3940.4
+     ],
+     [
+      "2026-11-04",
+      4073.0
+     ],
+     [
+      "2026-11-05",
+      4113.5
+     ],
+     [
+      "2026-11-06",
+      4074.9
+     ],
+     [
+      "2026-11-09",
+      4114.5
+     ],
+     [
+      "2026-11-10",
+      4030.2
+     ],
+     [
+      "2026-11-11",
+      4000.5
+     ],
+     [
+      "2026-11-12",
+      3885.3
+     ],
+     [
+      "2026-11-13",
+      3886.3
+     ],
+     [
+      "2026-11-16",
+      3853.0
+     ],
+     [
+      "2026-11-17",
+      3864.2
+     ],
+     [
+      "2026-11-18",
+      3741.9
+     ],
+     [
+      "2026-11-19",
+      3685.5
+     ],
+     [
+      "2026-11-20",
+      3515.4
+     ],
+     [
+      "2026-11-23",
+      3651.4
+     ],
+     [
+      "2026-11-24",
+      3561.9
+     ],
+     [
+      "2026-11-25",
+      3535.8
+     ],
+     [
+      "2026-11-27",
+      3639.6
+     ],
+     [
+      "2026-11-30",
+      3665.8
+     ],
+     [
+      "2026-12-01",
+      3627.7
+     ],
+     [
+      "2026-12-02",
+      3679.5
+     ],
+     [
+      "2026-12-03",
+      3770.9
+     ],
+     [
+      "2026-12-04",
+      3783.3
+     ],
+     [
+      "2026-12-07",
+      3784.8
+     ],
+     [
+      "2026-12-08",
+      3797.1
+     ],
+     [
+      "2026-12-09",
+      3801.8
+     ],
+     [
+      "2026-12-10",
+      3745.8
+     ],
+     [
+      "2026-12-11",
+      3743.7
+     ],
+     [
+      "2026-12-14",
+      3689.6
+     ],
+     [
+      "2026-12-15",
+      3738.1
+     ],
+     [
+      "2026-12-16",
+      3638.8
+     ],
+     [
+      "2026-12-17",
+      3734.6
+     ],
+     [
+      "2026-12-18",
+      3677.9
+     ],
+     [
+      "2026-12-21",
+      3635.9
+     ],
+     [
+      "2026-12-22",
+      3607.3
+     ],
+     [
+      "2026-12-23",
+      3618.6
+     ],
+     [
+      "2026-12-24",
+      3646.7
+     ],
+     [
+      "2026-12-28",
+      3603.1
+     ]
+    ]
+   }
+  ]
+ }
+}
