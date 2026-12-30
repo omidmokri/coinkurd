@@ -1,0 +1,2290 @@
+{
+ "slug": "2026-12-30-trading-real-interest-rate-differentials-and-currency-overshooti",
+ "date": "2026-12-30",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-30T08:47:04+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "DXY",
+  "EURUSD",
+  "USDJPY",
+  "US10Y"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-29",
+   "close": 106.81,
+   "chg_1d": 0.39,
+   "chg_1w": 0.61,
+   "chg_1m": 2.69,
+   "chg_1y": 8.97,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-29",
+   "close": 1.0662,
+   "chg_1d": -0.14,
+   "chg_1w": -0.42,
+   "chg_1m": -2.69,
+   "chg_1y": -8.59,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-29",
+   "close": 162.793,
+   "chg_1d": 0.13,
+   "chg_1w": 0.72,
+   "chg_1m": 2.04,
+   "chg_1y": 3.8,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-29",
+   "close": 5.064,
+   "chg_1d": 0.56,
+   "chg_1w": 1.08,
+   "chg_1m": 2.59,
+   "chg_1y": 22.44,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-28",
+   "close": 5.04,
+   "chg_1m": 0.1,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ]
+   ],
+   [
+    [
+     7,
+     8
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13,
+     14
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     1,
+     3
+    ],
+    [
+     2
+    ],
+    [],
+    [
+     5
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "tip",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    7
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "5.064 - 3.8",
+      "result": "1.264",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "5.4739 - 4.8703",
+      "result": "0.6036",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 1 ÷ 100",
+      "result": "1000",
+      "given": {
+       "account balance (USD)": 100000.0,
+       "risk percentage (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1000 ÷ 0.0100",
+      "result": "100000",
+      "given": {
+       "dollar risk (USD)": 1000.0,
+       "stop distance (USD)": 0.01
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading Real Interest Rate Differentials and Currency Overshooting in Hawkish Central Bank Regimes",
+   "dek": "Learn how short-term real yield gaps and central bank policy expectations drive currency trends, backed by exchange rate research and risk modeling techniques.",
+   "sections": [
+    {
+     "h": "Market Context: Yield Surges, DXY Strength, and FOMC Minutes Anticipation",
+     "t": [
+      "Ahead of the release of minutes from the Federal Reserve's December meeting, benchmark fixed-income yields have expanded across maturities. The US 10-year Treasury yield reached a daily close of 5.064% on December 29, 2026, and advanced further to 5.0785% on December 30, 2026. Meanwhile, the 2-year Treasury note yield stood at 4.8703% and the 30-year Treasury note yield rose to 5.4739%.",
+      "The upward pressure on yields stems from persistent inflation data that keeps monetary policy focused on tight financial conditions. November PCE inflation arrived at 3.8%, above the 3.7% forecast, while core PCE accelerated to 3.4% from 3.3%. At its final meeting of the year, the Federal Reserve increased its target range to 4.0%–4.25% and projected that at least two additional rate hikes will take place in 2027.",
+      "Market expectations priced into Kalshi event contracts indicate high odds of immediate tightening, assigning an 84.4% probability to a 25 basis point rate hike at the January 27, 2027 meeting, alongside a 61.7% probability of another 25 basis point hike on March 17, 2027. The US Dollar Index reached 106.81 on December 29, 2026, while EUR/USD declined to 1.0662."
+     ]
+    },
+    {
+     "h": "The Theoretical Framework: Real Interest Rate Differentials and Exchange Rate Overshooting",
+     "t": [
+      "The theoretical foundation for exchange rate volatility during central bank policy shifts rests on the overshooting model introduced by economist Rudi Dornbusch. The model assumes that goods prices adjust slowly in the short run, while currency prices are flexible. Asset market equilibrium is maintained through uncovered interest parity under rational expectations.",
+      "Because goods markets clear with a lag relative to financial markets, a sudden shift in monetary policy causes the spot exchange rate to overadjust beyond its long-run equilibrium. This initial overshooting creates an expected future reversal in the currency's path, balancing the yield advantage of the higher-interest currency against expected capital losses.",
+      "To analyze persistent exchange rate trends, short-term nominal rate moves must be evaluated alongside long-term inflation dynamics. Macroeconometric research shows that long-term interest rate differentials are driven by long-term inflation expectations in accordance with the Fisher hypothesis, cointegrating with inflation differentials to form a stationary real long-term interest rate differential."
+     ]
+    },
+    {
+     "h": "What the Academic Literature Reveals: Macro Fundamentals and Policy Regimes",
+     "t": [
+      "While traditional models assume uncovered interest parity, empirical research demonstrates that parity conditions vary across historical monetary regimes. A study using sign restrictions established that delayed overshooting was primarily a phenomenon of the 1980s under Fed Chair Paul Volcker. Uncovered interest parity failed to hold during the Volcker era but tended to hold in the post-Volcker era, showing that central bank policy structures alter exchange rate persistence.",
+      "In addition to policy rates, structural liquidity premia exert a powerful influence on currency valuations. A study demonstrated that the liquidity yield on government bonds, combined with standard macro fundamentals, successfully accounts for nominal exchange rate movements across G10 currencies.",
+      "Long-term empirical evidence also confirms that fundamental factors do not maintain static weights over time. A study examining Deutschmark and US dollar data found no stable long-run equilibrium relationship across subperiods since the breakdown of Bretton Woods. Instead, fundamental variables enter the exchange rate relationship with time-varying coefficients, acting as an error-correction mechanism whose structural impact shifts across regimes.",
+      "Additional empirical insights highlight institutional and tail-risk dimensions. A study on Euro Area exchange rates showed that real exchange rate misalignments are smaller inside the euro area than outside, though more persistent, with persistence declining post-2009 as institutional quality improved. Furthermore, a study established that time-varying disaster risks and country exposures account for currency option risk premia and persistent carry trade excess returns."
+     ]
+    },
+    {
+     "h": "How to Construct a Real Yield Differential Matrix for Major FX Pairs",
+     "t": [
+      "A real yield differential matrix compares the inflation-adjusted interest rate returns of sovereign bond markets to determine fundamental currency strength. Rather than relying on nominal central bank targets, traders measure the net real return available to capital in each economic jurisdiction.",
+      "Step 1: Obtain the benchmark 10-year sovereign government bond yield for both countries in the currency pair from real-time market data.",
+      "Step 2: Subtract the most recent annual inflation benchmark, such as the Personal Consumption Expenditures (PCE) price index, from the nominal 10-year yield to derive the baseline real yield for each currency.",
+      "Step 3: Subtract the foreign real yield from the domestic real yield to calculate the net real interest rate differential.",
+      "Step 4: Track market-implied policy probabilities for upcoming central bank meetings to evaluate whether the real yield gap is likely to expand or narrow over the trading horizon."
+     ]
+    },
+    {
+     "h": "Worked Example: Model Valuation and Risk Setup on EUR/USD at High US Yields",
+     "t": [
+      "To calculate the baseline US real yield proxy, we take the US 10-year Treasury yield close of 5.064% on December 29, 2026, and subtract the November PCE inflation rate of 3.8%. This subtraction yields a US real yield proxy of 1.264%.",
+      "We next examine the US yield curve structure by calculating the term spread between long-dated and short-dated Treasury obligations. Subtracting the 2-year Treasury note yield of 4.8703% from the 30-year Treasury note yield of 5.4739% results in a positive yield spread of 0.6036 percentage points.",
+      "To manage execution risk, assume a hypothetical trading account of 100,000 USD with a maximum risk parameter set at 1.0% per position. Multiplying 100,000 USD by 1.0% establishes a maximum monetary risk allowance of 1,000 USD.",
+      "Dividing the 1,000 USD risk allowance by the 0.0100 USD stop distance produces a calculated position size of 100,000 units of EUR/USD."
+     ]
+    },
+    {
+     "h": "Execution Protocols Around High-Impact Central Bank Events",
+     "t": [
+      "Executing trades during high-impact policy events requires balancing quantitative real yield models with strict risk controls. Central bank minutes and interest rate decisions can generate sudden volatility spikes that temporarily disconnect market prices from underlying fundamentals.",
+      "Monitor short-term market-implied probabilities prior to central bank releases. Sudden shifts in rate hike expectations can alter interest rate differentials before bond yields fully settle.",
+      "Avoid initiating new yield-spread positions immediately prior to major monetary policy minutes without factoring in liquidity spreads and potential slippage."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate nominal 10-year sovereign bond yield differentials between target currency pairs prior to major central bank releases.",
+    "Deduct current PCE or CPI inflation measures from nominal yields to determine net real rate differentials.",
+    "Check market-implied rate hike probabilities from policy futures or event markets to identify upcoming regime shifts.",
+    "Compute exact position size based on account risk limits and technical invalidation stop distances before entering the market."
+   ],
+   "mistakes": [
+    "Trading nominal rate differentials without subtracting inflation, which masks true real yield returns and leads to false trend signals.",
+    "Assuming uncovered interest parity holds continuously.",
+    "Ignoring sovereign bond liquidity yields.",
+    "Failing to adjust position sizing during high-volatility event risk windows, risking larger drawdowns during exchange rate overshooting spikes."
+   ],
+   "terms": [
+    [
+     "Exchange Rate Overshooting",
+     "A theoretical concept where initial short-term exchange rate adjustments to exogenous variable changes exceed long-run equilibrium levels due to sticky goods prices."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله‌گری بر اساس تفاوت نرخ بهره واقعی و اورشوتینگ ارزها در رژیم‌های شاهینی بانک مرکزی",
+   "dek": "بیاموزید که چگونه شکاف بازده واقعی کوتاه‌مدت و انتظارات سیاست‌گذاری بانک مرکزی، روندهای ارزی را هدایت می‌کنند؛ با پشتیبانی تحقیقات نرخ ارز و تکنیک‌های مدل‌سازی ریسک.",
+   "sections": [
+    {
+     "h": "بستر بازار: جهش بازدهی، قدرت DXY و پیش‌بینی صورت‌جلسه FOMC",
+     "t": [
+      "در آستانه انتشار صورت‌جلسه نشست دسامبر فدرال رزرو، بازده اوراق قرضه شاخص با درآمد ثابت در تمام سررسیدها افزایش یافته است. بازده اوراق ۱۰ ساله خزانه داری آمریکا در ۲۹ دسامبر ۲۰۲۶ به بسته شدن روزانه ۵.۰۶۴% رسید و در ۳۰ دسامبر ۲۰۲۶ بیشتر رشد کرد و به ۵.۰۷۸۵% رسید. در همین حال، بازده اوراق ۲ ساله خزانه داری در سطح ۴.۸۷۰۳% قرار گرفت و بازده اوراق ۳۰ ساله خزانه داری به ۵.۴۷۳۹% افزایش یافت.",
+      "فشار صعودی بر بازدهی‌ها ناشی از داده‌های تورمی پایدار است که سیاست پولی را بر شرایط انقباضی مالی متمرکز نگه می‌دارد. تورم PCE ماه نوامبر به ۳.۸% رسید که بالاتر از پیش‌بینی ۳.۷% بود، در حالی که PCE هسته از ۳.۳% به ۳.۴% شتاب گرفت. فدرال رزرو در آخرین نشست سال خود، محدوده هدف خود را به ۴.۰%–۴.۲۵% افزایش داد و پیش‌بینی کرد که حداقل دو افزایش نرخ بهره دیگر در سال ۲۰۲۷ رخ خواهد داد.",
+      "انتظارات بازار که در قراردادهای رویداد Kalshi قیمت‌گذاری شده است، احتمال بالای انقباض فوری را نشان می‌دهد و احتمال ۸۴.۴% برای افزایش ۲۵ واحد پایه‌ای نرخ بهره در نشست ۲۷ ژانویه ۲۰۲۷، همراه با احتمال ۶۱.۷% برای افزایش ۲۵ واحد پایه‌ای دیگر در ۱۷ مارس ۲۰۲۷ در نظر می‌گیرد. شاخص دلار آمریکا (DXY) در ۲۹ دسامبر ۲۰۲۶ به ۱۰۶.۸۱ رسید، در حالی که EUR/USD به ۱.۰۶۶۲ کاهش یافت."
+     ]
+    },
+    {
+     "h": "چارچوب نظری: تفاوت نرخ بهره واقعی و اورشوتینگ نرخ ارز",
+     "t": [
+      "پایه نظری نوسانات نرخ ارز در طول تغییرات سایست‌گذاری بانک مرکزی بر مدل اورشوتینگ (پیش‌افتادگی) ارائه شده توسط اقتصاددان، Rudi Dornbusch، استوار است. این مدل فرض می‌کند که قیمت کالاها در کوتاه‌مدت به آرامی تعدیل می‌شود، در حالی که قیمت ارزها منعطف است. تعادل بازار دارایی از طریق برابری غیرپوششی نرخ بهره تحت انتظارات عقلایی حفظ می‌شود.",
+      "از آنجا که بازارهای کالا با وقفه نسبت به بازارهای مالی تسویه می‌شوند، تغییر ناگهانی در سیاست پولی باعث می‌شود نرخ ارز نقدی بیش از تعادل بلندمدت خود تعدیل شود. این اورشوتینگ اولیه باعث ایجاد یک برگشت متقابل پیش‌بینی‌شده در مسیر آینده ارز می‌شود و مزیت بازدهی ارز با نرخ بهره بالاتر را در برابر زیان‌های سرمایه‌ای متقابل متعادل می‌کند.",
+      "برای تحلیل روندهای پایدار نرخ ارز، تغییرات نرخ اسمی کوتاه‌مدت باید همراه با دینامیک تورم بلندمدت ارزیابی شوند. تحقیقات اقتصادسنجی کلان نشان می‌دهد که تفاوت نرخ بهره بلندمدت طبق فرضیه فیشر توسط انتظارات تورمی بلندمدت هدایت می‌شود و با تفاوت‌های تورمی هم‌انباشته می‌شود تا یک تفاوت نرخ بهره واقعی بلندمدت مانا را تشکیل دهد."
+     ]
+    },
+    {
+     "h": "آنچه ادبیات آکادمیک فاش می‌کند: بنیادهای کلان و رژیم‌های سیاست‌گذاری",
+     "t": [
+      "در حالی که مدل‌های سنتی برابری غیرپوششی نرخ بهره را فرض می‌کنند، تحقیقات تجربی نشان می‌دهد که شرایط برابری در رژیم‌های پولی تاریخی متفاوت است. متطالعه‌ای با استفاده از محدودیتهای علامت نشان داد که اورشوتینگ تأخیری عمدتاً پدیده‌ای مربوط به دهه ۱۹۸۰ در زمان ریاست Paul Volcker بر فدرال رزرو بوده است. برابری غیرپوششی نرخ بهره در دوران Volcker برقرار نبود، اما در دوران پس از Volcker تمایل به برقرار بودن داشت، که نشان می‌دهد ساختارهای سیاست‌گذاری بانک مرکزی تداوم نرخ ارز را تغییر می‌دهند.",
+      "علاوه بر نرخ‌های بهره ارزیابی‌شده، صرف نقدینگی ساختاری تأثیر قوی بر ارزش‌گذاری ارزها می‌گذارد. مطالعه‌ای نشان داد که بازده نقدینگی اوراق قرضه دولتی، ترکیب شده با بنیادهای کلان استاندارد، موفق به توضیح تحرکات نرخ اسمی ارز در میان ارزهای G10 می‌شود.",
+      "شواهد تجربی بلندمدت نیز تأیید می‌کنند که عوامل بنیادی وزن‌های ثابتی را در طول زمان حفظ نمی‌کنند. مطالعه‌ای با بررسی داده‌های مارک آلمان و دلار آمریکا هیچ رابطه تعادلی بلندمدت پایداری را در زیردوره‌ها از زمان فروپاشی سیستم برتون وودز یافت نکرد. در عوض، متغیرهای بنیادی با ضریب‌های متغیر با زمان وارد رابطه نرخ ارز می‌شوند و به عنوان یک مکانیسم تصحیح خطا عمل می‌کنند که تأثیر ساختاری آنها در رژیم‌های مختلف تغییر می‌کند.",
+      "بینش‌های تجربی اضافی ابعاد نهادی و ریسک دم (Tail Risk) را برجسته می‌کنند. مطالعه‌ای در مورد نرخ‌های ارز منطقه یورو نشان داد که عدم توازن نرخ واقعی ارز در داخل منطقه یورو کوچک‌تر از خارج آن است، اگرچه پایدارتر است و این پایداری پس از سال ۲۰۰۹ با بهبود کیفیت نهادی کاهش یافته است. علاوه بر این، مطالعه‌ای ثابت کرد که ریسک‌های ناگهانی متغیر با زمان و مواجهه کشورها، صرف ریسک اختیارات معامله ارز و بازدهی اضافی پایدار کری ترید را توضیح می‌دهند."
+     ]
+    },
+    {
+     "h": "نحوه ساخت ماتریس تفاوت بازده واقعی برای جفت‌ارزهای اصلی",
+     "t": [
+      "ماتریس تفاوت بازده واقعی، بازدهی نرخ بهره تعدیل‌شده با تورم بازارهای اوراق قرضه دولتی را برای تعیین قدرت بنیادی ارز مقایسه می‌کند. معامله‌گران به جای اتکا به اهداف اسمی بانک مرکزی، بازده واقعی خالص در دسترس سرمایه را در هر حوزه اقتصادی اندازه‌گیری می‌کنند.",
+      "گام ۱: دریافت بازده شاخص ۱۰ ساله اوراق قرضه دولتی برای هر دو کشور موجود در جفت‌ارز از داده‌های زنده بازار.",
+      "گام ۲: کسر کردن جدیدترین شاخص تورم سالانه، مانند شاخص قیمت هزینه‌های مصرف شخصی (PCE)، از بازده اسمی ۱۰ ساله برای به دست آوردن بازده واقعی پایه برای هر ارز.",
+      "گام ۳: کسر کردن بازده واقعی خارجی از بازده واقعی داخلی برای محاسبه تفاوت خالص نرخ بهره واقعی.",
+      "گام ۴: رصد احتمالات سیاست‌گذاری ضمنی بازار برای نشست‌های آتی بانک مرکزی جهت ارزیابی اینکه آیا احتمال گسترش یا کاهش شکاف بازده واقعی در افق معاملاتی وجود دارد یا خیر."
+     ]
+    },
+    {
+     "h": "مثال عملی: ارزش‌گذاری مدل و تنظیم ریسک روی EUR/USD در بازدهی‌های بالای آمریکا",
+     "t": [
+      "برای محاسبه پروکسی بازده واقعی پایه آمریکا، نرخ بسته شدن بازده اوراق ۱۰ ساله خزانه داری آمریکا یعنی ۵.۰۶۴% در ۲۹ دسامبر ۲۰۲۶ را در نظر گرفته و نرخ تورم PCE ماه نوامبر یعنی ۳.۸% را از آن کسر می‌کنیم. این تفریق یک پروکسی بازده واقعی ۱.۲۶۴% برای آمریکا به دست می‌دهد.",
+      "سپس ساختار منحنی بازده آمریکا را با محاسبه اسپرد سررسید بین اوراق خزانه داری بلندمدت و کوتاه‌مدت بررسی می‌کنیم. کسر کردن بازده اوراق ۲ ساله خزانه داری یعنی ۴.۸۷۰۳% از بازده اوراق ۳۰ ساله خزانه داری یعنی ۵.۴۷۳۹%، منجر به یک اسپرد بازده مثبت ۰.۶۰۳۶ واحد درصدی می‌شود.",
+      "برای مدیریت ریسک اجرا، یک حساب معاملاتی فرض منطقی ۱۰۰,۰۰۰ USD با حداکثر پارامتر ریسک تنظیم‌شده روی ۱.۰% در هر موقعیت را در نظر بگیرید. ضرب ۱۰۰,۰۰۰ USD در ۱.۰% حداکثر مجاز ریسک مالی ۱,۰۰۰ USD را تعیین می‌کند.",
+      "تقسیم ۱,۰۰۰ USD حد مجاز ریسک بر فاصله حد زیان ۰.۰۱۰ logic USD، حجم موقعیت محاسباتی ۱۰۰,۰۰۰ واحد از EUR/USD را نتیجه می‌دهد."
+     ]
+    },
+    {
+     "h": "پروتکل‌های اجرا در اطراف رویدادهای مهم بانک مرکزی",
+     "t": [
+      "اجرای معاملات در طول رویدادهای سیاست‌گذاری با تأثیر بالا نیازمند ایجاد تعادل بین مدل‌های کمی بازده واقعی و کنترل‌های شدید ریسک است. صورت‌جلسات بانک مرکزی و تصمیمات نرخ بهره می‌توانند جهش‌های ناگهانی در نوسانات ایجاد کنند که موقتاً قیمت‌های بازار را از بنیادهای اصلی جدا می‌کند.",
+      "احتمالات ضمنی بازار در کوتاه‌مدت را قبل از انتشار اخبار بانک مرکزی رصد کنید. تغییرات ناگهانی در انتظارات افزایش نرخ بهره می‌تواند تفاوت‌های نرخ بهره را قبل از تثبیت کامل بازده اوراق قرضه تغییر دهد.",
+      "از ایجاد موقعیت‌های جدید بر اساس اسپرد بازده دقیقاً قبل از انتشار صورت‌جلسات مهم سیاست پولی، بدون در نظر گرفتن اسپرد نقدینگی و لغزش قیمت (Slippage) احتمالی خودداری کنید."
+     ]
+    }
+   ],
+   "checklist": [
+    "تفاوت بازده اسمی ۱۰ ساله اوراق قرضه دولتی را بین جفت‌ارزهای هدف قبل از انتشارات مهم بانک مرکزی محاسبه کنید.",
+    "معیارهای تورم فعلی PCE یا CPI را از بازده اسمی کسر کنید تا تفاوت خالص نرخ واقعی تعیین شود.",
+    "احتمالات افزایش نرخ بهره ضمنی بازار را از معاملات آتی سیاست‌گذاری یا بازارهای رویداد بررسی کنید تا تغییرات رژیم آتی را شناسایی کنید.",
+    "حجم دقیق موقعیت را بر اساس حدود ریسک حساب و فواصل حد زیان ابطال فنی قبل از ورود به بازار محاسبه کنید."
+   ],
+   "mistakes": [
+    "معامله بر اساس تفاوت نرخ اسمی بدون کسر تورم، که بازدهی واقعی را پنهان می‌کند و منجر به سیگنال‌های روند کاذب می‌شود.",
+    "فرض اینکه برابری غیرپوششی نرخ بهره به طور مداوم برقرار است.",
+    "نادیده گرفتن بازده نقدینگی اوراق قرضه دولتی.",
+    "عدم تعدیل حجم موقعیت در طول پنجره‌های ریسک رویداد با نوسان بالا، که خطر افت سرمایه (Drawdown) بزرگتر را در طول جهش‌های اورشوتینگ نرخ ارز به همراه دارد."
+   ],
+   "terms": [
+    [
+     "Exchange Rate Overshooting",
+     "یک مفهوم نظری که در آن تعدیلات اولیه کوتاه‌مدت نرخ ارز به تغییرات متغیرهای برون‌زا، به دلیل چسبندگی قیمت کالاها، از سطوح تعادل بلندمدت فراتر می‌رود."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مامەڵەکردن بە جیاوازییەکانی نرخی سوودی ڕاستەقینە و تێپەڕاندنی نرخی دراو لە ڕژێمە توندەکانی بانکی ناوەندیدا",
+   "dek": "فێر ببە کە چۆن کەلێنی قازانجی ڕاستەقینەی کورتخایەن و چاوەڕوانییەکانی سیاسەتی بانکی ناوەندی ڕەوتی دراوەکان ئاڕاستە دەکەن، بە پشتبەستن بە توێژینەوەکانی نرخی ئاڵوگۆڕ و تەکنیکەکانی مۆدێلکردنی مەترسی.",
+   "sections": [
+    {
+     "h": "کۆنتێکستی بازاڕ: بەرزبوونەوەی قازانج، بەهێزبوونی DXY، و چاوەڕوانی بۆ تۆماری کۆبوونەوەکانی FOMC",
+     "t": [
+      "پێش بڵاوکردنەوەی تۆماری کۆبوونەوەی کانوونی یەکەمی یەدەگی فیدراڵی، قازانجی پێوەرەکانی داهاتی جێگیر لە سەرجەم ماوەکانی پێگەیشتندا فراوانتر بووە. قازانجی 10 ساڵەی گەنجینەی ئۆتۆمبێلی ئەمریکی لە 29ی کانوونی یەکەمی 2026 گەیشتە داخرانی ڕۆژانەی 5.064%، و لە 30ی کانوونی یەکەمی 2026 زیاتر بەرەو سەرەوە چوو بۆ 5.0785%. لە هەمان کاتدا، قازانجی بەڵگەنامەی 2 ساڵەی گەنجینە لەسەر 4.8703% وەستا و قازانجی بەڵگەنامەی 30 ساڵەی گەنجینە بەرزبۆوە بۆ 5.4739%.",
+      "پەستانی بەرەو سەرەوە لەسەر قازانجەکان لە داتاکانی هەڵاوسانی بەردەوامەوە سەرچاوە دەگرێت کە سیاسەتی نەقدی دەهێڵێتەوە سەر مەرجە داراییە توندەکان. هەڵاوسانی PCEی تشرینی دووەم گەیشتە 3.8%، لە سەرووی خەمڵاندنی 3.7%، لە کاتێکدا PCEی ناوکی لە 3.3% بەرزبۆوە بۆ 3.4%. لە دوایین کۆبوونەوەی ساڵدا، یەدەگی فیدراڵی مەودای ئامانجی خۆی بەرزکردەوە بۆ 4.0%–4.25% و پێشبینی کرد کە لانی کەم دوو بەرزکردنەوەی دیکەی نرخ لە ساڵی 2027دا ڕوودەدەن.",
+      "چاوەڕوانییەکانی بازاڕ لە گریمانەکانی ڕووداوی Kalshi ئەگەری بەرزی توندکردنەوەی دەستبەجێ نیشان دەدەن، ئەگەری 84.4% دەدەن بە بەرزکردنەوەی نرخ بەڕێژەی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027، لەگەڵ ئەگەری 61.7% بۆ بەرزکردنەوەیەکی دیکەی 25 خاڵی بنەڕەتی لە 17ی ئازاری 2027. پێوەری دۆلاری ئەمریکی لە 29ی کانوونی یەکەمی 2026 گەیشتە 106.81، لە کاتێکدا EUR/USD دابەزی بۆ 1.0662."
+     ]
+    },
+    {
+     "h": "چوارچێوەی تیۆری: جیاوازییەکانی نرخی سوودی ڕاستەقینە و تێپەڕاندنی نرخی ئاڵوگۆڕ",
+     "t": [
+      "بنەمای تیۆری بۆ هەڵبەزودابەزی نرخی ئاڵوگۆڕ لە کاتی گۆڕانکارییەکانی سیاسەتی بانکی ناوەندیدا دەگەڕێتەوە بۆ مۆدێلی تێپەڕاندن (overshooting) کە لەلایەن ئابووریناس Rudi Dornbusch پێشکەش کراوە. مۆدێلەکە وادادەنێت کە نرخەکانی کەلوپەل لە کورتخایەندا بە هێواشی هاوسەنگ دەبن، لە کاتێکدا نرخەکانی دراو نەرم و گۆڕاون. هاوسەنگی بازاڕی دارایی لە ڕێگەی هاوسەنگی نرخی سوودی داپۆشراو لە ژێر چاوەڕوانییە ژیرانەکاندا دەپارێزرێت.",
+      "چونکە بازاڕەکانی کەلوپەل بە دواکەوتنێکەوە بەراورد بە بازاڕە داراییەکان پاکدەبنەوە، گۆڕانکارییەکی لەناکاوی سیاسەتی نەقدی دەبێتە هۆی ئەوەی نرخی ئاڵوگۆڕی دەستبەجێ زیاتر لە هاوسەنگی درێژخایەنی خۆی تێپەڕێنێت. ئەم تێپەڕاندنە سەرەتاییە پێچەوانەبوونەوەیەکی چاوەڕوانکراو لە داهاتووی ڕێڕەوی دراوەکەدا دروست دەکات، کە باڵادەستی قازانجی دراوی سوودی بەرزتر بەرامبەر زیانەکانی سەرمایەی چاوەڕوانکراو هاوسەنگ دەکات.",
+      "بۆ شیکردنەوەی ڕەوتەکانی بەردەوامی نرخی ئاڵوگۆڕ، دەبێت جووڵەکانی نرخی ناوی کورتخایەن لەگەڵ داینامیکی هەڵاوسانی درێژخایەن هەڵبۆسەنگێندرێن. توێژینەوە ئابوورییە ماکرۆییەکان نیشان دەدەن کە جیاوازییەکانی نرخی سوودی درێژخایەن لەلایەن چاوەڕوانییەکانی هەڵاوسانی درێژخایەنەوە ئاڕاستە دەکرێن بەپێی فەرزیەی Fisher، کە لەگەڵ جیاوازییەکانی هەڵاوساندا ئاوێتە دەبن بۆ پێکهێنانی جیاوازییەکی نرخی سوودی ڕاستەقینەی درێژخایەنی جێگیر."
+     ]
+    },
+    {
+     "h": "ئەوەی ئەدەبیاتی ئەکادیمی ئاشکرای دەکات: بنەما ماکرۆییەکان و ڕژێمەکانی سیاسەت",
+     "t": [
+      "لە کاتێکدا مۆدێلە نەریتییەکان وادادەنێن کە هاوسەنگی نرخی سوودی داپۆشراو بەردەوامە، توێژینەوە سەلمێنراوەکان ئاشکرای دەکەن کە مەرجەکانی هاوسەنگی لە سەرجەم ڕژێمە نەقدییە مێژووییەکاندا جیاوازن. توێژینەوەیەک بە بەکارهێنانی کۆتوبەندەکانی نیشانە سەلماندی کە تێپەڕاندنی دواکەوتوو بەپلەی یەکەم دیاردەیەکی ساڵانی 1980 بوو لەسەر دەستی سەرۆکی Fed بەناوە لە Paul Volcker. هاوسەنگی نرخی سوودی داپۆشراو لە سەردەمی Volckerدا جێبەجێ نەبوو بەڵام لە سەردەمی دوای Volckerدا مەیلی بۆ جێبەجێبوون هەبوو، ئەمەش نیشان دەدات کە پێکهاتەکانی سیاسەتی بانکی ناوەندی بەردەوامی نرخی ئاڵوگۆڕ دەگۆڕن.",
+      "جگە لە نرخەکانی سیاسەت، پریمیۆمی نەقدینەی پێکهاتەیی کاریگەرییەکی بەهێز لەسەر هەڵسەنگاندنی دراوەکان دادەنێت. توێژینەوەیەک سەلماندی کە قازانجی نەقدینەی بەڵگەنامەکانی حکومەت، لەگەڵ بنەما ماکرۆییە پێوەرییەکان، بە سەرکەوتوویی هۆکاری جووڵەکانی نرخی ئاڵوگۆڕی ناوی لە سەرجەم دراوەکانی G10دا روون دەکاتەوە.",
+      "بەڵگەی سەلمێنراوی درێژخایەن هەروەها پشتڕاستی دەکاتەوە کە فاکتەرە بنەڕەتییەکان قورسایی جێگیر بەپێی کات ناپارێزن. توێژینەوەیەک کە پشکنینی بۆ داتاکانی مارکی ئەڵمانی و دۆلاری ئەمریکی کردووە، هیچ پەیوەندییەکی هاوسەنگی درێژخایەنی جێگیری لە سەرجەم ژێر-ماوەکاندا نەدۆزیوەتەوە لە دوای هەڵوەشاندنەوەی Bretton Woods. لە умеدا، گۆڕاوە بنەڕەتییەکان دەکەونە ناو پەیوەندی نرخی ئاڵوگۆڕ بە هاوکۆلکەی گۆڕاو بەپێی کات، وەک میوانیزمێکی ڕاستکردنەوەی هەڵە کاردەکەن کە کاریگەری پێکهاتەییان لە سەرجەم ڕژێمەکاندا دەگۆڕێت.",
+      "تێگەیشتنی سەلمێنراوی زیاتر ڕەهەندەکانی دامەزراوەیی و مەترسییەکانی کەم-ئەگەر دەخەنەڕوو. توێژینەوەیەک لەسەر نرخەکانی ئاڵوگۆڕی ناوچەی یۆرۆ نیشانی دا کە لادانی نرخی ئاڵوگۆڕی ڕاستەقینە لە ناوەوەی ناوچەی یۆرۆ بچووکترە لە دەرەوەی، ئەگەرچی بەردەوامترە، بەڵام بەردەوامییەکە لە دوای ساڵی 2009 دابەزیووە بەهۆی باشتربوونی کیفیت دامەزراوەیی. سەرەڕای ئەمەش، توێژینەوەیەک سەلماندی کە مەترسییەکانی ک کارەساتی گۆڕاو بەپێی کات و بەرکەوتەکانی وڵاتان هۆکارن بۆ پریمیۆمی مەترسی بژارەی دراو و گەڕانەوەی زێدەی بەردەوامی مامەڵەی کەری (carry trade)."
+     ]
+    },
+    {
+     "h": "چۆنیەتی دروستکردنی ماتریسی جیاوازی قازانجی ڕاستەقینە بۆ جووتە سەرەکییەکانی FX",
+     "t": [
+      "ماتریسی جیاوازی قازانجی ڕاستەقینە گەڕانەوەی نرخی سوودی دەستکاری کرا بە هەڵاوسانی بازاڕەکانی بەڵگەنامەی حکومی بەراورد دەکات بۆ دیاریکردنی بەهێزی بنەڕەتی دراو. لەبری پشتبەستن بە ئامانجە ناوییەکانی بانکی ناوەندی، مامەڵەکاران پوختەی گەڕانەوەی ڕاستەقینەی بەردەست بۆ سەرمایە لە هەر دەسەڵاتێکی ئابووریدا دەپێون.",
+      "هەنگاوی 1: بەدەستهێنانی قازانجی پێوەری 10 ساڵەی بەڵگەنامەی حکومی بۆ هەردوو وڵاتی جووتی دراوەکە لە داتاکانی ڕاستەوخۆی بازاڕەوە.",
+      "هەنگاوی 2: پاش لێدەرکردنی دوایین پێوەری هەڵاوسانی ساڵانە، وەک پێوەری نرخەکانی خەرجییەکانی بەکاربردنی کەسی (PCE)، لە قازانجی ناوی 10 ساڵە بۆ دەرهێنانی قازانجی ڕاستەقینەی بنەڕەتی بۆ هەر دراوێک.",
+      "هەنگاوی 3: پاش لێدەرکردنی قازانجی ڕاستەقینەی دەرەکی لە قازانجی ڕاستەقینەی ناوخۆیی بۆ هەژمارکردنی پوختەی جیاوازی نرخی سوودی ڕاستەقینە.",
+      "هەنگاوی 4: بەدواداچوون بۆ ئەگەری سیاسەتە شاراوەکانی بازاڕ بۆ کۆبوونەوەکانی داهاتووی بانکی ناوەندی بۆ هەڵسەنگاندنی ئەوەی ئایا کەلێنی قازانجی ڕاستەقینە ڕەنگە فراوانتر یان بەرتەسکتر ببێتەوە لە ماوەی ئاسۆی مامەڵەکردندا."
+     ]
+    },
+    {
+     "h": "نموونەی ئەنجامدراو: هەڵسەنگاندنی مۆدێل و ڕێکخستنی مەترسی لەسەر EUR/USD لە قازانجی بەرزی ئەمریکادا",
+     "t": [
+      "بۆ هەژمارکردنی وەکالەتی قازانجی ڕاستەقینەی بنەڕەتی ئەمریکا، داخرانی قازانجی 10 ساڵەی گەنجینەی ئەمریکا لە 5.064% لە 29ی کانوونی یەکەمی 2026 وەردەگرین، و پاش لێدەرکردنی نرخی هەڵاوسانی PCEی تشرینی دووەم کە 3.8% بوو. ئەم لێدەرکردنە وەکالەتی قازانجی ڕاستەقینەی ئەمریکا بە ڕێژەی 1.264% ئەنجام دەدات.",
+      "دواتر پشکنین بۆ پێکهاتەی کەڤی قازانجی ئەمریکا دەکەین بە هەژمارکردنی جیاوازی ماوە لە نێوان پابەندبوونی گەنجینەی درێژخایەن و کورتخایەن. پاش لێدەرکردنی قازانجی بەڵگەنامەی 2 ساڵەی گەنجینە کە 4.8703% بوو لە قازانجی بەڵگەنامەی 30 ساڵەی گەنجینە کە 5.4739% بوو، جیاوازییەکی قازانجی ئەرێنی بەڕێژەی 0.6036 خاڵی سەدی بەدەست دێت.",
+      "بۆ بەڕێوەبردنی مەترسی جێبەجێکردن، وادابنێ ئەژمێرێکی مامەڵەکردنی گریمانەیی 100,000 USD هەیە لەگەڵ زۆرترین پارامەتری مەترسی کە دیاریکراوە بە 1.0% بۆ هەر پۆزیشنێک. جاربڵاوکردنەوەی 100,000 USD بە 1.0% بڕی ڕێگەپێدراوی مەترسی دارایی زۆرترین بە 1,000 USD دیاری دەکات.",
+      "دابەشکردنی 1,000 USD بڕی مەترسی ڕێگەپێدراو بەسەر دووری stop لە 0.0100 USD قەبارەی پۆزیشنی هەژمارکراو بە 100,000 یەکە لە EUR/USD بەرهەم دەهێنێت."
+     ]
+    },
+    {
+     "h": "پڕۆتۆکۆڵەکانی جێبەجێکردن لە دەوری ڕووداوە کاریگەرەکانی بانکی ناوەندی",
+     "t": [
+      "جێبەجێکردنی مامەڵەکان لە کاتی ڕووداوەکانی سیاسەتی بەرچاو پێویستی بە هاوسەنگکردنی مۆدێلە چەندایەتییەکانی قازانجی ڕاستەقینە هەیە لەگەڵ کۆنتڕۆڵی توندی مەترسی. تۆماری کۆبوونەوەکانی بانکی ناوەندی و بڕیارەکانی نرخی سوود دەتوانن بازی لەناکاوی هەڵبەزودابەز دروست بکەن کە بە کاتی نرخەکانی بازاڕ لە بنەما ژێرخانییەکان دادەبڕن.",
+      "چاودێری ئەگەری کورتخایەنی شاراوەی بازاڕ بکە پێش بڵاوکراوەکانی بانکی ناوەندی. گۆڕانکاریی لەناکاوی چاوەڕوانییەکانی بەرزکردنەوەی نرخ دەتوانێت جیاوازییەکانی نرخی سوود بگۆڕێت پێش ئەوەی قازانجی بەڵگەنامەکان بە تەواوی یەکلا ببنەوە.",
+      "دووربکەوەرەوە لە دەستپێکردنی پۆزیشنی نوێی جیاوازی قازانج ڕاستەوخۆ پێش تۆماری سیاسەتی نەقدی سەرەکی بەبێ لەبەرچاوگرتنی جیاوازییەکانی نەقدینە و خلیسکی ئەگەری."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەژمارکردنی جیاوازییەکانی قازانجی ناوی بەڵگەنامەی حکومی 10 ساڵە لە نێوان جووتە دراوە ئامانجەکان پێش بڵاوکراوە سەرەکییەکانی بانکی ناوەندی.",
+    "پاش لێدەرکردنی پێوەرەکانی هەڵاوسانی ئێستای PCE یان CPI لە قازانجە ناوییەکان بۆ دیاریکردنی پوختەی جیاوازییەکانی نرخی ڕاستەقینە.",
+    "پشکنینی ئەگەری شاراوەی بەرزکردنەوەی نرخی ئاڵوگۆڕ لە داهاتووەکانی سیاسەت یان بازاڕەکانی ڕووداو بۆ نیشانەکردنی گۆڕانکارییەکانی ڕژێمی داهاتوو.",
+    "دیاریکردنی قەبارەی وردی پۆزیشن بەپێی سنوورەکانی مەترسی ئەژمێر و دوورییەکانی stopی پەکخستنی تەکنیکی پێش چوونە ناو بازاڕ."
+   ],
+   "mistakes": [
+    "مامەڵەکردن بە جیاوازییەکانی نرخی ناوی بەبێ لێدەرکردنی هەڵاوسان، کە گەڕانەوەی قازانجی ڕاستەقینە دەشارێتەوە و دەبێتە هۆی نیشانەی ناڕاستی ڕەوت.",
+    "وەهادانان کە هاوسەنگی نرخی سوودی داپۆشراو بە بەردەوامی جێبەجێ دەبێت.",
+    "پشتگوێخستنی قازانجی نەقدینەی بەڵگەنامەی حکومی.",
+    "شکستهێنان لە دەستکاری کردنی قەبارەی پۆزیشن لە ماوەی پەنجەرەی مەترسی ڕووداوی هەڵبەزودابەزی بەرزدا، کە مەترسی دابەزینی گەورەتر دروست دەکات لە کاتی بازی تێپەڕاندنی نرخی ئاڵوگۆڕدا."
+   ],
+   "terms": [
+    [
+     "تێپەڕاندنی نرخی ئاڵوگۆڕ (Exchange Rate Overshooting)",
+     "مەفهومێکی تیۆرییە کە تێیدا دەستکارییەکانی نرخی ئاڵوگۆڕی کورتخایەنی سەرەتایی بۆ گۆڕانکارییەکانی گۆڕاوی دەرەکی زیاترە لە ئاستەکانی هاوسەنگی درێژخایەن بەهۆی ڕەقبوونی نرخەکانی کەلوپەل."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-29",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.064 on 2026-12-29; change over 1 day: 0.56%; change over 1 week: 1.08%; change over 1 month: 2.59%; change over 1 year: 22.44%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-30T08:37:46+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Treasury yields edge higher ahead of Fed minutes, as traders weigh a January hike",
+   "url": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-30",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-30T07:49: Treasury yields edge higher ahead of Fed minutes, as traders weigh a January hike. The article's own text: Treasury yields moved higher Wednesday as investors awaited minutes from the Federal Reserve's December meeting. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Treasury yields edged higher Wednesday as investors awaited minutes from the Federal Reserve's December meeting for clues on whether policymakers are set to raise rates again in January. The 10-year U.S. Treasury note yield — the key benchmark for mortgage borrowing, auto loans and credit card debt — was more than 1 basis point higher at 5.0785%. The 2-year Treasury note yield, which is typically more sensitive to short-term Federal Reserve interest rate decisions, was unchanged at 4.8703%. The longer-dated 30-year Treasury note yield, which moves in line with broader geopolitical risks, was up by a basis point at 5.4739%. One basis point is equal to 0.01%, and yields and prices move in opposite directions. The moves come after Treasury yields rose during Tuesday's session, with the 10-year and 30-year note yields each closing 2 basis points higher, with the 2-year note yield up almost 1 basis point. The Federal Reserve will release the minutes of its latest Federal Open Market Committee meeting from Dec. 8-9, when it unanimously decided…",
+   "checked": {
+    "at": "2026-12-30T08:38:06+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Treasury yields rise as investors await Fed Minutes",
+   "url": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-29",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-29T09:23: Treasury yields rise as investors await Fed Minutes. The article's own text: Treasury yields rose Tuesday as investors awaited the release of the Federal Reserve's December meeting minutes on Wednesday. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Treasury yields rose on Tuesday as investors awaited the release of the Federal Reserve's December meeting minutes on Wednesday. The benchmark 10-year Treasury note yield gained more than 2 basis points, advancing to 5.064%. The 30-year Treasury bond yield also added more than 2 basis points to 5.459%, while the 2-year Treasury note yield was less than 1 basis point higher at 4.87%. One basis point is equal to 0.01%. Yields and prices move in opposite directions. Last week's November PCE inflation came in at 3.8%, above the 3.7% forecast, while core PCE accelerated to 3.4% from 3.3%, which will keep the focus on tighter Federal Reserve monetary policy. On Wednesday, markets will watch for the release of minutes from the Fed's December meeting to assess how much rates could increase by in 2027. At its final meeting of the year, the central bank hiked its benchmark fed funds overnight lending rate to 4.0%–4.25% to try to bring inflation closer to its 2% target. The Fed indicated that at least two more hikes will follow in 2027.…",
+   "checked": {
+    "at": "2026-12-30T08:38:06+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-29",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.81 on 2026-12-29; change over 1 day: 0.39%; change over 1 week: 0.61%; change over 1 month: 2.69%; change over 1 year: 8.97%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-30T08:37:45+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-29",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0662 on 2026-12-29; change over 1 day: -0.14%; change over 1 week: -0.42%; change over 1 month: -2.69%; change over 1 year: -8.59%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-30T08:37:46+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-30",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 84.4, \"hold\": 13.2, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 61.7, \"hold\": 33.0, \"cut 25bp\": 3.3}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-30T08:38:06+00:00",
+    "status": 429
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Overshooting model",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Overshooting_model",
+   "date": "2026-10-17",
+   "excerpt": "The overshooting model, or the exchange rate overshoot hypothesis, first developed by economist Rudi Dornbusch, is a theoretical explanation for high levels of exchange rate volatility. The key features of the model include the assumptions that goods' prices are sticky, or slow to change, in the short run, but the prices of currencies are flexible, that arbitrage in asset markets holds, via the uncovered interest parity equation, and that expectations of exchange rate changes are \"consistent\": that is, rational. The most important insight of the model is that adjustment lags in some parts of the economy can induce compensating volatility in others; specifically, when an exogenous variable changes, the short-term effect on the exchange rate can be greater than the long-run effect, so in the short term, the exchange rate overshoots its new equilibrium long-term value.",
+   "checked": {
+    "at": "2026-12-30T08:38:07+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Expectations and Exchange Rate Dynamics",
+   "url": "https://doi.org/10.1086/260506",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Rudiger W. Dornbusch"
+   ],
+   "date": "1976",
+   "cited_by": 5920,
+   "excerpt": "The paper develops a theory of exchange rate movements under perfect capital mobility, a slow adjustment of goods markets relative to asset markets, and consistent expectations. The perfect foresight path is derived and it is shown that along that along that path a monetary expansion causes the exchange rate to depreciate. An initial overshooting of exchange rates is shown to derive from differential adjustment speed of markets. The magnitude and persistence of the overshooting is developed in terms of the structural parameters of the model. To the extent that output responds to a monetary expansion in the short run, this acts a a dampening effect on exchange depreciation and may, in fact, lead to an increase in interest rates.",
+   "checked": {
+    "at": "2026-12-30T08:38:07+00:00",
+    "status": 302
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Effects of Monetary Policy on the US Dollar/UK Pound Exchange Rate. Is There a “Delayed Overshooting Puzzle”?",
+   "url": "https://doi.org/10.1111/j.1467-9396.2012.01033.x",
+   "publisher": "Review of International Economics",
+   "authors": [
+    "Reinhold Heinlein",
+    "Hans‐Martin Krolzig"
+   ],
+   "date": "2012",
+   "cited_by": 33,
+   "excerpt": "The determination of the US dollar/UK pound sterling exchange rate is studied in a small symmetric macroeconometric model including UK–US differentials in inflation, output gap, and short‐ and long‐term interest rates for the four decades since the breakdown of Bretton Woods. The key question addressed is the possible presence of a “delayed overshooting puzzle” in the dynamic reaction of the exchange rate to monetary policy shocks. In contrast to the existing literature, we follow a data‐driven modeling approach combining (i) a vector autoregression (VAR)‐based cointegration analysis with (ii) a graph‐theoretic search for instantaneous causal relations and (iii) an automatic general‐to‐specific approach for the selection of a congruent parsimonious structural vector equilibrium correction model. We find that the long‐run properties of the system are characterized by four cointegration relations and one stochastic trend, which is identified as the long‐term interest rate differential and that appears to be driven by long‐term inflation expectations as in the Fisher hypothesis. It cointegrates with the inflation differential to a stationary “real” long‐term rate differential and also drives the exchange rate. The short‐run dynamics are characterized by a direct link from the short‐term to the long‐term interest rate differential. Jumps in the exchange rate after short‐term…",
+   "checked": {
+    "at": "2026-12-30T08:38:11+00:00",
+    "status": 302
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Delayed Overshooting: Is It an ’80s Puzzle?",
+   "url": "https://doi.org/10.1086/693372",
+   "publisher": "Journal of Political Economy",
+   "authors": [
+    "Seong‐Hoon Kim",
+    "Seongman Moon",
+    "Carlos Velasco"
+   ],
+   "date": "2017",
+   "cited_by": 71,
+   "excerpt": "We reinvestigate the delayed overshooting puzzle. Using a method of sign restrictions, we find that delayed overshooting is primarily a phenomenon of the 1980s when the Fed was under the chairmanship of Paul Volcker. Related findings are as follows: (1) Uncovered interest parity fails to hold during the Volcker era and tends to hold during the post-Volcker era; (2) US monetary policy shocks have substantial impacts on exchange rate variations but misleadingly appear to have small impacts when monetary policy regimes are pooled. In brief, we confirm Dornbusch’s overshooting hypothesis.",
+   "checked": {
+    "at": "2026-12-30T08:38:11+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Liquidity and Exchange Rates: An Empirical Investigation",
+   "url": "https://doi.org/10.1093/restud/rdac072",
+   "publisher": "The Review of Economic Studies",
+   "authors": [
+    "Charles Engel",
+    "Steve Pak Yeung Wu"
+   ],
+   "date": "2022",
+   "cited_by": 109,
+   "excerpt": "We find strong empirical evidence that the liquidity yield on government bonds in combination with standard economic fundamentals can well account for nominal exchange rate movements. We find impressive evidence that changes in the liquidity yield are significant in explaining exchange rate changes for all the G10 countries, and we stress that the US dollar is not special in this relationship. We show how these relationships arise out of a canonical two-country New Keynesian model with liquidity returns. Additionally, we find a role for sovereign default risk and currency swap market frictions.",
+   "checked": {
+    "at": "2026-12-30T08:38:07+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "The dollar-euro exchange rate and macroeconomic fundamentals: a time-varying coefficient approach",
+   "url": "https://doi.org/10.1007/s10290-010-0074-6",
+   "publisher": "Review of World Economics",
+   "authors": [
+    "Joscha Beckmann",
+    "Ansgar Hubertus Belke",
+    "Michael Kühl"
+   ],
+   "date": "2010",
+   "cited_by": 79,
+   "excerpt": "This paper investigates the temporal stability of the relationship between the Deutschmark/US dollar exchange rate and macroeconomic fundamentals. We use monthly data from 1975:01 to 2007:12. Applying a novel time-varying coefficient estimation approach, we come up with some interesting properties of our empirical model. Firstly, there is no stable long-run equilibrium relationship among fundamentals and exchange rates, since the breakdown of Bretton Woods. Secondly, there are no recurring regimes, i.e. across different regimes, either the coefficient values for the same fundamentals differ or the significance differs. Thirdly, there is no regime into which no fundamentals enter. Fourthly, the deviations resulting from the stepwise cointegrating relationship act as a significant error-correction mechanism. In other words, we are able to show that fundamentals play an important role in determining the exchange rate, but their impact differs significantly across different subperiods.",
+   "checked": {
+    "at": "2026-12-30T08:38:10+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Rare Disasters and Exchange Rates",
+   "url": "https://doi.org/10.1093/qje/qjv040",
+   "publisher": "The Quarterly Journal of Economics",
+   "authors": [
+    "Emmanuel Farhi",
+    "Xavier Gabaix"
+   ],
+   "date": "2015",
+   "cited_by": 557,
+   "excerpt": "We propose a new model of exchange rates, based on the hypothesis that the possibility of rare but extreme disasters is an important determinant of risk premia in asset markets. The probability of world disasters as well as each country’s exposure to these events is time-varying. This creates joint fluctuations in exchange rates, interest rates, options, and stock markets. The model accounts for a series of major puzzles in exchange rates: excess volatility and exchange rate disconnect, forward premium puzzle and large excess returns of the carry trade, and comovements between stocks and exchange rates. It also makes empirically successful signature predictions regarding the link between exchange rates and telltale signs of disaster risk in currency options.",
+   "checked": {
+    "at": "2026-12-30T08:38:07+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Real Exchange Rate Misalignments in the Euro Area",
+   "url": "https://doi.org/10.1007/s11079-020-09596-1",
+   "publisher": "Open Economies Review",
+   "authors": [
+    "Michael Fidora",
+    "Claire Giordano",
+    "Martin Schmitz"
+   ],
+   "date": "2020",
+   "cited_by": 145,
+   "excerpt": "Building upon a Behavioural Equilibrium Exchange Rate model, estimated at a quarterly frequency since 1999 on a broad sample of 57 countries, this paper assesses both the size and the persistence of real effective exchange rate misalignments of countries that have adopted the euro and of those outside the euro area. The euro area is indeed a poignant example of a currency union in which the nominal exchange rate is irrevocably fixed; the non-euro area economies considered include countries with either flexible or pegged currencies. While misalignments are found to be smaller in the euro area than in the rest of the world, they are also more persistent; however, the persistence in the euro area has decreased after the global financial crisis. Finally, it is found that improvements in the quality of institutions – observed in particular after 2009 within the euro area – reduce the persistence of misalignments.",
+   "checked": {
+    "at": "2026-12-30T08:38:07+00:00",
+    "status": 302
+   },
+   "n": 14
+  }
+ ],
+ "words": 1076,
+ "read_min": 5,
+ "check": {
+  "supported": 22,
+  "partial": 9,
+  "unsupported": 2,
+  "unchecked": 0,
+  "numbers": 1
+ },
+ "models": {
+  "gemini-3.6-flash": 7
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ],
+     [
+      "2026-12-22",
+      106.11
+     ],
+     [
+      "2026-12-23",
+      106.37
+     ],
+     [
+      "2026-12-24",
+      106.06
+     ],
+     [
+      "2026-12-28",
+      106.4
+     ],
+     [
+      "2026-12-29",
+      106.81
+     ]
+    ]
+   },
+   {
+    "id": "EURUSD",
+    "name": "EUR/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-07-06",
+      1.1415
+     ],
+     [
+      "2026-07-07",
+      1.1433
+     ],
+     [
+      "2026-07-08",
+      1.1404
+     ],
+     [
+      "2026-07-09",
+      1.1435
+     ],
+     [
+      "2026-07-10",
+      1.143
+     ],
+     [
+      "2026-07-13",
+      1.1424
+     ],
+     [
+      "2026-07-14",
+      1.1405
+     ],
+     [
+      "2026-07-15",
+      1.1406
+     ],
+     [
+      "2026-07-16",
+      1.1467
+     ],
+     [
+      "2026-07-17",
+      1.1435
+     ],
+     [
+      "2026-07-20",
+      1.1426
+     ],
+     [
+      "2026-07-21",
+      1.1418
+     ],
+     [
+      "2026-07-22",
+      1.1408
+     ],
+     [
+      "2026-07-23",
+      1.1392
+     ],
+     [
+      "2026-07-24",
+      1.1377
+     ],
+     [
+      "2026-07-27",
+      1.1389
+     ],
+     [
+      "2026-07-28",
+      1.1367
+     ],
+     [
+      "2026-07-29",
+      1.138
+     ],
+     [
+      "2026-07-30",
+      1.1476
+     ],
+     [
+      "2026-07-31",
+      1.1485
+     ],
+     [
+      "2026-08-03",
+      1.1535
+     ],
+     [
+      "2026-08-04",
+      1.1515
+     ],
+     [
+      "2026-08-05",
+      1.1554
+     ],
+     [
+      "2026-08-06",
+      1.1542
+     ],
+     [
+      "2026-08-07",
+      1.1535
+     ],
+     [
+      "2026-08-10",
+      1.1555
+     ],
+     [
+      "2026-08-11",
+      1.154
+     ],
+     [
+      "2026-08-12",
+      1.1545
+     ],
+     [
+      "2026-08-13",
+      1.1534
+     ],
+     [
+      "2026-08-14",
+      1.1567
+     ],
+     [
+      "2026-08-17",
+      1.1593
+     ],
+     [
+      "2026-08-18",
+      1.1576
+     ],
+     [
+      "2026-08-19",
+      1.1605
+     ],
+     [
+      "2026-08-20",
+      1.1681
+     ],
+     [
+      "2026-08-21",
+      1.1699
+     ],
+     [
+      "2026-08-24",
+      1.1664
+     ],
+     [
+      "2026-08-25",
+      1.1662
+     ],
+     [
+      "2026-08-26",
+      1.1669
+     ],
+     [
+      "2026-08-27",
+      1.1645
+     ],
+     [
+      "2026-08-28",
+      1.1643
+     ],
+     [
+      "2026-08-31",
+      1.1596
+     ],
+     [
+      "2026-09-01",
+      1.159
+     ],
+     [
+      "2026-09-02",
+      1.1578
+     ],
+     [
+      "2026-09-03",
+      1.1615
+     ],
+     [
+      "2026-09-04",
+      1.1622
+     ],
+     [
+      "2026-09-07",
+      1.1622
+     ],
+     [
+      "2026-09-08",
+      1.1614
+     ],
+     [
+      "2026-09-09",
+      1.1652
+     ],
+     [
+      "2026-09-10",
+      1.1616
+     ],
+     [
+      "2026-09-11",
+      1.1592
+     ],
+     [
+      "2026-09-14",
+      1.1551
+     ],
+     [
+      "2026-09-15",
+      1.1539
+     ],
+     [
+      "2026-09-16",
+      1.1537
+     ],
+     [
+      "2026-09-17",
+      1.1481
+     ],
+     [
+      "2026-09-18",
+      1.146
+     ],
+     [
+      "2026-09-21",
+      1.149
+     ],
+     [
+      "2026-09-22",
+      1.1463
+     ],
+     [
+      "2026-09-23",
+      1.1411
+     ],
+     [
+      "2026-09-24",
+      1.1367
+     ],
+     [
+      "2026-09-25",
+      1.1403
+     ],
+     [
+      "2026-09-28",
+      1.1378
+     ],
+     [
+      "2026-09-29",
+      1.1355
+     ],
+     [
+      "2026-09-30",
+      1.1355
+     ],
+     [
+      "2026-10-01",
+      1.1298
+     ],
+     [
+      "2026-10-02",
+      1.1225
+     ],
+     [
+      "2026-10-05",
+      1.1204
+     ],
+     [
+      "2026-10-06",
+      1.1269
+     ],
+     [
+      "2026-10-07",
+      1.1177
+     ],
+     [
+      "2026-10-08",
+      1.1186
+     ],
+     [
+      "2026-10-09",
+      1.1206
+     ],
+     [
+      "2026-10-12",
+      1.1181
+     ],
+     [
+      "2026-10-13",
+      1.1188
+     ],
+     [
+      "2026-10-14",
+      1.1195
+     ],
+     [
+      "2026-10-15",
+      1.1208
+     ],
+     [
+      "2026-10-16",
+      1.1253
+     ],
+     [
+      "2026-10-19",
+      1.1225
+     ],
+     [
+      "2026-10-20",
+      1.1215
+     ],
+     [
+      "2026-10-21",
+      1.1234
+     ],
+     [
+      "2026-10-22",
+      1.1205
+     ],
+     [
+      "2026-10-23",
+      1.1193
+     ],
+     [
+      "2026-10-26",
+      1.1188
+     ],
+     [
+      "2026-10-27",
+      1.115
+     ],
+     [
+      "2026-10-28",
+      1.1133
+     ],
+     [
+      "2026-10-29",
+      1.113
+     ],
+     [
+      "2026-10-30",
+      1.1172
+     ],
+     [
+      "2026-11-02",
+      1.1216
+     ],
+     [
+      "2026-11-03",
+      1.1179
+     ],
+     [
+      "2026-11-04",
+      1.1267
+     ],
+     [
+      "2026-11-05",
+      1.1224
+     ],
+     [
+      "2026-11-06",
+      1.1165
+     ],
+     [
+      "2026-11-09",
+      1.1193
+     ],
+     [
+      "2026-11-10",
+      1.1214
+     ],
+     [
+      "2026-11-11",
+      1.1127
+     ],
+     [
+      "2026-11-12",
+      1.1081
+     ],
+     [
+      "2026-11-13",
+      1.1052
+     ],
+     [
+      "2026-11-16",
+      1.1014
+     ],
+     [
+      "2026-11-17",
+      1.0989
+     ],
+     [
+      "2026-11-18",
+      1.0968
+     ],
+     [
+      "2026-11-19",
+      1.0992
+     ],
+     [
+      "2026-11-20",
+      1.099
+     ],
+     [
+      "2026-11-23",
+      1.0939
+     ],
+     [
+      "2026-11-24",
+      1.0963
+     ],
+     [
+      "2026-11-25",
+      1.0935
+     ],
+     [
+      "2026-11-26",
+      1.0975
+     ],
+     [
+      "2026-11-27",
+      1.0957
+     ],
+     [
+      "2026-11-30",
+      1.0894
+     ],
+     [
+      "2026-12-01",
+      1.0907
+     ],
+     [
+      "2026-12-02",
+      1.0856
+     ],
+     [
+      "2026-12-03",
+      1.0827
+     ],
+     [
+      "2026-12-04",
+      1.0801
+     ],
+     [
+      "2026-12-07",
+      1.0865
+     ],
+     [
+      "2026-12-08",
+      1.0846
+     ],
+     [
+      "2026-12-09",
+      1.088
+     ],
+     [
+      "2026-12-10",
+      1.0855
+     ],
+     [
+      "2026-12-11",
+      1.082
+     ],
+     [
+      "2026-12-14",
+      1.0754
+     ],
+     [
+      "2026-12-15",
+      1.0733
+     ],
+     [
+      "2026-12-16",
+      1.0704
+     ],
+     [
+      "2026-12-17",
+      1.0711
+     ],
+     [
+      "2026-12-18",
+      1.0704
+     ],
+     [
+      "2026-12-21",
+      1.0707
+     ],
+     [
+      "2026-12-22",
+      1.069
+     ],
+     [
+      "2026-12-23",
+      1.0678
+     ],
+     [
+      "2026-12-24",
+      1.0695
+     ],
+     [
+      "2026-12-28",
+      1.0677
+     ],
+     [
+      "2026-12-29",
+      1.0662
+     ]
+    ]
+   },
+   {
+    "id": "USDJPY",
+    "name": "USD/JPY",
+    "unit": "JPY",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-07-06",
+      162.339
+     ],
+     [
+      "2026-07-07",
+      161.891
+     ],
+     [
+      "2026-07-08",
+      162.487
+     ],
+     [
+      "2026-07-09",
+      162.414
+     ],
+     [
+      "2026-07-10",
+      161.872
+     ],
+     [
+      "2026-07-13",
+      162.141
+     ],
+     [
+      "2026-07-14",
+      162.218
+     ],
+     [
+      "2026-07-15",
+      162.388
+     ],
+     [
+      "2026-07-16",
+      162.196
+     ],
+     [
+      "2026-07-17",
+      162.352
+     ],
+     [
+      "2026-07-20",
+      162.384
+     ],
+     [
+      "2026-07-21",
+      162.743
+     ],
+     [
+      "2026-07-22",
+      163.07
+     ],
+     [
+      "2026-07-23",
+      163.474
+     ],
+     [
+      "2026-07-24",
+      163.822
+     ],
+     [
+      "2026-07-27",
+      163.64
+     ],
+     [
+      "2026-07-28",
+      163.913
+     ],
+     [
+      "2026-07-29",
+      163.682
+     ],
+     [
+      "2026-07-30",
+      162.94
+     ],
+     [
+      "2026-07-31",
+      160.235
+     ],
+     [
+      "2026-08-03",
+      156.68
+     ],
+     [
+      "2026-08-04",
+      157.412
+     ],
+     [
+      "2026-08-05",
+      157.59
+     ],
+     [
+      "2026-08-06",
+      157.832
+     ],
+     [
+      "2026-08-07",
+      158.336
+     ],
+     [
+      "2026-08-10",
+      158.641
+     ],
+     [
+      "2026-08-11",
+      159.203
+     ],
+     [
+      "2026-08-12",
+      159.091
+     ],
+     [
+      "2026-08-13",
+      159.329
+     ],
+     [
+      "2026-08-14",
+      159.013
+     ],
+     [
+      "2026-08-17",
+      159.225
+     ],
+     [
+      "2026-08-18",
+      159.701
+     ],
+     [
+      "2026-08-19",
+      159.087
+     ],
+     [
+      "2026-08-20",
+      158.762
+     ],
+     [
+      "2026-08-21",
+      158.697
+     ],
+     [
+      "2026-08-24",
+      159.122
+     ],
+     [
+      "2026-08-25",
+      159.235
+     ],
+     [
+      "2026-08-26",
+      159.071
+     ],
+     [
+      "2026-08-27",
+      159.39
+     ],
+     [
+      "2026-08-28",
+      159.684
+     ],
+     [
+      "2026-08-31",
+      159.727
+     ],
+     [
+      "2026-09-01",
+      160.164
+     ],
+     [
+      "2026-09-02",
+      159.596
+     ],
+     [
+      "2026-09-03",
+      156.014
+     ],
+     [
+      "2026-09-04",
+      156.247
+     ],
+     [
+      "2026-09-07",
+      154.75
+     ],
+     [
+      "2026-09-08",
+      154.297
+     ],
+     [
+      "2026-09-09",
+      153.27
+     ],
+     [
+      "2026-09-10",
+      154.175
+     ],
+     [
+      "2026-09-11",
+      154.037
+     ],
+     [
+      "2026-09-14",
+      154.549
+     ],
+     [
+      "2026-09-15",
+      155.005
+     ],
+     [
+      "2026-09-16",
+      155.049
+     ],
+     [
+      "2026-09-17",
+      155.692
+     ],
+     [
+      "2026-09-18",
+      157.888
+     ],
+     [
+      "2026-09-21",
+      157.267
+     ],
+     [
+      "2026-09-22",
+      157.175
+     ],
+     [
+      "2026-09-23",
+      157.918
+     ],
+     [
+      "2026-09-24",
+      158.855
+     ],
+     [
+      "2026-09-25",
+      157.59
+     ],
+     [
+      "2026-09-28",
+      156.882
+     ],
+     [
+      "2026-09-29",
+      157.12
+     ],
+     [
+      "2026-09-30",
+      156.997
+     ],
+     [
+      "2026-10-01",
+      157.984
+     ],
+     [
+      "2026-10-02",
+      157.675
+     ],
+     [
+      "2026-10-05",
+      158.229
+     ],
+     [
+      "2026-10-06",
+      158.089
+     ],
+     [
+      "2026-10-07",
+      158.227
+     ],
+     [
+      "2026-10-08",
+      158.278
+     ],
+     [
+      "2026-10-09",
+      158.255
+     ],
+     [
+      "2026-10-12",
+      158.599
+     ],
+     [
+      "2026-10-13",
+      158.125
+     ],
+     [
+      "2026-10-14",
+      158.455
+     ],
+     [
+      "2026-10-15",
+      157.976
+     ],
+     [
+      "2026-10-16",
+      158.02
+     ],
+     [
+      "2026-10-19",
+      158.245
+     ],
+     [
+      "2026-10-20",
+      158.128
+     ],
+     [
+      "2026-10-21",
+      157.878
+     ],
+     [
+      "2026-10-22",
+      157.046
+     ],
+     [
+      "2026-10-23",
+      156.803
+     ],
+     [
+      "2026-10-26",
+      157.445
+     ],
+     [
+      "2026-10-27",
+      157.821
+     ],
+     [
+      "2026-10-28",
+      157.963
+     ],
+     [
+      "2026-10-29",
+      158.059
+     ],
+     [
+      "2026-10-30",
+      157.25
+     ],
+     [
+      "2026-11-02",
+      157.899
+     ],
+     [
+      "2026-11-03",
+      158.288
+     ],
+     [
+      "2026-11-04",
+      158.25
+     ],
+     [
+      "2026-11-05",
+      158.455
+     ],
+     [
+      "2026-11-06",
+      158.325
+     ],
+     [
+      "2026-11-09",
+      157.947
+     ],
+     [
+      "2026-11-10",
+      158.177
+     ],
+     [
+      "2026-11-11",
+      159.234
+     ],
+     [
+      "2026-11-12",
+      159.697
+     ],
+     [
+      "2026-11-13",
+      159.998
+     ],
+     [
+      "2026-11-16",
+      159.597
+     ],
+     [
+      "2026-11-17",
+      159.296
+     ],
+     [
+      "2026-11-18",
+      159.418
+     ],
+     [
+      "2026-11-19",
+      159.971
+     ],
+     [
+      "2026-11-20",
+      158.644
+     ],
+     [
+      "2026-11-23",
+      159.073
+     ],
+     [
+      "2026-11-24",
+      159.071
+     ],
+     [
+      "2026-11-25",
+      159.323
+     ],
+     [
+      "2026-11-26",
+      159.262
+     ],
+     [
+      "2026-11-27",
+      159.542
+     ],
+     [
+      "2026-11-30",
+      159.638
+     ],
+     [
+      "2026-12-01",
+      159.87
+     ],
+     [
+      "2026-12-02",
+      161.358
+     ],
+     [
+      "2026-12-03",
+      160.349
+     ],
+     [
+      "2026-12-04",
+      161.05
+     ],
+     [
+      "2026-12-07",
+      160.433
+     ],
+     [
+      "2026-12-08",
+      160.658
+     ],
+     [
+      "2026-12-09",
+      161.195
+     ],
+     [
+      "2026-12-10",
+      161.198
+     ],
+     [
+      "2026-12-11",
+      161.201
+     ],
+     [
+      "2026-12-14",
+      161.865
+     ],
+     [
+      "2026-12-15",
+      162.042
+     ],
+     [
+      "2026-12-16",
+      162.014
+     ],
+     [
+      "2026-12-17",
+      161.189
+     ],
+     [
+      "2026-12-18",
+      161.5
+     ],
+     [
+      "2026-12-21",
+      161.623
+     ],
+     [
+      "2026-12-22",
+      161.684
+     ],
+     [
+      "2026-12-23",
+      161.763
+     ],
+     [
+      "2026-12-24",
+      161.954
+     ],
+     [
+      "2026-12-28",
+      162.574
+     ],
+     [
+      "2026-12-29",
+      162.793
+     ]
+    ]
+   }
+  ]
+ }
+}
