@@ -1,0 +1,2384 @@
+{
+ "slug": "2026-12-30-treasury-yield-spillovers-and-cross-asset-regimes-in-high-rate-m",
+ "date": "2026-12-30",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-30T21:29:53+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY",
+  "USDJPY",
+  "EURUSD",
+  "GOLD"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-29",
+   "close": 3564.2,
+   "chg_1d": -1.08,
+   "chg_1w": -1.97,
+   "chg_1m": -2.07,
+   "chg_1y": -21.71,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-29",
+   "close": 106.81,
+   "chg_1d": 0.39,
+   "chg_1w": 0.61,
+   "chg_1m": 2.69,
+   "chg_1y": 8.97,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-29",
+   "close": 1.0662,
+   "chg_1d": -0.14,
+   "chg_1w": -0.42,
+   "chg_1m": -2.69,
+   "chg_1y": -8.59,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "USDJPY",
+   "name": "USD/JPY",
+   "group": "fx",
+   "unit": "JPY",
+   "date": "2026-12-29",
+   "close": 162.793,
+   "chg_1d": 0.13,
+   "chg_1w": 0.72,
+   "chg_1m": 2.04,
+   "chg_1y": 3.8,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-29",
+   "close": 5.064,
+   "chg_1d": 0.56,
+   "chg_1w": 1.08,
+   "chg_1m": 2.59,
+   "chg_1y": 22.44,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-28",
+   "close": 5.04,
+   "chg_1m": 0.1,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7,
+     8,
+     9
+    ]
+   ],
+   [
+    [],
+    [
+     10
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   [
+    [
+     13
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     16,
+     17
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     8
+    ],
+    [
+     6
+    ],
+    []
+   ],
+   [
+    [
+     3
+    ],
+    [
+     15
+    ],
+    [
+     9,
+     4
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "tip"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "100000 × 1 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account balance (USD)": 100000.0,
+       "maximum risk limit (%)": 1.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "5.479 - 4.845",
+      "result": "0.634",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "5.064 - 4.845",
+      "result": "0.219",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1000 ÷ 0.0150",
+      "result": "66666.67",
+      "given": {
+       "hypothetical stop loss distance (USD)": 0.015
+      }
+     }
+    ],
+    [
+     {
+      "expr": "3564.2 - 3500.0",
+      "result": "64.2",
+      "given": {
+       "hypothetical stop loss level (USD)": 3500.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "1000 ÷ 64.2",
+      "result": "15.58",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Treasury Yield Spillovers and Cross Asset Regimes in High Rate Markets",
+   "dek": "Understand how sovereign bond yield movements alter foreign exchange carry trade dynamics and commodity valuations through empirical risk modeling.",
+   "sections": [
+    {
+     "h": "Macro Context: The 5% Treasury Benchmark and the FOMC Hawkish Shift",
+     "t": [
+      "The benchmark 10-year US Treasury yield closed at 5.064% on 2026-12-29, putting the note on track to finish the year above 5% for the first time since 2001. Weak U.S. Treasury auctions are leading global bond markets lower.",
+      "Federal Open Market Committee minutes from the Dec. 8-9 meeting confirmed that nearly all participants judged further interest rate hikes appropriate under their baseline outlooks. Policy makers unanimously increased the main policy rate by a quarter percentage point to a target range of 4.00%, with a couple of participants indicating they saw merit in a larger 50 basis point increase if inflation fails to show sufficient progress.",
+      "Implied odds from Kalshi decision markets show an 85.2% probability of a 25 basis point hike at the Jan. 27, 2027 meeting. The US dollar index closed at 106.81 on 2026-12-29, while COMEX gold futures closed at 3564.2 and EUR/USD reference rates stood at 1.0662."
+     ]
+    },
+    {
+     "h": "Theoretical Foundations: Uncovered Interest Rate Parity and Yield Spillovers",
+     "t": [
+      "Uncovered Interest Rate Parity (UIP) states that interest rate differentials between two nations should equal the expected percentage change in exchange rates over the holding period. In standard economic theory, higher nominal interest rates in one currency area lead to expected spot currency depreciation, preventing persistent risk-free arbitrage.",
+      "In empirical research, foreign exchange risk premia and exchange rate volatility were shown to be associated with the pricing kernels of underlying currencies across integrated capital markets.",
+      "Deviations from UIP display significant nonlinearities consistent with theories based on transaction costs or limits to speculation. Furthermore, investor overconfidence regarding future inflation causes forward premium bias, consistent with profitable carry trade strategies."
+     ]
+    },
+    {
+     "h": "Empirical Research: Cross-Asset Transmission of Sovereign Bond Auction Tails",
+     "t": [
+      "US monetary policy shocks induce comovements that characterize the Global Financial Cycle. Monetary contractions lead to deleveraging by international financial intermediaries, a decline in domestic credit globally, retrenchments of international credit flows, and tightening of foreign financial conditions.",
+      "Research shows that international portfolio flows rebalance across regions depending on US macro-financial conditions. In commodity and currency markets, empirical work using Dynamic Conditional Correlation Multivariate GARCH (DCC-MGARCH) models shows that cross-market volatility spillovers and market interconnectedness increase sharply during crisis periods.",
+      "Agent-based modeling (ABM) can represent the behavior of individuals to explain clustered volatility and systemic risk. Additionally, empirical research shows that VAR-based spillover networks analyze how currency shocks affect stablecoin stability."
+     ]
+    },
+    {
+     "h": "Practical Application: Calculating Real Yield Differentials for FX and Gold Positioning",
+     "t": [
+      "To model cross-asset risk when sovereign benchmark yields trade above 5%, traders monitor yield curve slope shifts and real yield differentials. Analyzing short-term rates against long-term rates provides direct metrics on duration risk across fixed income instruments.",
+      "Because gold does not yield interest income, rising benchmark yields increase the opportunity cost of holding real assets, exerting downward pressure on futures prices. Market participants adjust capital allocation models by comparing nominal rates to expected inflation metrics.",
+      "Position sizing must incorporate dynamic correlation coefficients. When short-term bond yield volatility spills into foreign exchange markets, standard exposure sizes should be scaled down to maintain constant portfolio risk limits."
+     ]
+    },
+    {
+     "h": "Worked Example: Stress-Testing a Multi-Asset Portfolio on Today's Rates and FX Data",
+     "t": [
+      "Assume a hypothetical portfolio account balance of 100000 USD with a strict risk parameter of 1% maximum capital allocation per trade setup. The maximum allowable capital risk per trade is 1000 USD.",
+      "Evaluate the sovereign bond yield curve slope using recorded yields. Subtracting the 2-year Treasury note yield of 4.845% from the 30-year Treasury note yield of 5.479% shows a positive yield curve spread of 0.634 percentage points.",
+      "Calculate the intermediate spread between the benchmark 10-year Treasury yield of 5.064% and the 2-year Treasury yield of 4.845%. The calculation yields a duration spread of 0.219 percentage points.",
+      "To determine maximum position size on EUR/USD at a close of 1.0662 USD with a hypothetical stop-loss distance of 0.0150 USD, divide the allowable dollar risk of 1000 USD by 0.0150 USD. The resulting limit is 66666.67 units.",
+      "For COMEX gold futures trading at a close of 3564.2 USD per ounce, establish a hypothetical stop-loss level at 3500.0 USD per ounce. The price risk distance per ounce is 64.2 USD.",
+      "Divide the 1000 USD maximum risk budget by the price risk distance of 64.2 USD per ounce. The calculated maximum position size is 15.58 ounces."
+     ]
+    },
+    {
+     "h": "Risk Management and Execution Mistakes to Avoid in High-Yield Regimes",
+     "t": [
+      "Ignoring sovereign bond auction demand is a critical risk. Weak U.S. Treasury auctions can lead global bond markets lower.",
+      "Relying on constant cross-asset correlation models leads to incorrect hedging calculations. Empirical MGARCH studies prove that dynamic conditional correlations spike during market stress, rapidly changing portfolio risk profiles.",
+      "Failing to monitor target rate probability expectations causes traders to miscalculate interest rate risk. Position sizes must be adjusted relative to central bank policy minutes and market odds."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate daily sovereign yield spreads between short-term and long-term benchmark bonds.",
+    "Adjust foreign exchange transaction leverage based on dynamic cross-asset volatility correlation metrics.",
+    "Track market-implied probabilities for upcoming central bank interest rate decisions.",
+    "Recalibrate stop-loss distances on commodity positions to reflect changes in benchmark interest rates."
+   ],
+   "mistakes": [
+    "Assuming linear foreign exchange rate adjustments, which ignores non-linear deviations from interest rate parity during volatile market regimes.",
+    "Using static correlation matrix assumptions, which fails during periods of financial stress when asset spillovers increase sharply.",
+    "Overlooking primary debt auction results, leading to unexpected stop-outs caused by sudden bond yield spikes."
+   ],
+   "terms": [
+    [
+     "Uncovered Interest Rate Parity",
+     "A theoretical condition stating that nominal interest rate differences between two countries equal the expected exchange rate change over time."
+    ],
+    [
+     "Dynamic Conditional Correlation",
+     "A multivariate time-series technique used to estimate time-varying correlation parameters across multiple financial asset returns."
+    ],
+    [
+     "Yield Curve Slope",
+     "The numeric yield difference between longer-term sovereign bond securities and shorter-term debt notes."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "سرریزی بازدهی اوراق قرضه خزانه‌داری و رژیم‌های چنددارایی در بازارهای با نرخ بالا",
+   "dek": "درک نحوه تغییر پویایی‌های معاملات کری ترید ارز و ارزش‌گذاری کالاهای اساسی تحت تاثیر نوسانات بازدهی اوراق قرضه دولتی از طریق مدل‌سازی تجربی ریسک.",
+   "sections": [
+    {
+     "h": "بستر اقتصاد کلان: شاخص ۵ درصدی اوراق خزانه و چرخش هاوکیش FOMC",
+     "t": [
+      "بازدهی شاخص ۱۰ ساله اوراق قرضه خزانه‌داری آمریکا در تاریخ 2026-12-29 در سطح 5.064% بسته شد و این سند بهادار را در مسیری قرار داد تا سال را برای اولین بار از سال 2001 بالای ۵٪ به پایان برساند. حراج‌های ضعیف اوراق خزانه‌داری آمریکا در حال سوق دادن بازارهای جهانی اوراق قرضه به سطوح پایین‌تر هستند.",
+      "صورت‌جلسه کمیته بازار باز فدرال (FOMC) مربوط به نشست ۸-۹ دسامبر تایید کرد که تقریباً همه شرکت‌کنندگان افزایش بیشتر نرخ بهره را تحت چشم‌انداز پایه خود مناسب می‌دانستند. سیاست‌گذاران به اتفاق آرا نرخ بهره اصلی را با یک ربع واحد درصد افزایش به محدوده هدف 4.00% رساندند، در حالی که چند تن از شرکت‌کنندگان اشاره کردند که اگر تورم پیشرفت کافی نشان ندهد، افزایش بزرگ‌تر ۵۰ نقطه پایه‌ای (basis point) را دارای توجیه می‌دانند.",
+      "احتمالات ضمنی حاصل از بازارهای پیش‌بینی Kalshi نشان‌دهنده احتمال 85.2% برای افزایش ۲۵ نقطه پایه‌ای نرخ بهره در نشست ۲۷ ژانویه ۲۰۲۷ است. شاخص دلار آمریکا در تاریخ 2026-12-29 در سطح 106.81 بسته شد، در حالی که معاملات آتی طلای COMEX در 3564.2 بسته شد و نرخ مرجع EUR/USD در سطح 1.0662 قرار گرفت."
+     ]
+    },
+    {
+     "h": "مبانی نظری: برابری پوشش‌نیافته نرخ بهره و سرریزی بازدهی",
+     "t": [
+      "برابری پوشش‌نیافته نرخ بهره (UIP) بیان می‌کند که مابه‌التفاوت نرخ بهره بین دو کشور باید برابر با تغییر درصدی انتظاررفته در نرخ ارز طی دوره نگهداری باشد. در تئوری اقتصادی استاندارد، نرخ بهره اسمی بالاتر در یک حوزه ارز ملی منجر به تضعیف انتظاری نرخ نقدی (spot) آن ارز می‌شود و از آربیتراژ مداوم و بدون ریسک جلوگیری می‌کند.",
+      "در تحقیقات تجربی، مشخص شده است که پاداش ریسک ارز و نوسانات نرخ ارز با هسته‌های قیمت‌گذاری (pricing kernels) ارزهای پایه‌ای در بازارهای سرمایه یکپارچه مرتبط هستند.",
+      "انحرافات از UIP رفتارهای غیرخطی قابل‌توجهی نشان می‌دهند که با تئوری‌های مبتنی بر هزینه‌های معاملاتی یا محدودیت‌های گمانه‌زنی (اسپکولاسیون) همخوانی دارد. علاوه بر این، اطمینان بیش از حد سرمایه‌گذاران در مورد تورم آینده باعث سوگیری در صرف آتی (forward premium bias) می‌شود که با استراتژی‌های سودآور معاملات کری ترید سازگار است."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی: انتقال فرادارایی ذیل‌های حراج اوراق قرضه دولتی",
+     "t": [
+      "شوک‌های سیاست پولی آمریکا موجب هم‌حرکتی‌هایی می‌شود که چرخه مالی جهانی را توصیف می‌کنند. انقباض‌های پولی منجر به اهرم‌زدایی توسط واسطه‌های مالی بین‌المللی، کاهش اعتبارات داخلی در سطح جهانی، عقب‌نشینی جریان‌های اعتباری بین‌المللی و سخت‌تر شدن شرایط مالی خارجی می‌شود.",
+      "تحقیقات نشان می‌دهد که جریان‌های پرتفوی بین‌المللی بسته به شرایط کلان-مالی آمریکا در مناطق مختلف دوباره متوازن می‌شوند. در بازارهای کالا و ارز، کارهای تجربی با استفاده از مدل‌های GARCH چندمتغیره همبستگی شرطی پویا (DCC-MGARCH) نشان می‌دهد که سرریزی نوسانات فرابازاری و ارتباطات متقابل بازار در دوره‌های بحران به شدت افزایش می‌یابد.",
+      "مدل‌سازی عامل‌محور (ABM) می‌تواند رفتار افراد را برای توضیح نوسانات خوشه‌ای و ریسک سیستماتیک بازنمایی کند. علاوه بر این، تحقیقات تجربی نشان می‌دهد که شبکه‌های سرریزی مبتنی بر VAR چگونگی تاثیر شوک‌های ارزی بر ثبات استیبل‌کوین‌ها را تحلیل می‌کنند."
+     ]
+    },
+    {
+     "h": "کاربرد عملی: محاسبه مابه‌التفاوت بازدهی واقعی برای موقعیت‌گیری در FX و طلا",
+     "t": [
+      "برای مدل‌سازی ریسک فرادارایی زمانی که بازدهی شاخص اوراق قرضه دولتی بالای ۵٪ معامله می‌شود، معامله‌گران تغییرات شیب منحنی بازدهی و مابه‌التفاوت بازدهی واقعی را رصد می‌کنند. تحلیل نرخ‌های کوتاه‌مدت در برابر نرخ‌های بلندمدت، معيار مستقیمی از ریسک دوام (duration risk) را در ابزارهای درآمد ثابت ارائه می‌دهد.",
+      "از آنجا که طلا سود بهره‌ای ایجاد نمی‌کند، افزایش بازدهی شاخص، هزینه فرصت نگهداری دارایی‌های واقعی را افزایش داده و فشار نزولی بر قیمت‌های آتی وارد می‌کند. فعالان بازار مدل‌های تخصیص سرمایه را با مقایسه نرخ‌های اسمی با معیارهای تورم انتظاری تعدیل می‌کنند.",
+      "تعیین حجم موقعیت باید شامل ضریب همبستگی پویا باشد. هنگامی که نوسانات بازدهی اوراق قرضه کوتاه‌مدت به بازارهای ارز سرریز می‌کند، حجم ریسک استاندارد باید کاهش یابد تا حدود ریسک پرتفوی ثابت بماند."
+     ]
+    },
+    {
+     "h": "نمونه عملی: استرس‌تست یک پرتفوی چنددارایی بر اساس داده‌های فعلی نرخ‌ها و FX",
+     "t": [
+      "یک حساب پرتفوی فرضی با موجودی 100000 USD و پارامتر ریسک سخت‌گیرانه حداکثر ۱٪ تخصیص سرمایه در هر موقعیت معاملاتی را در نظر بگیرید. حداکثر ریسک سرمایه مجاز در هر معامله 1000 USD است.",
+      "شیب منحنی بازدهی اوراق قرضه دولتی را با استفاده از بازدهی‌های ثبت‌شده ارزیابی کنید. کسر کردن بازدهی اوراق ۲ ساله خزانه‌داری معادل 4.845% از بازدهی اوراق ۳۰ ساله خزانه‌داری معادل 5.479%، اسپرد مثبت منحنی بازدهی به میزان 0.634 واحد درصد را نشان می‌دهد.",
+      "اسپرد میان‌مدت بین بازدهی شاخص ۱۰ ساله خزانه‌داری معادل 5.064% و بازدهی اوراق ۲ ساله معادل 4.845% را محاسبه کنید. این محاسبه اسپرد دوام 0.219 واحد درصد را به دست می‌دهد.",
+      "برای تعیین حداکثر حجم موقعیت در جفت‌ارز EUR/USD در قیمت پایانی 1.0662 USD با حد ضرر فرضی به فاصله 0.0150 USD، ریسک دلاری مجاز 1000 USD را بر 0.0150 USD تقسیم کنید. حد نهایی حاصل 66666.67 واحد است.",
+      "برای معاملات آتی طلای COMEX که در قیمت پایانی 3564.2 USD به ازای هر انس معامله می‌شود، حد ضرر فرضی را در سطح 3500.0 USD به ازای هر انس تعیین کنید. فاصله ریسک قیمتی در هر انس 64.2 USD است.",
+      "بودجه حداکثر ریسک 1000 USD را بر فاصله ریسک قیمتی 64.2 USD به ازای هر انس تقسیم کنید. حداکثر حجم موقعیت محاسباتی 15.58 انس است."
+     ]
+    },
+    {
+     "h": "مدیریت ریسک و اشتباهات اجرایی که باید در رژیم‌های بازدهی بالا از آن‌ها اجتناب کرد",
+     "t": [
+      "نادیده گرفتن تقاضای حراج اوراق قرضه دولتی یک ریسک حیاتی است. حراج‌های ضعیف اوراق خزانه‌داری آمریکا می‌تواند بازارهای جهانی اوراق قرضه را به سطوح پایین‌تر سوق دهد.",
+      "اتکا به مدل‌های همبستگی فرادارایی ثابت منجر به محاسبات نادرست پوشش ریسک (هجینگ) می‌شود. مطالعات تجربی MGARCH ثابت می‌کند که همبستگی‌های شرطی پویا در زمان استرس بازار جهش می‌کنند و پروفایل ریسک پرتفوی را به سرعت تغییر می‌دهند.",
+      "عدم رصد انتظارات احتمالی نرخ هدف باعث می‌شود معامله‌گران ریسک نرخ بهره را اشتباه محاسبه کنند. حجم موقعیت‌ها باید متناسب با صورت‌جلسات سیاست‌گذاری بانک مرکزی و احتمالات بازار تعدیل شود."
+     ]
+    }
+   ],
+   "checklist": [
+    "محاسبه روزانه اسپرد بازدهی اوراق قرضه دولتی بین اوراق شاخص کوتاه‌مدت و بلندمدت.",
+    "تعدیل اهرم معاملات ارزی بر اساس معیارهای همبستگی نوسانات پویا و فرادارایی.",
+    "پیگیری احتمالات ضمنی بازار برای تصمیمات آتی نرخ بهره بانک مرکزی.",
+    "بازسنجی فواصل حد ضرر در موقعیت‌های کالایی برای انعکاس تغییرات نرخ بهره شاخص."
+   ],
+   "mistakes": [
+    "فرض تعدیلات خطی نرخ ارز، که انحرافات غیرخطی از برابری نرخ بهره را در رژیم‌های پرنوسان بازار نادیده می‌گیرد.",
+    "استفاده از فرض ماتریس همبستگی ایستا، که در دوره‌های استرس مالی هنگام افزایش شدید سرریزی دارایی‌ها شکست می‌خورد.",
+    "چشم‌پوشی از نتایج حراج اولیه بدهی، که منجر به فعال شدن غیرمنتظره حد ضرر به دلیل جهش‌های ناگهانی بازدهی اوراق قرضه می‌شود."
+   ],
+   "terms": [
+    [
+     "Uncovered Interest Rate Parity",
+     "یک شرط نظری که بیان می‌کند تفاوت نرخ بهره اسمی بین دو کشور برابر با تغییرات انتظاری نرخ ارز در طول زمان است."
+    ],
+    [
+     "Dynamic Conditional Correlation",
+     "یک تکنیک سری زمانی چندمتغیره که برای تخمین پارامترهای همبستگی متغیر با زمان در میان بازده دارایی‌های مالی متعدد استفاده می‌شود."
+    ],
+    [
+     "Yield Curve Slope",
+     "تفاوت عددی بازدهی بین اوراق قرضه دولتی بلندمدت‌تر و اسناد بدهی کوتاه‌مدت‌تر."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کاریگەریی لاوەکیی قازانجی گەنجینە و ڕژێمەکانی نێوان داراییەکان لە بازاڕەکانی ڕێژەی بەرزدا",
+   "dek": "لە جووڵەکانی قازانجی سەنەدی سەروەری بگە تا تێبگەیت چۆن ڕەوتی مامەڵەی کاری لە دراوی بیانی و نرخاندنی کەلوپەلەکان دەگۆڕێن لە ڕێگەی مۆدێلکردنی ئەزموونیی مەترسییەوە.",
+   "sections": [
+    {
+     "h": "پاشخانی ماکرۆ: پێوەری ٥%ی گەنجینە و وەرچەرخانی توندی FOMC",
+     "t": [
+      "پێوەری قازانجی ١٠ ساڵەی گەنجینەی ئەمریکا لە ٢٠٢٦-١٢-٢٩ لەسەر ٥.٠٦٤% داخرایەوە، بەمەش سەنەدەکە لەسەر ڕێگای ئەوە بوو بۆ یەکەم جار لە دوای ٢٠٠١ەوە ساڵەکە لە سەرووی ٥% کۆتایی پێبێنێت. زیادکردنە لاوازەکانی گەنجینەی ئەمریکا بازاڕەکانی سەنەدی جیهانییان بەرەو خوارتر برد.",
+      "پڕۆتۆکۆڵەکانی کۆبوونەوەی ٨-٩ی کانوونی یەکەمی کۆمیتەی بازاڕی کراوەی فیدراڵی پشتڕاستیان کردەوە کە نزیکەی هەموو بەشداربووان زیادکردنی زیاتری ڕێژەی سوودیان بە گونجاو دەزانی لەژێر ڕوانگە بنەڕەتییەکانیاندا. بڕیاردەرانی سیاسەت بە کۆدەنگی ڕێژەی سەرەکیی سیاسەتیان بە بڕی چوارەکی خاڵێکی سەدی بەرزکردەوە بۆ مەودای ئامانجدار کە ٤.٠٠%ە، لەگەڵ ئەوەی چەند بەشداربوویەک ئاماژەیان بە سوودی زیادکردنێکی گەورەتری ٥٠ خاڵی بنەڕەتی کرد ئەگەر هەڵاوسان نیشاندانی بەرەوپێشچوونی پێویست نەپێکێت.",
+      "ئەگەرە شاراوەکان لە بازاڕەکانی بڕیاردانی Kalshi ئەگەری ٨٥.٢% نیشان دەدەن بۆ زیادکردنی ٢٥ خاڵی بنەڕەتی لە کۆبوونەوەی ٢٧ی کانوونی دووەمی ٢٠٢٧. پێوەری دۆلاری ئەمریکی لە ٢٠٢٦-١٢-٢٩ لەسەر ١٠٦.٨١ داخرایەوە، لە کاتێکدا گرێبەستەکانی داهاتووی زێڕ لە COMEX لەسەر ٣٥٦٤.٢ داخران و ڕێژەی ئاماژەی EUR/USD لەسەر ١.٠٦٦٢ وەستا."
+     ]
+    },
+    {
+     "h": "بنەما تیۆرییەکان: هاوئاستیی دانەپۆشراوی ڕێژەی سوود و کاریگەرییە لاوەکییەکانی قازانج",
+     "t": [
+      "هاوئاستیی دانەپۆشراوی ڕێژەی سوود (UIP) جەخت دەکاتەوە کە جیاوازییەکانی ڕێژەی سوود لە نێوان دوو وڵاتدا دەبێت یەکسان بێت بە گۆڕانی لەسەدیی چاوەڕوانکراوی نرخەکانی ئاڵوگۆڕ لە ماوەی ڕاگرتندا. لە تیۆریی ئابووریی ستاندارددا، ڕێژەکانی سوودی ناوی لە ناوچەیەکی دراویدا دەبنە هۆی دابەزینی چاوەڕوانکراوی نرخی دەستبەجێی دراوەکە، بەمەش ڕێگری لە ئاربیترانی بەردەوامی بێ مەترسی دەکەن.",
+      "لە توێژینەوە ئەزموونییەکاندا، دەرکەوتووە کە پریمیۆمی مەترسیی دراوی بیانی و هەڵبەزودابەزی نرخی ئاڵوگۆڕ پەیوەندیدارن بە ناووکی نرخاندنی دراوە بنەڕەتییەکان لە سەرانسەری بازاڕە یەکگرتووەکانی سەرمایەدا.",
+      "لادانەکان لە UIP ناهێڵیبوونی بەرچاو نیشان دەدەن کە گونجاوە لەگەڵ تیۆرییە بنچینەیییەکانی تێچووی مامەڵە یان سنووردارکردنی سەوداگرتندا. سەرەڕای ئەمەش، بڕوابەخۆبوونی زۆری وەبەرهێنەران سەبارەت بە هەڵاوسانی داهاتوو دەبێتە هۆی لایەنگری لە پریمیۆمی داهاتوو، کە ئەمەش گونجاوە لەگەڵ ستراتیژییە قازانج بەخشەکانی مامەڵەی کاریدا."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەزموونی: گواستنەوەی نێوان داراییەکانی پاشماوەی زیادکردنی سەنەدی سەروەری",
+     "t": [
+      "شۆکەکانی سیاسەتی نەقدیی ئەمریکا دەبنە هۆی هاوجووڵەیییەک کە تایبەتمەندی بە خولی دارایی جیهانی دەبەخشێت. تەنگبوونەوە نەقدییەکان دەبنە هۆی کەمکردنەوەی قەرز لەلایەن ناوەندە داراییە نێودەوڵەتییەکانەوە، دابەزینی قەرزی ناوخۆیی لە سەرانسەری جیهاندا، پاشەکشەی ڕەوتەکانی قەرزی نێودەوڵەتی، و توندبوونی مەرجە داراییە بیانییەکان.",
+      "توێژینەوەکان نیشان دەدەن کە ڕەوتەکانی پۆرتفۆلیۆی نێودەوڵەتی لە سەرانسەری ناوچەکاندا هاوسەنگ دەکرێنەوە بەپێی مەرجە ماکرۆ-داراییەکانی ئەمریکا. لە بازاڕەکانی کەلوپەل و دراودا، کارە ئەزموونییەکان بە بەکارهێنانی مۆدێلەکانی (DCC-MGARCH) نیشان دەدەن کە کاریگەرییە لاوەکییەکانی هەڵبەزودابەزی نێوان بازاڕەکان و پەیوەستبوونی بازاڕەکان لە سەردەمەکانی قەیراندا بە شێوەیەکی توند بەرز دەبنەوە.",
+      "مۆدێلکردن لەسەر بنەمای بریکار (ABM) دەتوانێت ڕەفتاری تاکەکان نیشان بدات بۆ ڕوونکردنەوەی هەڵبەزودابەزی کۆبووەوە و مەترسیی سیستەمی. زێدەبار، توێژینەوە ئەزموونییەکان نیشان دەدەن کە تۆڕەکانی کاریگەریی لاوەکی لەسەر بنەمای VAR شیکاری دەکەن چۆن شۆکەکانی دراو کاریگەری لەسەر جێگیریی ستەیبلکۆین دادەنێن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی کرداری: هەژمارکردنی جیاوازییەکانی قازانجی ڕاستەقینە بۆ پێگەگرتنی FX و زێڕ",
+     "t": [
+      "بۆ مۆدێلکردنی مەترسیی نێوان داراییەکان کاتێک قازانجە پێوەرییەکانی سەروەری لە سەرووی ٥% مامەڵەیان پێوە دەکرێت، مامەڵەکاران چاودێریی لێژیی چەماوەی قازانج و جیاوازییەکانی قازانجی ڕاستەقینە دەکەن. شیکاریکردنی ڕێژە کورتخایەنەکان بەرامبەر ڕێژە درێژخایەنەکان پێوەرە ڕاستەوخۆکان لەسەر مەترسیی ماوە لە سەرانسەری ئامرازەکانی داهاتی جێگیردا دابین دەکات.",
+      "لەبەر ئەوەی زێڕ داهاتی سوود نادات، بەرزبوونەوەی قازانجە پێوەرییەکان تێچووی دەرفەتی ڕاگرتنی داراییە ڕاستەقینەکان بەرز دەکاتەوە، کە ئەمەش پەستان بەرەو خوارەوە لەسەر نرخەکانی داهاتوو دروست دەکات. بەشداربووانی بازاڕ مۆدێلەکانی دابەشکردنی سەرمایە دەگونجێنن بە بەراوردکردنی ڕێژە ناوییەکان بەرامبەر پێوەرەکانی هەڵاوسانی چاوەڕوانکراو.",
+      "قەبارەی پێگە دەبێت هاوکۆلکەکانی پەیوەندیی داینامیکی بگرێتە خۆی. کاتێک هەڵبەزودابەزی قازانجی سەنەدی کورتخایەن دەڕژێتە ناو بازاڕەکانی دراوی بیانییەوە، قەبارە ئاساییەکانی بەرکەوتن دەبێت کەم بکرێنەوە بۆ ڕاگرتنی سنوورە نەگۆڕەکانی مەترسیی پۆرتفۆلیۆ."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: تاقیکردنەوەی پەستانی پۆرتفۆلیۆیەکی فرە دارایی لەسەر زانیارییەکانی ئاماری ڕێژەکان و FXی ئەمڕۆ",
+     "t": [
+      "وا دابنێ باڵانسی ئەژمێرێکی پۆرتفۆلیۆی گریمانەیی ١٠٠٠٠٠ USD بێت لەگەڵ پارامەتری مەترسیی توند کە بەرزترین دابەشکردنی سەرمایەی ١% بێت بۆ هەر ڕێکخستنێکی مامەڵە. بەرزترین مەترسیی سەرمایەی ڕێگەپێدراو بۆ هەر مامەڵەیەک ١٠٠٠ USDە.",
+      "لێژیی چەماوەی قازانجی سەنەدی سەروەری بەکاربهێنە بە زانیارییە تۆمارکراوەکان. پاش لێدەرکردنی قازانجی سەنەدی ٢ ساڵەی گەنجینە کە ٤.٨٤٥%ە لە قازانجی سەنەدی ٣٠ ساڵەی گەنجینە کە ٥.٤٧٩%ە، جیاوازییەکی ئەرێنیی چەماوەی قازانج بە بڕی ٠.٦٣٤ خاڵی سەدی نیشان دەدات.",
+      "جیاوازیی ناوەندی هەژمار بکە لە نێوان قازانجی پێوەری ١٠ ساڵەی گەنجینە کە ٥.٠٦٤%ە و قازانجی ٢ ساڵەی گەنجینە کە ٤.٨٤٥%ە. هەژمارکردنەکە جیاوازییەکی ماوە بە بڕی ٠.٢١٩ خاڵی سەدی بەدەستەوە دەدات.",
+      "بۆ دیاریکردنی بەرزترین قەبارەی پێگە لەسەر EUR/USD لە داخرانی ١.٠٦٦٢ USD لەگەڵ دووریی گریمانەییی ڕاگرتنی زیان لە ٠.٠١٥٠ USD، مەترسیی دۆلاری ڕێگەپێدراو کە ١٠٠٠ USDە دابەشی ٠.٠١٥٠ USD بکە. سنووری بەدەستهاتوو ٦٦٦٦٦.٦٧ یەکەیە.",
+      "بۆ گرێبەستەکانی داهاتووی زێڕ لە COMEX کە لە داخرانی ٣٥٦٤.٢ USD بۆ هەر ئۆنسێک مامەڵەی پێوە دەکرێت، ئاستێکی گریمانەییی ڕاگرتنی زیان لە ٣٥٠٠.٠ USD بۆ هەر ئۆنسێک دابنێ. دووریی مەترسیی نرخ بۆ هەر ئۆنسێک ٦٤.٢ USDە.",
+      "بودجەی بەرزترین مەترسی کە ١٠٠٠ USDە دابەشی دووریی مەترسیی نرخ بکە کە ٦٤.٢ USDە بۆ هەر ئۆنسێک. بەرزترین قەبارەی هەژمارکراوی پێگە ١٥.٥٨ ئۆنسە."
+     ]
+    },
+    {
+     "h": "بەڕێوەبردنی مەترسی و هەڵەکانی جێبەجێکردن کە دەبێت لێیان دوور بکەویتەوە لە ڕژێمەکانی قازانجی بەرزدا",
+     "t": [
+      "پشتگوێخستنی داواکاریی زیادکردنی سەنەدی سەروەری مەترسییەکی یەکلاکەرەوەیە. زیادکردنە لاوازەکانی گەنجینەی ئەمریکا دەتوانن بازاڕەکانی سەنەدی جیهانی بەرەو خوارتر ببەن.",
+      "پشتبەستن بە مۆدێلەکانی پەیوەندیی نەگۆڕی نێوان داراییەکان دەبێتە هۆی هەژمارکردنی هەڵە لە داپۆشینی مەترسیدا. توێژینەوە ئەزموونییەکانی MGARCH دەسەلمێنن کە پەیوەندییە مەرجییە داینامیکییەکان لە کاتی پەستانی بازاڕدا بە شێوەیەکی توند بەرز دەبنەوە، کە ئەمەش پڕۆفایلی مەترسیی پۆرتفۆلیۆ بە خێرایی دەگۆڕێت.",
+      "سەرکەوتوو نەبوون لە چاودێریکردنی چاوەڕوانییەکانی ئەگەری ڕێژەی ئامانجدار دەبێتە هۆی ئەوەی مامەڵەکاران مەترسیی ڕێژەی سوود بە هەڵە هەژمار بڕیار بدەن. قەبارەکانی پێگە دەبێت بگوونجێنرێن بە بەراورد بە پڕۆتۆکۆڵەکانی سیاسەتی بانکی ناوەندی و ئەگەرەکانی بازاڕ."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازییەکانی قازانجی ڕۆژانەی سەروەری لە نێوان سەنادە پێوەرییە کورتخایەن و درێژخایەنەکاندا هەژمار بکە.",
+    "لەوەرگرتنی دارایی لە مامەڵەکانی دراوی بیانی بگوونجێنە لەسەر بنەمای پێوەرەکانی پەیوەندیی هەڵبەزودابەزی داینامیکی نێوان داراییەکان.",
+    "چاودێریی ئەگەڕە شاراوەکانی بازاڕ بکە بۆ بڕیارەکانی داهاتووی ڕێژەی سوودی بانکی ناوەندی.",
+    "دوورییەکانی ڕاگرتنی زیان لەسەر پێگەکانی کەلوپەل دووبارە ڕێکبخەرەوە بۆ ڕەنگدانەوەی گۆڕانکارییەکان لە ڕێژەکانی سوودی پێوەریدا."
+   ],
+   "mistakes": [
+    "گومانکردن لە گونجاندنی هێڵیی نرخەکانی ئاڵوگۆڕی دراوی بیانی، کە لادانە ناهێڵییەکان لە هاوئاستیی ڕێژەی سوود لە سەردەمەکانی بازاڕی هەڵبەزودابەزداردا پشتگوێ دەخات.",
+    "بەکارهێنانی گومانکاریی ماتریسی پەیوەندیی ستاتیک، کە لە سەردەمەکانی پەستانی داراییدا شکست دەهێنێت کاتێک کاریگەرییە لاوەکییەکانی دارایی بە توندی بەرز دەبنەوە.",
+    "فەرامۆشکردنی ئەنجامەکانی زیادکردنی قەرزی سەرەتایی، کە دەبێتە هۆی دەرچوونی ناچارکیی لەپڕ لەسەر بنەمای هەڵکشانەکانی قازانجی سەنەد."
+   ],
+   "terms": [
+    [
+     "هاوئاستیی دانەپۆشراوی ڕێژەی سوود",
+     "مەرجێکی تیۆرییە کە جەخت دەکاتەوە جیاوازییەکانی ڕێژەی سوودی ناوی لە نێوان دوو وڵاتدا یەکسانن بە گۆڕانی چاوەڕوانکراوی نرخی ئاڵوگۆڕ لەگەڵ کاتدا."
+    ],
+    [
+     "پەیوەندیی مەرجیی داینامیکی",
+     "تەکنیکێکی فرەگۆڕاوی زنجیرەی کاتییە کە بەکاردێت بۆ خەمڵاندنی پارامەتەرەکانی پەیوەندیی گۆڕاو لەگەڵ کاتدا لە سەرانسەری گەڕانەوەی چەندین دارایی داراییدا."
+    ],
+    [
+     "لێژیی چەماوەی قازانج",
+     "جیاوازیی ژمارەییی قازانجە لە نێوان پەڕەکانی سەنەدی سەروەریی درێژخایەن و پەڕەکانی قەرزی کورتخایەندا."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-29",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.064 on 2026-12-29; change over 1 day: 0.56%; change over 1 week: 1.08%; change over 1 month: 2.59%; change over 1 year: 22.44%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-30T21:23:48+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "The 10-year Treasury yield is on track to finish the year above 5% for the first time since 2001. Here’s how stocks have typically performed.",
+   "url": "https://www.marketwatch.com/story/the-10-year-treasury-yield-is-on-track-to-finish-the-year-above-5-for-the-first-time-since-2001-heres-how-stocks-have-typically-performed-827c3ae4?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-30",
+   "excerpt": "Headline published by MarketWatch on 2026-12-30T18:34: The 10-year Treasury yield is on track to finish the year above 5% for the first time since 2001. Here’s how stocks have typically performed.",
+   "checked": {
+    "at": "2026-12-30T21:24:09+00:00",
+    "status": 401
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "How weak U.S. Treasury auctions are leading global bond markets lower",
+   "url": "https://www.marketwatch.com/story/how-weak-u-s-treasury-auctions-are-leading-global-bond-markets-lower-7288639a?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-29",
+   "excerpt": "Headline published by MarketWatch on 2026-12-29T12:36: How weak U.S. Treasury auctions are leading global bond markets lower",
+   "checked": {
+    "at": "2026-12-30T21:24:09+00:00",
+    "status": 401
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+   "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-30",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-30T19:13: Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show. The article's own text: The Federal Reserve on Wednesday released minutes from its Dec. 8-9 meeting. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Federal Reserve officials at their last meeting voiced concern over the persistence of inflation and indicated additional interest rate hikes will be needed, with some suggesting more aggressive action could be necessary, according to minutes released Wednesday. \"With regard to the outlook for monetary policy beyond the current meeting, almost all participants judged that further increases in the target range for the federal funds rate would likely be appropriate under their baseline outlooks,\" the summary from the Dec. 8-9 gathering of the Federal Open Market Committee stated. Moreover, the minutes noted that some officials even thought the Fed may have to step beyond the usual pace of quarter percentage point increments. \"A couple of participants indicated that they saw some merit in an increase of 50 basis points in the target range at this meeting but decided that an increase of 25 basis points at this meeting was appropriate,\" the document said. Those who spoke of larger moves said they \"could become appropriate if inflation failed to show convincing progress toward 2…",
+   "checked": {
+    "at": "2026-12-30T21:24:09+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Treasury yields edge higher ahead of Fed minutes, as traders weigh a January hike",
+   "url": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-30",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-30T07:49: Treasury yields edge higher ahead of Fed minutes, as traders weigh a January hike. The article's own text: Investors weighed the minutes from the Federal Reserve's December meeting. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Short-term Treasury yields inched lower Wednesday after the meeting minutes from the Federal Reserve 's December meeting only added to investor certainty that the central bank's next move is higher. The 2-year Treasury note yield, which is typically more sensitive to short-term Federal Reserve interest rate decisions, was nearly 2 basis points lower at 4.845% as traders figured the central bank is committed to fighting inflation. The 10-year U.S. Treasury note yield — the key benchmark for mortgage borrowing, auto loans and credit card debt — was unchanged at 5.064%. The longer-dated 30-year Treasury note yield, which often track geopolitical risk, was up by almost 2 basis points at 5.479%. One basis point equals 0.01%, and yields and prices move in opposite directions. The Fed's latest meeting minutes showed participants just about all agreed that inflation remains a threat, with some suggesting greater action may be necessary. At their Dec. 8-9 meeting, policymakers unanimously decided to raise the main policy rate by a quarter percentage point, to the current range of 4.00%…",
+   "checked": {
+    "at": "2026-12-30T21:24:09+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-29",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3564.2 on 2026-12-29; change over 1 day: -1.08%; change over 1 week: -1.97%; change over 1 month: -2.07%; change over 1 year: -21.71%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-30T21:23:48+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-29",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.81 on 2026-12-29; change over 1 day: 0.39%; change over 1 week: 0.61%; change over 1 month: 2.69%; change over 1 year: 8.97%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-30T21:23:48+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-29",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.0662 on 2026-12-29; change over 1 day: -0.14%; change over 1 week: -0.42%; change over 1 month: -2.69%; change over 1 year: -8.59%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-30T21:23:48+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-30",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 85.2, \"hold\": 12.3, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 62.3, \"hold\": 32.4, \"cut 25bp\": 3.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-30T21:24:09+00:00",
+    "status": 429
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "International Capital Markets and Foreign Exchange Risk",
+   "url": "https://doi.org/10.1093/rfs/hhj029",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Michael John Brennan",
+    "Yihong Xia"
+   ],
+   "date": "2006",
+   "cited_by": 131,
+   "excerpt": "Relations between foreign exchange risk premia, exchange rate volatility, and the volatilities of the pricing kernels for the underlying currencies, are derived under the assumption of integrated capital markets. As predicted, the volatility of exchange rates is significantly associated with the estimated volatility of the relevant pricing kernels, and foreign exchange risk premia are significantly related to both the estimated volatility of the pricing kernels and the volatility of exchange rates. The estimated foreign exchange risk premia mostly satisfy Fama’s (1984) necessary conditions for explaining the forward premium puzzle, but the puzzle remains in several cases even after taking account of the pricing kernel volatilities.",
+   "checked": {
+    "at": "2026-12-30T21:24:09+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Nonlinearity in Deviations from Uncovered Interest Parity: An Explanation of the Forward Bias Puzzle",
+   "url": "https://doi.org/10.1007/s10679-006-9001-z",
+   "publisher": "European Finance Review",
+   "authors": [
+    "Lucio Sarno",
+    "Giorgio Valente",
+    "Hyginus Leon"
+   ],
+   "date": "2006",
+   "cited_by": 181,
+   "excerpt": "We provide empirical evidence that deviations from the uncovered interest rate parity (UIP) condition display significant nonlinearities, consistent with theories based on transactions costs or limits to speculation. This evidence suggests that the forward bias documented in the literature may be less indicative of major market inefficiencies than previously thought. Monte Carlo experiments allow us to reconcile theseresults with the large empirical literature on the forward bias puzzle since we show that, if the true process of UIP deviations were of the nonlinear form we consider, estimation of conventional spot-forward regressions would generate the anomalies documented in previous research.",
+   "checked": {
+    "at": "2026-12-30T21:24:10+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Investor Overconfidence and the Forward Premium Puzzle",
+   "url": "https://doi.org/10.1093/restud/rdq013",
+   "publisher": "The Review of Economic Studies",
+   "authors": [
+    "Craig Burnside",
+    "Bing Han",
+    "David A. Hirshleifer"
+   ],
+   "date": "2011",
+   "cited_by": 145,
+   "excerpt": "We offer an explanation for the forward premium puzzle in foreign exchange markets based upon investor overconfidence. In the model, overconfident individuals overreact to their information about future inflation, which causes greater overshooting in the forward rate than in the spot rate. Thus, when agents observe a signal of higher future inflation, the consequent rise in the forward premium predicts a subsequent downward correction of the spot rate. The model can explain the magnitude of the forward premium bias and several other stylized facts related to the joint behaviour of forward and spot exchange rates. Our approach is also consistent with the availability of profitable carry trade strategies.",
+   "checked": {
+    "at": "2026-12-30T21:24:10+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "U.S. Monetary Policy and the Global Financial Cycle",
+   "url": "https://doi.org/10.1093/restud/rdaa019",
+   "publisher": "The Review of Economic Studies",
+   "authors": [
+    "Silvia Miranda‐Agrippino",
+    "Hélène Rey"
+   ],
+   "date": "2020",
+   "cited_by": 1500,
+   "excerpt": "U.S. monetary policy shocks induce comovements in the international financial variables that characterize the “Global Financial Cycle.” A single global factor that explains an important share of the variation of risky asset prices around the world decreases significantly after a U.S. monetary tightening. Monetary contractions in the US lead to significant deleveraging of global financial intermediaries, a decline in the provision of domestic credit globally, strong retrenchments of international credit flows, and tightening of foreign financial conditions. Countries with floating exchange rate regimes are subject to similar financial spillovers.",
+   "checked": {
+    "at": "2026-12-30T21:24:09+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "On the International Spillovers of US Quantitative Easing",
+   "url": "https://doi.org/10.1111/ecoj.12435",
+   "publisher": "The Economic Journal",
+   "authors": [
+    "Marcel Fratzscher",
+    "Marco Lo Duca",
+    "Roland Straub"
+   ],
+   "date": "2017",
+   "cited_by": 770,
+   "excerpt": "This article analyses the effects of the Federal Reserve’s quantitative easing (QE) on global portfolio flows, differentiating across recipient region of the flows, type of flow and QE rounds. Furthermore, the analysis differentiates between the impact of QE expansionary announcements and the actual market operations. The analysis shows that QE1 resulted in (slight) rebalancing towards the US, while QE2 and QE3 resulted in rebalancing towards non‐US assets. This suggests that QE increased the pro‐cyclicality of flows outside the US, in particular into emerging market equities. The results also suggest a link between US macro‐financial conditions and the transmission of QE to portfolio flows.",
+   "checked": {
+    "at": "2026-12-30T21:24:09+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Investigating Spillover Effects between Foreign Exchange Rate Volatility and Commodity Price Volatility in Uganda",
+   "url": "https://doi.org/10.3390/economies7010001",
+   "publisher": "Economies",
+   "authors": [
+    "Lorna Katusiime"
+   ],
+   "date": "2018",
+   "cited_by": 46,
+   "excerpt": "This study investigates the impact of commodity price volatility spillovers on financial sector stability. Specifically, the study investigates the spillover effects between oil and food price volatility and the volatility of a key macroeconomic indicator of importance to financial stability: the nominal Uganda shilling per United States dollar (UGX/USD) exchange rate. Volatility spillover is examined using the Generalized Vector Autoregressive (GVAR) approach and Multivariate Generalized Autoregressive Conditional Heteroskedasticity (MGARCH) techniques, namely the dynamic conditional correlation (DCC), constant conditional correlation (CCC), and varying conditional correlation (VCC) models. Overall, the results of both the GVAR and MGARCH techniques indicate low levels of volatility spillover and market interconnectedness except during crisis periods, at which point cross-market volatility spillovers and market interconnectedness sharply and markedly increased. Specifically, the results of the MGARCH analysis show that the DCC model produces the best results. The obtained results point to an amplification of dynamic conditional correlations during and after the global financial crisis (GFC), suggesting an increase in volatility spillovers and interdependence between these markets following the global financial crisis. This is also confirmed by the results of the total…",
+   "checked": {
+    "at": "2026-12-30T21:24:10+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Agent-Based Modeling in Economics and Finance: Past, Present, and Future",
+   "url": "https://doi.org/10.1257/jel.20221319",
+   "publisher": "Journal of Economic Literature",
+   "authors": [
+    "Robert L. Axtell",
+    "J. Doyne Farmer"
+   ],
+   "date": "2025",
+   "cited_by": 486,
+   "excerpt": "Agent-based modeling (ABM) is a novel computational methodology for representing the behavior of individuals in order to study social phenomena. Its use is rapidly growing in many fields. We review ABM in economics and finance and highlight how it can be used to relax conventional assumptions in standard economic models. ABM has enriched our understanding of markets, industrial organization, labor, macro, development, public policy, and environmental economics. In financial markets, substantial accomplishments include understanding clustered volatility, market impact, systemic risk, and housing markets. We present a vision for how ABMs might be used in the future to build more realistic models of the economy and review some of hurdles that must be overcome to achieve this. (JEL C63, D00, E00, G00)",
+   "checked": {
+    "at": "2026-12-30T21:24:10+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "Libra or Librae? Basket based stablecoins to mitigate foreign exchange volatility spillovers",
+   "url": "https://doi.org/10.1016/j.frl.2021.102054",
+   "publisher": "Finance research letters",
+   "authors": [
+    "Paolo Giudici",
+    "Thomas Leach",
+    "Paolo Pagnottoni"
+   ],
+   "date": "2021",
+   "cited_by": 74,
+   "excerpt": "The paper aims to assess, from an empirical viewpoint, the advantages of a stablecoin whose value is derived from a basket of underlying currencies, against a stablecoin which is pegged to the value of one major currency, such as the dollar. To this aim, we first find the optimal weights of the currencies that can comprise our basket. We then employ volatility spillover decomposition methods to understand which foreign currency mostly drives the others. We then look at how the stability of either stablecoin is affected by currency shocks by means of spillover networks built on VAR models. Our empirical findings show that our basket based stablecoin is less volatile than all single currencies. This result is fundamental for policy making, and especially for emerging markets with a high level of remittances: a Librae (basket based stablecoin) can preserve their value during turbolent times better than a Libra (single currency based stablecoin).",
+   "checked": {
+    "at": "2026-12-30T21:24:10+00:00",
+    "status": 302
+   },
+   "n": 17
+  }
+ ],
+ "words": 895,
+ "read_min": 4,
+ "check": {
+  "supported": 23,
+  "partial": 8,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 0
+ },
+ "models": {
+  "gemini-3.6-flash": 9
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ],
+     [
+      "2026-12-22",
+      5.011
+     ],
+     [
+      "2026-12-23",
+      5.028
+     ],
+     [
+      "2026-12-24",
+      5.028
+     ],
+     [
+      "2026-12-28",
+      5.036
+     ],
+     [
+      "2026-12-29",
+      5.064
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ],
+     [
+      "2026-12-22",
+      106.11
+     ],
+     [
+      "2026-12-23",
+      106.37
+     ],
+     [
+      "2026-12-24",
+      106.06
+     ],
+     [
+      "2026-12-28",
+      106.4
+     ],
+     [
+      "2026-12-29",
+      106.81
+     ]
+    ]
+   },
+   {
+    "id": "USDJPY",
+    "name": "USD/JPY",
+    "unit": "JPY",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-07-06",
+      162.339
+     ],
+     [
+      "2026-07-07",
+      161.891
+     ],
+     [
+      "2026-07-08",
+      162.487
+     ],
+     [
+      "2026-07-09",
+      162.414
+     ],
+     [
+      "2026-07-10",
+      161.872
+     ],
+     [
+      "2026-07-13",
+      162.141
+     ],
+     [
+      "2026-07-14",
+      162.218
+     ],
+     [
+      "2026-07-15",
+      162.388
+     ],
+     [
+      "2026-07-16",
+      162.196
+     ],
+     [
+      "2026-07-17",
+      162.352
+     ],
+     [
+      "2026-07-20",
+      162.384
+     ],
+     [
+      "2026-07-21",
+      162.743
+     ],
+     [
+      "2026-07-22",
+      163.07
+     ],
+     [
+      "2026-07-23",
+      163.474
+     ],
+     [
+      "2026-07-24",
+      163.822
+     ],
+     [
+      "2026-07-27",
+      163.64
+     ],
+     [
+      "2026-07-28",
+      163.913
+     ],
+     [
+      "2026-07-29",
+      163.682
+     ],
+     [
+      "2026-07-30",
+      162.94
+     ],
+     [
+      "2026-07-31",
+      160.235
+     ],
+     [
+      "2026-08-03",
+      156.68
+     ],
+     [
+      "2026-08-04",
+      157.412
+     ],
+     [
+      "2026-08-05",
+      157.59
+     ],
+     [
+      "2026-08-06",
+      157.832
+     ],
+     [
+      "2026-08-07",
+      158.336
+     ],
+     [
+      "2026-08-10",
+      158.641
+     ],
+     [
+      "2026-08-11",
+      159.203
+     ],
+     [
+      "2026-08-12",
+      159.091
+     ],
+     [
+      "2026-08-13",
+      159.329
+     ],
+     [
+      "2026-08-14",
+      159.013
+     ],
+     [
+      "2026-08-17",
+      159.225
+     ],
+     [
+      "2026-08-18",
+      159.701
+     ],
+     [
+      "2026-08-19",
+      159.087
+     ],
+     [
+      "2026-08-20",
+      158.762
+     ],
+     [
+      "2026-08-21",
+      158.697
+     ],
+     [
+      "2026-08-24",
+      159.122
+     ],
+     [
+      "2026-08-25",
+      159.235
+     ],
+     [
+      "2026-08-26",
+      159.071
+     ],
+     [
+      "2026-08-27",
+      159.39
+     ],
+     [
+      "2026-08-28",
+      159.684
+     ],
+     [
+      "2026-08-31",
+      159.727
+     ],
+     [
+      "2026-09-01",
+      160.164
+     ],
+     [
+      "2026-09-02",
+      159.596
+     ],
+     [
+      "2026-09-03",
+      156.014
+     ],
+     [
+      "2026-09-04",
+      156.247
+     ],
+     [
+      "2026-09-07",
+      154.75
+     ],
+     [
+      "2026-09-08",
+      154.297
+     ],
+     [
+      "2026-09-09",
+      153.27
+     ],
+     [
+      "2026-09-10",
+      154.175
+     ],
+     [
+      "2026-09-11",
+      154.037
+     ],
+     [
+      "2026-09-14",
+      154.549
+     ],
+     [
+      "2026-09-15",
+      155.005
+     ],
+     [
+      "2026-09-16",
+      155.049
+     ],
+     [
+      "2026-09-17",
+      155.692
+     ],
+     [
+      "2026-09-18",
+      157.888
+     ],
+     [
+      "2026-09-21",
+      157.267
+     ],
+     [
+      "2026-09-22",
+      157.175
+     ],
+     [
+      "2026-09-23",
+      157.918
+     ],
+     [
+      "2026-09-24",
+      158.855
+     ],
+     [
+      "2026-09-25",
+      157.59
+     ],
+     [
+      "2026-09-28",
+      156.882
+     ],
+     [
+      "2026-09-29",
+      157.12
+     ],
+     [
+      "2026-09-30",
+      156.997
+     ],
+     [
+      "2026-10-01",
+      157.984
+     ],
+     [
+      "2026-10-02",
+      157.675
+     ],
+     [
+      "2026-10-05",
+      158.229
+     ],
+     [
+      "2026-10-06",
+      158.089
+     ],
+     [
+      "2026-10-07",
+      158.227
+     ],
+     [
+      "2026-10-08",
+      158.278
+     ],
+     [
+      "2026-10-09",
+      158.255
+     ],
+     [
+      "2026-10-12",
+      158.599
+     ],
+     [
+      "2026-10-13",
+      158.125
+     ],
+     [
+      "2026-10-14",
+      158.455
+     ],
+     [
+      "2026-10-15",
+      157.976
+     ],
+     [
+      "2026-10-16",
+      158.02
+     ],
+     [
+      "2026-10-19",
+      158.245
+     ],
+     [
+      "2026-10-20",
+      158.128
+     ],
+     [
+      "2026-10-21",
+      157.878
+     ],
+     [
+      "2026-10-22",
+      157.046
+     ],
+     [
+      "2026-10-23",
+      156.803
+     ],
+     [
+      "2026-10-26",
+      157.445
+     ],
+     [
+      "2026-10-27",
+      157.821
+     ],
+     [
+      "2026-10-28",
+      157.963
+     ],
+     [
+      "2026-10-29",
+      158.059
+     ],
+     [
+      "2026-10-30",
+      157.25
+     ],
+     [
+      "2026-11-02",
+      157.899
+     ],
+     [
+      "2026-11-03",
+      158.288
+     ],
+     [
+      "2026-11-04",
+      158.25
+     ],
+     [
+      "2026-11-05",
+      158.455
+     ],
+     [
+      "2026-11-06",
+      158.325
+     ],
+     [
+      "2026-11-09",
+      157.947
+     ],
+     [
+      "2026-11-10",
+      158.177
+     ],
+     [
+      "2026-11-11",
+      159.234
+     ],
+     [
+      "2026-11-12",
+      159.697
+     ],
+     [
+      "2026-11-13",
+      159.998
+     ],
+     [
+      "2026-11-16",
+      159.597
+     ],
+     [
+      "2026-11-17",
+      159.296
+     ],
+     [
+      "2026-11-18",
+      159.418
+     ],
+     [
+      "2026-11-19",
+      159.971
+     ],
+     [
+      "2026-11-20",
+      158.644
+     ],
+     [
+      "2026-11-23",
+      159.073
+     ],
+     [
+      "2026-11-24",
+      159.071
+     ],
+     [
+      "2026-11-25",
+      159.323
+     ],
+     [
+      "2026-11-26",
+      159.262
+     ],
+     [
+      "2026-11-27",
+      159.542
+     ],
+     [
+      "2026-11-30",
+      159.638
+     ],
+     [
+      "2026-12-01",
+      159.87
+     ],
+     [
+      "2026-12-02",
+      161.358
+     ],
+     [
+      "2026-12-03",
+      160.349
+     ],
+     [
+      "2026-12-04",
+      161.05
+     ],
+     [
+      "2026-12-07",
+      160.433
+     ],
+     [
+      "2026-12-08",
+      160.658
+     ],
+     [
+      "2026-12-09",
+      161.195
+     ],
+     [
+      "2026-12-10",
+      161.198
+     ],
+     [
+      "2026-12-11",
+      161.201
+     ],
+     [
+      "2026-12-14",
+      161.865
+     ],
+     [
+      "2026-12-15",
+      162.042
+     ],
+     [
+      "2026-12-16",
+      162.014
+     ],
+     [
+      "2026-12-17",
+      161.189
+     ],
+     [
+      "2026-12-18",
+      161.5
+     ],
+     [
+      "2026-12-21",
+      161.623
+     ],
+     [
+      "2026-12-22",
+      161.684
+     ],
+     [
+      "2026-12-23",
+      161.763
+     ],
+     [
+      "2026-12-24",
+      161.954
+     ],
+     [
+      "2026-12-28",
+      162.574
+     ],
+     [
+      "2026-12-29",
+      162.793
+     ]
+    ]
+   }
+  ]
+ }
+}
