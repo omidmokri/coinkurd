@@ -1,15 +1,20 @@
 {
- "updated_at": "2026-12-31T21:43:51.903604+00:00",
+ "updated_at": "2026-12-31T21:58:58.133743+00:00",
  "min": {
   "BTC": 500,
   "ETH": 1000,
   "stable": 10000000
  },
  "totals24": {
+  "BTC": {
+   "n": 90,
+   "amount": 132900.53999999998,
+   "usd": 6567851188
+  },
   "USDC": {
    "n": 145,
-   "amount": 4909068285,
-   "usd": 4909068285
+   "amount": 5010278251,
+   "usd": 5010278251
   },
   "USDT": {
    "n": 33,
@@ -17,20 +22,15 @@
    "usd": 1126920334
   },
   "ETH": {
-   "n": 134,
-   "amount": 569372.0499999999,
-   "usd": 908122342
-  },
-  "BTC": {
-   "n": 88,
-   "amount": 129717.39999999998,
-   "usd": 6410453330
+   "n": 132,
+   "amount": 563964.2899999999,
+   "usd": 899217488
   }
  },
  "hourly": [
   {
    "h": "2026-12-31T14",
-   "usd": 570094645
+   "usd": 541189791
   },
   {
    "h": "2026-12-31T15",
@@ -58,10 +58,46 @@
   },
   {
    "h": "2026-12-31T21",
-   "usd": 1343757923
+   "usd": 1622365747
   }
  ],
  "events": [
+  {
+   "asset": "BTC",
+   "amount": 1010.84,
+   "usd": 49983238,
+   "tx": "9a821d19a85578f633ff4d656ec9fbce6500b108b7510006a2146f38ecb35dda",
+   "to": "bc1qxe7g25q072a469wevpcejq8sxxl83kukunwx25",
+   "from": "bc1qd62utjwehhvh0q74688dwg7p02w3d004tvqw5x",
+   "at": "2026-12-31T21:57:38+00:00"
+  },
+  {
+   "asset": "BTC",
+   "amount": 2172.3,
+   "usd": 107414620,
+   "tx": "642cf8b07b36539d730487b95749a401f13c85d855cedf94691e86e86a8a5536",
+   "to": "bc1qyqqc78e5xyqsyxshrl6p3j8lgwt93vwh4wsef5",
+   "from": "bc1q603xa4mf9kp0k48l485tgvrra589tyjrcy5uzx",
+   "at": "2026-12-31T21:57:38+00:00"
+  },
+  {
+   "asset": "USDC",
+   "amount": 56799723,
+   "usd": 56799723,
+   "tx": "0x6c2b5320aa311b58502bb3f2c79b133338252f528ef11d4eb3632356b48c3b31",
+   "from": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+   "to": "0x843106b0bc3572d1d8cc7b9131803a8c01d250f1",
+   "at": "2026-12-31T21:49:29.894301+00:00"
+  },
+  {
+   "asset": "USDC",
+   "amount": 64410243,
+   "usd": 64410243,
+   "tx": "0x4b1259ec5407f6f8b3db5adb714a775f5a773de466f070c1a2e792c37c8a47be",
+   "from": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+   "to": "0xd1c6aca7ea7ed44e1873dafa054c28ceb690c7eb",
+   "at": "2026-12-31T21:44:20.891263+00:00"
+  },
   {
    "asset": "USDC",
    "amount": 51557855,
@@ -785,42 +821,6 @@
    "at": "2026-12-31T20:09:32.684831+00:00",
    "from_name": "Bitfinex: Hot Wallet",
    "from_kind": "cex"
-  },
-  {
-   "asset": "BTC",
-   "amount": 1130.84,
-   "usd": 55702966,
-   "tx": "5c37fbc98fd931e8ddcd8f1de376ea9d8386cd2e374ec9100033885293773bc3",
-   "to": "bc1prteug0t2rlvm8ynl8gdrtzp6gz2wc5ptw6h4fgc55rczg7e9fp3qjxy0sm",
-   "from": "bc1prteug0t2rlvm8ynl8gdrtzp6gz2wc5ptw6h4fgc55rczg7e9fp3qjxy0sm",
-   "at": "2026-12-31T20:08:53+00:00"
-  },
-  {
-   "asset": "BTC",
-   "amount": 1032.49,
-   "usd": 50858459,
-   "tx": "3bd11503b272017645479d02ca403dce372bd135892f25be638710d9765eeebc",
-   "to": "bc1q9dq6m6w8audd5vw5llxdjlpfwawcrr6np98gl4",
-   "from": "bc1qsjwpuf43jt4g3jzp4s5qz2w5uxznsnnujz2mtr",
-   "at": "2026-12-31T20:08:53+00:00"
-  },
-  {
-   "asset": "USDC",
-   "amount": 16222914,
-   "usd": 16222914,
-   "tx": "0xda6af25f39aff5e13dfdbfad1bd77829ddb6d937d51a8cc3e2e488939a187ba6",
-   "from": "0x05ff6964d21e5dae3b1010d5ae0465b3c450f381",
-   "to": "0x2744dfd9898f0babbc570cc594bbbc84b487a22b",
-   "at": "2026-12-31T20:01:50.628356+00:00"
-  },
-  {
-   "asset": "ETH",
-   "amount": 2091.16,
-   "usd": 3328541,
-   "tx": "0xd59984e158292b4298bfa34aa1bc2fa471098515211bf464b2c5b08241117695",
-   "from": "0x96bc6bb2eb48d7c34fdda619a153bd6ea9a1603a",
-   "to": "0xceb69f6342ece283b2f5c9088ff249b5d0ae66ea",
-   "at": "2026-12-31T19:59:59+00:00"
   }
  ]
 }
