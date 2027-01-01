@@ -561,6 +561,94 @@
      "گرەوکردن بە پشکێک لە قەبارەی گشتی بۆ گۆڕینەوەی بەشێک لە گەشە بە ئارامی زیاتر."
     ]
    ]
+  },
+  "en": {
+   "title": "Fixed Fractional vs. Fixed Ratio: A Comparison of Ryan Jones and Ralph Vince Methods in Position Sizing",
+   "dek": "An educational guide to quantifying two competing position-sizing philosophies: Ralph Vince's Fixed Fractional and optimal f versus Ryan Jones's Fixed Ratio and Delta, complete with research evidence on overbetting and step-by-step calculations using today's Bitcoin price.",
+   "sections": [
+    {
+     "h": "Context: The Liquidation Wave and the Age-Old Position-Sizing Question",
+     "t": [
+      "According to The Block on December 10, 2026, liquidations of long Bitcoin futures positions in Q4 reached 9.97 billion USD, the second-highest figure on record after 12.66 billion USD in Q4 2025. In the first 10 days of December alone, 3.46 billion USD in long liquidations were recorded, and Bitcoin dropped nearly 30 percent over three days, falling as low as 40,800 USD.",
+      "According to website data, Bitcoin closed at 48,033.77 USD on December 22, representing an 8.41 percent weekly gain but a -21.6 percent monthly change. The S&P 500 index also stood at 7,349.16 units on December 21 with a 5.22 percent weekly gain. Such volatility once again raises the question of how transaction size should change as the account grows or shrinks."
+     ]
+    },
+    {
+     "h": "Concept: Two Philosophies for Scaling Volume with Capital Growth",
+     "t": [
+      "Fixed Fractional: A fixed percentage of current capital is risked on every trade; therefore, position size scales directly up and down with account value. The extreme and optimized form of this method is Ralph Vince's optimal f, the fraction that yields the highest growth over historical trade series and is conceptually related to the Kelly criterion.",
+      "Fixed Ratio: Ryan Jones suggested in The Trading Game (1999) that volume expansion should depend on profit per contract rather than a percentage of capital. The Delta parameter is the profit required to add one contract: moving from N to N+1 contracts requires N times Delta in profit, and the capital required for N contracts equals initial capital plus Delta * N * (N - 1) / 2.",
+      "The structural difference is this: in Fixed Fractional, position size grows linearly with capital; in Fixed Ratio, position size grows approximately with the square root of profit. Thus, Fixed Ratio leverages more slowly in large accounts, with the objective of preserving accumulated profits."
+     ]
+    },
+    {
+     "h": "Research Evidence: Overbetting and Finite Horizon",
+     "t": [
+      "MacLean, Thorp, and Ziemba (2010, Quantitative Finance) showed that maximizing the expectation of the logarithm of wealth in the long run yields the highest growth rate, but its major drawback is that suggested bet sizes can be extremely large. If you bet exactly twice the Kelly fraction, the growth rate collapses to zero plus the risk-free rate, and with smaller fractions, growth is traded off for safety.",
+      "López de Prado, Vince, and Zhu (2019, Risks) demonstrated that optimal growth portfolio literature typically assumes a risk-neutral investor with an infinite horizon, whereas for a risk-averse investor with a finite horizon, the optimal bet size is significantly smaller than what this literature recommends. This finding, co-authored by Vince himself, positions the historical optimal fraction as a theoretical ceiling rather than an execution figure.",
+      "For this reason, fractional portions such as half-Kelly are used in practice to reduce the probability of ruin and volatility. Conversely, Jones's Delta has no theoretical optimum and serves purely as a risk appetite tuning knob."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Selecting and Combining the Two Methods",
+     "t": [
+      "First, determine the risk per unit from the stop-loss distance and trade unit size; both methods are built upon this figure.",
+      "In Fixed Fractional, set the risk percentage well below the historical optimal fraction; finite horizon evidence and the danger of overbetting both point in this direction.",
+      "In Fixed Ratio, align Delta with the maximum tolerable drawdown per contract; a small Delta makes the method aggressive, while a large Delta makes it conservative.",
+      "Pre-write the position-reduction rule: in Fixed Ratio, as capital drops below the threshold of each level, one contract is subtracted.",
+      "Assess gap risk separately; neither method limits the loss from price gapping past the stop-loss."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: A 50k USD Account on Bitcoin",
+     "t": [
+      "Step 1, Risk per unit: With a hypothetical unit of 0.1 Bitcoin, today's price at 48,033.77 USD, and a hypothetical 5 percent stop-loss, the risk per unit is 240.17 USD.",
+      "Step 2, Fixed Fractional: With a hypothetical 2 percent risk on a hypothetical 50,000 USD account, the risk budget is 1,000 USD and the size is 4.16, meaning 4 units.",
+      "Step 3, Fixed Ratio ladder: With a hypothetical Delta of 2,500 USD starting from one unit, the capital required for 2, 3, 4, and 5 units is 52,500, 57,500, 65,000, and 75,000 USD respectively; moving from 4 to 5 units requires 10,000 USD in profit, which is 4 times Delta.",
+      "Step 4, A 65,000 USD account: Fixed Fractional gives 1,300 USD in risk and 5.41, meaning 5 units, whereas Fixed Ratio sits at 4 units.",
+      "Step 5, A 100,000 USD account: Fixed Fractional gives 8.33, meaning 8 units; Fixed Ratio gives 6 units, because the 6-unit threshold is 87,500 USD and the 7-unit threshold is 102,500 USD.",
+      "Step 6, Price gap test: If a 30 percent drop occurs like the early-December three-day drop without the stop-loss executing, the loss per unit is 1,441.01 USD. On a 100,000 USD account, 8 Fixed Fractional units result in 11,528.08 USD (11.53 percent) loss, and 6 Fixed Ratio units result in 8,646.06 USD (8.65 percent) loss; recovering the former requires a 13.03 percent return, and the latter requires 9.47 percent."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Fixed Fractional automatically reduces position size during drawdowns, but if the risk percentage is close to the historical optimal fraction, a small estimation error in win probability leads to overbetting and severe growth decay. Fixed Ratio grows more slowly in large accounts, and in a small account, starting with one unit may entail high percentage risk.",
+      "All account numbers, units, stop-losses, and Deltas in the hypothetical example are illustrative and do not account for commissions, slippage, and funding rates. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you calculated risk per unit from the stop-loss distance rather than guesswork?",
+    "Is the risk percentage in Fixed Fractional substantially lower than the historical optimal fraction?",
+    "Have you aligned the Fixed Ratio Delta with tolerable capital drawdown?",
+    "Have you pre-written the position-reduction rule following a loss?",
+    "Have you tested the price gap scenario without stop-loss execution for the current position size?"
+   ],
+   "mistakes": [
+    "Using historical optimal f as the operational risk percentage.",
+    "Selecting a very small Delta and turning Fixed Ratio into a more aggressive method than Fixed Fractional.",
+    "Adding contracts during rallies without symmetrical reduction during drawdowns.",
+    "Assuming that the stop-loss is always executed at the designated price."
+   ],
+   "terms": [
+    [
+     "Fixed Fractional",
+     "Risking a fixed percentage of current capital on every trade; position size changes linearly with account value."
+    ],
+    [
+     "Fixed Ratio",
+     "Ryan Jones's method which ties adding each contract to a profit equal to the number of current contracts multiplied by Delta."
+    ],
+    [
+     "Optimal f",
+     "The fraction of capital that yields the highest growth over historical trade series; Ralph Vince's method."
+    ],
+    [
+     "Fractional Kelly",
+     "Betting with a fraction of the full size to trade off a portion of growth for greater safety."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1724,6 +1812,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:36:50+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2027-01-01T23:55:06+00:00"
   }
  }
 }
