@@ -1,0 +1,2369 @@
+{
+ "slug": "2027-01-01-trading-tariff-driven-commodity-shocks-via-futures-curves-and-vo",
+ "date": "2027-01-01",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2027-01-01T21:41:49+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "COPPER",
+  "OIL",
+  "BRENT",
+  "US10Y",
+  "DXY",
+  "GOLD"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-31",
+   "close": 3596.7,
+   "chg_1d": 1.79,
+   "chg_1w": -0.61,
+   "chg_1m": -0.85,
+   "chg_1y": -18.0,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-31",
+   "close": 107.44,
+   "chg_1d": 0.41,
+   "chg_1w": 1.01,
+   "chg_1m": 2.6,
+   "chg_1y": 9.36,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-31",
+   "close": 5.2,
+   "chg_1d": 2.85,
+   "chg_1w": 3.42,
+   "chg_1m": 2.89,
+   "chg_1y": 25.91,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-31",
+   "close": 80.87,
+   "chg_1d": 5.91,
+   "chg_1w": -0.52,
+   "chg_1m": -6.41,
+   "chg_1y": 39.55,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-31",
+   "close": 90.33,
+   "chg_1d": 3.79,
+   "chg_1w": -0.35,
+   "chg_1m": -4.71,
+   "chg_1y": 45.88,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  },
+  {
+   "id": "COPPER",
+   "name": "Copper",
+   "group": "commodity",
+   "unit": "USD/lb",
+   "date": "2026-12-31",
+   "close": 5.9815,
+   "chg_1d": 10.11,
+   "chg_1w": 10.54,
+   "chg_1m": 8.68,
+   "chg_1y": 4.43,
+   "source": "Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    [
+     9,
+     10,
+     11,
+     7,
+     12
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     13,
+     14
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     17,
+     18
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     1
+    ],
+    [],
+    [
+     5
+    ]
+   ],
+   [
+    [],
+    [
+     10,
+     7
+    ],
+    [
+     6
+    ],
+    [],
+    [],
+    [
+     11
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    10,
+    7
+   ],
+   [
+    6
+   ]
+  ],
+  "mistakes": [
+   [],
+   [],
+   [
+    11
+   ]
+  ],
+  "terms": [
+   [],
+   [],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "5.9815 ÷ (1 + 10.11 ÷ 100)",
+      "result": "5.4323",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 0.3333",
+      "result": "33330",
+      "given": {
+       "hypothetical account size (USD)": 100000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "90.33 ÷ (1 + 3.79 ÷ 100)",
+      "result": "87.0315",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Trading Tariff-Driven Commodity Shocks via Futures Curves and Volatility Targeting",
+   "dek": "A technical guide for commodity traders on analyzing convenience yield shifts, term structure inversions, and risk-adjusted volatility sizing during policy shocks.",
+   "sections": [
+    {
+     "h": "Market Context: Tariff Shocks, Energy Spikes, and Rate Pressure at the Start of 2027",
+     "t": [
+      "President Donald Trump announced a 15 percent U.S. tariff on refined copper imports effective January 1, 2027, which will rise to 30 percent in January 2028 under a national security proclamation aimed at spurring domestic refining. This announcement sent front-month U.S. copper futures rallying 10% to close at $6.031 per pound, while copper on Yahoo Finance settled at $5.9815 per pound after a 10.11% daily increase. The trade restriction applies to refined products including cathodes, wire rods, sheets, wires, and tubes, creating immediate cost pressures across building construction, electrical wiring, and artificial intelligence data infrastructure.",
+      "Energy markets experienced concurrent geopolitical disruptions as Brent crude oil rose 3.79% to $90.33 per barrel and WTI crude oil advanced 5.91% to $80.87 per barrel. Tensions escalated following reports that the White House is considering fresh military strikes on Iran, while Saudi Arabia's military confirmed discovering and removing 26 naval mines deployed by Houthi forces in the southern Red Sea. These chokepoint threats challenge alternative crude export routes through Saudi Arabia's East-West pipeline, adding a substantial risk premium to physical oil trade.",
+      "Macroeconomic pressures further complicated asset dynamics across fixed income and currency markets. The U.S. 10-year Treasury yield jumped 14 basis points to hit 5.2%, marking its first annual close above 5% since 2001, while the US Dollar Index climbed to 107.44. Minutes from the Federal Open Market Committee's December 8-9 meeting revealed that nearly all officials expect additional interest rate hikes in 2027, with some open to 50 basis point increases. Kalshi prediction markets currently price an 89.2% probability of a 25 basis point rate hike at the January 27, 2027 meeting."
+     ]
+    },
+    {
+     "h": "Theoretical Foundation: Policy Tariffs, Convenience Yields, and Futures Curve Inversion",
+     "t": [
+      "The cost of carry framework establishes the mathematical link between physical spot prices and forward futures prices. Under standard market conditions, forward prices trade at a premium to spot prices—a condition known as contango—to reflect storage costs, financing rates, and insurance expenses. However, when immediate physical demand outstrips available local supply, inventory holders gain an implicit flow of benefits. This non-monetary benefit of holding physical inventory is known as the convenience yield.",
+      "When trade tariffs or maritime chokepoint blockades restrict import volumes, regional inventory levels drop sharply. High convenience yields quickly exceed storage and interest costs, causing spot prices to command a premium over future delivery contracts. This dynamic flips the futures term structure into backwardation, where near-term contracts trade higher than deferred-month contracts.",
+      "Backwardation alters trading mechanics by generating positive roll yields for long futures positions. As expiration approaches, expiring long contracts converge toward higher spot prices, allowing traders to generate returns from curve roll-down while holding long exposure. Disentangling whether a commodity rally is driven by high physical convenience yield or macro inflation expectations is vital for selecting optimal futures maturities."
+     ]
+    },
+    {
+     "h": "What the Research Says: Supply Shock Disentanglement and Volatility-Managed Commodity Strategies",
+     "t": [
+      "Academic literature highlights the importance of identifying the structural driver behind commodity price moves. Kilian (2009) demonstrated that crude oil price shocks originate from three distinct sources: physical oil supply disruptions, global aggregate demand shifts, and market-specific precautionary demand shocks. Each shock type produces vastly different macroeconomic transmission effects. Baumeister and Peersman (2013) further documented a long-term decline in the short-run price elasticity of oil demand, explaining why modern physical supply shortfalls spark larger price spikes than historical disruptions.",
+      "Policy interventions generate distinct structural effects compared to transitory disruptions. Research using structural vector autoregressions isolates temporary weather shocks from persistent policy mandates, such as ethanol mandates. Regarding price forecasting, futures-based forecasts supplement the random walk benchmark for short-term nominal commodity prices, delivering comparable or superior accuracy.",
+      "Portfolio risk management during severe commodity volatility benefits from systematic exposure scaling. Gorton and Rouwenhorst (2006) established that collateralized commodity futures offer equity-like returns with negative correlation to traditional equities and positive correlation to inflation. Building on portfolio construction methods, Moreira and Muir (2017) showed that volatility-managed portfolios—which scale position sizes inversely with realized market volatility—generate substantial alpha and higher Sharpe ratios across multiple asset classes because spikes in volatility are not offset by proportional increases in expected returns."
+     ]
+    },
+    {
+     "h": "Practical Framework: Evaluating Basis, Roll Yield, and Dynamic Volatility Sizing",
+     "t": [
+      "To trade policy-driven commodity shocks effectively, traders must pair term structure analysis with inverse volatility position sizing. First, compute the annualized percentage basis between the front-month contract and second-month contract. A positive basis confirms physical backwardation, signaling tight physical market conditions.",
+      "Second, adjust trade sizing using dynamic volatility targeting. Calculate the position allocation fraction by dividing target portfolio volatility by realized market volatility:",
+      "Target Allocation = Target Portfolio Volatility / Realized Asset Volatility",
+      "When market volatility surges due to news events or tariff changes, this formula automatically reduces trade size, preserving capital and stabilizing portfolio risk."
+     ]
+    },
+    {
+     "h": "Worked Example: Step-by-Step Trade Sizing on Today's Copper ($5.98/lb) and Brent ($90.33/bbl) Spikes",
+     "t": [
+      "On December 31, 2026, copper closed at $5.9815 per pound after a 10.11% 1-day rise. To determine the pre-spike base price, divide the settlement price by 1 plus the percentage change.",
+      "Multiply the target allocation weight of 0.3333 by the hypothetical portfolio value of $100,000 to determine the maximum dollar capital assigned to copper futures.",
+      "Applying the same framework to energy, Brent crude oil closed at $90.33 per barrel after a 3.79% daily increase. Compute the pre-spike benchmark price by dividing the close by 1 plus the daily return rate."
+     ]
+    },
+    {
+     "h": "Risk Management Checklist and Pitfalls to Avoid in Sudden Policy Regimes",
+     "t": [
+      "Verify backwardation by evaluating contract prices across the front four futures months before taking long inventory positions.",
+      "Monitor benchmark sovereign bond yields, such as the U.S. 10-year yield at 5.2%, to anticipate broader monetary tightening pressures.",
+      "Track maritime security reports, such as the 26 naval mines cleared in the southern Red Sea, to evaluate physical oil delivery bottlenecks.",
+      "Avoid increasing position sizes during severe price spikes driven by emotional reactions, which exposes accounts to extreme drawdowns.",
+      "Avoid assuming futures spikes reflect physical tightness without checking convenience yield indicators and actual inventory drawdown data.",
+      "Avoid ignoring rate hike probabilities, such as Kalshi's 89.2% probability for a January rate hike, which can elevate carry financing costs."
+     ]
+    }
+   ],
+   "checklist": [
+    "Check futures curve slope across front four contract months to confirm backwardation before taking long physical exposure.",
+    "Monitor sovereign rate pressure and 10-year Treasury yields, which ended at 5.2%, to evaluate broad macro liquidity constraints.",
+    "Verify physical transport chokepoint alerts, such as the 26 naval mines discovered in the southern Red Sea, to assess crude oil delivery risks."
+   ],
+   "mistakes": [
+    "Scaling position sizes up during volatility spikes based on fear of missing out, which exposes capital to extreme drawdown risk.",
+    "Confusing temporary futures price spikes with sustained physical backwardation without verifying inventory and convenience yield levels.",
+    "Ignoring monetary policy interest rate expectations, such as Kalshi's 89.2% probability for a 25 bps hike, which can elevate financing costs and collapse contango carry structures."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "The non-monetary benefit or premium associated with holding physical inventory of a commodity rather than futures contracts during times of market tightness."
+    ],
+    [
+     "Backwardation",
+     "A futures curve structure where prompt delivery futures contracts trade at higher prices than longer-dated deferred futures contracts."
+    ],
+    [
+     "Volatility Targeting",
+     "A quantitative portfolio management method that dynamically scales position sizes inversely with realized market volatility to maintain constant total risk."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "معامله شوک‌های کالایی ناشی از تعرفه از طریق منحنی‌های آتی و هدف‌گذاری نوسان‌پذیری",
+   "dek": "یک راهنمای فنی برای معامله‌گران کالا جهت تحلیل تغییرات بازدهی سهولت دسترسی (Convenience Yield)، معکوس شدن ساختار زمانی منحنی، و تعیین حجم پوزیشن تعدیل‌شده با ریسک در زمان شوک‌های سیاستی.",
+   "sections": [
+    {
+     "h": "بستر بازار: شوک‌های تعرفه‌ای، جهش انرژی و فشارهای نرخ بهره در آغاز سال 2027",
+     "t": [
+      "پرزیدنت Donald Trump اعلام کرد تعرفه 15 درصدی آمریکا بر واردات مس تصفیه‌شده از 1 ژانویه 2027 اجرایی خواهد شد و طبق بیانیه امنیت ملی با هدف تحریک پالایش داخلی، در ژانویه 2028 به 30 درصد افزایش خواهد یافت. این اعلامیه موجب رالی 10 درصدی قراردادهای آتی ماه اول مس آمریکا و بسته‌شدن آن در قیمت $6.031 به ازای هر پوند شد، در حالی که مس در Yahoo Finance پس از رشد روزانه 10.11 درصدی در $5.9815 به ازای هر پوند تثبیت شد. این محدودیت تجاری شامل محصولات تصفیه‌شده از جمله کاتدها، مفتول‌ها، ورق‌ها، سیم‌ها و لوله‌ها می‌شود و فشارهای هزینه‌ای فوری در ساخت‌وساز ساختمان، سیم‌کشی برق و زیرساخت‌های داده هوش مصنوعی ایجاد می‌کند.",
+      "بازارهای انرژی هم‌زمان دچار اختلالات ژئوپلیتیکی شدند؛ به‌طوری که نفت خام Brent با 3.79% افزایش به $90.33 به ازای هر بشکه رسید و نفت خام WTI با 5.91% رشد تا $80.87 به ازای هر بشکه پیش رفت. تنش‌ها پس از گزارش‌هایی مبنی بر بررسی حملات نظامی جدید کاخ سفید به ایران بالا گرفت، در حالی که ارتش عربستان سعودی کشف و خنثی‌سازی 26 مین دریایی کار گذاشته‌شده توسط نیروهای حوثی در جنوب دریای سرخ را تأیید کرد. این تهدیدات در نقاط گلوگاهی، مسیرهای جایگزین صادرات نفت خام از طریق خط لوله شرق به غرب عربستان را با چالش مواجه کرده و پریمیوم ریسک قابل‌توجهی را به تجارت فیزیکی نفت اضافه می‌کند.",
+      "فشارهای کلان اقتصادی، پویایی دارایی‌ها را در بازارهای درآمد ثابت و ارز پیچیده‌تر کرد. بازدهی اوراق 10 ساله خزانه داری آمریکا با 14 نقطه اساس جهش به 5.2% رسید که نخستین بسته‌شدن سالانه آن بالای 5% از سال 2001 محسوب می‌شود؛ در همین حال شاخص دلار آمریکا (US Dollar Index) به 107.44 صعود کرد. صورت‌جلسه نشست 8-9 دسامبر کمیته بازار باز فدرال (FOMC) نشان داد که تقریباً تمامی مقامات انتظار افزایش بیشتر نرخ بهره را در سال 2027 دارند و برخی نیز موافق افزایش 50 نقطه اساسی هستند. بازارهای پیش‌بینی Kalshi در حال حاضر احتمال 89.2 درصدی را برای افزایش 25 نقطه اساسی نرخ بهره در نشست 27 ژانویه 2027 قیمت‌گذاری می‌کنند."
+     ]
+    },
+    {
+     "h": "مبانی نظری: تعرفه‌های سیاستی، بازدهی سهولت دسترسی و معکوس شدن منحنی آتی",
+     "t": [
+      "چارچوب هزینه نگهداری (Cost of Carry) ارتباط ریاضی بین قیمت‌های نقدی (Spot) فیزیکی و قیمت‌های آتی (Futures) سررسید دورتر را برقرار می‌کند. در شرایط عادی بازار، قیمت‌های آتی نسبت به قیمت‌های نقدی با پریمیوم معامله می‌شوند—وضعیتی که کانتانگو (Contango) نامیده می‌شود—تا منعکس‌کننده هزینه‌های انبارداری، نرخ‌های تأمین مالی و هزینه‌های بیمه باشد. با این حال، زمانی که تقاضای فوری فیزیکی از عرضه محلی موجود پیشی می‌گیرد، دارندگان موجودی کالا به یک جریان منافع ضمنی دست می‌یابند. این منفعت غیرپولی ناشی از نگه داشتن موجودی فیزیکی، بازدهی سهولت دسترسی (Convenience Yield) نامیده می‌شود.",
+      "هنگامی که تعرفه‌های تجاری یا محاصره گلوگاه‌های maritime حجم واردات را محدود می‌کنند، سطح موجودی منطقه‌ای به‌شدت افت می‌کند. بازدهی بالای سهولت دسترسی به‌سرعت از هزینه‌های انبارداری و بهره پیشی می‌گیرد و باعث می‌شود قیمت‌های نقدی نسبت به قراردادهای تحویل آینده پریمیوم پیدا کنند. این پویایی، ساختار زمانی آتی را به بک واردیشن (Backwardation) تبدیل می‌کند؛ جایی که قراردادهای نزدیک‌تر با قیمتی بالاتر از قراردادهای ماه‌های دورتر معامله می‌شوند.",
+      "بک واردیشن با ایجاد بازدهی چرخش (Roll Yield) مثبت برای پوزیشن‌های خرید (Long) آتی، مکانیسم معامله‌گری را تغییر می‌دهد. با نزدیک شدن به زمان سررسید، قراردادهای خرید در حال انقضا به سمت قیمت‌های نقدی بالاتر همگرا می‌شوند و به معامله‌گران اجازه می‌دهند در عین حفظ پوزیشن Long، از تنزیل منحنی (Roll-Down) سود کسب کنند. تفکیک این‌که آیا رالی یک کالا ناشی از بازدهی سهولت دسترسی فیزیکی بالا است یا انتظارات تورم کلان، برای انتخاب سررسیدهای بهینه آتی حیاتی است."
+     ]
+    },
+    {
+     "h": "یافته‌های پژوهش‌ها: تفکیک شوک‌های عرضه و استراتژی‌های کالایی مدیریت‌شده با نوسان‌پذیری",
+     "t": [
+      "ادبیات آکادمیک بر اهمیت شناسایی محرک ساختاریِ پشت تغییرات قیمت کالا تأکید می‌کند. Kilian (2009) نشان داد که شوک‌های قیمت نفت خام از سه منشاء مجزا سرچشمه می‌گیرند: اختلالات فیزیکی عرضه نفت، تغییرات تقاضای کل جهانی، و شوک‌های تقاضای احتیاطی مخصوص بازار. هر نوع شوک، آثار انتقال کلان اقتصادی کاملاً متفاوتی ایجاد می‌کند. Baumeister و Peersman (2013) نیز کاهش بلندمدت کشش قیمتی کوتاه مدت تقاضای نفت را مستند کردند که توضیح می‌دهد چرا کمبودهای عرضه فیزیکی در عصر حاضر، جهش‌های قیمتی بزرگ‌تری نسبت به اختلالات تاریخی ایجاد می‌کنند.",
+      "دواعی و مداخلات سیاستی در مقایسه با اختلالات زودگذر، آثار ساختاری متمایزی ایجاد می‌کنند. پژوهش‌های مبتنی بر خودرگرسیون برداری ساختاری (SVAR)، شوک‌های موقت آب‌وهوایی را از الزامات سیاستی پایدار (مانند الزامات مصرف اتانول) تفکیک می‌کنند. در رابطه با پیش‌بینی قیمت، پیش‌بینی‌های مبتنی بر قراردادهای آتی، بنچمارک گام تصادفی (Random Walk) را برای قیمت‌های اسمی کوتاه‌مدت کالا تکمیل کرده و دقتی مشابه یا برتر ارائه می‌دهند.",
+      "مدیریت ریسک سبد دارایی در طول نوسانات شدید کالا، از مقیاس‌بندی سیستماتیک پوزیشن‌ها سود می‌برد. Gorton و Rouwenhorst (2006) اثبات کردند که قراردادهای آتی کالایی وثیقه‌گذاری‌شده، بازدهی شبیه به سهام با همبستگی منفی نسبت به سهام سنتی و همبستگی مثبت با تورم ارائه می‌دهند. با تکیه بر روش‌های ساخت سبد دارایی، Moreira و Muir (2017) نشان دادند که سبدهای مدیریت‌شده با نوسان‌پذیری—که اندازه پوزیشن‌ها را معکوس با نوسان‌پذیری محقق‌شده بازار مقیاس‌بندی می‌کنند—آلفای قابل‌توجه و نسبت شارپ بالاتری در طبقات مختلف دارایی ایجاد می‌کنند، زیرا جهش‌های نوسان‌پذیری با افزایش متناسب در بازدهی‌های مورد انتظار جبران نمی‌شوند."
+     ]
+    },
+    {
+     "h": "چارچوب کاربردی: ارزیابی بیسیس، بازدهی چرخش و تعیین حجم پویا بر اساس نوسان‌پذیری",
+     "t": [
+      "برای معامله مؤثر شوک‌های کالایی ناشی از سیاست‌گذاری، معامله‌گران باید تحلیل ساختار زمانی را با تعیین حجم پوزیشن بر اساس معکوس نوسان‌پذیری ترکیب کنند. نخست، درصد سالانه بیسیس (Basis) بین قرارداد ماه اول و قرارداد ماه دوم را محاسبه کنید. بیسیس مثبت، بک واردیشن فیزیکی را تأیید می‌کند و نشان‌دهنده شرایط انقباضی در بازار فیزیکی است.",
+      "دوم، اندازه معامله را با استفاده از هدف‌گذاری پویا برای نوسان‌پذیری تعدیل کنید. سهم تخصیص پوزیشن را از تقسیم نوسان‌پذیری هدف سبد دارایی بر نوسان‌پذیری محقق‌شده بازار به دست آورید:",
+      "تخصیص هدف = نوسان‌پذیری هدف سبد دارایی / نوسان‌پذیری محقق‌شده دارایی",
+      "هنگامی که نوسان‌پذیری بازار به دلیل رویدادهای خبری یا تغییرات تعرفه‌ای جهش می‌کند، این فرمول به‌طور خودکار حجم معامله را کاهش می‌دهد، سرمایه را حفظ می‌کند و ریسک سبد را پایدار می‌سازد."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: تعیین گام‌به‌گام حجم معامله در جهش‌های امروز مس ($5.98/lb) و نفت Brent ($90.33/bbl)",
+     "t": [
+      "در 31 دسامبر 2026، مس پس از رشد روزانه 10.11 درصدی، در قیمت $5.9815 به ازای هر پوند بسته شد. برای تعیین قیمت پایه پیش از جهش، قیمت تسویه را بر (1 به علاوه درصد تغییرات) تقسیم کنید.",
+      "وزن تخصیص هدف یعنی 0.3333 را در ارزش سبد فرض گرفته‌شده $100,000 ضرب کنید تا حداکثر سرمایه دلاری اختصاص‌یافته به قراردادهای آتی مس تعیین شود.",
+      "با اعمال همین چارچوب روی بخش انرژی، نفت خام Brent پس از رشد روزانه 3.79 درصدی در $90.33 به ازای هر بشکه بسته شد. قیمت بنچمارک پیش از جهش را از تقسیم قیمت پایانی بر (1 به علاوه نرخ بازده روزانه) محاسبه کنید."
+     ]
+    },
+    {
+     "h": "چک‌لیست مدیریت ریسک و دام‌هایی که باید در رژیم‌های سیاستی ناگهانی از آن‌ها اجتناب کرد",
+     "t": [
+      "پیش از اتخاذ پوزیشن‌های خرید فیزیکی، بک واردیشن را با ارزیابی قیمت‌های قرارداد در چهار ماه اول آتی راستی‌آزمایی کنید.",
+      "بازدهی اوراق قرضه دولتی بنچمارک، مانند بازدهی اوراق 10 ساله آمریکا در 5.2% را زیر نظر بگیرید تا فشارهای انقباضی پولی گسترده‌تر را پیش‌بینی کنید.",
+      "گزارش‌های امنیت maritime، مانند 26 مین دریایی خنثی‌شده در جنوب دریای سرخ را دنبال کنید تا گلوگاه‌های تحویل فیزیکی نفت را ارزیابی نمایید.",
+      "از افزایش حجم پوزیشن‌ها در طول جهش‌های شدید قیمتی ناشی از رفتارهای هیجانی خودداری کنید، زیرا این کار حساب را در معرض افت سرمایه (Drawdown) شدید قرار می‌دهد.",
+      "از این فرض که جهش‌های آتی حتماً نشان‌دهنده انقباض عرضه فیزیکی است، بدون بررسی شاخص‌های بازدهی سهولت دسترسی و داده‌های واقعی کاهش موجودی انبار، پرهیز کنید.",
+      "از نادیده گرفتن احتمالات افزایش نرخ بهره، مانند احتمال 89.2 درصدی Kalshi برای افزایش نرخ بهره در ژانویه، که می‌تواند هزینه‌های تأمین مالی نگهداری (Carry) را افزایش دهد، اجتناب ورزید."
+     ]
+    }
+   ],
+   "checklist": [
+    "شیب منحنی آتی را در چهار ماه اول قرارداد بررسی کنید تا بک واردیشن را قبل از اتخاذ پوزیشن خرید فیزیکی تأیید نمایید.",
+    "فشار نرخ بهره دولتی و بازده اوراق 10 ساله خزانه داری را که در 5.2% بسته شد مانیتور کنید تا محدودیت‌های نقدینگی در سطح کلان اقتصادی را ارزیابی نمایید.",
+    "هشدارهای گلوگاه‌های حمل‌ونقل فیزیکی، مانند 26 مین دریایی کشف‌شده در جنوب دریای سرخ را راستی‌آزمایی کنید تا ریسک‌های تحویل نفت خام را بسنجید."
+   ],
+   "mistakes": [
+    "افزایش حجم پوزیشن‌ها در زمان جهش‌های نوسان‌پذیری بر اساس ترس از دست دادن (FOMO)، که سرمایه را در معرض ریسک افت شدید (Drawdown) قرار می‌دهد.",
+    "اشتباه گرفتن جهش‌های موقت قیمت آتی با بک واردیشن پایدار فیزیکی بدون راستی‌آزمایی موجودی انبار و سطوح بازدهی سهولت دسترسی.",
+    "نادیده گرفتن انتظارات نرخ بهره‌ای سیاست پولی، مانند احتمال 89.2 درصدی Kalshi برای افزایش 25 نقطه اساسی، که می‌تواند هزینه‌های تأمین مالی را بالا برده و ساختارهای Carry کانتانگو را فرو بریزد."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "منفعت غیرپولی یا پریمیوم مربوط به نگهداری موجودی فیزیکی یک کالا در مقایسه با نگه داشتن قراردادهای آتی آن در زمان انقباض و کمبود بازار."
+    ],
+    [
+     "Backwardation",
+     "ساختاری در منحنی آتی که در آن، قراردادهای آتی با تحویل فوری در قیمت‌های بالاتری نسبت به قراردادهای آتی با سررسید دورتر معامله می‌شوند."
+    ],
+    [
+     "Volatility Targeting",
+     "یک روش کمی مدیریت سبد دارایی که اندازه پوزیشن‌ها را به‌طور پویا و برعکس میزان نوسان‌پذیری محقق‌شده بازار مقیاس‌بندی می‌کند تا ریسک کل را ثابت نگه دارد."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مامەڵەکردن بە سەدمەی کاڵاکانی دروستبوو لە تارەفەکانەوە لە ڕێگەی کەڤری فیوچەرز و ئامانجکردنی هەڵبەزودابەز",
+   "dek": "ڕێنماییەکی تەکنیکی بۆ مامەڵەکارانی کاڵاکان لەسەر شیکردنەوەی گۆڕانکارییەکانی قازانجی ئاسودەیی، پێچەوانەبوونەوەی پێکهاتەی ماوە، و قەبارەدانانی مەترسی ڕێکخراوی هەڵبەزودابەز لە کاتی سەدمەی سیاسەتەکاندا.",
+   "sections": [
+    {
+     "h": "کۆنتێکستی بازاڕ: سەدمەی تارەفەکان، هەڵکشانی وزە، و پەستانی نرخ لە سەرەتای 2027",
+     "t": [
+      "سەرۆک دۆناڵد ترەمپ تارەفەیەکی 15 %ی ئەمریکای لەسەر هاوردەکردنی مس ڕاگەیاند کە لە کانوونی دووەمی 2027ەوە جێبەجێ دەکرێت، و لە کانوونی دووەمی 2028 بەپێی ڕاگەیەندراوێکی ئاسایشی نیشتمانی بۆ بەرزکردنەوەی پاڵاوتنی ناوخۆیی بۆ 30 % بەرز دەبێتەوە. ئەم ڕاگەیەندراوە بووە هۆی ڕالی 10 %ی فیوچەرزی مسی ئەمریکا بۆ مانگی یەکەم و داخرانی لە $6.031 بۆ هەر پاوەندێک، لە کاتێکدا مس لە Yahoo Finance لە نرخەکەی $5.9815 بۆ هەر پاوەندێک یەکلا بووەوە پاش زیادی 10.11 %ی ڕۆژانە. ڕێگرییەکە لەسەر بەرهەمە پاڵێوراوەکان جێبەجێ دەکرێت لەوانە کاتۆدەکان، تاڵە تەلەکان، پەڕەکان، تەلەکان و بۆڕییەکان، کە پەستانی خێرا لەسەر تێچوو لە دروستکردنی بینا، تەلی کەرەستەی کارەبایی و ژێرخانی داتای ژیریی دەستکرد دروست دەکات.",
+      "بازاڕەکانی وزە لە هەمان کاتدا تووشی تێکچوونی جیۆپۆلیتیکی بوونەوە بەو پێیەی نەوتی خاوی Brent بە ڕێژەی 3.79 % بەرزبووەوە بۆ $90.33 بۆ هەر بەرجیلێک و نەوتی خاوی WTI بە ڕێژەی 5.91 % بەرزبووەوە بۆ $80.87 بۆ هەر بەرجیلێک. گرژییەکان زیادیان کرد بەدوای ڕاپۆرتەکاندا کە کۆشکی سپی تاوتوێی هێرشی سەربازی نوێ بۆ سەر ئێران دەکات، لە کاتێکدا سوپای عەرەبستانی سعودیە دۆزینەوە و لابردنی 26 مینە دەریاییەکانی هێزەکانی حوسییەکانی لە باشووری دەریای سور پشتڕاستکردەوە. ئەم مەترسییانەی شوێنە تەنگەکان ڕێڕەوەکانی تری هەناردەکردنی نەوتی خاو لە ڕێگەی بۆڕی ڕۆژهەڵات-ڕۆژئاوای عەرەبستانی سعودیە دەخەنە مەترسییەوە، کە پریمیۆمی مەترسییەکی بەرچاو دەخاتە سەر مامەڵەی نەوتی فیزیکی.",
+      "پەستانەکانی ماکرۆئابووری زیاتر دینامیکی سەرمایەکانی لە بازاڕەکانی داهاتی جێگیر و دراو تێکدا. قازانجی ساناداتی 10-ساڵەی خەزێنەی ئەمریکا 14 خاڵی بنەڕەتی بازدا بۆ گەیشتن بە 5.2 %، کە یەکەم داخرانی ساڵانەیەتی لە سەرووی 5 % لە ساڵی 2001ەوە، لە کاتێکدا پێوەری دۆلاری ئەمریکی بۆ 107.44 بەرزبووەوە. پرۆتۆکۆڵی کۆبوونەوەی 8-9ی کانوونی یەکەمی لیژنەی بازاڕی کراوەی فیدراڵی ئاشکرای کرد کە نزیکەی هەموو بەرپرسان چاوەڕوانی بەرزکردنەوەی زیاتری ڕێژەی سوود دەکەن لە 2027، و بەشێکیان کراوەن بۆ بەرزکردنەوەی 50 خاڵی بنەڕەتی. بازاڕەکانی پێشبینی Kalshi لە ئێستادا ئەگەری 89.2 % بۆ بەرزکردنەوەی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027 دادەنێن."
+     ]
+    },
+    {
+     "h": "بناغەی تیۆری: تارەفەی سیاسەتەکان، قازانجی ئاسودەیی، و پێچەوانەبوونی کەڤری فیوچەرز",
+     "t": [
+      "چارچێوەی تێچووی هەڵگرتن پەیوەندی بیرکاری لە نێوان نرخەکانی نەقدی فیزیکی و نرخەکانی فیوچەرزی داهاتوو دروست دەکات. لە بارودۆخی ئاسایی بازاڕدا، نرخەکانی داهاتوو لە سەرووی نرخەکانی نەقدەوە مامەڵەیان پێوە دەکرێت—کە بە کێشەی کونتانگۆ (contango) دەناسرێت—بۆ ڕەنگدانەوەی تێچووی کۆگاکردن، ڕێژەکانی دارایی، و تێچووی دڵنیایی. بەڵام، کاتێک داواکاری فیزیکی خێرا لە خستنەڕووی ناوخۆیی بەردەست زیاتر دەبێت، هەڵگرانی کۆگا سوودێکی شاراوە بەدەستدەهێنن. ئەم سوودە نا-داراییەی هەڵگرتنی کۆگای فیزیکی بە قازانجی ئاسودەیی دەناسرێت.",
+      "کاتێک تارەفەکانی مامەڵە یان گۆشەگیری ڕێڕەوە دەریاییەکان بڕی هاوردەکردن سنووردار دەکەن، ئاستی کۆگای ناوچەیی بە توندی دادەبەزێت. قازانجی ئاسودەیی بەرز بە خێرایی لە تێچووی کۆگاکردن و سوود زیاتر دەکات، کە دەبێتە هۆی ئەوەی نرخەکانی نەقد بەراورد بە گرێبەستەکانی گەیاندنی داهاتوو بەرزتر بن. ئەم دینامیکە پێکهاتەی ماوەی فیوچەرز بۆ پێچەوانەبوونەوە (backwardation) وەردەگێڕێت، کە تێیدا گرێبەستەکانی ماوە کورت لە سەرووی گرێبەستەکانی مانگەکانی دواخراو مامەڵەیان پێوە دەکرێت.",
+      "پێچەوانەبوونەوە (backwardation) میکانیزمی مامەڵەکردن دەگۆڕێت بە دروستکردنی قازانجی ڕۆڵاوەری ئەرێنی بۆ پۆزیشنە درێژەکانی فیوچەرز. کاتێک کاتی بەسەرچوون نزیک دەبێتەوە، گرێبەستە درێژە بەسەرچووەکان بەرەو نرخە نەقدییە بەرزەکان دەڕۆن، کە ڕێگە بە مامەڵەکاران دەدات گەڕانەوە لە داڕمانی کەڤرەکە بەدەستبهێنن لە کاتی هەڵگرتنی پۆزیشنی درێژدا. جیاکردنەوەی ئەوەی ئایا ڕالی کاڵایەک بەهۆی قازانجی ئاسودەیی فیزیکی بەرزەوەیە یان چاوەڕوانییەکانی هەڵاوسانی ماکرۆ، زۆر گرنگە بۆ هەڵبژاردنی گونجاوترین کاتی گەیشتنی فیوچەرز."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەڵێن: جیاکردنەوەی سەدمەی خستنەڕوو و ستراتیژییەکانی کاڵا بە ڕێوەبردنی هەڵبەزودابەز",
+     "t": [
+      "ئەدەبیاتی ئەکادیمی جەخت لەسەر گرنگی دیاریکردنی هۆکاری پێکهاتەیی لە پشت جووڵەی نرخەکانی کاڵاکان دەکاتەوە. Kilian (2009) سەلماندی کە سەدمەی نرخەکانی نەوتی خاو لە سێ سەرچاوەی جیاوازەوە سەرچاوە دەگرێت: تێکچوونی خستنەڕووی نەوتی فیزیکی، گۆڕانکاریی لە داواکاری گشتی جیهانی، و سەدمەی داواکاری خۆپارێزی تایبەت بە بازاڕ. هەر جۆرێکی سەدمە کاریگەری گواستنەوەی ماکرۆئابووری بە تەواوی جیاواز دروست دەکات. Baumeister و Peersman (2013) زیاتر دابەزینی درێژخایەنیان لە نەرمیی نرخی کورتخایەنی داواکاری نەوت بەڵگەدار کرد، کە ڕوونی دەکاتەوە ولەمڕۆدا کەمیی خستنەڕووی فیزیکی بەراورد بە تێکچوونەکانی مێژوو بازدانی گەورەتر لە نرخدا دروست دەکات.",
+      "دەستوەردانی سیاسەتەکان کاریگەری پێکهاتەیی جیاواز دروست دەکات بەراورد بە تێکچوونە کاتییەکان. توێژینەوەکان بە بەکارهێنانی ئۆتۆرێگرێشنی ڤێکتەری پێکهاتەیی سەدمەی کەشوهەوای کاتی لە فەرمانە بەردەوامەکانی سیاسەت جیا دەکەنەوە، وەک فەرمانەکانی ئیسانۆڵ. سەبارەت بە پێشبینیکردنی نرخ، پێشبینییەکان لەسەر بنەمای فیوچەرز تەواوکەری بنەمای ڕێڕەوی هەڕەمەکین بۆ نرخە سەریەکانی کورتخایەنی کاڵاکان، کە وردیی هاوشێوە یان بەرزتر دەبەخشن.",
+      "بەڕێوەبردنی مەترسی پۆرتفۆلیۆ لە کاتی هەڵبەزودابەزی توندی کاڵاکاندا سوود لە گۆڕینی قەبارەی ڕێکخراو وەردەگرێت. Gorton و Rouwenhorst (2006) سەلماندیان کە فیوچەرزی کاڵای زامندارکراو گەڕانەوەی هاوشێوەی پشکەکان پێشکەش دەکات بە پەیوەندی نەرێنی لەگەڵ پشکە نەریتییەکان و پەیوەندی ئەرێنی لەگەڵ هەڵاوسان. بە پشتبەستن بە ڕێگەکان دروستکردنی پۆرتفۆلیۆ، Moreira و Muir (2017) نیشانیاندا کە پۆرتفۆلیۆکانی بەڕێوەبراو بە هەڵبەزودابەز—کە قەبارەی پۆزیشنەکان بە پێچەوانەی هەڵبەزودابەزی بەدیناهاتووی بازاڕ دەگۆڕن—ئەلفای بەرچاو و ڕێژەی Sharpe ی بەرزتر لەسەر جۆرەکانی سەرمایە دروست دەکەن چونکە بازدان لە هەڵبەزودابەزدا بە زیادبوونی ڕێژەیی لە گەڕانەوە چاوەڕوانکراوەکان قەرەبوو ناکرێتەوە."
+     ]
+    },
+    {
+     "h": "چارچێوەی کردارەکی: هەڵسەنگاندنی باسی، قازانجی ڕۆڵاوەر، و قەبارەدانانی دینامیکی هەڵبەزودابەز",
+     "t": [
+      "بۆ مامەڵەکردنی کاریگەرانەی سەدمەی کاڵاکانی دروستبوو لە سیاسەتەکان، مامەڵەکاران دەبێت شیکردنەوەی پێکهاتەی ماوە لەگەڵ قەبارەدانانی پۆزیشن بە هەڵبەزودابەزی پێچەوانە جووت بکەن. یەکەم، پێوەری باسی (basis) بە ڕێژەی سەدی ساڵانە لە نێوان گرێبەستی مانگی یەکەم و گرێبەستی مانگی دووەم هەژمار بکە. باسی ئەرێنی پێچەوانەبوونی (backwardation) فیزیکی پشتڕاست دەکاتەوە، کە ئاماژەیە بۆ بارودۆخی توندی بازاڕی فیزیکی.",
+      "دووەم، قەبارەی مامەڵەکە ڕێکبخە بە بەکارهێنانی ئامانجکردنی دینامیکی هەڵبەزودابەز. بەشی تەرخانکراوی پۆزیشن هەژمار بکە بە دابەشکردنی هەڵبەزودابەزی ئامانجی پۆرتفۆلیۆ لەسەر هەڵبەزودابەزی بەدیناهاتووی بازاڕ:",
+      "تەرخانکردنی ئامانج = هەڵبەزودابەزی ئامانجی پۆرتفۆلیۆ / هەڵبەزودابەزی بەدیناهاتووی سەرمایە",
+      "کاتێک هەڵبەزودابەزی بازاڕ بەهۆی ڕووداوەکانی هەواڵ یان گۆڕانکاریی لە تارەفەکاندا بەرز دەبێتەوە، ئەم هاوکێشەیە بە شێوەیەکی ئۆتۆماتیکی قەبارەی مامەڵە کەمدەکاتەوە، کە سەرمایە دەپارێزێت و مەترسی پۆرتفۆلیۆ جێگیر دەکات."
+     ]
+    },
+    {
+     "h": "نموونەی شیکراوە: قەبارەدانانی هەنگاو بە هەنگاوی مامەڵە لەسەر بازدانی ئەمڕۆی مس ($5.98/lb) و نەوتی Brent ($90.33/bbl)",
+     "t": [
+      "لە 31ی کانوونی یەکەمی 2026، مس لە $5.9815 بۆ هەر پاوەندێک داخرابوو پاش زیادی 10.11 % لە 1 ڕۆژدا. بۆ دیاریکردنی نرخی بنەڕەتی بەر لە بازدان، نرخی یەکلاکردنەوە دابەشی 1 کۆی گۆڕانکاری سەدی بکە.",
+      "کێشی تەرخانکردنی ئامانجی 0.3333 لە بەهای پۆرتفۆلیۆی گریمانەیی $100,000 بدە بۆ دیاریکردنی زۆرترین سەرمایەی دۆلاری تەرخانکراو بۆ فیوچەرزی مس.",
+      "جێبەجێکردنی هەمان چارچێوە بۆ وزە، نەوتی خاوی Brent لە $90.33 بۆ هەر بەرجیلێک داخرابوو پاش زیادی 3.79 %ی ڕۆژانە. نرخی پێوەری بەر لە بازدان هەژمار بکە بە دابەشکردنی نرخ لەسەر 1 کۆی ڕێژەی گەڕانەوەی ڕۆژانە."
+     ]
+    },
+    {
+     "h": "لیستی پشکنینی بەڕێوەبردنی مەترسی و هەڵەکان کە دەبێت ڕێگرییان لێبکرێت لە ڕژێمەکانی سیاسەتی لەناکاودا",
+     "t": [
+      "پێچەوانەبوونەوە پشتڕاست بکەرەوە بە هەڵسەنگاندنی نرخەکانی گرێبەست لە سەرتاسەری چوار مانگی یەکەمی فیوچەرز بەر لە وەردگرتنی پۆزیشنی کۆگای درێژ.",
+      "چاودێری قازانجی سندۆقی سەروەریی پێوەر بکە، وەک قازانجی 10-ساڵەی ئەمریکا لە 5.2 %، بۆ پێشبینیکردنی پەستانەکانی تووندکردنەوەی دراوی بەربڵاوتر.",
+      "بەدواداچوون بۆ ڕاپۆرتەکانی ئاسایشی دەریایی بکە، وەک 26 مینە دەریاییە پاککراوەکان لە باشووری دەریای سور، بۆ هەڵسەنگاندنی گەیاندنی نەوتی فیزیکی لە شوێنە تەنگەکاندا.",
+      "دووربکەوەرەوە لە زیاتردکردنی قەبارەی پۆزیشن لە کاتی بازدانی توندی نرخ بەهۆی پەرچەکرداری سۆزدارییەوە، کە ئەکاونتەکان دەخاتە بەر داڕمانی زۆر توند.",
+      "دووربکەوەرەوە لە گریمانەکردنی ئەوەی بازدانی فیوچەرز ڕەنگدانەوەی توندی فیزیکییە بێ پشکنینی ئاماژەدەرەکانی قازانجی ئاسودەیی و داتای ڕاستەقینەی دابەزینی کۆگا.",
+      "دووربکەوەرەوە لە فەرامۆشکردنی ئەگەری بەرزکردنەوەی ڕێژەی سوود، وەک ئەگەری 89.2 %ی Kalshi بۆ بەرزکردنەوەی ڕێژەی سوود لە کانوونی دووەمدا، کە دەکرێت تێچووی دارایی هەڵگرتن بەرز بکاتەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "لێژی کەڤری فیوچەرز لە چوار مانگی گرێبەستی یەکەم بپشکنە بۆ پشتڕاستکردنەوەی پێچەوانەبوونەوە بەر لە وەرگرتنی بەرکەوتنی فیزیکی درێژ.",
+    "چاودێری پەستانی ڕێژەی سەروەری و قازانجی ساناداتی 10-ساڵەی خەزێنە بکە، کە لە 5.2 % کۆتایی هات، بۆ هەڵسەنگاندنی سنووردارکردنی نەقدینەی ماکرۆی گشتی.",
+    "ئاگادارییەکانی شوێنە تەنگەکانی گواستنەوەی فیزیکی بپشکنە، وەک دۆزینەوەی 26 مینە دەریاییەکان لە باشووری دەریای سور، بۆ هەڵسەنگاندنی مەترسییەکانی گەیاندنی نەوتی خاو."
+   ],
+   "mistakes": [
+    "زیادکردنی قەبارەی پۆزیشنەکان لە کاتی بازدانی هەڵبەزودابەزدا لەسەر بنەمای ترسی لەدەستچوون، کە سەرمایە دەخاتە بەر مەترسی داڕمانی توند.",
+    "تێکەڵکردنی بازدانی کاتیی نرخی فیوچەرز لەگەڵ پێچەوانەبوونی فیزیکی بەردەوام بێ پشکنینی ئاستەکانی کۆگا و قازانجی ئاسودەیی.",
+    "فەرامۆشکردنی چاوەڕوانییەکانی ڕێژەی سوودی سیاسەتی دراو، وەک ئەگەری 89.2 %ی Kalshi بۆ بەرزکردنەوەی 25 خاڵی بنەڕەتی، کە دەکرێت تێچووی دارایی بەرز بکاتەوە و پێکهاتەی هەڵگرتنی کونتانگۆ داڕمێنێت."
+   ],
+   "terms": [
+    [
+     "قازانجی ئاسودەیی",
+     "سوودی نا-دارایی یان پریمیۆمی پەیوەست بە هەڵگرتنی کۆگای فیزیکی کاڵایەک لەبری گرێبەستەکانی فیوچەرز لە کاتی توندی بازاڕدا."
+    ],
+    [
+     "پێچەوانەبوونەوە (Backwardation)",
+     "پێکهاتەیەکی کەڤری فیوچەرز کە تێیدا گرێبەستەکانی فیوچەرزی گەیاندنی بەپەلە لە سەرووی نرخەکانی گرێبەستەکانی فیوچەرزی بەرواری دواخراو مامەڵەیان پێوە دەکرێت."
+    ],
+    [
+     "ئامانجکردنی هەڵبەزودابەز",
+     "ڕێگەیەکی بڕیی بەڕێوەبردنی پۆرتفۆلیۆ کە بە شێوەیەکی دینامیکی قەبارەی پۆزیشنەکان بە پێچەوانەی هەڵبەزودابەزی بەدیناهاتووی بازاڕ دەگۆڕێت بۆ ڕاگرتنی مەترسیی گشتی بە جێگیری."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Copper — Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-31",
+   "excerpt": "Copper (USD/lb), source Copper · Yahoo Finance: daily close 5.9815 on 2026-12-31; change over 1 day: 10.11%; change over 1 week: 10.54%; change over 1 month: 8.68%; change over 1 year: 4.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2027-01-01T21:36:08+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Trump announces 15 percent tariff on copper imports to US",
+   "url": "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2027-01-01",
+   "excerpt": "Headline published by Al Jazeera Economy on 2027-01-01T01:41: Trump announces 15 percent tariff on copper imports to US. The article's own text: White House says tariff will take effect from Friday and double to 30 percent in January 2028. x whatsapp-stroke copylink google Add Al Jazeera on Google info Construction workers outside a new residential home site in Deerfield, Illinois, the US, on December 15, 2026 [Nam Y. Huh/AP] By AFP , Reuters and The Associated Press Published On 1 Jan 2027 1 Jan 2027 United States President Donald Trump has imposed a 15 percent tariff on refined copper imports starting January 1, 2027, sending copper prices soaring. Copper is a key component in electronics as well as the data centres powering the artificial intelligence (AI) boom, making it vital in the race to dominate the technology. The new tariff, announced by the White House late on Wednesday, takes effect from Friday and will double to 30 percent in January 2028. “Copper is being imported into the United States in such quantities or under such circumstances as to threaten to impair the national security of the United States,” according to the proclamation signed by Trump. It said the levies aim to spur domestic copper refining “to meet United States demand and reduce reliance on imports, which have risen in the past year”. The affected imports include copper sheets, wires and tubes, which are used in pipes, electrical wire, batteries and LED lighting. Building construction is the single largest consumer of copper in the US,…",
+   "checked": {
+    "at": "2027-01-01T21:36:48+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Copper prices surge as Trump puts 15% tariff on refined product",
+   "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-31",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-31T13:11: Copper prices surge as Trump puts 15% tariff on refined product. The article's own text: Copper futures rallied after Trump imposed a 15% U.S. tariff on refined copper imports from Jan. 1. The duty rises to 30% in 2028. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Copper prices spiked on Thursday after the White House announced a 15% tariff on refined imports of the metal, in a bid to boost domestic production that analysts say is likely to increase manufacturing costs. President Donald Trump said the duties on refined copper such as cathodes and wire rods, which are used to make products ranging from electrical wiring and power cables to plumbing pipes and cars, would apply from Jan. 1 and double to 30% from Jan. 1, 2028. The announcement also said the Commerce Department would propose \"additional inclusions to the tariffs on copper derivatives in the coming weeks.\" Front-month U.S. copper futures rose 10% to close at $6.031 per pound in its best day since July 2025. Three-month copper futures in London and the most-traded copper contract in Shanghai both gained up to 9% before easing slightly. Copper futures. U.S.-listed copper miners jumped with Freeport-McMoRan up 12.5% and Teck Resources gaining 4.5%. London-listed mining giants set to benefit from higher selling prices also…",
+   "checked": {
+    "at": "2027-01-01T21:36:48+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "WTI crude oil — WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-31",
+   "excerpt": "WTI crude oil (USD/bbl), source WTI crude oil · Yahoo Finance: daily close 80.87 on 2026-12-31; change over 1 day: 5.91%; change over 1 week: -0.52%; change over 1 month: -6.41%; change over 1 year: 39.55%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2027-01-01T21:36:07+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-31",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 90.33 on 2026-12-31; change over 1 day: 3.79%; change over 1 week: -0.35%; change over 1 month: -4.71%; change over 1 year: 45.88%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2027-01-01T21:36:07+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Houthis deploy mines at oil chokepoint in southern Red Sea, Saudi military says",
+   "url": "https://www.cnbc.com/2026/12/31/houthi-mine-red-sea-saudi-arabia-iran-war.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-31",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-31T17:45: Houthis deploy mines at oil chokepoint in southern Red Sea, Saudi military says. The article's own text: The Saudi-led coalition fighting the Houthis has discovered and removed 26 naval mines so far, said a spokesman for the coalition in a statement. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Iran's Houthi allies have started deploying \"drifting naval mines\" at the oil chokepoint in the southern Red Sea, Saudi Arabia's military said Thursday. The Saudi-led coalition fighting the Houthis has discovered and removed 26 naval mines so far, said Major General Turki al-Maliki, a spokesman for the coalition, in a statement. The deployment of mines along global trade routes is an act of \"maritime terrorism,\" al-Maliki said. \"These actions are attempts to undermine maritime security, freedom of navigation, and the safety of commercial ships, which poses a threat to the global economy and supply chains,\" the general said. The Saudis have relied on the Red Sea as a crucial alternative route for oil exports as Iran has attacked tankers in the Strait of Hormuz. Riyadh's East-West pipeline has redirected millions of barrels of oil per day to terminals on its Red Sea coast during the disruption to traffic through Hormuz. The Houthis, who operate from Yemen, have in the past laid mines in the approaches to…",
+   "checked": {
+    "at": "2027-01-01T21:36:48+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "10-year Treasury yield jumps above 5.1% as oil rallies on Iran report",
+   "url": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-31",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-31T08:59: 10-year Treasury yield jumps above 5.1% as oil rallies on Iran report. The article's own text: The key benchmark for U.S. loans ended the year above 5% for the first time since 2001 as investors weigh inflation, rate hikes and political risk. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Treasury yields surged on the final trading day of 2026 as oil prices rose sharply following a report from The New York Times that the White House is considering fresh strikes on Iran. The 10-year U.S. Treasury note yield rose more than 14 basis points to 5.20%. This is the first time the key benchmark for mortgages and credit card debt has ended a calendar year above 5.1% since 2000. It is also the first annual close above 5% since 2001. Short-term Treasury yields, which eased on Wednesday after minutes from the Federal Reserve 's December meeting confirmed investor expectations for more interest rate hikes in 2027, also rose on Thursday. The 2-year Treasury note yield was up more than 14 basis points as well at 4.983% amid thin holiday trading, which can amplify market volatility. The long-dated 30-year Treasury note yield — sensitive to geopolitical risk — climbed almost 11 basis points to 5.581%. One basis point equals 0.01%, and yields and prices move in opposite directions. The New York Times…",
+   "checked": {
+    "at": "2027-01-01T21:36:49+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Oil prices jump on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
+   "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-31",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-31T08:40: Oil prices jump on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years. The article's own text: Brent and WTI crude futures rose after The New York Times reported that President Donald Trump was considering major new strikes on Iran. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Oil prices jumped on Thursday, after The New York Times reported President Donald Trump was considering a fresh wave of major strikes on Iran. Front-month Brent crude oil futures , the global benchmark, added 7% to close at $90.33 a barrel. U.S. West Texas Intermediate futures gained 5.9% to settle at $80.87 a barrel. Oil prices have cooled drastically from their 2026 highs — which saw both Brent and WTI futures trade well above $100 — but have still notched huge gains over the course of the year as attacks on ships in the Strait of Hormuz triggered the largest supply disruption in history. WTI added nearly 41% this year for its largest annual gain since 2021. Brent gained 48% in 2026. Export volumes through Hormuz have increased since the summer as the U.S. military helps escort tankers out of the Persian Gulf. Crude oil futures Citing U.S. and Israeli officials, the Times reported late on Wednesday that the president was seriously contemplating a return to extensive military action amid a diplomatic impasse to…",
+   "checked": {
+    "at": "2027-01-01T21:36:49+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-31",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 107.44 on 2026-12-31; change over 1 day: 0.41%; change over 1 week: 1.01%; change over 1 month: 2.6%; change over 1 year: 9.36%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2027-01-01T21:36:07+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-31",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.2 on 2026-12-31; change over 1 day: 2.85%; change over 1 week: 3.42%; change over 1 month: 2.89%; change over 1 year: 25.91%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2027-01-01T21:36:07+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2027-01-01",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 89.2, \"hold\": 8.4, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 70.4, \"hold\": 25.2, \"cut 25bp\": 2.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2027-01-01T21:36:48+00:00",
+    "status": 429
+   },
+   "n": 11
+  },
+  {
+   "kind": "news",
+   "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+   "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-30",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-30T19:13: Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show. The article's own text: The Federal Reserve on Wednesday released minutes from its Dec. 8-9 meeting. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Federal Reserve officials at their last meeting voiced concern over the persistence of inflation and indicated additional interest rate hikes will be needed, with some suggesting more aggressive action could be necessary, according to minutes released Wednesday. \"With regard to the outlook for monetary policy beyond the current meeting, almost all participants judged that further increases in the target range for the federal funds rate would likely be appropriate under their baseline outlooks,\" the summary from the Dec. 8-9 gathering of the Federal Open Market Committee stated. Moreover, the minutes noted that some officials even thought the Fed may have to step beyond the usual pace of quarter percentage point increments. \"A couple of participants indicated that they saw some merit in an increase of 50 basis points in the target range at this meeting but decided that an increase of 25 basis points at this meeting was appropriate,\" the document said. Those who spoke of larger moves said they \"could become appropriate if inflation failed to show convincing progress toward 2…",
+   "checked": {
+    "at": "2027-01-01T21:36:49+00:00",
+    "status": 200
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Not All Oil Price Shocks Are Alike: Disentangling Demand and Supply Shocks in the Crude Oil Market",
+   "url": "https://doi.org/10.1257/aer.99.3.1053",
+   "publisher": "American Economic Review",
+   "authors": [
+    "Lutz Kilian"
+   ],
+   "date": "2009",
+   "cited_by": 5780,
+   "excerpt": "Shocks to the real price of oil may reflect oil supply shocks, shocks to the global demand for all industrial commodities, or demand shocks that are specific to the crude oil market. Each shock has different effects on the real price of oil and on US macroeconomic aggregates. Changes in the composition of shocks help explain why regressions of macroeconomic aggregates on oil prices tend to be unstable. Evidence that the recent surge in oil prices was driven primarily by global demand shocks helps explain why this shock so far has failed to cause a major recession in the United States. (JEL E31, E32, Q41, Q43)",
+   "checked": {
+    "at": "2027-01-01T21:36:49+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Time-Varying Effects of Oil Supply Shocks on the US Economy",
+   "url": "https://doi.org/10.1257/mac.5.4.1",
+   "publisher": "American Economic Journal: Macroeconomics",
+   "authors": [
+    "Christiane J.S. Baumeister",
+    "Gert Peersman"
+   ],
+   "date": "2013",
+   "cited_by": 699,
+   "excerpt": "Using time-varying BVARs, we find a substantial decline in the short-run price elasticity of oil demand since the mid-1980s. This finding helps explain why an oil production shortfall of the same magnitude is associated with a stronger response of oil prices and more severe macroeconomic consequences over time, while a similar oil price increase is associated with smaller output effects. Oil supply shocks also account for a smaller fraction of real oil price variability in more recent periods, in contrast to oil demand shocks. The overall effects of oil supply disruptions on the US economy have, however, been modest. (JEL E31, E32, Q41, Q43)",
+   "checked": {
+    "at": "2027-01-01T21:36:49+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity Storage and the Market Effects of Biofuel Policies",
+   "url": "https://doi.org/10.1093/ajae/aaw010",
+   "publisher": "American Journal of Agricultural Economics",
+   "authors": [
+    "Colin Andre Carter",
+    "Gordon C. Rausser",
+    "Aaron Douglas Smith"
+   ],
+   "date": "2016",
+   "cited_by": 124,
+   "excerpt": "Legislation passed in 2007 by the U.S. Congress increased by about 1.3 billion bushels the net amount of corn required to be processed annually into ethanol for motor‐fuel use. We estimate that corn prices were about 30% higher from 2006 to 2014 than they would have been without this demand increase. We develop a partially identified structural vector autoregression model. Our identification strategy is unique in the literature because it enables us to estimate the effects of transitory shocks, such as weather, separately from the effects of persistent shocks, such as the increased ethanol mandate. Moreover, by only partially identifying our model, we show how to generate robust conclusions without strong identifying assumptions.",
+   "checked": {
+    "at": "2027-01-01T21:36:49+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "Forecasting Commodity Prices: Looking for a Benchmark",
+   "url": "https://doi.org/10.3390/forecast3020027",
+   "publisher": "Forecasting",
+   "authors": [
+    "Marek Kwas",
+    "Michał Rubaszek"
+   ],
+   "date": "2021",
+   "cited_by": 28,
+   "excerpt": "The random walk, no-change forecast is a customary benchmark in the literature on forecasting commodity prices. We challenge this custom by examining whether alternative models are more suited for this purpose. Based on a literature review and the results of two out-of-sample forecasting experiments, we draw two conclusions. First, in forecasting nominal commodity prices at shorter horizons, the random walk benchmark should be supplemented by futures-based forecasts. Second, in forecasting real commodity prices, the random walk benchmark should be supplemented, if not substituted, by forecasts from the local projection models. In both cases, the alternative benchmarks deliver forecasts of comparable and, in many cases, of superior accuracy.",
+   "checked": {
+    "at": "2027-01-01T21:36:49+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "Facts and Fantasies about Commodity Futures",
+   "url": "https://doi.org/10.2469/faj.v62.n2.4083",
+   "publisher": "Financial Analysts Journal",
+   "authors": [
+    "Gary Gorton",
+    "K. Geert Rouwenhorst"
+   ],
+   "date": "2006",
+   "cited_by": 1564,
+   "excerpt": "For this study of the simple properties of commodity futures as an asset class, an equally weighted index of monthly returns of commodity futures was constructed for the July 1959 through December 2004 period. Fully collateralized commodity futures historically have offered the same return and Sharpe ratio as U.S. equities. Although the risk premium on commodity futures is essentially the same as that on equities for the study period, commodity futures returns are negatively correlated with equity returns and bond returns. The negative correlation is the result, primarily, of commodity futures' different behavior over a business cycle. Commodity futures are positively correlated with inflation, unexpected inflation, and changes in expected inflation.",
+   "checked": {
+    "at": "2027-01-01T21:36:49+00:00",
+    "status": 302
+   },
+   "n": 17
+  },
+  {
+   "kind": "paper",
+   "title": "Volatility‐Managed Portfolios",
+   "url": "https://doi.org/10.1111/jofi.12513",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Alan Moreira",
+    "Tyler Muir"
+   ],
+   "date": "2017",
+   "cited_by": 794,
+   "excerpt": "Managed portfolios that take less risk when volatility is high produce large alphas, increase Sharpe ratios, and produce large utility gains for mean‐variance investors. We document this for the market, value, momentum, profitability, return on equity, investment, and betting‐against‐beta factors, as well as the currency carry trade. Volatility timing increases Sharpe ratios because changes in volatility are not offset by proportional changes in expected returns. Our strategy is contrary to conventional wisdom because it takes relatively less risk in recessions. This rules out typical risk‐based explanations and is a challenge to structural models of time‐varying expected returns.",
+   "checked": {
+    "at": "2027-01-01T21:36:49+00:00",
+    "status": 302
+   },
+   "n": 18
+  }
+ ],
+ "words": 1143,
+ "read_min": 5,
+ "check": {
+  "supported": 34,
+  "partial": 1,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 5
+ },
+ "models": {
+  "gemini-3.6-flash": 6
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "COPPER",
+    "name": "Copper",
+    "unit": "USD/lb",
+    "source": "Copper · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/HG%3DF/",
+    "pts": [
+     [
+      "2026-07-05",
+      6.178
+     ],
+     [
+      "2026-07-06",
+      6.1715
+     ],
+     [
+      "2026-07-07",
+      6.0545
+     ],
+     [
+      "2026-07-08",
+      6.215
+     ],
+     [
+      "2026-07-09",
+      6.2335
+     ],
+     [
+      "2026-07-12",
+      6.233
+     ],
+     [
+      "2026-07-13",
+      6.33
+     ],
+     [
+      "2026-07-14",
+      6.2935
+     ],
+     [
+      "2026-07-15",
+      6.296
+     ],
+     [
+      "2026-07-16",
+      6.22
+     ],
+     [
+      "2026-07-19",
+      6.299
+     ],
+     [
+      "2026-07-20",
+      6.511
+     ],
+     [
+      "2026-07-21",
+      6.451
+     ],
+     [
+      "2026-07-22",
+      6.305
+     ],
+     [
+      "2026-07-23",
+      6.32
+     ],
+     [
+      "2026-07-26",
+      6.339
+     ],
+     [
+      "2026-07-27",
+      6.322
+     ],
+     [
+      "2026-07-28",
+      6.2735
+     ],
+     [
+      "2026-07-29",
+      6.4445
+     ],
+     [
+      "2026-07-30",
+      6.436
+     ],
+     [
+      "2026-08-02",
+      6.514
+     ],
+     [
+      "2026-08-03",
+      6.6185
+     ],
+     [
+      "2026-08-04",
+      6.703
+     ],
+     [
+      "2026-08-05",
+      6.687
+     ],
+     [
+      "2026-08-06",
+      6.5705
+     ],
+     [
+      "2026-08-09",
+      6.5945
+     ],
+     [
+      "2026-08-10",
+      6.612
+     ],
+     [
+      "2026-08-11",
+      6.597
+     ],
+     [
+      "2026-08-12",
+      6.5925
+     ],
+     [
+      "2026-08-13",
+      6.5995
+     ],
+     [
+      "2026-08-16",
+      6.604
+     ],
+     [
+      "2026-08-17",
+      6.4825
+     ],
+     [
+      "2026-08-18",
+      6.4875
+     ],
+     [
+      "2026-08-19",
+      6.46
+     ],
+     [
+      "2026-08-20",
+      6.5795
+     ],
+     [
+      "2026-08-23",
+      6.599
+     ],
+     [
+      "2026-08-24",
+      6.7095
+     ],
+     [
+      "2026-08-25",
+      6.5945
+     ],
+     [
+      "2026-08-26",
+      6.587
+     ],
+     [
+      "2026-08-27",
+      6.562
+     ],
+     [
+      "2026-08-30",
+      6.5935
+     ],
+     [
+      "2026-08-31",
+      6.5065
+     ],
+     [
+      "2026-09-01",
+      6.501
+     ],
+     [
+      "2026-09-02",
+      6.577
+     ],
+     [
+      "2026-09-03",
+      6.597
+     ],
+     [
+      "2026-09-07",
+      6.739
+     ],
+     [
+      "2026-09-08",
+      6.8035
+     ],
+     [
+      "2026-09-09",
+      6.467
+     ],
+     [
+      "2026-09-10",
+      6.4695
+     ],
+     [
+      "2026-09-13",
+      6.33
+     ],
+     [
+      "2026-09-14",
+      6.3685
+     ],
+     [
+      "2026-09-15",
+      6.4315
+     ],
+     [
+      "2026-09-16",
+      6.5865
+     ],
+     [
+      "2026-09-17",
+      6.615
+     ],
+     [
+      "2026-09-20",
+      6.6865
+     ],
+     [
+      "2026-09-21",
+      6.7595
+     ],
+     [
+      "2026-09-22",
+      6.678
+     ],
+     [
+      "2026-09-23",
+      6.7185
+     ],
+     [
+      "2026-09-24",
+      6.6955
+     ],
+     [
+      "2026-09-27",
+      6.566
+     ],
+     [
+      "2026-09-28",
+      6.5435
+     ],
+     [
+      "2026-09-29",
+      6.559
+     ],
+     [
+      "2026-09-30",
+      6.482
+     ],
+     [
+      "2026-10-01",
+      6.492
+     ],
+     [
+      "2026-10-04",
+      6.5855
+     ],
+     [
+      "2026-10-05",
+      6.5945
+     ],
+     [
+      "2026-10-06",
+      6.5965
+     ],
+     [
+      "2026-10-07",
+      6.519
+     ],
+     [
+      "2026-10-08",
+      6.6425
+     ],
+     [
+      "2026-10-11",
+      6.6985
+     ],
+     [
+      "2026-10-12",
+      6.678
+     ],
+     [
+      "2026-10-13",
+      6.6115
+     ],
+     [
+      "2026-10-14",
+      6.5115
+     ],
+     [
+      "2026-10-15",
+      6.531
+     ],
+     [
+      "2026-10-18",
+      6.538
+     ],
+     [
+      "2026-10-19",
+      6.5665
+     ],
+     [
+      "2026-10-20",
+      6.543
+     ],
+     [
+      "2026-10-21",
+      6.3625
+     ],
+     [
+      "2026-10-22",
+      6.476
+     ],
+     [
+      "2026-10-25",
+      6.508
+     ],
+     [
+      "2026-10-26",
+      6.622
+     ],
+     [
+      "2026-10-27",
+      6.6415
+     ],
+     [
+      "2026-10-28",
+      6.581
+     ],
+     [
+      "2026-10-29",
+      6.4585
+     ],
+     [
+      "2026-11-02",
+      6.5435
+     ],
+     [
+      "2026-11-03",
+      6.3785
+     ],
+     [
+      "2026-11-04",
+      6.403
+     ],
+     [
+      "2026-11-05",
+      6.249
+     ],
+     [
+      "2026-11-06",
+      6.218
+     ],
+     [
+      "2026-11-09",
+      6.3285
+     ],
+     [
+      "2026-11-10",
+      6.2195
+     ],
+     [
+      "2026-11-11",
+      6.2745
+     ],
+     [
+      "2026-11-12",
+      6.1825
+     ],
+     [
+      "2026-11-13",
+      6.0795
+     ],
+     [
+      "2026-11-16",
+      5.9975
+     ],
+     [
+      "2026-11-17",
+      5.976
+     ],
+     [
+      "2026-11-18",
+      5.6595
+     ],
+     [
+      "2026-11-19",
+      5.625
+     ],
+     [
+      "2026-11-20",
+      5.477
+     ],
+     [
+      "2026-11-23",
+      5.627
+     ],
+     [
+      "2026-11-24",
+      5.3625
+     ],
+     [
+      "2026-11-25",
+      5.3325
+     ],
+     [
+      "2026-11-27",
+      5.517
+     ],
+     [
+      "2026-11-30",
+      5.462
+     ],
+     [
+      "2026-12-01",
+      5.504
+     ],
+     [
+      "2026-12-02",
+      5.589
+     ],
+     [
+      "2026-12-03",
+      5.618
+     ],
+     [
+      "2026-12-04",
+      5.578
+     ],
+     [
+      "2026-12-07",
+      5.469
+     ],
+     [
+      "2026-12-08",
+      5.5025
+     ],
+     [
+      "2026-12-09",
+      5.5785
+     ],
+     [
+      "2026-12-10",
+      5.475
+     ],
+     [
+      "2026-12-11",
+      5.389
+     ],
+     [
+      "2026-12-14",
+      5.235
+     ],
+     [
+      "2026-12-15",
+      5.2435
+     ],
+     [
+      "2026-12-16",
+      5.2225
+     ],
+     [
+      "2026-12-17",
+      5.4115
+     ],
+     [
+      "2026-12-18",
+      5.383
+     ],
+     [
+      "2026-12-21",
+      5.416
+     ],
+     [
+      "2026-12-22",
+      5.3885
+     ],
+     [
+      "2026-12-23",
+      5.411
+     ],
+     [
+      "2026-12-24",
+      5.455
+     ],
+     [
+      "2026-12-28",
+      5.395
+     ],
+     [
+      "2026-12-29",
+      5.378
+     ],
+     [
+      "2026-12-30",
+      5.4325
+     ],
+     [
+      "2026-12-31",
+      5.9815
+     ]
+    ]
+   },
+   {
+    "id": "OIL",
+    "name": "WTI oil",
+    "unit": "USD/bbl",
+    "source": "FRED DCOILWTICO",
+    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "pts": [
+     [
+      "2026-07-05",
+      68.55
+     ],
+     [
+      "2026-07-06",
+      70.44
+     ],
+     [
+      "2026-07-07",
+      73.52
+     ],
+     [
+      "2026-07-08",
+      72.08
+     ],
+     [
+      "2026-07-09",
+      71.41
+     ],
+     [
+      "2026-07-12",
+      78.14
+     ],
+     [
+      "2026-07-13",
+      79.34
+     ],
+     [
+      "2026-07-14",
+      79.6
+     ],
+     [
+      "2026-07-15",
+      78.95
+     ],
+     [
+      "2026-07-16",
+      82.49
+     ],
+     [
+      "2026-07-19",
+      83.23
+     ],
+     [
+      "2026-07-20",
+      84.91
+     ],
+     [
+      "2026-07-21",
+      86.83
+     ],
+     [
+      "2026-07-22",
+      92.19
+     ],
+     [
+      "2026-07-23",
+      89.31
+     ],
+     [
+      "2026-07-26",
+      82.61
+     ],
+     [
+      "2026-07-27",
+      79.26
+     ],
+     [
+      "2026-07-28",
+      84.46
+     ],
+     [
+      "2026-07-29",
+      83.59
+     ],
+     [
+      "2026-07-30",
+      84.67
+     ],
+     [
+      "2026-08-02",
+      80.34
+     ],
+     [
+      "2026-08-03",
+      75.77
+     ],
+     [
+      "2026-08-04",
+      75.22
+     ],
+     [
+      "2026-08-05",
+      77.29
+     ],
+     [
+      "2026-08-06",
+      78.18
+     ],
+     [
+      "2026-08-09",
+      82.13
+     ],
+     [
+      "2026-08-10",
+      83.2
+     ],
+     [
+      "2026-08-11",
+      83.27
+     ],
+     [
+      "2026-08-12",
+      81.25
+     ],
+     [
+      "2026-08-13",
+      82.4
+     ],
+     [
+      "2026-08-16",
+      84.5
+     ],
+     [
+      "2026-08-17",
+      84.94
+     ],
+     [
+      "2026-08-18",
+      85.83
+     ],
+     [
+      "2026-08-19",
+      87.83
+     ],
+     [
+      "2026-08-20",
+      87.06
+     ],
+     [
+      "2026-08-23",
+      85.01
+     ],
+     [
+      "2026-08-24",
+      82.36
+     ],
+     [
+      "2026-08-25",
+      82.23
+     ],
+     [
+      "2026-08-26",
+      83.53
+     ],
+     [
+      "2026-08-27",
+      83.4
+     ],
+     [
+      "2026-08-30",
+      85.76
+     ],
+     [
+      "2026-08-31",
+      90.22
+     ],
+     [
+      "2026-09-01",
+      91.01
+     ],
+     [
+      "2026-09-02",
+      91.3
+     ],
+     [
+      "2026-09-03",
+      91.48
+     ],
+     [
+      "2026-09-07",
+      93.03
+     ],
+     [
+      "2026-09-08",
+      96.05
+     ],
+     [
+      "2026-09-09",
+      102.48
+     ],
+     [
+      "2026-09-10",
+      100.05
+     ],
+     [
+      "2026-09-13",
+      101.39
+     ],
+     [
+      "2026-09-14",
+      105.83
+     ],
+     [
+      "2026-09-15",
+      102.43
+     ],
+     [
+      "2026-09-16",
+      101.91
+     ],
+     [
+      "2026-09-17",
+      100.3
+     ],
+     [
+      "2026-09-20",
+      95.78
+     ],
+     [
+      "2026-09-21",
+      94.59
+     ],
+     [
+      "2026-09-22",
+      92.16
+     ],
+     [
+      "2026-09-23",
+      94.61
+     ],
+     [
+      "2026-09-24",
+      92.41
+     ],
+     [
+      "2026-09-27",
+      92.6
+     ],
+     [
+      "2026-09-28",
+      89.38
+     ],
+     [
+      "2026-09-29",
+      90.42
+     ],
+     [
+      "2026-09-30",
+      92.87
+     ],
+     [
+      "2026-10-01",
+      91.11
+     ],
+     [
+      "2026-10-04",
+      89.43
+     ],
+     [
+      "2026-10-05",
+      89.44
+     ],
+     [
+      "2026-10-06",
+      88.28
+     ],
+     [
+      "2026-10-07",
+      91.49
+     ],
+     [
+      "2026-10-08",
+      91.85
+     ],
+     [
+      "2026-10-11",
+      93.74
+     ],
+     [
+      "2026-10-12",
+      94.14
+     ],
+     [
+      "2026-10-13",
+      95.09
+     ],
+     [
+      "2026-10-14",
+      97.97
+     ],
+     [
+      "2026-10-15",
+      101.41
+     ],
+     [
+      "2026-10-18",
+      103.66
+     ],
+     [
+      "2026-10-19",
+      101.79
+     ],
+     [
+      "2026-10-20",
+      97.15
+     ],
+     [
+      "2026-10-21",
+      99.47
+     ],
+     [
+      "2026-10-22",
+      103.27
+     ],
+     [
+      "2026-10-25",
+      101.76
+     ],
+     [
+      "2026-10-26",
+      99.9
+     ],
+     [
+      "2026-10-27",
+      102.78
+     ],
+     [
+      "2026-10-28",
+      102.0
+     ],
+     [
+      "2026-10-29",
+      104.12
+     ],
+     [
+      "2026-11-02",
+      96.46
+     ],
+     [
+      "2026-11-03",
+      96.09
+     ],
+     [
+      "2026-11-04",
+      88.12
+     ],
+     [
+      "2026-11-05",
+      90.52
+     ],
+     [
+      "2026-11-06",
+      90.83
+     ],
+     [
+      "2026-11-09",
+      86.85
+     ],
+     [
+      "2026-11-10",
+      86.04
+     ],
+     [
+      "2026-11-11",
+      86.53
+     ],
+     [
+      "2026-11-12",
+      88.74
+     ],
+     [
+      "2026-11-13",
+      88.56
+     ],
+     [
+      "2026-11-16",
+      85.72
+     ],
+     [
+      "2026-11-17",
+      86.01
+     ],
+     [
+      "2026-11-18",
+      83.26
+     ],
+     [
+      "2026-11-19",
+      83.21
+     ],
+     [
+      "2026-11-20",
+      83.98
+     ],
+     [
+      "2026-11-23",
+      80.17
+     ],
+     [
+      "2026-11-24",
+      82.05
+     ],
+     [
+      "2026-11-25",
+      83.68
+     ],
+     [
+      "2026-11-27",
+      83.08
+     ],
+     [
+      "2026-11-30",
+      82.4
+     ],
+     [
+      "2026-12-01",
+      86.41
+     ],
+     [
+      "2026-12-02",
+      86.99
+     ],
+     [
+      "2026-12-03",
+      84.36
+     ],
+     [
+      "2026-12-04",
+      83.15
+     ],
+     [
+      "2026-12-07",
+      81.59
+     ],
+     [
+      "2026-12-08",
+      82.29
+     ],
+     [
+      "2026-12-09",
+      82.01
+     ],
+     [
+      "2026-12-10",
+      81.91
+     ],
+     [
+      "2026-12-11",
+      77.2
+     ],
+     [
+      "2026-12-14",
+      77.52
+     ],
+     [
+      "2026-12-15",
+      76.08
+     ],
+     [
+      "2026-12-16",
+      78.34
+     ],
+     [
+      "2026-12-17",
+      81.51
+     ],
+     [
+      "2026-12-18",
+      81.25
+     ],
+     [
+      "2026-12-21",
+      81.94
+     ],
+     [
+      "2026-12-22",
+      84.34
+     ],
+     [
+      "2026-12-23",
+      81.29
+     ],
+     [
+      "2026-12-24",
+      80.93
+     ],
+     [
+      "2026-12-28",
+      79.89
+     ],
+     [
+      "2026-12-29",
+      78.93
+     ],
+     [
+      "2026-12-30",
+      76.36
+     ],
+     [
+      "2026-12-31",
+      80.87
+     ]
+    ]
+   },
+   {
+    "id": "BRENT",
+    "name": "Brent crude oil",
+    "unit": "USD/bbl",
+    "source": "Brent crude oil · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+    "pts": [
+     [
+      "2026-07-05",
+      71.99
+     ],
+     [
+      "2026-07-06",
+      74.16
+     ],
+     [
+      "2026-07-07",
+      78.02
+     ],
+     [
+      "2026-07-08",
+      76.3
+     ],
+     [
+      "2026-07-09",
+      76.01
+     ],
+     [
+      "2026-07-12",
+      83.3
+     ],
+     [
+      "2026-07-13",
+      84.73
+     ],
+     [
+      "2026-07-14",
+      84.95
+     ],
+     [
+      "2026-07-15",
+      84.23
+     ],
+     [
+      "2026-07-16",
+      88.1
+     ],
+     [
+      "2026-07-19",
+      89.22
+     ],
+     [
+      "2026-07-20",
+      91.01
+     ],
+     [
+      "2026-07-21",
+      94.07
+     ],
+     [
+      "2026-07-22",
+      100.69
+     ],
+     [
+      "2026-07-23",
+      96.78
+     ],
+     [
+      "2026-07-26",
+      88.36
+     ],
+     [
+      "2026-07-27",
+      84.09
+     ],
+     [
+      "2026-07-28",
+      90.74
+     ],
+     [
+      "2026-07-29",
+      89.03
+     ],
+     [
+      "2026-07-30",
+      90.12
+     ],
+     [
+      "2026-08-02",
+      83.77
+     ],
+     [
+      "2026-08-03",
+      79.36
+     ],
+     [
+      "2026-08-04",
+      79.45
+     ],
+     [
+      "2026-08-05",
+      82.49
+     ],
+     [
+      "2026-08-06",
+      83.55
+     ],
+     [
+      "2026-08-09",
+      87.72
+     ],
+     [
+      "2026-08-10",
+      88.91
+     ],
+     [
+      "2026-08-11",
+      88.98
+     ],
+     [
+      "2026-08-12",
+      87.07
+     ],
+     [
+      "2026-08-13",
+      88.52
+     ],
+     [
+      "2026-08-16",
+      90.87
+     ],
+     [
+      "2026-08-17",
+      91.02
+     ],
+     [
+      "2026-08-18",
+      91.62
+     ],
+     [
+      "2026-08-19",
+      93.78
+     ],
+     [
+      "2026-08-20",
+      94.39
+     ],
+     [
+      "2026-08-23",
+      92.17
+     ],
+     [
+      "2026-08-24",
+      88.58
+     ],
+     [
+      "2026-08-25",
+      87.84
+     ],
+     [
+      "2026-08-26",
+      89.7
+     ],
+     [
+      "2026-08-27",
+      89.31
+     ],
+     [
+      "2026-08-30",
+      90.49
+     ],
+     [
+      "2026-08-31",
+      94.65
+     ],
+     [
+      "2026-09-01",
+      95.63
+     ],
+     [
+      "2026-09-02",
+      95.52
+     ],
+     [
+      "2026-09-03",
+      96.28
+     ],
+     [
+      "2026-09-07",
+      97.92
+     ],
+     [
+      "2026-09-08",
+      101.21
+     ],
+     [
+      "2026-09-09",
+      107.63
+     ],
+     [
+      "2026-09-10",
+      104.61
+     ],
+     [
+      "2026-09-13",
+      105.68
+     ],
+     [
+      "2026-09-14",
+      108.75
+     ],
+     [
+      "2026-09-15",
+      105.83
+     ],
+     [
+      "2026-09-16",
+      104.82
+     ],
+     [
+      "2026-09-17",
+      103.87
+     ],
+     [
+      "2026-09-20",
+      100.34
+     ],
+     [
+      "2026-09-21",
+      99.25
+     ],
+     [
+      "2026-09-22",
+      103.08
+     ],
+     [
+      "2026-09-23",
+      106.6
+     ],
+     [
+      "2026-09-24",
+      104.32
+     ],
+     [
+      "2026-09-27",
+      105.28
+     ],
+     [
+      "2026-09-28",
+      102.59
+     ],
+     [
+      "2026-09-29",
+      103.53
+     ],
+     [
+      "2026-09-30",
+      102.31
+     ],
+     [
+      "2026-10-01",
+      102.25
+     ],
+     [
+      "2026-10-04",
+      100.32
+     ],
+     [
+      "2026-10-05",
+      100.58
+     ],
+     [
+      "2026-10-06",
+      100.2
+     ],
+     [
+      "2026-10-07",
+      104.28
+     ],
+     [
+      "2026-10-08",
+      104.72
+     ],
+     [
+      "2026-10-11",
+      106.65
+     ],
+     [
+      "2026-10-12",
+      105.69
+     ],
+     [
+      "2026-10-13",
+      106.06
+     ],
+     [
+      "2026-10-14",
+      105.92
+     ],
+     [
+      "2026-10-15",
+      109.86
+     ],
+     [
+      "2026-10-18",
+      109.55
+     ],
+     [
+      "2026-10-19",
+      108.79
+     ],
+     [
+      "2026-10-20",
+      108.82
+     ],
+     [
+      "2026-10-21",
+      113.17
+     ],
+     [
+      "2026-10-22",
+      116.72
+     ],
+     [
+      "2026-10-25",
+      115.81
+     ],
+     [
+      "2026-10-26",
+      113.88
+     ],
+     [
+      "2026-10-27",
+      115.32
+     ],
+     [
+      "2026-10-28",
+      114.88
+     ],
+     [
+      "2026-10-29",
+      117.64
+     ],
+     [
+      "2026-11-02",
+      104.77
+     ],
+     [
+      "2026-11-03",
+      103.6
+     ],
+     [
+      "2026-11-04",
+      94.62
+     ],
+     [
+      "2026-11-05",
+      98.29
+     ],
+     [
+      "2026-11-06",
+      98.32
+     ],
+     [
+      "2026-11-09",
+      92.57
+     ],
+     [
+      "2026-11-10",
+      91.49
+     ],
+     [
+      "2026-11-11",
+      92.76
+     ],
+     [
+      "2026-11-12",
+      95.82
+     ],
+     [
+      "2026-11-13",
+      95.84
+     ],
+     [
+      "2026-11-16",
+      92.44
+     ],
+     [
+      "2026-11-17",
+      93.14
+     ],
+     [
+      "2026-11-18",
+      91.95
+     ],
+     [
+      "2026-11-19",
+      91.98
+     ],
+     [
+      "2026-11-20",
+      92.57
+     ],
+     [
+      "2026-11-23",
+      89.37
+     ],
+     [
+      "2026-11-24",
+      91.4
+     ],
+     [
+      "2026-11-25",
+      94.61
+     ],
+     [
+      "2026-11-27",
+      95.44
+     ],
+     [
+      "2026-11-30",
+      95.66
+     ],
+     [
+      "2026-12-01",
+      94.79
+     ],
+     [
+      "2026-12-02",
+      95.33
+     ],
+     [
+      "2026-12-03",
+      92.94
+     ],
+     [
+      "2026-12-04",
+      91.63
+     ],
+     [
+      "2026-12-07",
+      89.89
+     ],
+     [
+      "2026-12-08",
+      90.75
+     ],
+     [
+      "2026-12-09",
+      89.7
+     ],
+     [
+      "2026-12-10",
+      90.18
+     ],
+     [
+      "2026-12-11",
+      84.77
+     ],
+     [
+      "2026-12-14",
+      84.78
+     ],
+     [
+      "2026-12-15",
+      83.17
+     ],
+     [
+      "2026-12-16",
+      86.18
+     ],
+     [
+      "2026-12-17",
+      89.66
+     ],
+     [
+      "2026-12-18",
+      90.02
+     ],
+     [
+      "2026-12-21",
+      90.61
+     ],
+     [
+      "2026-12-22",
+      93.9
+     ],
+     [
+      "2026-12-23",
+      90.65
+     ],
+     [
+      "2026-12-24",
+      90.8
+     ],
+     [
+      "2026-12-28",
+      90.15
+     ],
+     [
+      "2026-12-29",
+      89.37
+     ],
+     [
+      "2026-12-30",
+      87.03
+     ],
+     [
+      "2026-12-31",
+      90.33
+     ]
+    ]
+   }
+  ]
+ }
+}
